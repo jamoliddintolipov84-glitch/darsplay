@@ -48112,9 +48112,2277 @@ const ADABIYOT_10_P4 = [
   },
 ];
 
+const ADABIYOT_10_P5 = [
+  /* ===================== 41. Risola matni ===================== */
+  {
+    id: 'ad10-risola-matn',
+    source: 'III chorak • 41-dars • 170–177-betlar',
+    title: '«Risolayi falsafayi siyohon». Asar matni bilan ishlash',
+    short: 'Risoladagi bashoratlar, «qaro» so‘zining ma’nolari, Layli va Shirin talqini, muhokama va ijodiy ish',
+    theme: { emoji: '🔮', grad: 'from-stone-900 via-violet-800 to-amber-400', border: 'border-violet-200', tag: 'Anbar Otin • matn bilan ishlash' },
+    lesson: [
+      {
+        title: 'Kelajak bashorati',
+        emoji: '🔮',
+        text: 'Risola oxirida Anbar Otin kelajakni bashorat qiladi: mehnat qadrlanadi, ayollar erkin va hurmatda yuradi, ko‘p xotinlik odati tark etiladi, qizlar dunyoviy ilm oladi va el ishida erkaklarga hamfikr, yordamchi bo‘ladi.',
+        steps: [
+          { e: '🛠️', t: 'Mehnat', d: 'El mehnat ahlini baland rutbada ko‘radi.' },
+          { e: '🕊️', t: 'Erkinlik', d: 'Ayollar ozod yuradi, ularga hech kim yomon ko‘z bilan qaramaydi.' },
+          { e: '👪', t: 'Oila', d: 'Har er bir xotin bilan farog‘atda yashaydi.' },
+          { e: '🎓', t: 'Ilm', d: 'Qizlar dunyoviy ilm olib, obro‘ topadi.' },
+        ],
+        reveal: [{ q: 'Bu bashoratlar bugun ro‘yobga chiqdimi?', a: 'Ko‘pi ha: qizlar o‘qiydi, ishlaydi, qonun oldida teng. Lekin tenglik uchun harakat hamon davom etmoqda — o‘quvchi fikri.' }],
+      },
+      {
+        title: 'Yangi Layli va Shirinlar',
+        emoji: '💞',
+        text: 'Shoira yozadi: o‘tmishda Layli ishq yo‘lida jon berdi, Shirin va Farhod g‘animlar jabrida halok bo‘ldi. Kelajak Laylilari el xizmatida obro‘ topadi, yorini majnun qilmay vafodor bo‘ladi; har Farhod mehnati mukofotini olib, visolga yetadi.',
+        reveal: [{ q: 'Shoira mashhur obrazlarni nega yangicha talqin qiladi?', a: 'Fojiali ishq o‘rniga mehnat, xizmat va baxtli muhabbatni orzu qiladi: ayol — jamiyatning faol a’zosi.' }],
+      },
+      {
+        title: '«Qaro» so‘zining qatlamlari',
+        emoji: '🖤',
+        table: {
+          head: ['Birikma', 'Ma’nosi'],
+          rows: [
+            ['qaro baxt', 'baxtsizlik, og‘ir qismat'],
+            ['qaro niyat', 'yomon, yovuz niyat'],
+            ['farqi qaro', 'qora sochli — ayol'],
+            ['qaro zulmat', 'zulm hukmron zamon'],
+            ['anbar', 'qora, lekin xushbo‘y — ichki go‘zallik'],
+          ],
+        },
+        note: 'Qora rang ijobiy ma’noda ham kelishi mumkin: darslikka ko‘ra, Qoraxoniylar davlatida qora rang buyuklik ramzi hisoblangan.',
+      },
+      {
+        title: 'Muhokama qilamiz',
+        emoji: '💬',
+        reveal: [
+          { q: 'Anbar Otinning ona haqidagi qarashlari o‘ziga xosligi?', a: 'Ona — buyuk insonlarning tarbiyachisi; uni hurmat qilish butun ayollarni hurmat qilishga aylanadi.' },
+          { q: '«Farq» so‘zining yana qanday ma’nosi bor?', a: 'Farqlash, tafovut: ayolni erkakdan «farq»lab kamsitish ham nazarda tutilishi mumkin (taxminiy).' },
+          { q: 'Shior qilib olsa bo‘ladigan fikr?', a: 'Masalan: «Ayol deb yerga urma, xo‘rlama» yoki «Onang, singling kabi barcha ayolni hurmat et».' },
+        ],
+        vs: {
+          q: 'Risolaning asosiy kuchi nimada?',
+          a: { t: 'Tanqidda', pts: ['Zamon illatlarini ochadi'] },
+          b: { t: 'Umidda', pts: ['Yorug‘ kelajakka ishonch'] },
+        },
+      },
+      {
+        title: 'Ijodiy ish',
+        emoji: '🎨',
+        text: 'Anbar Otin og‘ir xastalikda yotgan yillarida ham umidini uzmagan. «Hayot falsafasi»ni ranglar orqali ifodalash — risolaning asosiy usuli.',
+        mission: { t: 'Ranglar falsafasi', d: 'O‘z hayotingizdagi uch bosqichni (o‘tmish, bugun, kelajak) uch rang bilan ifodalang va har birini bir gapda izohlang.', sec: 480 },
+      },
+    ],
+    pairs: [
+      ['qaro baxt', 'og‘ir qismat'],
+      ['farqi qaro', 'ayol'],
+      ['qaro zulmat', 'zulm zamoni'],
+      ['rutba', 'unvon, martaba'],
+      ['yovar', 'yordamchi, do‘st'],
+      ['obshor', 'serob'],
+      ['g‘oratgar', 'talonchi'],
+      ['munodiy', 'nido beruvchi'],
+    ],
+    quiz: [
+      { q: 'Shoira kelajakda kim qadrlanadi deydi?', options: ['mehnat ahli', 'boylar', 'amaldorlar', 'savdogarlar'], answer: 0 },
+      { q: 'Kelajakda qizlar nima oladi?', options: ['dunyoviy ilm', 'faqat sep', 'saroy unvoni', 'paranji'], answer: 0 },
+      { q: 'Kelajak Laylilari qayerda obro‘ topadi?', options: ['el xizmatida', 'saroyda', 'bozorda', 'cho‘lda'], answer: 0 },
+      { q: '«Farqi qaro» kim?', options: ['ayol', 'qul', 'boy', 'shoh'], answer: 0 },
+      { q: 'Qoraxoniylarda qora rang nimaning ramzi bo‘lgan?', options: ['buyuklik', 'motam', 'qo‘rquv', 'kambag‘allik'], answer: 0 },
+      { q: '«Obshor» so‘zining ma’nosi?', options: ['serob', 'qurg‘oq', 'qorong‘i', 'sovuq'], answer: 0 },
+      { q: 'Kelajakda har Farhod nimaga erishadi?', options: ['mehnat mukofoti va visolga', 'taxtga', 'boylikka', 'shon-shuhratga'], answer: 0 },
+    ],
+    sort: {
+      categories: ['O‘tmish (risolada)', 'Kelajak (bashoratda)'],
+      items: [
+        { text: 'ayol ichkarida qamalgan', cat: 0 }, { text: 'ayol ozod yuradi', cat: 1 },
+        { text: 'Layli ishqda jon beradi', cat: 0 }, { text: 'Layli el xizmatida obro‘ topadi', cat: 1 },
+        { text: 'ko‘p xotinlik', cat: 0 }, { text: 'bir oila — bir xotin', cat: 1 },
+        { text: 'ilmsizlik', cat: 0 }, { text: 'qizlar dunyoviy ilm oladi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Risoladagi bashoratlarning asosiy g‘oyasi?', a: 'Mehnat, ilm va tenglik asosidagi adolatli jamiyat; ayollarning erkinligi.' },
+      { q: 'Shoira Layli va Shirin obrazlarini qanday qayta talqin qiladi?', a: 'Fojiali emas, el xizmatida obro‘ topgan, baxtli muhabbat egalari sifatida.' },
+      { q: 'Nega risola o‘z davri uchun jasoratli?', a: 'Ayollar erki cheklangan davrda ularning huquqi va ilmi haqida ochiq yozgan.' },
+      { q: '«Qaro» so‘zi qanday ma’nolarda keladi?', a: 'Baxtsizlik, yomon niyat, qora soch (ayol), zulm zamoni; ijobiy — buyuklik, ichki go‘zallik.' },
+      { q: 'Shoira hayotidan qanday saboq olish mumkin?', a: 'Og‘ir xastalikda ham umidni yo‘qotmaslik va iroda.' },
+    ],
+    odd: [
+      { items: ['mehnat', 'ilm', 'erkinlik', 'paranji'], answer: 3, why: 'Qolganlari shoira orzu qilgan kelajak belgilari.' },
+      { items: ['Layli', 'Shirin', 'Farhod', 'Onegin'], answer: 3, why: 'Onegin — Pushkin qahramoni.' },
+      { items: ['qaro baxt', 'qaro niyat', 'qaro zulmat', 'oq tong'], answer: 3, why: 'Qolganlari risoladagi «qaro» birikmalari.' },
+    ],
+    debate: [
+      { claim: 'Anbar Otin bashoratlari to‘liq ro‘yobga chiqqan.', pro: 'Qizlar o‘qiydi, ishlaydi, teng huquqli.', con: 'Hayotda tengsizlik holatlari hali ham uchraydi.' },
+      { claim: 'Qora rang faqat salbiy ma’no beradi.', pro: 'Qora kun, qora niyat.', con: 'Anbar, qora ko‘z, qora tuproq — ijobiy.' },
+    ],
+    creative: [
+      { task: 'Risolaga «Beshinchi fasl: …» nomli davom yozing — 2 gap.', time: 120 },
+      { task: 'Anbar Otinga bugungi qizlar nomidan bir gaplik javob xati yozing.', time: 90 },
+      { task: 'Risoladan bitta fikrni shior qilib, plakat matnini tuzing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 42. 3-BSB. Maktub ===================== */
+  {
+    id: 'ad10-bsb-3',
+    source: 'III chorak • 42-dars • 3-BSB (50 ball)',
+    title: '3-BSB. Loyiha ishi. Ijodkorlarga maktub yozish (50 ball)',
+    short: 'O‘rganilgan ijodkorlardan biriga maktub: tuzilishi, mazmun talablari va baholash mezoni',
+    theme: { emoji: '💌', grad: 'from-gray-900 via-indigo-800 to-sky-600', border: 'border-sky-200', tag: 'Bo‘lim summativ baholash' },
+    lesson: [
+      {
+        title: 'Vazifa',
+        emoji: '💌',
+        text: 'III chorakda o‘rganilgan ijodkorlardan biriga — Mashrab, Ogahiy, Nodira, Uvaysiy, Dilshodi Barno yoki Anbar Otinga — maktub yozasiz.',
+        facts: [
+          { n: '50', l: 'ball — maksimal' },
+          { n: '200–250', l: 'so‘z (tavsiya)' },
+          { n: '35', l: 'daqiqa' },
+        ],
+      },
+      {
+        title: 'Maktub tuzilishi',
+        emoji: '✉️',
+        steps: [
+          { e: '🙏', t: 'Murojaat', d: '«Hurmatli Ogahiy bobo!» kabi samimiy murojaat.' },
+          { e: '📖', t: 'Tanishuv', d: 'Qaysi asarini o‘qidingiz, qanday taassurot qoldirdi?' },
+          { e: '🔍', t: 'Tahlil', d: 'Bir bayt yoki parchani keltirib, uning ma’nosi va san’atini izohlang.' },
+          { e: '🌍', t: 'Bugun bilan bog‘lash', d: 'Ijodkor g‘oyasi bugun qanday ahamiyatga ega? Bugungi hayot haqida unga nima aytgan bo‘lardingiz?' },
+          { e: '❓', t: 'Savol va tilak', d: 'Ijodkorga bitta savol va minnatdorlik.' },
+        ],
+      },
+      {
+        title: 'Foydali iboralar',
+        emoji: '🧰',
+        cards: [
+          { e: '🌸', t: 'Murojaat', d: 'Muhtaram shoira…, Aziz ustoz…' },
+          { e: '💭', t: 'Taassurot', d: 'G‘azalingizni o‘qib, …ni his qildim' },
+          { e: '🔗', t: 'Bog‘lash', d: 'Sizning davringizda … edi, bugun esa …' },
+          { e: '🏁', t: 'Yakun', d: 'Hurmat bilan, … sinf o‘quvchisi …' },
+        ],
+      },
+      {
+        title: 'Baholash mezoni (50 ball)',
+        emoji: '📊',
+        text: 'Taxminiy — ustoz o‘zgartirishi mumkin:',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Maktub shakli va murojaat odobi', '8'],
+            ['Asarni bilish va undan dalil', '12'],
+            ['Bayt yoki parcha tahlili', '10'],
+            ['Bugun bilan bog‘lash va shaxsiy fikr', '10'],
+            ['Imlo, tinish belgilari va uslub', '10'],
+            ['Jami', '50'],
+          ],
+        },
+        mission: { t: 'Maktub', d: 'Ijodkorni tanlab, reja tuzing (3 daqiqa) va maktubni yozing.', sec: 2100 },
+      },
+    ],
+    pairs: [
+      ['murojaat', 'maktub boshi'],
+      ['tahlil', 'bayt ma’nosi va san’ati'],
+      ['bog‘lash', 'g‘oyaning bugungi ahamiyati'],
+      ['yakun', 'minnatdorlik va imzo'],
+      ['Mashrab', '«O‘rtar»'],
+      ['Ogahiy', '«Ohista-ohista»'],
+      ['Anbar Otin', '«Risolayi falsafayi siyohon»'],
+      ['Uvaysiy', '«Sog‘indim»'],
+    ],
+    quiz: [
+      { q: 'Maktub nima bilan boshlanadi?', options: ['murojaat bilan', 'xulosa bilan', 'savol bilan', 'imzo bilan'], answer: 0 },
+      { q: '3-BSB necha ball?', options: ['50', '40', '20', '100'], answer: 0 },
+      { q: 'Maktubda dalil sifatida nima keltiriladi?', options: ['asardan bayt yoki parcha', 'reklama', 'sanalar ro‘yxati', 'hech narsa'], answer: 0 },
+      { q: '«Ohista-ohista» g‘azali kimniki?', options: ['Ogahiy', 'Mashrab', 'Muqimiy', 'Nodira'], answer: 0 },
+      { q: 'Maktub qanday tugaydi?', options: ['minnatdorlik va imzo bilan', 'murojaat bilan', 'test bilan', 'jadval bilan'], answer: 0 },
+      { q: 'Eng ko‘p ball nimaga beriladi?', options: ['asardan dalilga', 'hajmga', 'qog‘oz rangiga', 'sarlavhaga'], answer: 0 },
+      { q: 'Ijodkorga maktubda nima so‘rash mumkin?', options: ['ijodi haqida savol', 'pul', 'baho', 'manzil'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Maktubga mos', 'Mos emas'],
+      items: [
+        { text: 'samimiy murojaat', cat: 0 }, { text: 'qo‘pol ohang', cat: 1 },
+        { text: 'bayt va uning izohi', cat: 0 }, { text: 'tarjimai holni ko‘chirish', cat: 1 },
+        { text: 'bugun bilan bog‘lash', cat: 0 }, { text: 'mavzudan chetga chiqish', cat: 1 },
+        { text: 'ijodkorga savol', cat: 0 }, { text: 'dalilsiz maqtov', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Maktubning besh qismi?', a: 'Murojaat, tanishuv, tahlil, bugun bilan bog‘lash, savol va tilak.' },
+      { q: 'Nega ijodkorga «bugun» haqida yozish kerak?', a: 'Asar g‘oyasining hozirgi ahamiyatini ko‘rsatish uchun.' },
+      { q: 'Tahlilda nima bo‘lishi kerak?', a: 'Bayt mazmuni, badiiy san’at va uning g‘oyaga xizmati.' },
+      { q: 'Maktub ohangi qanday bo‘lishi kerak?', a: 'Samimiy, hurmatli va shaxsiy.' },
+      { q: 'Qanday xatodan qochish kerak?', a: 'Darslikdagi tarjimai holni ko‘chirish, dalilsiz maqtov.' },
+    ],
+    odd: [
+      { items: ['murojaat', 'tahlil', 'yakun', 'mundarija'], answer: 3, why: 'Qolganlari maktub qismlari.' },
+      { items: ['Mashrab', 'Ogahiy', 'Anbar Otin', 'Servantes'], answer: 3, why: 'Servantes II chorakda o‘rganilgan.' },
+      { items: ['samimiy', 'hurmatli', 'shaxsiy', 'qo‘pol'], answer: 3, why: 'Qolganlari maktub ohangiga mos.' },
+    ],
+    debate: [
+      { claim: 'Mumtoz shoirga maktub yozish — eng yaxshi tahlil usuli.', pro: 'O‘quvchi asar bilan shaxsiy suhbatga kirishadi.', con: 'Rasmiy tahlil aniqroq ko‘nikma beradi.' },
+      { claim: 'Maktubda tanqidiy fikr ham bo‘lishi kerak.', pro: 'Samimiy fikr baho emas, haqiqat.', con: 'Buyuk ijodkorga hurmat birinchi o‘rinda.' },
+    ],
+    creative: [
+      { task: 'Tanlagan ijodkoringizga bir gaplik murojaat yozing.', time: 60 },
+      { task: 'Maktubingiz uchun bitta bayt tanlab, uni bir gapda izohlang.', time: 120 },
+      { task: 'Ijodkorga beradigan savolingizni yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 43. XIX–XX asr boshlari ===================== */
+  {
+    id: 'ad10-xix-xx',
+    source: 'III chorak • 43-dars • 178–183-betlar',
+    title: 'XIX asr ikkinchi yarmi – XX asr boshlari o‘zbek adabiyoti. Umumlashtiruvchi kirish darsi',
+    short: 'Mustamlaka davri, ma’rifatparvarlik, ijtimoiy tanqid, ozodlik g‘oyasi, hajviyot va sayohatnoma janri',
+    theme: { emoji: '📰', grad: 'from-slate-900 via-teal-700 to-amber-400', border: 'border-teal-200', tag: 'Adabiyot tarixi • 1850–1910' },
+    lesson: [
+      {
+        title: 'Davr manzarasi',
+        emoji: '🗺️',
+        text: 'Rossiya imperiyasining Turkistonni bosib olishi, Yevropa madaniyati ta’siri va milliy ozodlik harakatlari adabiyotda yangi yo‘nalishning tug‘ilishiga turtki berdi. Muqimiy, Furqat, Zavqiy, Komil Xorazmiy, Avaz O‘tar kabi xalq orasidan chiqqan ziyolilar bu adabiyotni yaratdilar.',
+        cards: [
+          { e: '📚', t: 'Ma’rifatparvarlik', d: 'Ilm — taraqqiyot kaliti.' },
+          { e: '⚖️', t: 'Ijtimoiy tanqid', d: 'Zulm, adolatsizlik, kambag‘allik.' },
+          { e: '🕊️', t: 'Vatan va ozodlik', d: 'Erk, tenglik, hurriyat.' },
+          { e: '😄', t: 'Hajviyot', d: 'Satira va yumor.' },
+        ],
+      },
+      {
+        title: 'Ma’rifatga chaqiriq',
+        emoji: '📚',
+        poem: {
+          lines: [
+            'Jahon bast-u kushodi — ilm birla!',
+            'Nadur dilni murodi — ilm birla!',
+          ],
+          author: 'Furqat',
+        },
+        reveal: [{ q: 'Avaz O‘tar maktab haqida nima deydi?', a: '«Ochinglar, millati vayronni obod etgusi maktab» — maktab vayron millatni obod qiladi.' }],
+        list: [
+          'Furqat: «Gimnaziya», «Ilm xosiyati», «Vistavka xususida».',
+          'Avaz O‘tar: «Maktab», «Til».',
+        ],
+      },
+      {
+        title: 'Zamon dardi',
+        emoji: '💔',
+        poem: {
+          lines: [
+            'Zolim falak bisotida ozor muncha ko‘p!',
+            'Inson sharafli nomida xor muncha ko‘p!',
+          ],
+          author: 'Zavqiy',
+        },
+        list: [
+          'Muqimiy: «Hapalak qishlog‘i to‘g‘risinda», «Maskovchi boy ta’rifida», «Tanobchilar».',
+          'Avaz O‘tar: «Xalq», «Amaldorlarga», «Ulamolarga xitob».',
+          'Zavqiy: «Qahatchilar», «Qarz», «Ajab zamonadur».',
+        ],
+      },
+      {
+        title: 'Hurriyat orzusi',
+        emoji: '🕊️',
+        poem: {
+          lines: [
+            'Sayding qo‘ya ber, sayyod, sayyora ekan mendek,',
+            'Ol domini bo‘ynidin, bechora ekan mendek.',
+          ],
+          author: 'Furqat',
+        },
+        reveal: [
+          { q: 'Furqat ovchidan nimani so‘raydi?', a: 'Tutgan ohusini qo‘yib yuborishni: u ham o‘zi kabi bechora, sarson — bu erk orzusining ramzi.' },
+          { q: 'Avaz O‘tar nimani olqishlaydi?', a: '«Yashasun olamda hurriyat» — hurriyat, birlik va ilm-hunar bilan taraqqiyotni.' },
+        ],
+      },
+      {
+        title: 'Yangi janrlar',
+        emoji: '🆕',
+        cards: [
+          { e: '😏', t: 'Hajviyot', d: 'Zavqiy — «Ta’rifi kalish», «Pashshalar»; Muqimiy — «Tanobchilar», «Maskovchi boy ta’rifida».' },
+          { e: '🧳', t: 'Sayohatnoma', d: 'Muqimiyning murabba shaklidagi «Sayohatnoma»si — janrning original namunasi.' },
+        ],
+        rule: 'Bu davr adabiyoti xalqchillik, vatanparvarlik va ma’rifatparvarlik g‘oyalariga tayanib, jadid adabiyotiga zamin yaratdi.',
+        ruleLabel: 'Xulosa',
+        mission: { t: 'Juftlikda', d: 'Furqat, Zavqiy va Avaz O‘tar baytlaridan qaysi biri mumtoz g‘azaldan eng ko‘p farq qiladi? Ikki dalil bilan asoslang.', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['Furqat', '«Ilm xosiyati»'],
+      ['Avaz O‘tar', '«Maktab»'],
+      ['Zavqiy', '«Pashshalar»'],
+      ['Muqimiy', '«Sayohatnoma»'],
+      ['ma’rifatparvarlik', 'ilm orqali taraqqiyot'],
+      ['hajviyot', 'satira va yumor'],
+      ['sayohatnoma', 'sayohat taassurotlari asari'],
+      ['sayyod', 'ovchi'],
+    ],
+    quiz: [
+      { q: 'Davrning yetakchi g‘oyaviy yo‘nalishi?', options: ['ma’rifatparvarlik', 'tasavvuf', 'ritsarlik', 'modernizm'], answer: 0 },
+      { q: '«Jahon bast-u kushodi — ilm birla!» kimniki?', options: ['Furqat', 'Zavqiy', 'Muqimiy', 'Avaz O‘tar'], answer: 0 },
+      { q: '«Maktab» she’ri muallifi?', options: ['Avaz O‘tar', 'Furqat', 'Ogahiy', 'Mashrab'], answer: 0 },
+      { q: 'Davrda paydo bo‘lgan yangi janr?', options: ['sayohatnoma', 'g‘azal', 'ruboiy', 'tuyuq'], answer: 0 },
+      { q: '«Muncha ko‘p» radifli she’r kimniki?', options: ['Zavqiy', 'Furqat', 'Muqimiy', 'Nodira'], answer: 0 },
+      { q: '«Sayding qo‘ya ber, sayyod» qaysi g‘oya ramzi?', options: ['erk orzusi', 'ov zavqi', 'boylik', 'safar'], answer: 0 },
+      { q: 'Bu davr adabiyoti qaysi adabiyotga zamin yaratdi?', options: ['jadid adabiyotiga', 'antik adabiyotga', 'romantizmga', 'qadimgi turkiy adabiyotga'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ma’rifat g‘oyasi', 'Ijtimoiy tanqid'],
+      items: [
+        { text: '«Ilm xosiyati»', cat: 0 }, { text: '«Tanobchilar»', cat: 1 },
+        { text: '«Maktab»', cat: 0 }, { text: '«Qahatchilar»', cat: 1 },
+        { text: '«Gimnaziya»', cat: 0 }, { text: '«Amaldorlarga»', cat: 1 },
+        { text: '«Til»', cat: 0 }, { text: '«Maskovchi boy ta’rifida»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Yangi adabiyotning tug‘ilishiga nima sabab bo‘ldi?', a: 'Mustamlaka, Yevropa madaniyati ta’siri va milliy ozodlik harakatlari.' },
+      { q: 'Ma’rifatparvarlar ilmni nima deb bilgan?', a: 'Taraqqiyot kaliti va ozod turmush asosi.' },
+      { q: 'Davr she’rlarining mumtoz she’rdan farqi?', a: 'Aniq ijtimoiy mavzular, real hayot lavhalari, xalq tiliga yaqinlik, publitsistik ohang.' },
+      { q: 'Satiraning nishoni kim?', a: 'Amaldorlar, poraxo‘rlar, xasis boylar, nodonlar.' },
+      { q: 'Sayohatnomaning o‘ziga xosligi?', a: 'Oddiy xalq hayoti va mustamlaka muammolarining tanqidiy tasviri.' },
+    ],
+    odd: [
+      { items: ['Muqimiy', 'Furqat', 'Zavqiy', 'Mashrab'], answer: 3, why: 'Mashrab XVII asr shoiri.' },
+      { items: ['ma’rifat', 'ozodlik', 'vatan', 'ritsarlik'], answer: 3, why: 'Ritsarlik — Yevropa o‘rta asrlari mavzusi.' },
+      { items: ['sayohatnoma', 'hajviya', 'muxammas', 'sonet'], answer: 3, why: 'Sonet — Yevropa janri.' },
+    ],
+    debate: [
+      { claim: 'Mustamlaka adabiyotga foyda ham keltirgan.', pro: 'Yangi janr va g‘oyalar paydo bo‘ldi.', con: 'Bu xalq dardi evaziga — zulmni oqlab bo‘lmaydi.' },
+      { claim: 'Satira tanqidning eng kuchli shakli.', pro: 'Kulgi illatni fosh qiladi.', con: 'Ochiq publitsistika ta’sirliroq.' },
+    ],
+    creative: [
+      { task: '«Ilm birla» radifi bilan o‘z misrangizni yozing.', time: 90 },
+      { task: 'Bugungi bir illat haqida 2 misrali hajviya yozing.', time: 150 },
+      { task: 'Avaz O‘tar uslubida maktabga bir gaplik madh yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 44. Muqimiy lirikasi ===================== */
+  {
+    id: 'ad10-muqimiy',
+    source: 'III chorak • 44-dars • 184–186-betlar',
+    title: 'Muhammad Aminxo‘ja Muqimiy. Lirika. Hajviyot. «Toleim» va «Navbahor» g‘azallari tahlili',
+    short: 'Muqimiy hayoti; «Toleim» — teskari taqdir; «Navbahor» — tabiat tasviridagi ijtimoiy ma’no',
+    theme: { emoji: '🌱', grad: 'from-green-900 via-emerald-700 to-lime-300', border: 'border-emerald-200', tag: 'Muqimiy (1850–1903)' },
+    lesson: [
+      {
+        title: 'Muallif haqida',
+        emoji: '🧔',
+        facts: [
+          { n: '1850', l: 'Qo‘qonda tug‘ilgan' },
+          { n: '10 yosh', l: 'ilk she’ri' },
+          { n: '1903', l: 'vafot etgan' },
+        ],
+        list: [
+          'Novvoy oilasida tug‘ilgan; o‘qimishli onasi aytgan ertak va qo‘shiqlar adabiyotga mehr uyg‘otgan.',
+          'Qo‘qon va Buxoro madrasalarida o‘qigan.',
+          'Mirzalik, pattachilik kabi ishlarda xalq turmushini yaqindan ko‘rgan.',
+          'Muhtojlik va sarsonlikda yashab, og‘ir dardga chalinib, 53 yoshida vafot etgan.',
+        ],
+        rule: '«Muqimiy» — «muqim», ya’ni «bir joyda doimiy turuvchi» so‘zidan.',
+        ruleLabel: 'Taxallus',
+      },
+      {
+        title: '«Toleim»',
+        emoji: '🌑',
+        poem: {
+          lines: [
+            'Ohkim, afsus, emas har ishda rahbar toleim,',
+            'Vojgundur, imtihon qildimki, aksar toleim.',
+            'Ro‘zgorim tiyra, iqbolim zabun, baxtim qaro,',
+            'Bo‘lsa ravshan, bormukin tadbiri digar toleim?',
+            'Nogahon bersam, Muqimiy, bir musulmong‘a salom,',
+            'Daf’atan ikki qulog‘ini qilur kar toleim.',
+          ],
+          author: 'Muqimiy (g‘azaldan)',
+        },
+        reveal: [
+          { q: 'Lirik qahramon nega toleidan noliydi?', a: 'Taqdiri teskari (vojgun): qancha harakat qilsa ham ishi o‘ngidan kelmaydi.' },
+          { q: 'Maqta’dagi achchiq kinoya?', a: 'Salom bersa ham odamlar eshitmaydi — jamiyatda kambag‘al shoirga e’tiborsizlik.' },
+        ],
+      },
+      {
+        title: 'Lug‘at',
+        emoji: '📖',
+        table: {
+          head: ['So‘z', 'Ma’nosi'],
+          rows: [
+            ['vojgun', 'teskari'],
+            ['kudurat', 'g‘am, alam'],
+            ['mukaddar', 'kirlangan'],
+            ['ro‘yigardon', 'yuzi burilgan'],
+            ['digar', 'boshqa'],
+            ['ahli tamiz', 'aqlli, dono kishilar'],
+          ],
+        },
+      },
+      {
+        title: '«Navbahor»',
+        emoji: '🌷',
+        poem: {
+          lines: [
+            'Navbahor, ochildi gullar, sabza bo‘ldi bog‘lar,',
+            'Suhbat aylaylik, kelinglar, jo‘ralar, o‘rtog‘lar.',
+            'Hayfkim, ahli tamiz ushbu mahalda xor ekan,',
+            'Oldilar har yerda bulbul oshyonin zog‘lar.',
+          ],
+          author: 'Muqimiy (g‘azaldan)',
+        },
+        reveal: [
+          { q: 'Bulbul va zog‘ kimlarning ramzi?', a: 'Bulbul — dono, iste’dodli kishilar; zog‘ — nodon, munosib bo‘lmagan, lekin hokim bo‘lib olganlar.' },
+          { q: 'Tabiat tasviriga nega ijtimoiy ma’no singdirilgan?', a: 'Bahor quvonchi fonida jamiyatdagi adolatsizlik yanada keskin ko‘rinadi — kontrast.' },
+        ],
+        mission: { t: 'Juftlikda', d: '«Navbahor»dan ikki baytni tanlab, har biridagi tabiat obrazi qanday ijtimoiy ma’no tashishini yozing.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Muqimiy', 'bir joyda doimiy turuvchi'],
+      ['vojgun', 'teskari'],
+      ['kudurat', 'g‘am, alam'],
+      ['ahli tamiz', 'dono kishilar'],
+      ['bulbul', 'iste’dodli inson ramzi'],
+      ['zog‘', 'nodon ramzi'],
+      ['mirzalik', 'yer o‘lchovchilik'],
+      ['ahbob', 'sirdosh do‘stlar'],
+    ],
+    quiz: [
+      { q: 'Muqimiy qayerda tug‘ilgan?', options: ['Qo‘qon', 'Xiva', 'Buxoro', 'Toshkent'], answer: 0 },
+      { q: '«Muqim» so‘zining ma’nosi?', options: ['bir joyda doimiy turuvchi', 'sayyoh', 'shoir', 'hajvchi'], answer: 0 },
+      { q: '«Vojgun» so‘zining ma’nosi?', options: ['teskari', 'baxtli', 'yorug‘', 'tez'], answer: 0 },
+      { q: '«Navbahor»da kim bulbul oshyonini oladi?', options: ['zog‘lar', 'lochinlar', 'kaptarlar', 'tovuslar'], answer: 0 },
+      { q: 'Muqimiy qaysi madrasalarda o‘qigan?', options: ['Qo‘qon va Buxoro', 'Xiva va Urganch', 'Samarqand va Toshkent', 'Qashqar'], answer: 0 },
+      { q: 'Muqimiy necha yoshida vafot etgan?', options: ['53', '40', '70', '35'], answer: 0 },
+      { q: '«Toleim» g‘azalining kayfiyati?', options: ['taqdirdan shikoyat', 'bahor quvonchi', 'madhiya', 'hajv'], answer: 0 },
+    ],
+    sort: {
+      categories: ['«Toleim»', '«Navbahor»'],
+      items: [
+        { text: 'vojgun tole', cat: 0 }, { text: 'ochilgan gullar', cat: 1 },
+        { text: 'baxtim qaro', cat: 0 }, { text: 'jo‘ralar, o‘rtoqlar', cat: 1 },
+        { text: 'qulog‘i kar', cat: 0 }, { text: 'bulbul oshyoni', cat: 1 },
+        { text: 'zangi g‘am', cat: 0 }, { text: 'zog‘lar', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Muqimiyni adabiyotga nima yaqinlashtirgan?', a: 'Onasining ertak, naql va qo‘shiqlari.' },
+      { q: 'Mirzalik ishi ijodiga qanday ta’sir qilgan?', a: 'Qishloqlarning ayanchli ahvoli va xalq turmushini yaqindan ko‘rib, asarlarida aks ettirgan.' },
+      { q: '«Toleim» g‘azalining asosiy g‘oyasi?', a: 'Jamiyatda halol, iste’dodli kishining ishi o‘ngidan kelmaydi — taqdirdan shikoyat orqali zamon tanqidi.' },
+      { q: '«Navbahor»da qanday kontrast bor?', a: 'Go‘zal bahor va dono kishilarning xorligi, zog‘larning bulbul o‘rnini egallashi.' },
+      { q: 'Muqimiy qanday janrlarda yozgan?', a: 'G‘azal, murabba, muxammas, hajviya, sayohatnoma.' },
+    ],
+    odd: [
+      { items: ['vojgun', 'kudurat', 'mukaddar', 'feruz'], answer: 3, why: 'Feruz — «baxtli»; qolganlari «Toleim» lug‘atidan.' },
+      { items: ['bulbul', 'zog‘', 'gul', 'Rosinant'], answer: 3, why: 'Qolganlari «Navbahor» obrazlari.' },
+      { items: ['Qo‘qon', 'Buxoro', 'mirzalik', 'Xiva'], answer: 3, why: 'Xiva Muqimiy hayotida tilga olinmaydi.' },
+    ],
+    debate: [
+      { claim: 'Taqdirdan nolish — zaiflik belgisi.', pro: 'Harakat qilish kerak.', con: 'Muqimiy nolishi orqali zamonni tanqid qiladi.' },
+      { claim: 'Tabiat lirikasiga ijtimoiy fikr qo‘shilsa, she’r boyiydi.', pro: 'Ikki qatlamli ma’no paydo bo‘ladi.', con: 'Sof tabiat go‘zalligi yo‘qoladi.' },
+    ],
+    creative: [
+      { task: 'Bugungi hayotdan «bulbul» va «zog‘» obrazlariga misol keltiring.', time: 90 },
+      { task: '«Toleim» radifi bilan bitta optimistik misra yozing.', time: 90 },
+      { task: 'Bahor manzarasini 2 gapda, bitta ijtimoiy ishora bilan tasvirlang.', time: 120 },
+    ],
+  },
+
+  /* ===================== 45. Muqimiy satirasi ===================== */
+  {
+    id: 'ad10-muqimiy-satira',
+    source: 'III chorak • 45-dars • 187–191-betlar',
+    title: 'Muqimiy satirasi. «Saylov», «Sayohatnoma». Satira',
+    short: '«Saylov» hajviyasi (1892), «Sayohatnoma»dagi amaldorlar va manzaralar, satira tushunchasi',
+    theme: { emoji: '😏', grad: 'from-orange-900 via-amber-700 to-yellow-300', border: 'border-amber-200', tag: 'Muqimiy • satira' },
+    lesson: [
+      {
+        title: '«Saylov»',
+        emoji: '🗳️',
+        text: 'Chor Rossiyasi mingboshi, yuzboshi, qozi kabi mansablarga saylov joriy qildi. She’r oxiridagi «1310-hijriy» sanasidan uning 1892-yilgi saylovga bag‘ishlangani ma’lum.',
+        poem: {
+          lines: [
+            'Teraklar bargidek titrab, jamii qozi — mingboshi',
+            'Degoylarkim: «Yuzini teskari qil, ey xudo, saylov».',
+            'Agar ming xatmi Qur’on etsalar, qo‘ylar so‘yub arzir,',
+            'O‘lumdin qoldi qolganlar, bo‘lib erdi vabo saylov.',
+          ],
+          author: 'Muqimiy (hajviyadan)',
+        },
+      },
+      {
+        title: 'Hajv nishoni',
+        emoji: '🎯',
+        reveal: [
+          { q: 'Nega amaldorlar titraydi?', a: 'Mansabni yo‘qotishdan qo‘rqadi; uni olish uchun qarz-qavola qilib pul sochadi.' },
+          { q: 'Saylov nega vaboga o‘xshatiladi?', a: 'Ko‘p kishini xonavayron va gado qildi; omon qolganlar «o‘limdan qolgan»dek quvonadi.' },
+          { q: '«Duolari ijobat bo‘ldi» deganda nima nazarda tutilgan?', a: 'Ellikboshilar mingboshi va qozidan pora olishdi — «duo»ning asl ma’nosi pora.' },
+          { q: 'Muqimiy saylovning o‘zini tanqid qiladimi?', a: 'Yo‘q, poraxo‘rlik va mansabparastlik bilan buzilgan saylovni; uning sababi — mustamlaka tizimi va amaldorlar axloqi.' },
+        ],
+      },
+      {
+        title: '«Sayohatnoma»',
+        emoji: '🧳',
+        text: 'Qo‘qondan Shohimardonga safar: shoir qishloqlarni birma-bir kezib, ko‘rganini murabba shaklida yozadi.',
+        poem: {
+          lines: [
+            '«Oq yer»din o‘tdim, boylari —',
+            'Oliy imorat joylari,',
+            'Mehmonsiz o‘tkay oylari,',
+            'Kelsa birov nochor ekan.',
+          ],
+          author: 'Muqimiy',
+        },
+        table: {
+          head: ['Joy', 'Ko‘rgani'],
+          rows: [
+            ['Qo‘shtegirmon', 'mingboshi Xo‘ja Iso — badkor'],
+            ['Roshidon', 'jannatdek bog‘, lekin bo‘lus G‘ozidan yurt norozi'],
+            ['Oltiariq', 'sel va yomg‘irda ivigan shoir'],
+            ['Oq yer', 'mehmonga qo‘li yopiq boylar, so‘finamo ayyor mingboshi'],
+            ['Vodil', 'dilni ochuvchi ko‘chalar, tiniq anhorlar'],
+          ],
+        },
+      },
+      {
+        title: 'Satira nima?',
+        emoji: '📕',
+        rule: 'Satira — hayotdagi qusur va jamiyatdagi illatlarni ochiq, ayovsiz, achchiq kulgi orqali tanqid qilish. Unda kinoya usuli yetakchi.',
+        ruleLabel: 'Ta’rif',
+        steps: [
+          { e: '🧙', t: 'Xalq og‘zaki ijodi', d: 'Nasriddin Afandi latifalari.' },
+          { e: '🖋️', t: 'Mumtoz davr', d: 'Turdi Farog‘iy, Maxmur, Gulxaniy.' },
+          { e: '📰', t: 'XIX–XX asr', d: 'Muqimiy, Zavqiy; keyin Hamza, Qodiriy, G‘afur G‘ulom, Abdulla Qahhor, Said Ahmad.' },
+        ],
+        mission: { t: 'Guruhlarda', d: '1-guruh: «Sayohatnoma»da shoir obrazi. 2-guruh: amaldorlar fosh etilgan o‘rinlar. 3-guruh: joy nomlari va tabiat manzaralari. Har guruh 3 misol topadi.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['«Saylov»', '1892-yilgi saylov'],
+      ['satira', 'achchiq kulgi bilan tanqid'],
+      ['kinoya', 'teskari ma’noda gapirish'],
+      ['sayohatnoma', 'safar taassurotlari'],
+      ['murabba', 'to‘rt misrali bandli she’r'],
+      ['Xo‘ja Iso', 'Qo‘shtegirmon mingboshisi'],
+      ['bo‘lus', 'volost boshlig‘i'],
+      ['guft-u go‘y', 'gap-so‘z'],
+    ],
+    quiz: [
+      { q: '«Saylov» qaysi yilgi saylovga bag‘ishlangan?', options: ['1892', '1850', '1917', '1903'], answer: 0 },
+      { q: 'Muqimiy saylovni nimaga o‘xshatadi?', options: ['vaboga', 'bayramga', 'to‘yga', 'bahorga'], answer: 0 },
+      { q: 'Amaldorlar nimadek titraydi?', options: ['terak bargidek', 'qushdek', 'suvdek', 'olovdek'], answer: 0 },
+      { q: '«Sayohatnoma» qaysi shaklda yozilgan?', options: ['murabba', 'g‘azal', 'ruboiy', 'tuyuq'], answer: 0 },
+      { q: 'Safar yo‘nalishi?', options: ['Qo‘qondan Shohimardonga', 'Toshkentdan Samarqandga', 'Xivadan Buxoroga', 'Qo‘qondan Qashqarga'], answer: 0 },
+      { q: 'Satirada qaysi usul yetakchi?', options: ['kinoya', 'madh', 'talmeh', 'tashxis'], answer: 0 },
+      { q: 'O‘zbek satirasining ilk namunalari qayerda?', options: ['Nasriddin Afandi latifalarida', '«Iliada»da', '«Qutadg‘u bilig»da', 'O‘rxun bitiklarida'], answer: 0 },
+    ],
+    sort: {
+      categories: ['«Saylov»', '«Sayohatnoma»'],
+      items: [
+        { text: 'qozi va mingboshi titraydi', cat: 0 }, { text: 'Oltiariqda sel', cat: 1 },
+        { text: 'qarz-qavola, pora', cat: 0 }, { text: 'Roshidon bog‘i', cat: 1 },
+        { text: 'saylov — vabo', cat: 0 }, { text: 'Vodil anhorlari', cat: 1 },
+        { text: '1310-hijriy', cat: 0 }, { text: 'Oq yer boylari', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Safar yo‘li (parchada)', items: ['Qo‘shtegirmon', 'O‘ltarma', 'Do‘rmancha', 'Roshidon', 'Oltiariq', 'Oq yer', 'Vodil'] },
+    ],
+    qa: [
+      { q: '«Saylov»da asosiy tanqid nishoni?', a: 'Poraxo‘rlik va mansabparastlik bilan buzilgan saylov va amaldorlar.' },
+      { q: 'Muqimiy amaldorlar ismini nega keltiradi?', a: 'Tanqid aniq va ishonchli bo‘lishi, illat egasini fosh qilish uchun.' },
+      { q: '«Sayohatnoma»da qanday kayfiyat bor?', a: 'Ham mahzunlik (zulm, qashshoqlik), ham hazil va tabiat go‘zalligidan zavq.' },
+      { q: 'Sayohatnoma janrining belgilari?', a: 'Joy nomlari, yo‘l taassurotlari, ko‘rilgan odamlar va hodisalarga munosabat.' },
+      { q: 'Satirik obraz qanday tuyg‘u uyg‘otadi?', a: 'Salbiy: nafrat, kulgi, norozilik.' },
+    ],
+    odd: [
+      { items: ['Roshidon', 'Oltiariq', 'Vodil', 'Shom'], answer: 3, why: 'Qolganlari «Sayohatnoma»dagi joylar.' },
+      { items: ['Muqimiy', 'Zavqiy', 'Gulxaniy', 'Lutfiy'], answer: 3, why: 'Lutfiy satira bilan tanilmagan.' },
+      { items: ['kinoya', 'kulgi', 'fosh etish', 'madh'], answer: 3, why: 'Madh — maqtov, satiraga zid.' },
+    ],
+    debate: [
+      { claim: 'Muqimiy saylovga qarshi bo‘lgan.', pro: 'U saylovni vabo deydi.', con: 'U saylovni emas, uni buzgan poraxo‘rlikni tanqid qiladi.' },
+      { claim: 'Bugungi travelog — Muqimiy «Sayohatnoma»sining davomchisi.', pro: 'Ikkalasida ham safar taassuroti.', con: 'Muqimiyda ijtimoiy tanqid kuchli, bloglarda ko‘pincha yo‘q.' },
+    ],
+    creative: [
+      { task: 'Maktabdan uyingizgacha bo‘lgan yo‘l haqida murabba shaklida 4 misrali «sayohatnoma» yozing.', time: 180 },
+      { task: 'Bugungi bir illatga satirik sarlavha o‘ylab toping.', time: 60 },
+      { task: '«Saylov»dagi bir baytni hozirgi tilda nasriy bayon qiling.', time: 90 },
+    ],
+  },
+
+  /* ===================== 46. Muqimiy. Loyiha ===================== */
+  {
+    id: 'ad10-muqimiy-loyiha',
+    source: 'III chorak • 46-dars • 190–191-betlar',
+    title: 'Guruhlarda ishlaymiz. Loyiha',
+    short: 'Muqimiy ijodini SWOT usulida tahlil qilish va zamonaviy sayohatnoma (travelog) bilan qiyoslash',
+    theme: { emoji: '🧩', grad: 'from-emerald-900 via-teal-700 to-sky-400', border: 'border-teal-200', tag: 'Muqimiy • loyiha darsi' },
+    lesson: [
+      {
+        title: 'Loyiha g‘oyasi',
+        emoji: '💡',
+        text: 'Adabiyotshunos G‘ulom Karimov fikricha, Muqimiy ijodi kuchli va zaif tomonlari bilan XIX asr ikkinchi yarmi – XX asr boshlari tarixiy davri yetishtirgan katta adabiy va ijtimoiy hodisa. Bugun uni SWOT usulida tahlil qilamiz.',
+      },
+      {
+        title: 'SWOT jadvali',
+        emoji: '🧮',
+        cards: [
+          { e: '💪', t: 'S — kuchli tomonlar', d: 'Ijodning kuchli jihatlari: xalqchillik, hajv, sayohatnoma.' },
+          { e: '🩹', t: 'W — zaif tomonlar', d: 'Ijodning cheklangan jihatlari (guruh o‘zi aniqlaydi).' },
+          { e: '🌅', t: 'O — imkoniyatlar', d: 'Davr bergan imkoniyatlar: yangi janrlar, matbuot.' },
+          { e: '⚠️', t: 'T — tahdidlar', d: 'Davr muammolari: mustamlaka, qashshoqlik, senzura.' },
+        ],
+        note: 'Jadvaldagi misollar taxminiy — guruhlar o‘z dalillarini topadi.',
+      },
+      {
+        title: 'Yo‘nalishlar',
+        emoji: '👥',
+        steps: [
+          { e: '1️⃣', t: '1-guruh — S va W', d: 'Muqimiy she’rlaridan kuchli va zaif tomonlarga 2 tadan misol.' },
+          { e: '2️⃣', t: '2-guruh — O va T', d: 'Davr Muqimiyga nimalar berdi va nimalarni cheklab qo‘ydi?' },
+          { e: '3️⃣', t: '3-guruh — Travelog', d: 'Muqimiy «Sayohatnoma»sini zamonaviy sayohat blogi bilan qiyoslash.' },
+        ],
+        mission: { t: 'Guruh ishi', d: 'Har guruh A3 varaqda o‘z qismini to‘ldiradi va 2 daqiqada taqdim etadi.', sec: 900 },
+      },
+      {
+        title: 'Travelog va sayohatnoma',
+        emoji: '🧳',
+        vs: {
+          q: 'Qaysi biri xalq hayotini ko‘proq ko‘rsatadi?',
+          a: { t: 'Muqimiy sayohatnomasi', pts: ['Amaldorlar tanqidi', 'Qishloq turmushi'] },
+          b: { t: 'Zamonaviy blog', pts: ['Foto va video', 'Ko‘proq ko‘ngilochar'] },
+        },
+        reveal: [{ q: 'Blog va travelog so‘zlarining kelib chiqishi?', a: 'Blog — inglizcha «web log» (internet jurnal), travelog — «travel log» (sayohat jurnali).' }],
+      },
+      {
+        title: 'Baholash (taxminiy)',
+        emoji: '📊',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Muqimiy asarlaridan dalil', '4'],
+            ['Davr bilan bog‘lash', '3'],
+            ['Taqdimot va hamkorlik', '3'],
+            ['Jami', '10'],
+          ],
+        },
+      },
+    ],
+    pairs: [
+      ['S', 'kuchli tomonlar'],
+      ['W', 'zaif tomonlar'],
+      ['O', 'imkoniyatlar'],
+      ['T', 'tahdidlar'],
+      ['travelog', 'sayohat jurnali'],
+      ['blog', 'internet jurnal'],
+      ['G‘ulom Karimov', 'Muqimiyni katta hodisa degan olim'],
+      ['sayohatnoma', 'Muqimiy boshlab bergan janr'],
+    ],
+    quiz: [
+      { q: 'SWOTdagi «S» nimani bildiradi?', options: ['kuchli tomonlar', 'tahdidlar', 'imkoniyatlar', 'zaif tomonlar'], answer: 0 },
+      { q: 'SWOTdagi «T» nimani bildiradi?', options: ['tahdidlar', 'kuchli tomonlar', 'maqsad', 'vaqt'], answer: 0 },
+      { q: '«Travelog» nima?', options: ['sayohat jurnali', 'darslik', 'lug‘at', 'xarita'], answer: 0 },
+      { q: 'Muqimiy uchun davrning tahdidi?', options: ['mustamlaka va qashshoqlik', 'ko‘p kitob', 'tinchlik', 'boylik'], answer: 0 },
+      { q: 'Muqimiy qaysi janrni boshlab bergan?', options: ['sayohatnoma', 'roman', 'sonet', 'xokku'], answer: 0 },
+      { q: 'SWOTdagi «O» nimani bildiradi?', options: ['imkoniyatlar', 'zaif tomonlar', 'tahdidlar', 'natija'], answer: 0 },
+      { q: '«Blog» qaysi birikmadan olingan?', options: ['web log', 'big log', 'book log', 'black log'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Muqimiy ijodining kuchi (taxminiy)', 'Davr tahdidi'],
+      items: [
+        { text: 'xalqchil til', cat: 0 }, { text: 'mustamlaka zulmi', cat: 1 },
+        { text: 'o‘tkir hajv', cat: 0 }, { text: 'muhtojlik', cat: 1 },
+        { text: 'yangi janr', cat: 0 }, { text: 'poraxo‘r amaldorlar', cat: 1 },
+        { text: 'real hayot lavhalari', cat: 0 }, { text: 'og‘ir xastalik', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'SWOT usuli nima?', a: 'Kuchli va zaif tomonlar, imkoniyat va tahdidlarni tahlil qilish usuli.' },
+      { q: 'Muqimiy ijodiga davr qanday imkoniyat bergan?', a: 'Yangi mavzular, sayohatnoma va hajviyaning rivoji, xalq hayotini ko‘rish imkoni.' },
+      { q: 'Davr qanday cheklovlar qo‘ygan?', a: 'Mustamlaka zulmi, qashshoqlik, ochiq fikr aytish xavfi (taxminiy).' },
+      { q: 'Sayohatnoma va travelog o‘xshashligi?', a: 'Ikkalasi ham sayohat taassurotlari va ko‘rilgan joylar haqida.' },
+      { q: 'Farqi?', a: 'Muqimiyda ijtimoiy tanqid kuchli va she’riy shakl; blogda foto-video, ko‘pincha ko‘ngilochar maqsad.' },
+    ],
+    odd: [
+      { items: ['S', 'W', 'O', 'X'], answer: 3, why: 'SWOT harflari: S, W, O, T.' },
+      { items: ['blog', 'travelog', 'vlog', 'g‘azal'], answer: 3, why: 'Qolganlari internetdagi jurnal turlari.' },
+      { items: ['Muqimiy', 'Zavqiy', 'Furqat', 'Pushkin'], answer: 3, why: 'Pushkin — rus shoiri.' },
+    ],
+    debate: [
+      { claim: 'Buyuk ijodkorning zaif tomonini izlash noto‘g‘ri.', pro: 'Bu hurmatsizlik.', con: 'Xolis tahlil ijodni chuqurroq tushunishga yordam beradi.' },
+      { claim: 'Muqimiy bugun yashasa, bloger bo‘lardi.', pro: 'U sayohat va kuzatishni yaxshi ko‘rgan.', con: 'U shoir — she’riy shaklni tanlardi.' },
+    ],
+    creative: [
+      { task: 'O‘zingiz uchun mini-SWOT tuzing: har bandga bittadan so‘z.', time: 120 },
+      { task: 'Muqimiy uslubida bitta joyni tasvirlovchi 2 misrali travelog yozing.', time: 120 },
+      { task: 'Muqimiy ijodiga bir so‘zli ta’rif bering va izohlang.', time: 60 },
+    ],
+  },
+
+  /* ===================== 47. XVII–XIX asrlar jahon adabiyoti ===================== */
+  {
+    id: 'ad10-xvii-xix-jahon',
+    source: 'III chorak • 47-dars • 192–197-betlar',
+    title: 'XVII–XIX asrlar jahon adabiyoti. Umumlashtiruvchi kirish darsi',
+    short: 'Ma’rifatparvarlik davri, «Faust», romantizm va realizmning xususiyatlari va vakillari',
+    theme: { emoji: '🎻', grad: 'from-indigo-900 via-blue-700 to-rose-400', border: 'border-blue-200', tag: 'Jahon adabiyoti • XVII–XIX asrlar' },
+    lesson: [
+      {
+        title: 'Davr manzarasi',
+        emoji: '🗺️',
+        text: 'XVII asrda feodalizm inqirozga yuz tutdi, kapitalistik munosabatlar shakllandi. Urushlar bilan birga ilm-fan yutuqlari inson tasavvurini o‘zgartirdi. «Ozodlik, tenglik, birodarlik» shiori bilan Buyuk fransuz inqilobi (XVIII asr oxiri) shaxs erkiga yangicha munosabatni shakllantirdi.',
+      },
+      {
+        title: 'Ma’rifat davri (XVII–XVIII asrlar)',
+        emoji: '💡',
+        rule: 'Bu davr ijodkorlari inson tafakkuriga ishonib, tarbiya va kamolot orqali jamiyatni o‘zgartirish g‘oyasini ilgari surdi.',
+        ruleLabel: 'G‘oya',
+        table: {
+          head: ['Asar', 'Muallif', 'Mazmuni'],
+          rows: [
+            ['«Robinzon Kruzo»', 'Daniyel Defo', 'kimsasiz oroldagi insonning yaratuvchanligi'],
+            ['«Emil, ya’ni tarbiya haqida»', 'Jan Jak Russo', 'tug‘ma fazilatlarni saqlash'],
+            ['«Gulliverning sayohatlari»', 'Jonatan Svift', 'satirik-fantastik roman'],
+            ['«Dumbul boyvachcha»', 'Denis Fonvizin', 'komediya'],
+            ['«Faust»', 'Gyote', 'professor Faust va Mefistofel garovi'],
+          ],
+        },
+      },
+      {
+        title: 'Romantizm',
+        emoji: '🌊',
+        list: [
+          'inson shaxsi, kechinmasi va erkini oliy qadriyat deb bilish;',
+          'o‘tmishni ulug‘lash — real voqelikdan qochish vositasi;',
+          'tabiatni erkin va ideal dunyo sifatida ulug‘lash;',
+          'murakkab, ziddiyatli, kuchli tuyg‘uli, ko‘pincha yolg‘iz qahramon.',
+        ],
+        cards: [
+          { e: '🎭', t: 'Vakillari', d: 'Bayron, Leopardi, Hayne, Mitskevich, Lermontov, Viktor Gyugo, Vashington Irving.' },
+        ],
+      },
+      {
+        title: 'Realizm',
+        emoji: '🔎',
+        list: [
+          'tipik xarakterlarni tipik vaziyatlarda tasvirlash;',
+          'hayot har doim go‘zal emas — asar baxtli yakun topmasligi mumkin;',
+          'detallar muhim rol o‘ynaydi.',
+        ],
+        cards: [
+          { e: '📚', t: 'Vakillari', d: 'Balzak, Zolya, Dikkens, Tekkerey, Ibsen, Dostoyevskiy, Lev Tolstoy, Chexov, Mark Tven, Jek London.' },
+        ],
+        reveal: [{ q: 'Tolstoy parchasidagi qaysi detallar voqeani real ko‘rsatadi?', a: 'Kulba hidlari (ter, non, karam), kir ko‘ylak, oriq qo‘llar, loyqa suv, yirtilgan etik.' }],
+      },
+      {
+        title: 'Romantizm va realizm',
+        emoji: '⚖️',
+        vs: {
+          q: 'Sizga qaysi yo‘nalish yaqinroq?',
+          a: { t: 'Romantizm', pts: ['Ideal dunyo', 'Kuchli tuyg‘u', 'Yolg‘iz qahramon'] },
+          b: { t: 'Realizm', pts: ['Hayot haqiqati', 'Tipik xarakter', 'Detal'] },
+        },
+        mission: { t: 'Loyiha (darslik)', d: 'Guruhlar XVII–XIX asrlar adabiyotining bitta muhim xususiyatini tanlab, uni shu davr asari misolida 3 fikrda ochib beradi.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['«Robinzon Kruzo»', 'Daniyel Defo'],
+      ['«Emil»', 'Jan Jak Russo'],
+      ['«Faust»', 'Gyote'],
+      ['«Dumbul boyvachcha»', 'Fonvizin'],
+      ['romantizm', 'ideal dunyoga intilish'],
+      ['realizm', 'hayot haqiqatini tasvirlash'],
+      ['tipik xarakter', 'qatlamga xos umumlashma'],
+      ['Mefistofel', 'shayton obrazi'],
+    ],
+    quiz: [
+      { q: 'Buyuk fransuz inqilobi shiori?', options: ['Ozodlik, tenglik, birodarlik', 'Ilm — kuch', 'Hammasi vatan uchun', 'Tinchlik va mehnat'], answer: 0 },
+      { q: '«Robinzon Kruzo» muallifi?', options: ['Defo', 'Svift', 'Russo', 'Gyote'], answer: 0 },
+      { q: 'Faust kim bilan garov o‘ynaydi?', options: ['Mefistofel', 'Gretxen', 'Vagner', 'Prometey'], answer: 0 },
+      { q: 'Romantik qahramon ko‘pincha qanday?', options: ['yolg‘iz va isyonkor', 'oddiy va tipik', 'kulgili', 'befarq'], answer: 0 },
+      { q: 'Realizmda nima muhim rol o‘ynaydi?', options: ['detallar', 'mo‘jizalar', 'ramzlar', 'qofiya'], answer: 0 },
+      { q: 'Realizm vakili?', options: ['Balzak', 'Bayron', 'Mitskevich', 'Leopardi'], answer: 0 },
+      { q: 'Romantizm qachon yuzaga keldi?', options: ['XVIII asr oxirida', 'XV asrda', 'XX asrda', 'mil. avv.'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Romantizm', 'Realizm'],
+      items: [
+        { text: 'ideal dunyo', cat: 0 }, { text: 'tipik xarakter', cat: 1 },
+        { text: 'Bayron', cat: 0 }, { text: 'Dikkens', cat: 1 },
+        { text: 'o‘tmishni ulug‘lash', cat: 0 }, { text: 'detal', cat: 1 },
+        { text: 'Lermontov', cat: 0 }, { text: 'Chexov', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Davrlar tartibi', items: ['Uyg‘onish', 'Ma’rifatparvarlik (XVII–XVIII)', 'Romantizm (XVIII oxiri – XIX boshi)', 'Realizm (XIX o‘rtalari)'] },
+    ],
+    qa: [
+      { q: 'Uyg‘onish va XVII–XVIII asr ijodkorlarining insonga munosabati farqi?', a: 'Uyg‘onish insonni oliy qadriyat deb ulug‘ladi; keyingilar inson va jamiyat ziddiyatiga, tarbiya orqali isloh qilishga e’tibor berdi.' },
+      { q: 'Romantizm nega paydo bo‘ldi?', a: 'Inqilob va’dalaridan qoniqmaslik, jamiyatdagi tartibsizlik va taraqqiyot oqibatlaridan norozilik.' },
+      { q: 'Realizmning yangi qarashi?', a: 'Hayot har doim baxtli emas — asar fojiali yakun topishi mumkin.' },
+      { q: '«Faust»ning mavzusi?', a: 'Yashash mohiyati: bilimidan hafsalasi pir bo‘lgan olimning izlanishi.' },
+      { q: 'Svift «Gulliver»da nima qiladi?', a: 'Satira va fantastika orqali davr illatlarini fosh etadi.' },
+    ],
+    odd: [
+      { items: ['Bayron', 'Hayne', 'Lermontov', 'Balzak'], answer: 3, why: 'Balzak — realist.' },
+      { items: ['Dikkens', 'Tolstoy', 'Chexov', 'Gyugo'], answer: 3, why: 'Gyugo — romantik.' },
+      { items: ['Defo', 'Svift', 'Russo', 'Dante'], answer: 3, why: 'Dante — Uyg‘onish davri boshida.' },
+    ],
+    debate: [
+      { claim: 'Realizm romantizmdan foydaliroq.', pro: 'Hayotni haqqoniy ko‘rsatadi.', con: 'Romantizm orzu va ideal beradi.' },
+      { claim: 'Adabiyot jamiyatni o‘zgartira oladi.', pro: 'Ma’rifatparvarlar shunga ishongan.', con: 'Jamiyatni siyosat va iqtisod o‘zgartiradi.' },
+    ],
+    creative: [
+      { task: 'Sinf xonasini romantik uslubda bir gap, realistik uslubda bir gap bilan tasvirlang.', time: 120 },
+      { task: 'Robinzon o‘rnida bo‘lsangiz, birinchi kuni nima qilardingiz? 2 gap.', time: 90 },
+      { task: 'Bitta realistik detal bilan qahramon portretini chizing.', time: 90 },
+    ],
+  },
+
+  /* ===================== 48. Pushkin ===================== */
+  {
+    id: 'ad10-pushkin',
+    source: 'III chorak • 48-dars • 198–200-betlar',
+    title: 'Aleksandr Pushkin. «Yevgeniy Onegin» she’riy romani. Muallif haqida ma’lumot. Asarning yozilish tarixi',
+    short: 'Rus adabiyotining oltin asri, Pushkin hayoti va surgunlari, she’riy roman va uning yaratilishi',
+    theme: { emoji: '🪶', grad: 'from-slate-900 via-sky-800 to-amber-300', border: 'border-sky-200', tag: 'Aleksandr Pushkin (1799–1837)' },
+    lesson: [
+      {
+        title: 'Tarixiy davr',
+        emoji: '🏛️',
+        text: 'Aleksandr I islohotlar boshladi, lekin ularni oxiriga yetkazmadi. Zodagonlar yashirin jamiyatga birlashib, 1825-yilda Nikolay I toj kiyadigan kuni Sankt-Peterburgda qo‘zg‘olon ko‘tardi (dekabristlar). Qo‘zg‘olon bostirildi, Nikolay I qattiq nazorat o‘rnatdi.',
+        rule: 'XIX asr — «rus adabiyotining oltin asri»: Pushkin, Lermontov, Gogol, keyin Dostoyevskiy, Tolstoy, Chexov.',
+        ruleLabel: 'Bilib oling',
+      },
+      {
+        title: 'Pushkin hayoti',
+        emoji: '🧭',
+        steps: [
+          { e: '👶', t: '1799', d: 'Moskvada zodagon oilada tug‘ildi.' },
+          { e: '🏫', t: '1811–1817', d: 'Sarskoye Selo litseyida o‘qidi; ilk she’rlari, umrbod do‘stlar, erkinlik g‘oyalari.' },
+          { e: '🚂', t: '1820', d: 'Hajviy she’rlari uchun Rossiya janubiga surgun qilindi.' },
+          { e: '🏡', t: '1824', d: 'Xizmatdan bo‘shatilib, Mixaylovskoye qishlog‘iga surgun.' },
+          { e: '📰', t: '1826-yildan', d: 'Surgundan qaytdi, «Adabiy gazeta»ga muharrirlik qildi, «Sovremennik» jurnaliga asos soldi.' },
+          { e: '🕯️', t: '1837', d: 'Sankt-Peterburgda vafot etdi.' },
+        ],
+        note: 'Pushkin zamonaviy rus adabiy tilining asoschisi hisoblanadi.',
+      },
+      {
+        title: 'She’riy roman',
+        emoji: '📖',
+        facts: [
+          { n: '1823', l: 'yozila boshlagan' },
+          { n: '8 yil', l: 'ustida ishlagan' },
+          { n: '1825', l: 'dekabristlar qo‘zg‘oloni' },
+        ],
+        text: 'Pushkin romanni janubga surgun paytida boshladi. Bu yillarda jamiyat o‘zgardi: Napoleon ustidan g‘alabadan keyingi ko‘tarinkilik o‘rnini qo‘zg‘olondan keyingi taqiq va qatag‘onlar egalladi. Shoir maktubida bu shunchaki roman emas, she’riy roman ekanini va farq kattaligini ta’kidlagan.',
+        reveal: [{ q: 'Muqaddimada shoir asarini qanday ta’riflaydi (mazmuni)?', a: 'Kulgi va qayg‘u aralash, xalqona va mukammal, ba’zan dag‘al «alvon daftar»; yoshlik yillari, bedor tunlar va yurak faryodlari mevasi.' }],
+      },
+      {
+        title: 'O‘zbek tilida',
+        emoji: '🌐',
+        text: 'Asar ikki marta o‘zbekchaga o‘girilgan: 1936-yilda Oybek va 1988-yilda Mirzo Kenjabek tomonidan. Darslikda Mirzo Kenjabek tarjimasi berilgan.',
+        vs: {
+          q: 'She’riy roman — bu ko‘proq…',
+          a: { t: 'She’r', pts: ['Ohang va qofiya', 'Lirik chekinishlar'] },
+          b: { t: 'Roman', pts: ['Syujet va qahramonlar', 'Jamiyat manzarasi'] },
+        },
+        mission: { t: 'Juftlikda', d: 'She’riy roman nasriy romandan nimasi bilan farq qiladi? 3 ta farqni yozing.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Pushkin', '«Yevgeniy Onegin»'],
+      ['Sarskoye Selo', 'Pushkin o‘qigan litsey'],
+      ['dekabristlar', '1825-yilgi qo‘zg‘olon ishtirokchilari'],
+      ['Mixaylovskoye', 'Pushkin surgun qilingan qishloq'],
+      ['«Sovremennik»', 'Pushkin asos solgan jurnal'],
+      ['Oybek', '1936-yilgi tarjima'],
+      ['Mirzo Kenjabek', '1988-yilgi tarjima'],
+      ['oltin asr', 'XIX asr rus adabiyoti'],
+    ],
+    quiz: [
+      { q: 'Pushkin qachon tug‘ilgan?', options: ['1799', '1837', '1825', '1811'], answer: 0 },
+      { q: 'Pushkin qayerda o‘qigan?', options: ['Sarskoye Selo litseyida', 'Moskva universitetida', 'Parijda', 'Germaniyada'], answer: 0 },
+      { q: 'Dekabristlar qo‘zg‘oloni qachon bo‘lgan?', options: ['1825', '1799', '1837', '1812'], answer: 0 },
+      { q: 'Roman qachon yozila boshlagan?', options: ['1823', '1811', '1837', '1850'], answer: 0 },
+      { q: 'Pushkin roman ustida necha yil ishlagan?', options: ['sakkiz', 'bir', 'yigirma', 'uch'], answer: 0 },
+      { q: 'Romanni birinchi bo‘lib o‘zbekchaga kim tarjima qilgan?', options: ['Oybek', 'Mirzo Kenjabek', 'Cho‘lpon', 'Erkin Vohidov'], answer: 0 },
+      { q: 'Pushkin asos solgan jurnal?', options: ['«Sovremennik»', '«Oyina»', '«Tong»', '«Adabiy gazeta»'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Pushkin hayoti', 'Roman tarixi'],
+      items: [
+        { text: 'litseyda o‘qish', cat: 0 }, { text: '1823-yilda boshlangan', cat: 1 },
+        { text: 'janubga surgun', cat: 0 }, { text: '8 yil yozilgan', cat: 1 },
+        { text: 'Mixaylovskoye', cat: 0 }, { text: '«alvon daftar»', cat: 1 },
+        { text: '«Sovremennik»', cat: 0 }, { text: 'Mirzo Kenjabek tarjimasi', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Pushkin hayoti', items: ['Moskvada tug‘ildi', 'Litseyga kirdi', 'Janubga surgun qilindi', 'Mixaylovskoyega surgun', 'Surgundan qaytdi', 'Sankt-Peterburgda vafot etdi'] },
+    ],
+    qa: [
+      { q: 'Litsey Pushkinga nima berdi?', a: 'Ilk she’riy e’tirof, umrbod do‘stlar va erkinlik g‘oyalari.' },
+      { q: 'Pushkin nega surgun qilingan?', a: 'Davlat arboblari va imperatorni hajv qilgan she’rlari, siyosatga zid qarashlari uchun.' },
+      { q: 'Jamiyatdagi o‘zgarishlar romanga qanday ta’sir qilgan?', a: 'Ko‘tarinkilikdan taqiq va qatag‘onlarga o‘tish asar ohangida aks etgan.' },
+      { q: '«Oltin asr» vakillari?', a: 'Pushkin, Lermontov, Gogol, Dostoyevskiy, Tolstoy, Chexov.' },
+      { q: 'Pushkin merosi nimalardan iborat?', a: 'She’rlar, she’riy ertaklar, dostonlar, nasriy va dramatik asarlar.' },
+    ],
+    odd: [
+      { items: ['Pushkin', 'Lermontov', 'Gogol', 'Gyote'], answer: 3, why: 'Gyote — nemis adibi.' },
+      { items: ['1799', '1825', '1837', '1547'], answer: 3, why: '1547 — Servantes tug‘ilgan yil.' },
+      { items: ['Oybek', 'Mirzo Kenjabek', 'tarjima', 'Rosinant'], answer: 3, why: 'Qolganlari romanning o‘zbekcha tarjimasiga oid.' },
+    ],
+    debate: [
+      { claim: 'Surgun Pushkin ijodiga foyda keltirgan.', pro: 'Yangi taassurot va yolg‘izlikda ijod.', con: 'Erkinlik cheklovi har qanday ijodkorga zarar.' },
+      { claim: 'She’riy roman o‘qish nasrdan qiyinroq.', pro: 'She’r zich, tarjimada qiyin.', con: 'Ohang voqeani yodda saqlashga yordam beradi.' },
+    ],
+    creative: [
+      { task: 'Pushkinga litsey do‘sti sifatida 2 gaplik xat yozing.', time: 90 },
+      { task: '«Alvon daftar» iborasini o‘z kundaligingizga nom qilib, uni bir gapda izohlang.', time: 60 },
+      { task: 'Romanning birinchi sahifasi uchun muqova g‘oyasini tasvirlang.', time: 90 },
+    ],
+  },
+
+  /* ===================== 49. Onegin. 1–3 fasllar ===================== */
+  {
+    id: 'ad10-onegin-1',
+    source: 'III chorak • 49-dars • 201–212-betlar',
+    title: '«Yevgeniy Onegin» she’riy romandan parchalar. Asar matni bilan ishlash. Muhokama qilish',
+    short: 'Birinchi–uchinchi fasllar: Oneginning peterburgcha hayoti va «xafaqonlik», Lenskiy, Olga va Tatyana, Tatyana maktubi',
+    theme: { emoji: '✉️', grad: 'from-sky-900 via-indigo-700 to-rose-300', border: 'border-indigo-200', tag: '«Yevgeniy Onegin» • 1–3 fasllar' },
+    lesson: [
+      {
+        title: 'Birinchi fasl: Onegin',
+        emoji: '🎩',
+        text: 'Roman Oneginning kasal amakisi oldiga borayotgandagi kinoyali o‘ylari bilan boshlanadi: bemor yonida o‘tirib, dori tutib, uning qachon o‘lishini kutish — tuban nayrang. Keyin muallif Oneginning Peterburgdagi bir kunini batafsil tasvirlaydi: bal, teatr, restoran, moda, uydagi zeb-ziynat.',
+        reveal: [
+          { q: 'Muallif nega bir kunni batafsil tasvirlaydi?', a: 'Zodagon yoshning bo‘sh, takrorlanuvchi, ma’nosiz hayotini ko‘rsatish uchun.' },
+          { q: 'Epigraf mazmuni?', a: 'Ham yashashga oshiqadi, ham his etishga shoshadi — Oneginning shoshqin, lekin bo‘sh hayoti.' },
+        ],
+      },
+      {
+        title: '«Xafaqonlik»',
+        emoji: '😶',
+        text: 'Asta-sekin Oneginni «rus xafaqoni» — hamma narsadan zerikish, beparvolik chulg‘ab oladi. Amakisidan meros qolgach, qishloqqa ketadi, lekin u yer ham ikki kunda joniga tegadi.',
+        quote: { text: 'Baxtlimidi erkin Onegin?', by: 'Pushkin (M. Kenjabek tarjimasi)' },
+        reveal: [{ q: 'Nega qishloq ham Oneginni qutqarmaydi?', a: 'Zerikish tashqi muhitda emas, uning ichida: maqsad va mehnatsiz hayot har joyda bo‘sh.' }],
+      },
+      {
+        title: 'Ikkinchi fasl: yangi tanishlar',
+        emoji: '👥',
+        cards: [
+          { e: '📜', t: 'Vladimir Lenskiy', d: 'Germaniyada o‘qib kelgan romantik shoir yigit, Oneginning qishloqdagi do‘sti.' },
+          { e: '🌼', t: 'Olga', d: 'Lenskiyning qallig‘i: quvnoq, sodda, oddiy qiz.' },
+          { e: '📖', t: 'Tatyana', d: 'Olganing opasi: jiddiy, o‘ychan, kitobsevar, tabiatga yaqin.' },
+        ],
+        reveal: [{ q: 'Onegin va Lenskiy qanday do‘stlashadi?', a: 'Bir-biriga mutlaqo qarama-qarshi — sovuq skeptik va qaynoq romantik; muallif ularni muz va olovga o‘xshatgan holda tasvirlaydi (mazmunan).' }],
+      },
+      {
+        title: 'Uchinchi fasl: Tatyana maktubi',
+        emoji: '💌',
+        text: 'Lenskiy Oneginni Larinlar uyiga olib boradi. Tatyana Oneginni sevib qoladi va o‘sha davr odobiga zid ravishda unga birinchi bo‘lib maktub yozadi; maktubni enagasining nabirasi orqali yuboradi.',
+        steps: [
+          { e: '🙏', t: 'Boshlanish', d: '«Siz» deb, uyalib murojaat qiladi.' },
+          { e: '💭', t: 'E’tirof', d: 'Uni oldindan, tushlarida kutganini yozadi.' },
+          { e: '🤲', t: 'Taslimlik', d: 'Taqdirini Oneginga topshiradi.' },
+        ],
+        reveal: [{ q: 'Maktubda Tatyananing qanday xususiyatlari ko‘rinadi?', a: 'Samimiylik, jasorat, ichki boylik, orzumandlik va o‘ziga xos sodda ishonch.' }],
+        mission: { t: 'Juftlikda', d: 'Onegin maktubga qanday javob beradi deb o‘ylaysiz? Bashoratingizni 2 gapda yozing — keyingi darsda tekshiramiz.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Onegin', 'zerikkan zodagon yigit'],
+      ['Lenskiy', 'romantik shoir'],
+      ['Olga', 'Lenskiyning qallig‘i'],
+      ['Tatyana', 'Olganing opasi'],
+      ['xafaqonlik', 'hamma narsadan zerikish'],
+      ['meros', 'amakidan qolgan mulk'],
+      ['Larinlar', 'Tatyana oilasi'],
+      ['enaga', 'Tatyananing sirdoshi'],
+    ],
+    quiz: [
+      { q: 'Roman qaysi lavha bilan boshlanadi?', options: ['Oneginning kasal amakisi oldiga borishi', 'duel', 'bal', 'Tatyana maktubi'], answer: 0 },
+      { q: 'Oneginni nima chulg‘ab oladi?', options: ['xafaqonlik', 'sevgi', 'qo‘rquv', 'ochko‘zlik'], answer: 0 },
+      { q: 'Lenskiy qayerda o‘qib kelgan?', options: ['Germaniyada', 'Fransiyada', 'Angliyada', 'Moskvada'], answer: 0 },
+      { q: 'Tatyananing singlisi?', options: ['Olga', 'Dulsineya', 'Margarita', 'Aldonsa'], answer: 0 },
+      { q: 'Kim birinchi bo‘lib maktub yozadi?', options: ['Tatyana', 'Onegin', 'Lenskiy', 'Olga'], answer: 0 },
+      { q: 'Maktub kim orqali yuboriladi?', options: ['enagasining nabirasi', 'Lenskiy', 'Olga', 'pochtachi'], answer: 0 },
+      { q: 'Qishloq Oneginning joniga necha kunda tegadi?', options: ['ikki kunda', 'bir yilda', 'bir oyda', 'hech qachon'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Onegin', 'Tatyana'],
+      items: [
+        { text: 'zerikish', cat: 0 }, { text: 'orzumandlik', cat: 1 },
+        { text: 'Peterburg ballari', cat: 0 }, { text: 'kitob va tabiat', cat: 1 },
+        { text: 'sovuq aql', cat: 0 }, { text: 'samimiy maktub', cat: 1 },
+        { text: 'amakidan meros', cat: 0 }, { text: 'enaga bilan suhbat', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Voqealar', items: ['Onegin amakisi oldiga boradi', 'Meros oladi, qishloqqa ko‘chadi', 'Lenskiy bilan do‘stlashadi', 'Larinlar uyiga boradi', 'Tatyana maktub yozadi'] },
+    ],
+    qa: [
+      { q: 'Oneginning amakisi haqidagi o‘ylari uni qanday ko‘rsatadi?', a: 'Kinoyali, sovuq, rasmiyatchilikdan bezgan, biroz xudbin yigit.' },
+      { q: 'Pushkin Peterburg zodagonlari hayotini qanday tasvirlaydi?', a: 'Dabdabali, ammo bo‘sh, ma’nosiz va bir xil.' },
+      { q: 'Tatyana boshqalardan nimasi bilan farq qiladi?', a: 'O‘ychan, kitobsevar, tabiatga yaqin, yolg‘izlikni yaxshi ko‘radi.' },
+      { q: 'Tatyananing maktubi nega jasorat?', a: 'O‘sha davrda qizning birinchi bo‘lib sevgi izhor qilishi odobga zid hisoblangan.' },
+      { q: 'Onegin va Lenskiyning farqi?', a: 'Onegin — sovuq skeptik, Lenskiy — qaynoq romantik.' },
+    ],
+    odd: [
+      { items: ['Onegin', 'Lenskiy', 'Tatyana', 'Don Kixot'], answer: 3, why: 'Don Kixot — Servantes qahramoni.' },
+      { items: ['bal', 'teatr', 'restoran', 'madrasa'], answer: 3, why: 'Qolganlari Oneginning Peterburgdagi kunidan.' },
+      { items: ['Tatyana', 'Olga', 'enaga', 'Penelopa'], answer: 3, why: 'Penelopa «Odisseya»dan.' },
+    ],
+    debate: [
+      { claim: 'Oneginning zerikishiga jamiyat aybdor.', pro: 'Zodagonlar muhiti uni bekorchi qilib qo‘ygan.', con: 'U o‘zi maqsad va mehnat tanlamagan.' },
+      { claim: 'Tatyana maktub yozib to‘g‘ri qilgan.', pro: 'Samimiylik — jasorat.', con: 'Shoshilib, kishini yaxshi bilmay qilingan qadam.' },
+    ],
+    creative: [
+      { task: 'Oneginning bir kunini bugungi yoshlar hayotiga ko‘chirib, 3 gapda tasvirlang.', time: 120 },
+      { task: 'Tatyana tilidan maktubning birinchi gapini o‘zingiz yozing.', time: 60 },
+      { task: '«Xafaqonlik»ka qarshi Oneginga 3 ta maslahat bering.', time: 90 },
+    ],
+  },
+
+  /* ===================== 50. Onegin. 4, 8 fasllar va takrorlash ===================== */
+  {
+    id: 'ad10-onegin-2',
+    source: 'III chorak • 50-dars • 212–223-betlar',
+    title: '«Yevgeniy Onegin» romani. Asar matni bilan ishlash. Takrorlash',
+    short: 'To‘rtinchi fasl — Oneginning nasihati; duel va Lenskiy o‘limi; sakkizinchi fasl — rollar almashuvi; «ortiqcha odam»; chorak takrorlash',
+    theme: { emoji: '🍂', grad: 'from-zinc-900 via-rose-800 to-amber-300', border: 'border-rose-200', tag: '«Yevgeniy Onegin» • 4–8 fasllar' },
+    lesson: [
+      {
+        title: 'To‘rtinchi fasl: bog‘dagi suhbat',
+        emoji: '🌳',
+        text: 'Onegin Tatyanani aldashni istamaydi va bog‘da unga nasihat qiladi: oila hayoti ular uchun g‘am bo‘lishiga ishonadi, qizni hissiyotini boshqarishga chaqiradi.',
+        reveal: [
+          { q: '«Etmoq kerak o‘zni idora» — e’tirozmi yoki ayblov?', a: 'Har ikkisi: Onegin halol bo‘lishga urinadi, lekin sovuq va o‘zidan baland ohangda gapiradi.' },
+          { q: 'Oneginning bashorati ro‘yobga chiqdimi?', a: 'O‘quvchi fikri: u qo‘rqqan narsa — o‘z erkini yo‘qotish; oxirida aynan shu erk uni baxtsiz qiladi.' },
+        ],
+      },
+      {
+        title: 'Duel',
+        emoji: '⚔️',
+        text: 'Onegin Lenskiyning jahlini chiqarish uchun Olgaga xushomad qiladi. Lenskiy uni duelga chaqiradi va Onegin qo‘lida halok bo‘ladi. Onegin bu joylardan bosh olib ketadi. Tatyanani badavlat xonadonga turmushga berishadi.',
+        rule: 'Duel — ikki kishining or-nomus uchun qurol bilan yakkama-yakka olishuvi.',
+        ruleLabel: 'Tushuncha',
+      },
+      {
+        title: 'Sakkizinchi fasl: rollar almashadi',
+        emoji: '🔄',
+        text: 'Yillar o‘tib Onegin poytaxtga qaytadi va oliy jamiyat ayoliga aylangan Tatyanani ko‘rib, sevib qoladi. Unga bir necha maktub yozadi — javob yo‘q. Oxiri uning oldiga borib, oyog‘iga yiqiladi.',
+        table: {
+          head: ['', 'Boshida', 'Oxirida'],
+          rows: [
+            ['Kim sevadi?', 'Tatyana', 'Onegin'],
+            ['Kim maktub yozadi?', 'Tatyana', 'Onegin'],
+            ['Kim nasihat qiladi?', 'Onegin', 'Tatyana'],
+          ],
+        },
+        quote: { text: 'Unga sodiq qolurman abad', by: 'Tatyana (M. Kenjabek tarjimasi)' },
+        reveal: [{ q: 'Tatyananing javobi mazmuni?', a: 'U hamon Oneginni sevadi, lekin boshqaga turmushga chiqqan va eriga sodiq qoladi; Oneginni tinch qo‘yishni so‘raydi.' }],
+      },
+      {
+        title: 'Onegin kim?',
+        emoji: '🤔',
+        cards: [
+          { e: '🖋️', t: 'Belinskiy', d: '«O‘z ixtiyoriga qarshi azob chekuvchi xudbin».' },
+          { e: '❄️', t: 'Pisarev', d: 'Tabiatan xudbin, hissiyotga qodir bo‘lmagan shaxs.' },
+          { e: '🏚️', t: '«Ortiqcha odam»', d: 'Zodagon oiladan chiqqan, aqlli, lekin jamiyatga foydasi tegmaydigan shaxs (atamani Turgenev 1850-yillarda olib kirgan).' },
+        ],
+        vs: {
+          q: 'Oneginning fojiasiga kim aybdor?',
+          a: { t: 'O‘zi', pts: ['Xudbinlik', 'Mas’uliyatdan qochish'] },
+          b: { t: 'Jamiyat', pts: ['Bo‘sh zodagon muhiti', 'Maqsadsiz tarbiya'] },
+        },
+      },
+      {
+        title: 'Takrorlash',
+        emoji: '🔁',
+        text: 'Darslikdagi takrorlash topshirig‘i: quyidagi mumtoz baytlarda qaysi san’atlar bor?',
+        poem: {
+          lines: [
+            'Jafo tegdi boshimg‘a Layli-yu, Shirin-u Uzrodin,',
+            'Bukun Vomiq ila Majnun-u Farhodimni sog‘indim.',
+          ],
+          author: 'Uvaysiy',
+        },
+        reveal: [
+          { q: 'Uvaysiy baytidagi san’at?', a: 'Talmeh: mashhur oshiq-ma’shuqlar (Layli–Majnun, Shirin–Farhod, Uzro–Vomiq) ga ishora.' },
+          { q: 'Ogahiyning «alifdur ‘jon’ aro qomat» misrasidagi san’at?', a: 'Kitobat: yor qomati «jon» so‘zi o‘rtasidagi «alif» harfiga o‘xshatiladi.' },
+        ],
+        mission: { t: 'Yozma takrorlash', d: 'XVII–XIX asrlar adabiyotining uch muhim xususiyatini jadvalga yozing va har biriga bitta asardan misol keltiring.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['duel', 'or-nomus uchun olishuv'],
+      ['Lenskiy', 'duelda halok bo‘lgan shoir'],
+      ['Belinskiy', '«o‘z ixtiyoriga qarshi azob chekuvchi xudbin»'],
+      ['Pisarev', '«tabiatan xudbin»'],
+      ['Turgenev', '«ortiqcha odam» atamasi'],
+      ['ortiqcha odam', 'jamiyatga foydasi tegmaydigan aqlli zodagon'],
+      ['talmeh', 'mashhur qahramonlarga ishora'],
+      ['kitobat', 'harf shakliga o‘xshatish'],
+    ],
+    quiz: [
+      { q: 'Onegin bog‘da Tatyanaga nima qiladi?', options: ['nasihat qiladi', 'uylanishni taklif qiladi', 'maktub beradi', 'kechirim so‘raydi'], answer: 0 },
+      { q: 'Lenskiy nega Oneginni duelga chaqiradi?', options: ['Onegin Olgaga xushomad qilgani uchun', 'qarz uchun', 'meros uchun', 'she’r uchun'], answer: 0 },
+      { q: 'Duel natijasi?', options: ['Lenskiy halok bo‘ladi', 'Onegin halok bo‘ladi', 'ikkalasi yarashadi', 'duel bo‘lmaydi'], answer: 0 },
+      { q: 'Oxirida kim maktub yozadi?', options: ['Onegin', 'Tatyana', 'Olga', 'Lenskiy'], answer: 0 },
+      { q: 'Tatyana oxirida nima qiladi?', options: ['eriga sodiq qoladi', 'Onegin bilan ketadi', 'qishloqqa qaytadi', 'monastirga ketadi'], answer: 0 },
+      { q: '«Ortiqcha odam» atamasini kim olib kirgan?', options: ['Turgenev', 'Pushkin', 'Belinskiy', 'Tolstoy'], answer: 0 },
+      { q: 'Belinskiy Oneginni qanday atagan?', options: ['o‘z ixtiyoriga qarshi azob chekuvchi xudbin', 'qahramon', 'romantik shoir', 'ideal inson'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Romanning boshi', 'Romanning oxiri'],
+      items: [
+        { text: 'Tatyana sevadi', cat: 0 }, { text: 'Onegin sevadi', cat: 1 },
+        { text: 'Tatyana maktub yozadi', cat: 0 }, { text: 'Onegin maktub yozadi', cat: 1 },
+        { text: 'Onegin nasihat qiladi', cat: 0 }, { text: 'Tatyana nasihat qiladi', cat: 1 },
+        { text: 'qishloq', cat: 0 }, { text: 'poytaxt', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Roman voqealari', items: ['Tatyana maktub yozadi', 'Onegin bog‘da nasihat qiladi', 'Onegin Olgaga xushomad qiladi', 'Duelda Lenskiy halok bo‘ladi', 'Tatyana turmushga chiqadi', 'Onegin Tatyanani sevib qoladi', 'Tatyana uni rad etadi'] },
+    ],
+    qa: [
+      { q: 'Onegin Tatyananing sevgisini nega rad etdi?', a: 'Erkini yo‘qotishdan qo‘rqdi va oila hayoti ikkalasiga g‘am bo‘ladi deb o‘yladi.' },
+      { q: '«Qanday xato, qanday jazo bu!» deganda Onegin nimani nazarda tutadi?', a: 'Erk va orom baxt o‘rnini bosadi deb o‘ylagani va Lenskiy o‘limi kabi xatolarini.' },
+      { q: 'Romanda baxtli qahramon bormi?', a: 'O‘quvchi fikri: deyarli yo‘q — Onegin, Tatyana, Lenskiy taqdiri fojiali.' },
+      { q: 'Romanning bosh g‘oyasi (N. Komilov fikricha)?', a: 'Insonning tabiiy intilish va his-tuyg‘u erkinligi bilan jamiyat tartiblari orasidagi abadiy ziddiyat.' },
+      { q: 'Pushkin bu romanda ko‘proq romantikmi yoki realist?', a: 'Har ikkisi: real jamiyat tasviri va detallar bilan birga lirik, romantik chekinishlar ham bor.' },
+    ],
+    odd: [
+      { items: ['Onegin', 'Tatyana', 'Lenskiy', 'Faust'], answer: 3, why: 'Faust — Gyote asari qahramoni.' },
+      { items: ['Belinskiy', 'Pisarev', 'Turgenev', 'Servantes'], answer: 3, why: 'Qolganlari «ortiqcha odam» masalasiga oid rus adiblari.' },
+      { items: ['talmeh', 'kitobat', 'tashxis', 'duel'], answer: 3, why: 'Duel — she’riy san’at emas.' },
+    ],
+    debate: [
+      { claim: 'Tatyana Oneginni rad etib to‘g‘ri qildi.', pro: 'Sadoqat va or-nomus.', con: 'O‘zini ham, uni ham baxtsiz qildi.' },
+      { claim: 'Bugun ham «ortiqcha odam»lar bor.', pro: 'Imkoniyati bor, lekin maqsadsiz yoshlar uchraydi.', con: 'Bugun har kim o‘ziga yo‘l topa oladi.' },
+    ],
+    creative: [
+      { task: 'Romanni boshqacha yakunlang — 3 gap.', time: 150 },
+      { task: 'Tatyananing oxirgi so‘zlariga Onegin nomidan bir gaplik javob yozing.', time: 60 },
+      { task: '«Ortiqcha odam» bo‘lmaslik uchun 3 ta tavsiya yozing.', time: 90 },
+    ],
+  },
+];
+
+const ADABIYOT_10_P6 = [
+  /* ===================== 51. 3-CHSB ===================== */
+  {
+    id: 'ad10-chsb-3',
+    source: 'III chorak • 51-dars • 3-CHSB (40 ball)',
+    title: '3-CHSB (40 ball)',
+    short: 'III chorak asarlari bo‘yicha tez takrorlash, ish tuzilmasi va tayyorgarlik o‘yinlari',
+    theme: { emoji: '🏁', grad: 'from-gray-900 via-indigo-800 to-sky-600', border: 'border-sky-200', tag: 'Chorak summativ baholash' },
+    lesson: [
+      {
+        title: 'Chorak yakuni — 40 ball',
+        emoji: '🏁',
+        text: 'Bugun III chorak bo‘yicha yozma ish. Avval tez takrorlash.',
+        facts: [
+          { n: '40', l: 'ball — maksimal' },
+          { n: '6', l: 'ijodkor' },
+          { n: '1', l: 'jahon romani' },
+        ],
+      },
+      {
+        title: 'Tez takrorlash',
+        emoji: '⚡',
+        reveal: [
+          { q: 'Tasavvufning to‘rt bosqichi?', a: 'Shariat, tariqat, ma’rifat, haqiqat.' },
+          { q: 'Zid tushunchalar san’ati?', a: 'Tazod.' },
+          { q: 'Ogahiy devoni?', a: '«Ta’viz ul-oshiqin».' },
+          { q: 'Omonim qofiyali to‘rtlik?', a: 'Tuyuq.' },
+          { q: '«Anor» chistoni muallifi?', a: 'Uvaysiy.' },
+          { q: '«Saylov» qaysi yilga bag‘ishlangan?', a: '1892-yilgi saylovga.' },
+          { q: 'Lenskiy qanday halok bo‘ladi?', a: 'Onegin bilan duelda.' },
+        ],
+      },
+      {
+        title: 'Ish tuzilmasi (taxminiy)',
+        emoji: '🧾',
+        text: 'Ustoz o‘z topshiriqlariga ko‘ra o‘zgartirishi mumkin:',
+        table: {
+          head: ['Qism', 'Topshiriq', 'Ball'],
+          rows: [
+            ['1', 'Test: 20 ta savol (har biri 1 ball)', '20'],
+            ['2', 'Bayt tahlili: san’atni topish va izohlash', '10'],
+            ['3', 'Qisqa javob: Onegin yoki Muqimiy haqida 5–6 gap', '10'],
+          ],
+        },
+      },
+      {
+        title: 'Muvaffaqiyat sirlari',
+        emoji: '🔑',
+        cards: [
+          { e: '👀', t: 'Diqqat bilan o‘qing', d: 'Savoldagi kalit so‘zni belgilang.' },
+          { e: '🎨', t: 'San’atni nomlang', d: 'Tazod, talmeh, tanosub, kitobat, tashxis — misol bilan.' },
+          { e: '📚', t: 'Dalil keltiring', d: 'Javobda baytdan so‘z keltiring.' },
+          { e: '✅', t: 'Tekshiring', d: 'Oxirgi 3 daqiqani tekshirishga qoldiring.' },
+        ],
+        mission: { t: 'Yozma ish', d: 'Ish varaqasini oling, vaqt boshlandi! Omad!', sec: 1800 },
+      },
+    ],
+    pairs: [
+      ['Mashrab', '«Sig‘mamdur»'],
+      ['Ogahiy', '«Choy» g‘azali'],
+      ['Nodira', 'Umarxonning rafiqasi'],
+      ['Uvaysiy', '«Anor» chistoni'],
+      ['Anbar Otin', 'qarolar risolasi'],
+      ['Muqimiy', '«Saylov»'],
+      ['Furqat', '«Ilm xosiyati»'],
+      ['Pushkin', '«Yevgeniy Onegin»'],
+    ],
+    quiz: [
+      { q: 'Mashrab qayerda qatl etilgan?', options: ['Qunduzda', 'Namanganda', 'Qashqarda', 'Buxoroda'], answer: 0 },
+      { q: 'Harf shaklini o‘xshatish san’ati?', options: ['kitobat', 'tazod', 'talmeh', 'tanosub'], answer: 0 },
+      { q: 'Ogahiy qanday lavozimda ishlagan?', options: ['mirob', 'qozi', 'vazir', 'mingboshi'], answer: 0 },
+      { q: 'Qo‘qon adabiy muhitining «oltin davri» kim bilan bog‘liq?', options: ['Umarxon va Nodira', 'Olloqulixon', 'Husayn Boyqaro', 'Faylaqus'], answer: 0 },
+      { q: 'Anbar Otin risolasi nechta fasldan iborat?', options: ['to‘rt', 'ikki', 'olti', 'sakkiz'], answer: 0 },
+      { q: 'Muqimiy «Sayohatnoma»si qaysi shaklda?', options: ['murabba', 'g‘azal', 'ruboiy', 'masnaviy'], answer: 0 },
+      { q: 'Romantizmda tabiat qanday dunyo?', options: ['erkin va ideal', 'dushman', 'befarq', 'xunuk'], answer: 0 },
+      { q: 'Pushkin qayerda o‘qigan?', options: ['Sarskoye Selo litseyida', 'Oksfordda', 'Sorbonnada', 'Mir Arabda'], answer: 0 },
+      { q: 'Oxirida Tatyana nima qiladi?', options: ['eriga sodiq qoladi', 'Onegin bilan qochadi', 'qishloqqa qaytadi', 'Lenskiyga turmushga chiqadi'], answer: 0 },
+      { q: '«Ortiqcha odam» atamasini kim olib kirgan?', options: ['Turgenev', 'Pushkin', 'Gogol', 'Chexov'], answer: 0 },
+    ],
+    sort: {
+      categories: ['O‘zbek adabiyoti', 'Jahon adabiyoti'],
+      items: [
+        { text: '«O‘rtar»', cat: 0 }, { text: '«Yevgeniy Onegin»', cat: 1 },
+        { text: '«Ohista-ohista»', cat: 0 }, { text: '«Faust»', cat: 1 },
+        { text: '«Sayohatnoma»', cat: 0 }, { text: '«Robinzon Kruzo»', cat: 1 },
+        { text: '«Risolayi falsafayi siyohon»', cat: 0 }, { text: '«Gulliverning sayohatlari»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Majoziy va haqiqiy ishq farqi?', a: 'Majoziy — yaratilganlarga, haqiqiy — Allohga muhabbat.' },
+      { q: 'Tuyuqning o‘ziga xosligi?', a: 'To‘rt misra, omonim qofiya, so‘z o‘yini.' },
+      { q: 'Shoiralar ijodining asosiy mavzulari?', a: 'Ishq va vafo, zamon adolatsizligi, ona va farzand, ayol erki.' },
+      { q: 'Muqimiy satirasining nishoni?', a: 'Poraxo‘r va mansabparast amaldorlar, xasis boylar.' },
+      { q: 'Onegin nega «ortiqcha odam»?', a: 'Aqlli va o‘qimishli, lekin maqsadsiz, jamiyatga foydasi tegmaydi.' },
+    ],
+    odd: [
+      { items: ['Mashrab', 'Ogahiy', 'Muqimiy', 'Pushkin'], answer: 3, why: 'Pushkin — rus shoiri.' },
+      { items: ['tazod', 'talmeh', 'tanosub', 'murabba'], answer: 3, why: 'Murabba — she’r shakli.' },
+      { items: ['Tatyana', 'Olga', 'Lenskiy', 'Nodira'], answer: 3, why: 'Nodira — o‘zbek shoirasi.' },
+    ],
+    debate: [
+      { claim: 'III chorakning eng muhim ijodkori — Mashrab.', pro: 'Uning g‘azallari xalq qo‘shig‘iga aylangan.', con: 'Muqimiy yangi adabiyot asoschilaridan.' },
+      { claim: 'Mumtoz she’rni yod olish shart.', pro: 'Til va xotira boyiydi.', con: 'Tushunib tahlil qilish muhimroq.' },
+    ],
+    creative: [
+      { task: 'Chorak asarlaridan biriga bitta test savoli tuzing.', time: 60 },
+      { task: 'Eng qiyin san’atni o‘z misolingiz bilan tushuntiring.', time: 90 },
+      { task: 'Mashrab, Muqimiy va Pushkindan birini «chorak qahramoni» qilib tanlang va asoslang.', time: 90 },
+    ],
+  },
+
+  /* ===================== 52. CHSB tahlili ===================== */
+  {
+    id: 'ad10-chsb-3-tahlil',
+    source: 'III chorak • 52-dars • CHSB tahlili',
+    title: 'CHSB tahlili',
+    short: '3-CHSB natijalari, ko‘p uchragan xatolar, ularni tuzatish va IV chorakka tayyorgarlik',
+    theme: { emoji: '🌱', grad: 'from-gray-800 via-emerald-700 to-sky-500', border: 'border-sky-200', tag: 'Xatolar ustida ishlash' },
+    lesson: [
+      {
+        title: 'Xato — o‘sish nuqtasi',
+        emoji: '🌱',
+        text: 'Natijalarni birga ko‘rib chiqamiz. Maqsad — kim yutqazganini emas, qanday yaxshiroq bo‘lishni topish.',
+      },
+      {
+        title: 'Natijalar xaritasi',
+        emoji: '📊',
+        text: 'Ustoz sinf natijalarini shu jadvalga to‘ldiradi:',
+        table: {
+          head: ['Qism', 'Eng yaxshi bajarildi', 'Eng ko‘p xato'],
+          rows: [
+            ['Test', '…', '…'],
+            ['Bayt tahlili', '…', '…'],
+            ['Qisqa javob', '…', '…'],
+          ],
+        },
+        note: 'Maslahat: «Natijalar» bo‘limidagi sinf statistikasidan foydalaning.',
+      },
+      {
+        title: 'Ko‘p uchraydigan xatolar',
+        emoji: '⚠️',
+        cards: [
+          { e: '🎨', t: 'San’atlarni adashtirish', d: 'Tazod (zid) va tanosub (ma’nodosh); kitobat va istihroj.' },
+          { e: '🔀', t: 'Shoirlarni chalkashtirish', d: '«O‘rtar» — Mashrab, «Ohista-ohista» — Ogahiy, «Toleim» — Muqimiy.' },
+          { e: '🌊', t: 'Yo‘nalishlarni aralashtirish', d: 'Romantizm (ideal) va realizm (hayot haqiqati).' },
+          { e: '✏️', t: 'Dalilsiz javob', d: 'Onegin haqida fikrni matndan misolsiz yozish.' },
+        ],
+      },
+      {
+        title: 'Qanday tuzatamiz?',
+        emoji: '🛠️',
+        steps: [
+          { e: '1️⃣', t: 'Xatoni toping', d: 'Ish varaqangizdagi har bir xatoni doiraga oling.' },
+          { e: '2️⃣', t: 'Sababini aniqlang', d: 'Bilmadimmi? Shoshildimmi? Savolni noto‘g‘ri tushundimmi?' },
+          { e: '3️⃣', t: 'To‘g‘risini yozing', d: 'Darslikdan topib, yoniga to‘g‘ri javobni yozing.' },
+          { e: '4️⃣', t: 'Qoida chiqaring', d: '«Keyingi safar … qilaman» deb bir gap yozing.' },
+        ],
+        mission: { t: 'Xatolar daftari', d: 'Daftaringizda «Xatolar ustida ishlash» sahifasini oching va 4 qadamni bajaring.', sec: 600 },
+      },
+      {
+        title: 'IV chorakka tayyorlanamiz',
+        emoji: '🚀',
+        text: 'Keyingi chorakda: jadid adabiyoti, Fitrat «Abulfayzxon», XX asr jahon adabiyoti, Remark.',
+        vs: {
+          q: 'IV chorakda nimaga ko‘proq e’tibor berasiz?',
+          a: { t: 'Drama tahlili', pts: ['Obrazlar jadvali', 'Monolog va solilokviy'] },
+          b: { t: 'Roman o‘qish', pts: ['Matnni to‘liq o‘qish', 'Qahramonlar yo‘li'] },
+        },
+      },
+    ],
+    pairs: [
+      ['tazod', 'zid tushunchalar'],
+      ['tanosub', 'ma’nodosh tushunchalar'],
+      ['kitobat', 'harf shakliga o‘xshatish'],
+      ['istihroj', 'harflardan so‘z yasash'],
+      ['«O‘rtar»', 'Mashrab'],
+      ['«Ohista-ohista»', 'Ogahiy'],
+      ['«Toleim»', 'Muqimiy'],
+      ['realizm', 'hayot haqiqati'],
+    ],
+    quiz: [
+      { q: '«O‘rtar» g‘azali kimniki?', options: ['Mashrab', 'Ogahiy', 'Muqimiy', 'Furqat'], answer: 0 },
+      { q: 'Ma’nodosh tushunchalar san’ati?', options: ['tanosub', 'tazod', 'talmeh', 'tashxis'], answer: 0 },
+      { q: 'Harflardan so‘z yasash san’ati?', options: ['istihroj', 'kitobat', 'tazod', 'radif'], answer: 0 },
+      { q: 'Realizmning asosiy belgisi?', options: ['hayot haqiqati va detal', 'ideal dunyo', 'mo‘jiza', 'yolg‘iz qahramon'], answer: 0 },
+      { q: 'Xato ustida ishlashning oxirgi qadami?', options: ['qoida chiqarish', 'xatoni topish', 'ishni yashirish', 'baho so‘rash'], answer: 0 },
+      { q: '«Toleim» g‘azali kimniki?', options: ['Muqimiy', 'Ogahiy', 'Mashrab', 'Nodira'], answer: 0 },
+      { q: 'IV chorakda qaysi drama o‘rganiladi?', options: ['«Abulfayzxon»', '«Hamlet»', '«Faust»', '«Shoh Edip»'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ma’noga asoslangan san’at', 'Harfga asoslangan san’at'],
+      items: [
+        { text: 'tazod', cat: 0 }, { text: 'kitobat', cat: 1 },
+        { text: 'tanosub', cat: 0 }, { text: 'istihroj', cat: 1 },
+        { text: 'talmeh', cat: 0 }, { text: '«alif»dek qomat', cat: 1 },
+        { text: 'tashxis', cat: 0 }, { text: '«nun» va «sod»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Xato ustida ishlashning 4 qadami?', a: 'Xatoni topish, sababini aniqlash, to‘g‘risini yozish, qoida chiqarish.' },
+      { q: 'Tazod va tanosubni qanday farqlaymiz?', a: 'Tazodda so‘zlar zid (kun — tun), tanosubda bir mavzuga oid (gul — bulbul).' },
+      { q: 'Shoirlarni chalkashtirmaslik uchun nima qilish kerak?', a: '«Shoir — g‘azal radifi» jadvalini tuzish.' },
+      { q: 'Qisqa javobda nima bo‘lishi shart?', a: 'Aniq fikr va matndan misol.' },
+      { q: 'IV chorakda qaysi asarlar o‘rganiladi?', a: 'Jadid adabiyoti, «Abulfayzxon», XX asr jahon adabiyoti, «G‘arbiy frontda o‘zgarish yo‘q».' },
+    ],
+    odd: [
+      { items: ['xatoni topish', 'sababini aniqlash', 'qoida chiqarish', 'ishni yashirish'], answer: 3, why: 'Qolganlari xato ustida ishlash qadamlari.' },
+      { items: ['«O‘rtar»', '«Ohista-ohista»', '«Toleim»', '«Odisseya»'], answer: 3, why: '«Odisseya» — doston, qolganlari g‘azallar.' },
+      { items: ['tazod', 'tanosub', 'talmeh', 'duel'], answer: 3, why: 'Duel she’riy san’at emas.' },
+    ],
+    debate: [
+      { claim: 'Xatolarni tahlil qilish yangi mavzudan muhimroq.', pro: 'Xato tuzatilmasa, takrorlanadi.', con: 'Vaqt cheklangan, oldinga yurish kerak.' },
+      { claim: 'Baho emas, bilim muhim.', pro: 'Bilim hayotda kerak bo‘ladi.', con: 'Baho — rag‘bat va o‘lchov.' },
+    ],
+    creative: [
+      { task: '«Mening eng foydali xatom» haqida 2 gap yozing.', time: 90 },
+      { task: '«Shoir — g‘azal — san’at» jadvalini 5 qatorda tuzing.', time: 120 },
+      { task: 'Sinfdoshingiz uchun bitta eslatma-maslahat yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 53. Jadid adabiyoti ===================== */
+  {
+    id: 'ad10-jadid',
+    source: 'IV chorak • 53-dars • 226–229-betlar',
+    title: 'XX asr o‘zbek adabiyoti (1910–1930). Jadid adabiyoti',
+    short: 'Jadidchilik harakati, ma’rifatdan ozodlikka, yangi janrlar, «Padarkush» va «Turon» teatri, ramziy obrazlar',
+    theme: { emoji: '📰', grad: 'from-blue-950 via-indigo-800 to-teal-400', border: 'border-indigo-200', tag: 'Jadid adabiyoti • 1910–1930' },
+    lesson: [
+      {
+        title: 'Ikki muhim jihat',
+        emoji: '⚖️',
+        cards: [
+          { e: '⛓️', t: 'Zulm', d: 'Mustamlaka siyosatidagi adolatsizlik va tengsizlik tufayli parokandalik.' },
+          { e: '🌅', t: 'Uyg‘onish', d: 'Behbudiy, Qodiriy, Cho‘lpon, Fitrat kabi ma’rifatparvarlar va ular asarlari ta’sirida xalqning uyg‘onishi.' },
+        ],
+        rule: 'Jadidchilik — XIX asr oxiri – XX asr boshida iqtisodiy, siyosiy va ma’rifiy tanazzulga javoban vujudga kelgan harakat; ma’rifiy maqsaddan boshlanib, mustaqil davlat barpo etishni maqsad qildi.',
+        ruleLabel: 'Tushuncha',
+      },
+      {
+        title: 'Ma’rifatdan ozodlikka',
+        emoji: '🧭',
+        table: {
+          head: ['Ma’rifat mavzusi', 'Erk va ozodlik mavzusi'],
+          rows: [
+            ['«Padarkush» (Behbudiy)', '«Hind ixtilolchilari» (Fitrat)'],
+            ['«Munozara», «Hind sayyohi» (Fitrat)', '«O‘tkan kunlar» (Qodiriy)'],
+            ['«Baxtsiz kuyov» (Qodiriy)', '«Kecha va kunduz» (Cho‘lpon)'],
+            ['«Do‘xtir Muhammadiyor» (Cho‘lpon)', '—'],
+          ],
+        },
+      },
+      {
+        title: '«Padarkush»dan',
+        emoji: '🎭',
+        text: 'Behbudiy dramasidagi asosiy fikr: bizni xonavayron, bevatan va asir qilgan narsa — tarbiyasizlik va jaholat; taraqqiy qilgan xalq ilm bilan taraqqiy qiladi; bu baloning yagona davosi — o‘qimoq va o‘qitmoq.',
+        quote: { text: 'Dunyoga taraqqiy qilgan xalq ilm vositasi ila taraqqiy qiladi.', by: 'Mahmudxo‘ja Behbudiy, «Padarkush»' },
+        reveal: [{ q: 'Jadidlar islohotni nega ma’rifatdan boshladi?', a: 'Ilmsiz xalq o‘z haqini tanimaydi va ozodlikka erisholmaydi: ma’rifat — ozodlik yo‘lining birinchi qadami.' }],
+      },
+      {
+        title: 'Yangi janrlar va teatr',
+        emoji: '🆕',
+        list: [
+          'Jadidlar o‘zbek adabiyotiga hikoya, drama va roman janrlarining ilk namunalarini olib kirdi.',
+          '1913-yil Toshkentda Abdulla Avloniy rahbarligida «Turon» teatri ochildi va faoliyatini «Padarkush» spektakli bilan boshladi.',
+          'Behbudiyning «Oyina» jurnali chiqdi.',
+        ],
+      },
+      {
+        title: 'Ramz tili',
+        emoji: '🔴',
+        text: 'Hukmron mafkura tanqidchilari nazorati tufayli jadidlar istiqlol g‘oyasini ochiq aytolmas, uni ramzlarga yashirar edi.',
+        poem: {
+          lines: [
+            'Go‘zal yulduz, Yerimizning eng qadrli tug‘g‘ani,',
+            'Nega bizdan qochib muncha uzoqlarg‘a tushibsan?',
+          ],
+          author: 'Fitrat, «Mirrix yulduziga»',
+        },
+        reveal: [{ q: 'Mirrix (Mars) nimaning ramzi bo‘lishi mumkin?', a: 'Erkin, xo‘rlik va tubanlik bo‘lmagan uzoq orzu dunyosi — ozodlik.' }],
+        mission: { t: 'Juftlikda', d: '«Yangi g‘oyalar», «yangi odam», «yangi avlod» tushunchalarini bir gapdan izohlang.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['«Padarkush»', 'Behbudiy'],
+      ['«O‘tkan kunlar»', 'Abdulla Qodiriy'],
+      ['«Kecha va kunduz»', 'Cho‘lpon'],
+      ['«Hind ixtilolchilari»', 'Fitrat'],
+      ['«Oyina»', 'Behbudiy jurnali'],
+      ['«Turon»', '1913-yilgi teatr'],
+      ['Mirrix', 'Mars yulduzi'],
+      ['jadidchilik', 'ma’rifat va ozodlik harakati'],
+    ],
+    quiz: [
+      { q: 'Jadid adabiyoti dastlab qaysi g‘oyani yetakchi qildi?', options: ['ma’rifat', 'tasavvuf', 'ritsarlik', 'modernizm'], answer: 0 },
+      { q: '«Padarkush» muallifi?', options: ['Behbudiy', 'Fitrat', 'Qodiriy', 'Avloniy'], answer: 0 },
+      { q: '«Turon» teatri qachon ochilgan?', options: ['1913', '1924', '1892', '1938'], answer: 0 },
+      { q: '«Turon» teatri qaysi spektakl bilan boshlangan?', options: ['«Padarkush»', '«Abulfayzxon»', '«Hamlet»', '«Baxtsiz kuyov»'], answer: 0 },
+      { q: '«Mirrix yulduziga» she’ri muallifi?', options: ['Fitrat', 'Cho‘lpon', 'Avaz O‘tar', 'Furqat'], answer: 0 },
+      { q: 'Jadidlar qaysi janrlarni olib kirgan?', options: ['hikoya, drama, roman', 'g‘azal, ruboiy', 'doston, tuyuq', 'qasida, fard'], answer: 0 },
+      { q: 'Jadidlar g‘oyalarini nega ramzlarga yashirgan?', options: ['mafkuraviy nazorat tufayli', 'qofiya uchun', 'modaga ergashib', 'tushunarsiz bo‘lsin deb'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ma’rifat mavzusi', 'Ozodlik mavzusi'],
+      items: [
+        { text: '«Padarkush»', cat: 0 }, { text: '«Hind ixtilolchilari»', cat: 1 },
+        { text: '«Munozara»', cat: 0 }, { text: '«O‘tkan kunlar»', cat: 1 },
+        { text: '«Baxtsiz kuyov»', cat: 0 }, { text: '«Kecha va kunduz»', cat: 1 },
+        { text: '«Do‘xtir Muhammadiyor»', cat: 0 }, { text: '«Mirrix yulduziga»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Jadidchilik qanday harakat?', a: 'Tanazzulga javoban paydo bo‘lgan ma’rifiy va ijtimoiy-siyosiy harakat; keyin mustaqil davlat barpo etishni maqsad qilgan.' },
+      { q: 'Jadid adabiyotining asosiy g‘oyalari?', a: 'Ma’rifat, tengsizlik va zulmdan xalos bo‘lish, mustaqillik, turkiy o‘zlikni anglash.' },
+      { q: 'Behbudiy fikricha xalq baxtsizligining sababi?', a: 'Tarbiyasizlik va ilmsizlik.' },
+      { q: 'Jadidlar qaysi janrlarning ilk namunalarini yaratgan?', a: 'Hikoya, drama, roman.' },
+      { q: 'Ramziy obrazlar nega kerak bo‘lgan?', a: 'Senzura sharoitida istiqlol g‘oyasini yashirin ifodalash uchun.' },
+    ],
+    odd: [
+      { items: ['Behbudiy', 'Fitrat', 'Cho‘lpon', 'Mashrab'], answer: 3, why: 'Mashrab — XVII asr shoiri.' },
+      { items: ['hikoya', 'drama', 'roman', 'tuyuq'], answer: 3, why: 'Tuyuq — mumtoz janr.' },
+      { items: ['«Padarkush»', '«O‘tkan kunlar»', '«Kecha va kunduz»', '«Saddi Iskandariy»'], answer: 3, why: '«Saddi Iskandariy» — Navoiy dostoni.' },
+    ],
+    debate: [
+      { claim: 'Ozodlik ma’rifatdan boshlanadi.', pro: 'Ilmsiz xalq haqini tanimaydi.', con: 'Siyosiy kurashsiz ma’rifat yetarli emas.' },
+      { claim: 'Ramziy til ochiq gapdan ta’sirliroq.', pro: 'O‘quvchini o‘ylashga majbur qiladi.', con: 'Hamma ham ramzni tushunavermaydi.' },
+    ],
+    creative: [
+      { task: 'Bugungi yoshlarga Behbudiy uslubida bir gaplik murojaat yozing.', time: 60 },
+      { task: 'Ozodlikni bitta ramz bilan ifodalang va izohlang.', time: 90 },
+      { task: '«Turon» teatri uchun yangi spektakl afishasi matnini yozing.', time: 90 },
+    ],
+  },
+
+  /* ===================== 54. Jadidlar. Loyiha ===================== */
+  {
+    id: 'ad10-jadid-loyiha',
+    source: 'IV chorak • 54-dars • 229-bet',
+    title: 'XX asr o‘zbek adabiyoti. Tahlil qiling. Loyiha',
+    short: 'Behbudiy, Avloniy yoki Is’hoqxon Ibrat haqida guruh taqdimoti: hayoti, hissasi, g‘oyalari, iqtibos',
+    theme: { emoji: '🧭', grad: 'from-indigo-950 via-blue-800 to-amber-300', border: 'border-blue-200', tag: 'Jadidlar • loyiha darsi' },
+    lesson: [
+      {
+        title: 'Loyiha vazifasi',
+        emoji: '🗂️',
+        text: 'Kichik guruhlarda jadid adabiyotining bitta namoyandasini tanlab, taqdimot tayyorlaymiz.',
+        cards: [
+          { e: '📰', t: 'Mahmudxo‘ja Behbudiy', d: '«Padarkush» dramasi, «Oyina» jurnali.' },
+          { e: '🎭', t: 'Abdulla Avloniy', d: '«Turon» teatri rahbari, ma’rifatparvar pedagog.' },
+          { e: '🖨️', t: 'Is’hoqxon Ibrat', d: 'Namanganlik ma’rifatparvar, matbaachi va tilshunos.' },
+        ],
+        note: 'Faktlarni kutubxona va ishonchli manbalardan tekshiring; darslik bu adiblar hayotini batafsil bermaydi.',
+      },
+      {
+        title: 'Taqdimot rejasi',
+        emoji: '🛠️',
+        steps: [
+          { e: '👤', t: 'Hayoti va faoliyati', d: 'Asosiy sanalar va ishlari.' },
+          { e: '📚', t: 'Adabiyotga hissasi', d: 'Qaysi janr yoki sohaga yangilik olib kirdi?' },
+          { e: '💡', t: 'Asosiy g‘oyalari', d: 'Va ularning bugungi ahamiyati.' },
+          { e: '💬', t: 'Iqtibos', d: 'Qarashini aks ettiruvchi bitta qisqa iqtibos.' },
+        ],
+        mission: { t: 'Guruh ishi', d: 'A3 varaqqa 4 bo‘limni to‘ldiring va 3 daqiqalik taqdimotga tayyorlaning.', sec: 900 },
+      },
+      {
+        title: 'Tahlil qiling',
+        emoji: '🔍',
+        reveal: [
+          { q: 'Jadidlarning umumiy maqsadi?', a: 'Xalqni ma’rifatli qilish, zulm va tengsizlikdan xalos etish, mustaqillik.' },
+          { q: 'Nega ko‘p jadidlar ham adib, ham pedagog, ham noshir bo‘lgan?', a: 'Ma’rifatni yoyish uchun maktab, matbuot, teatr va adabiyot birga kerak edi.' },
+          { q: 'Jadidlar g‘oyasining bugungi ahamiyati?', a: 'Ilm, til, milliy o‘zlik va mustaqillik qadri (o‘quvchi fikri).' },
+        ],
+      },
+      {
+        title: 'Baholash (taxminiy)',
+        emoji: '📊',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Ma’lumotning aniqligi va manbasi', '3'],
+            ['G‘oyalar tahlili', '3'],
+            ['Bugun bilan bog‘lash', '2'],
+            ['Taqdimot va hamkorlik', '2'],
+            ['Jami', '10'],
+          ],
+        },
+        vs: {
+          q: 'Jadidlarning eng katta xizmati?',
+          a: { t: 'Maktab va ta’lim', pts: ['Usuli jadid maktablari'] },
+          b: { t: 'Adabiyot va teatr', pts: ['Yangi janrlar', 'Milliy teatr'] },
+        },
+      },
+    ],
+    pairs: [
+      ['Behbudiy', '«Padarkush»'],
+      ['Avloniy', '«Turon» teatri'],
+      ['Is’hoqxon Ibrat', 'namanganlik ma’rifatparvar'],
+      ['«Oyina»', 'Behbudiy jurnali'],
+      ['iqtibos', 'muallif so‘zidan parcha'],
+      ['taqdimot', 'guruh ishining ko‘rgazmasi'],
+      ['manba', 'ma’lumot olingan joy'],
+      ['jadid', 'yangi'],
+    ],
+    quiz: [
+      { q: '«Turon» teatriga kim rahbarlik qilgan?', options: ['Abdulla Avloniy', 'Behbudiy', 'Fitrat', 'Qodiriy'], answer: 0 },
+      { q: '«Oyina» jurnali kimniki?', options: ['Behbudiy', 'Ibrat', 'Cho‘lpon', 'Avloniy'], answer: 0 },
+      { q: 'Is’hoqxon Ibrat qayerlik?', options: ['Namangan', 'Buxoro', 'Samarqand', 'Xiva'], answer: 0 },
+      { q: '«Jadid» so‘zining ma’nosi?', options: ['yangi', 'eski', 'buyuk', 'ozod'], answer: 0 },
+      { q: 'Taqdimotda nechta bo‘lim bor?', options: ['to‘rt', 'ikki', 'yetti', 'o‘n'], answer: 0 },
+      { q: 'Faktlarni qayerdan tekshirish kerak?', options: ['ishonchli manbalardan', 'mish-mishdan', 'taxmindan', 'reklamadan'], answer: 0 },
+      { q: '«Padarkush» qanday asar?', options: ['drama', 'roman', 'g‘azal', 'doston'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Taqdimotga kerak', 'Kerak emas'],
+      items: [
+        { text: 'asosiy sanalar', cat: 0 }, { text: 'tekshirilmagan mish-mish', cat: 1 },
+        { text: 'adabiyotga hissasi', cat: 0 }, { text: 'mavzuga aloqasiz rasm', cat: 1 },
+        { text: 'bugungi ahamiyat', cat: 0 }, { text: 'manbasiz raqam', cat: 1 },
+        { text: 'qisqa iqtibos', cat: 0 }, { text: 'uzun ko‘chirma', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Taqdimotning to‘rt bo‘limi?', a: 'Hayoti va faoliyati, adabiyotga hissasi, asosiy g‘oyalari, iqtibos.' },
+      { q: 'Avloniy nimasi bilan mashhur?', a: '«Turon» teatriga rahbarlik qilgan ma’rifatparvar pedagog.' },
+      { q: 'Behbudiyning asosiy g‘oyasi?', a: 'Ilmsizlik — baxtsizlik sababi; davosi o‘qish va o‘qitish.' },
+      { q: 'Nega manbani ko‘rsatish kerak?', a: 'Ma’lumot ishonchli ekanini isbotlash uchun.' },
+      { q: 'Jadidlar g‘oyasi bugun qanday ahamiyatga ega?', a: 'Ta’lim, til va mustaqillik qadrini eslatadi.' },
+    ],
+    odd: [
+      { items: ['Behbudiy', 'Avloniy', 'Ibrat', 'Ogahiy'], answer: 3, why: 'Ogahiy — XIX asr Xorazm shoiri.' },
+      { items: ['hayoti', 'hissasi', 'g‘oyalari', 'reklama'], answer: 3, why: 'Qolganlari taqdimot bo‘limlari.' },
+      { items: ['maktab', 'matbuot', 'teatr', 'saroy'], answer: 3, why: 'Qolganlari jadidlarning ma’rifat vositalari.' },
+    ],
+    debate: [
+      { claim: 'Jadidlarning eng katta xizmati — maktab.', pro: 'Yangi avlodni tarbiyaladi.', con: 'Adabiyot va teatr xalq ongini tezroq uyg‘otdi.' },
+      { claim: 'Tarixiy shaxs haqida internetdagi ma’lumotga ishonsa bo‘ladi.', pro: 'Tez va qulay.', con: 'Manbani tekshirmasdan xato tarqalishi mumkin.' },
+    ],
+    creative: [
+      { task: 'Tanlagan adibingizga bir gaplik «tashrif qog‘ozi» yozing.', time: 60 },
+      { task: 'Jadidlar uslubida bugungi maktabga bitta shior o‘ylab toping.', time: 60 },
+      { task: 'Taqdimotingiz uchun ta’sirli sarlavha yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 55. Fitrat ===================== */
+  {
+    id: 'ad10-fitrat',
+    source: 'IV chorak • 55-dars • 230–234-betlar',
+    title: 'Abdurauf Fitrat. «Abulfayzxon» dramasi. Muallif hayoti va ijodi. Asarning yozilish tarixi',
+    short: 'Fitrat hayoti va fojiasi, asarlari, «Abulfayzxon»ning tarixiy asosi, dramatik asar xususiyatlari va o‘qish strategiyalari',
+    theme: { emoji: '🎭', grad: 'from-red-950 via-rose-800 to-amber-400', border: 'border-rose-200', tag: 'Abdurauf Fitrat (1886–1938)' },
+    lesson: [
+      {
+        title: 'Fitrat kim?',
+        emoji: '🧑‍🏫',
+        facts: [
+          { n: '1886', l: 'Buxoroda tug‘ilgan' },
+          { n: '1924', l: '«Abulfayzxon» chop etilgan' },
+          { n: '1938', l: 'qatl etilgan' },
+        ],
+        poem: {
+          lines: ['Men sening uchun tirildim,', 'Sening uchun yasharman,', 'Sening uchun o‘lurman!'],
+          author: 'Abdurauf Fitrat',
+        },
+      },
+      {
+        title: 'Hayot yo‘li',
+        emoji: '🧭',
+        steps: [
+          { e: '📖', t: 'Mir Arab', d: 'Madrasada o‘qib, Qrim, Qozon, Boku, Istanbul gazetalari orqali jadidchilik g‘oyalari bilan tanishdi.' },
+          { e: '🌉', t: 'Istanbul (1909–1913)', d: 'Manbalarga ko‘ra, universitetda o‘qidi, «Buxoro ta’mimi maorif» jamiyatini tuzishda qatnashdi.' },
+          { e: '🏫', t: 'Buxoro', d: 'O‘qituvchilik, «Yosh buxoroliklar», «Chig‘atoy gurungi»da faollik.' },
+          { e: '🏛️', t: 'Davlat arbobi', d: 'Buxoro Xalq Sovet Respublikasida rahbar lavozimlar, yoshlarni Germaniyaga o‘qishga yuborish.' },
+          { e: '🎓', t: 'Professor', d: 'Leningrad, Moskva, Toshkent, Samarqand oliygohlarida ishladi; o‘zbek ziyolilaridan birinchi professor.' },
+          { e: '⚖️', t: 'Fojia', d: '1937-yilda «xalq dushmani» sifatida qamalib, 1938-yilda qatl etildi; 1960-yillarda oqlandi.' },
+        ],
+        note: 'Diqqat: Istanbuldagi jamiyat nomi darslikda to‘liq ko‘rinmaydi; manbalarda «Buxoro ta’mimi maorif» deb keltiriladi — tekshirish kerak.',
+      },
+      {
+        title: 'Asarlari',
+        emoji: '📚',
+        cards: [
+          { e: '🖋️', t: 'She’riyat', d: '«Sayha» (forscha), «Uchqun», «Mening tunim».' },
+          { e: '📄', t: 'Hikoyalar', d: '«Qiyomat», «Zahroning imoni», «Oq mozor», «Qiyshiq eshon».' },
+          { e: '🎭', t: 'Dramalar', d: '«Hind ixtilolchilari», «Abulfayzxon», «Shaytonning Tangriga isyoni», «Arslon».' },
+          { e: '🗞️', t: 'Publitsistika', d: '«Munozara», «Hind sayyohi».' },
+          { e: '🔬', t: 'Ilmiy asarlar', d: '«Adabiyot qoidalari», «O‘zbek adabiyoti namunalari», «Aruz haqida».' },
+        ],
+      },
+      {
+        title: 'Tarixiy asos',
+        emoji: '🏰',
+        text: 'Drama XVIII asr o‘rtalarida Buxoroda ashtarxoniylar sulolasi tugab, hokimiyat mang‘itlarga o‘tishi haqida. Ubaydullaxon o‘ldirilgach, ukasi Abulfayzxon taxtga o‘tqaziladi, lekin hokimiyat amirlar qo‘liga o‘tadi. 1740-yilda Eron hukmdori Nodirshoh xonlikni bo‘ysundiradi va mang‘it Muhammad Hakim otaliqni vakil qiladi. Abulfayzxon o‘ldiriladi, 1753-yilda Muhammad Rahim o‘zini amir deb e’lon qiladi.',
+        rule: 'Mang‘itlar sulolasi Buxoroni 1920-yilgacha boshqargan; so‘nggi amir Said Olimxon Afg‘onistonga qochgan.',
+        ruleLabel: 'Bilib oling',
+      },
+      {
+        title: 'Dramatik asar',
+        emoji: '🎬',
+        list: [
+          'sahnada ijro etish uchun yoziladi;',
+          'syujet dialog va harakat orqali rivojlanadi;',
+          'ichki kechinmalar monolog va solilokviylarda ochiladi.',
+        ],
+        cards: [
+          { e: '🗣️', t: 'Monolog', d: 'Qahramonning boshqalarga yoki tomoshabinga qaratilgan nutqi.' },
+          { e: '🤫', t: 'Solilokviy', d: 'Qahramonning o‘z-o‘ziga nutqi; boshqalar uni eshitmaydi.' },
+        ],
+        mission: { t: 'Tayyorgarlik', d: 'Daftaringizda jadval chizing: Abulfayzxon, Ibrohimbiy, Hakimbiy, Rahimbiy, Ulfat, Qozi Nizom, Nodirshoh — eng muhim gapi, eng muhim harakati, nimani ko‘rsatadi.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Fitrat', 'Abdurauf Abdurahim o‘g‘li'],
+      ['Mir Arab', 'Fitrat o‘qigan madrasa'],
+      ['«Abulfayzxon»', 'tarixiy drama'],
+      ['mang‘itlar', 'ashtarxoniylardan keyingi sulola'],
+      ['Nodirshoh', 'Eron hukmdori'],
+      ['monolog', 'boshqalarga qaratilgan nutq'],
+      ['solilokviy', 'o‘z-o‘ziga nutq'],
+      ['«Uchqun»', 'Fitrat she’rlar kitobi'],
+    ],
+    quiz: [
+      { q: 'Fitrat qayerda tug‘ilgan?', options: ['Buxoro', 'Toshkent', 'Samarqand', 'Qo‘qon'], answer: 0 },
+      { q: '«Abulfayzxon» qachon chop etilgan?', options: ['1924', '1913', '1938', '1886'], answer: 0 },
+      { q: 'Fitrat qachon qatl etilgan?', options: ['1938', '1924', '1917', '1960'], answer: 0 },
+      { q: 'Drama qaysi sulolalar almashuvi haqida?', options: ['ashtarxoniylardan mang‘itlarga', 'temuriylardan shayboniylarga', 'somoniylardan qoraxoniylarga', 'mang‘itlardan sovetlarga'], answer: 0 },
+      { q: 'Nodirshoh Buxoroni qachon bo‘ysundirgan?', options: ['1740', '1753', '1920', '1500'], answer: 0 },
+      { q: 'O‘z-o‘ziga qaratilgan nutq?', options: ['solilokviy', 'monolog', 'dialog', 'remarka'], answer: 0 },
+      { q: 'Fitrat qaysi sohada birinchi o‘zbek ziyolisi bo‘lgan?', options: ['professor unvonini olishda', 'kino olishda', 'uchuvchilikda', 'savdoda'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Fitrat asarlari', 'Boshqa jadidlar asarlari'],
+      items: [
+        { text: '«Abulfayzxon»', cat: 0 }, { text: '«Padarkush»', cat: 1 },
+        { text: '«Hind ixtilolchilari»', cat: 0 }, { text: '«O‘tkan kunlar»', cat: 1 },
+        { text: '«Munozara»', cat: 0 }, { text: '«Kecha va kunduz»', cat: 1 },
+        { text: '«Uchqun»', cat: 0 }, { text: '«Baxtsiz kuyov»', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Tarixiy voqealar', items: ['Ubaydullaxon o‘ldiriladi', 'Abulfayzxon taxtga o‘tqaziladi', 'Nodirshoh xonlikni bo‘ysundiradi (1740)', 'Abulfayzxon o‘ldiriladi', 'Muhammad Rahim amir bo‘ladi (1753)'] },
+    ],
+    qa: [
+      { q: 'Fitrat dunyoqarashi nimalar ta’sirida shakllangan?', a: 'Qrim, Qozon, Boku, Istanbul gazeta va jurnallaridagi jadidchilik g‘oyalari.' },
+      { q: 'Fitrat taqdiri qanday yakunlangan?', a: '1937-yilda qamalib, 1938-yilda qatl etilgan; 1960-yillarda oqlangan.' },
+      { q: 'Nega Fitrat Buxoro tarixiga murojaat qilgan bo‘lishi mumkin?', a: 'O‘tmish orqali bugungi muammolar — taxt uchun qonli kurash, xiyonat, millat inqirozini ko‘rsatish (taxminiy).' },
+      { q: 'Dramatik asarning xususiyatlari?', a: 'Sahna uchun yoziladi, syujet dialog va harakatda, kechinmalar monolog va solilokviyda.' },
+      { q: 'Monolog va solilokviy farqi?', a: 'Monolog boshqalarga qaratilgan, solilokviy — o‘z-o‘ziga, boshqalar eshitmaydi.' },
+    ],
+    odd: [
+      { items: ['Abulfayzxon', 'Hakimbiy', 'Rahimbiy', 'Onegin'], answer: 3, why: 'Onegin — Pushkin qahramoni.' },
+      { items: ['monolog', 'solilokviy', 'dialog', 'radif'], answer: 3, why: 'Radif — she’r unsuri.' },
+      { items: ['Buxoro', 'Istanbul', 'Samarqand', 'Madrid'], answer: 3, why: 'Qolganlari Fitrat hayotiga oid shaharlar.' },
+    ],
+    debate: [
+      { claim: 'Tarixiy drama bugungi kun haqida gapiradi.', pro: 'O‘tmish orqali hozirgi muammolar ko‘rsatiladi.', con: 'U faqat tarixiy voqeani tiklaydi.' },
+      { claim: 'Adib siyosatdan uzoq turishi kerak.', pro: 'Ijod erkinligi saqlanadi.', con: 'Fitrat kabi xalq taqdiriga befarq bo‘lmaslik kerak.' },
+    ],
+    creative: [
+      { task: 'Fitratning «Sening uchun…» misralaridagi «sen» kim bo‘lishi mumkin? 2 gap.', time: 90 },
+      { task: 'Fitratga bugungi o‘quvchi nomidan bir gaplik minnatdorlik yozing.', time: 60 },
+      { task: '«Abulfayzxon» spektakli uchun afisha matnini yozing.', time: 90 },
+    ],
+  },
+
+  /* ===================== 56. Abulfayzxon 1–2 pardalar ===================== */
+  {
+    id: 'ad10-abulfayz-1',
+    source: 'IV chorak • 56-dars • 235–251-betlar',
+    title: 'Dramatik asar. «Abulfayzxon» dramasi. Asar matni bilan ishlash',
+    short: 'Kimsalar; birinchi parda — Farhod otaliqning qatli, «qon bilan sug‘oriladigan og‘och», xonning qo‘rqinchli tushi; ikkinchi parda — Hakimbiy fitnasi',
+    theme: { emoji: '👑', grad: 'from-stone-950 via-red-900 to-amber-500', border: 'border-red-200', tag: '«Abulfayzxon» • 1–2 pardalar' },
+    lesson: [
+      {
+        title: 'Kimsalar',
+        emoji: '👥',
+        table: {
+          head: ['Obraz', 'Kim?'],
+          rows: [
+            ['Abulfayzxon', 'Buxorodagi o‘zbek xonlarining so‘nggisi'],
+            ['Ulfat', 'xonning xo‘jasaroyi (haram boshlig‘i)'],
+            ['Qozi Nizom', 'Buxoroning qozikaloni'],
+            ['Hakimbiy', 'xonning inog‘i, so‘ng otalig‘i'],
+            ['Rahimbiy (Rahim qo‘rchi)', 'Hakimbiyning o‘g‘li'],
+            ['Ibrohim inoq', 'so‘ng otaliq'],
+            ['Nodirshoh', 'Eron shohi'],
+            ['Abdumo‘minxon', 'Abulfayzxonning 15 yashar o‘g‘li'],
+          ],
+        },
+        note: 'Fitrat izohi: 1- va 2-pardalar orasida yetti yil, 3- va 4-pardalar orasida bir yil o‘tadi.',
+      },
+      {
+        title: 'Birinchi parda: qon',
+        emoji: '🩸',
+        text: 'Xonga Farhod otaliq «nomusimizni ham istamasinlar» degani yetkaziladi. Ulfatning maslahati bilan xon uning boshini keltirishni buyuradi. Qozi Nizom ehtiyotkor e’tiroz bildiradi, lekin xon el boshliqlari unga qul bo‘lmasligini, ular bo‘lmasa tinch xonlik qilishini aytadi.',
+        quote: { text: 'Podshohliq qon bilan sug‘orilaturg‘an bir og‘ochdir.', by: 'Ulfat, «Abulfayzxon»' },
+        reveal: [{ q: 'Bu gap kimning qarashini ifodalaydi?', a: 'Saroydagi zulm mafkurasini: hokimiyat faqat qon to‘kish bilan saqlanadi, degan qarash. Xon ham uni takrorlaydi.' }],
+      },
+      {
+        title: 'Xon yolg‘iz qolganda',
+        emoji: '🌘',
+        text: 'Solilokviyda xon tan oladi: akasini, ko‘p do‘stlarini, otadek asragan Farhod otaliqni o‘ldirgan; kechalari uxlay olmaydi, ko‘zini yumsa o‘ldirganlari uni aylanib, qo‘rqitadi. Shunga qaramay «dunyoda bitta dushmanim qolmaguncha qon to‘kaman» deydi.',
+        steps: [
+          { e: '🎶', t: '«Husayniy»', d: 'Xon tanbur va kamonchada «Husayniy» kuyini eshitib uxlaydi.' },
+          { e: '👻', t: 'Tush', d: 'O‘ldirilgan akasi, bo‘g‘ilgan ayol, Farhod otaliqning boshi bilan yigit xayoli unga hujum qiladi.' },
+          { e: '😱', t: 'Uyg‘onish', d: 'Xon qichqirib uyg‘onadi: ular u dunyoda ham unga qarshi birlashgandek.' },
+        ],
+        reveal: [{ q: 'Bu lavha qaysi asarga o‘xshaydi?', a: 'Shekspirning «Makbet»iga: u yerda ham qotilni o‘ldirilganning arvohi ta’qib qiladi.' }],
+        note: 'Diqqat: darslikda «Makbet taxtni egallash uchun qirol Bankoni o‘ldiradi» deyilgan. Aslida Makbet qirol Dunkanni o‘ldiradi, Banko esa uning do‘sti — arvohi Makbetni ta’qib qiladigan sarkarda. Tekshirib, o‘quvchilarga to‘g‘ri tushuntiring.',
+      },
+      {
+        title: 'Ikkinchi parda: Hakimbiy',
+        emoji: '🗝️',
+        text: 'Yetti yil o‘tgan. Oydinli kecha, Hakimbiyning hovlisi. U minorga qarab, o‘limdan qo‘rqmasligini aytadi: xonlik Nodirshoh oyog‘i ostida jon berayotganda o‘z ulushini olish kerak. O‘g‘li Rahimni Nodirshohga yuborgan.',
+        reveal: [
+          { q: 'Hakimbiy xonni qanday ayblaydi?', a: 'Akasini o‘ldirib xon bo‘ldi, yordam bergan beklarni birma-bir yo‘q qildi, Farhod otaliqni o‘ldirib qizini oldi.' },
+          { q: 'Hakimbiyning maqsadi?', a: 'Nodirshoh bilan til biriktirib, hokimiyatni o‘z avlodiga olish.' },
+        ],
+        mission: { t: 'Rejissyor bo‘lib ko‘ring', d: 'Birinchi pardaning bitta sahnasini tanlang: sahna bezagi, kiyimlar, aktyor ovozi va harakatini 3 gapda tasvirlang.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Abulfayzxon', 'so‘nggi ashtarxoniy xon'],
+      ['Ulfat', 'xo‘jasaroy'],
+      ['Qozi Nizom', 'qozikalon'],
+      ['Hakimbiy', 'inoq, so‘ng otaliq'],
+      ['Farhod otaliq', 'xon qatl ettirgan bek'],
+      ['«Husayniy»', 'mumtoz kuy'],
+      ['Chil duxtaron', 'quduq va zindon'],
+      ['otaliq', 'xonning maslahatchisi'],
+    ],
+    quiz: [
+      { q: '«Podshohliq qon bilan sug‘orilaturg‘an bir og‘ochdir» kim aytadi?', options: ['Ulfat', 'Qozi Nizom', 'Hakimbiy', 'Nodirshoh'], answer: 0 },
+      { q: 'Xon kimning boshini keltirishni buyuradi?', options: ['Farhod otaliqning', 'Hakimbiyning', 'Ibrohimning', 'Ulfatning'], answer: 0 },
+      { q: 'Xon tushida kimlarni ko‘radi?', options: ['o‘zi o‘ldirganlarni', 'Nodirshohni', 'o‘g‘lini', 'Qozi Nizomni'], answer: 0 },
+      { q: 'Xon qaysi kuy ostida uxlaydi?', options: ['«Husayniy»', '«Bebokcha»', '«Shohnoz»', '«Segoh»'], answer: 0 },
+      { q: '1- va 2-pardalar orasida necha yil o‘tadi?', options: ['yetti', 'bir', 'o‘n', 'uch'], answer: 0 },
+      { q: 'Hakimbiy o‘g‘lini kimga yuborgan?', options: ['Nodirshohga', 'Xivaga', 'Istanbulga', 'Hindistonga'], answer: 0 },
+      { q: 'Xonning yolg‘iz o‘zi gapirgan nutqi qanday ataladi?', options: ['solilokviy', 'dialog', 'remarka', 'xor'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Birinchi parda', 'Ikkinchi parda'],
+      items: [
+        { text: 'Farhod otaliqning qatli', cat: 0 }, { text: 'Hakimbiyning hovlisi', cat: 1 },
+        { text: '«Husayniy» kuyi', cat: 0 }, { text: 'minorga qarab nutq', cat: 1 },
+        { text: 'xonning qo‘rqinchli tushi', cat: 0 }, { text: 'Nodirshoh bilan til biriktirish', cat: 1 },
+        { text: 'Qozi Nizomning e’tirozi', cat: 0 }, { text: 'oydinli kecha', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Birinchi parda', items: ['Farhod otaliq gapi xonga yetadi', 'Xon uning boshini keltirishni buyuradi', 'Ulfat qatl haqida xabar beradi', 'Xon solilokviyda tan oladi', 'Tushida o‘ldirganlarini ko‘radi'] },
+    ],
+    qa: [
+      { q: 'Abulfayzxon birinchi pardada qanday taassurot qoldiradi?', a: 'Shubhali, zolim, qo‘rqoq va vijdon azobida qiynalgan hukmdor.' },
+      { q: 'Xon nega el boshliqlarini yomon ko‘radi?', a: 'Ular unga qul bo‘lmaydi, o‘z eliga tayanib mustaqil turadi.' },
+      { q: 'Qozi Nizom qanday obraz?', a: 'Ehtiyotkor, xon so‘zidan chiqmaydigan, ikkiyuzlama saroy amaldori.' },
+      { q: 'Tush sahnasining vazifasi?', a: 'Xonning vijdon azobini ko‘rsatish va zulm jazosiz qolmasligini bashorat qilish.' },
+      { q: 'Hakimbiy qanday maqsad bilan harakat qiladi?', a: 'Xonlik zaiflashganda Nodirshoh yordamida hokimiyatni o‘z avlodiga olish.' },
+    ],
+    odd: [
+      { items: ['Ulfat', 'Qozi Nizom', 'Hakimbiy', 'Sancho'], answer: 3, why: 'Sancho — «Don Kixot»dan.' },
+      { items: ['qatl', 'fitna', 'xiyonat', 'hashar'], answer: 3, why: 'Qolganlari saroydagi illatlar.' },
+      { items: ['inoq', 'otaliq', 'qo‘rchi', 'mirob'], answer: 3, why: 'Mirob dramadagi lavozimlar orasida yo‘q.' },
+    ],
+    debate: [
+      { claim: 'Abulfayzxon — zulm qurboni ham.', pro: 'U akasini o‘ldirmasa, o‘zi o‘ldirilardi.', con: 'U zulmni tanlagan va davom ettirgan.' },
+      { claim: 'Ulfat xondan ham xavfliroq.', pro: 'U zulmni nazariya qilib, xonni qonga undaydi.', con: 'Hukmni baribir xon chiqaradi.' },
+    ],
+    creative: [
+      { task: 'Qozi Nizom o‘rnida xonga jasoratli bir gap aytgan bo‘lardingiz — yozing.', time: 60 },
+      { task: 'Xonning tushini rassom sifatida 2 gapda tasvirlang.', time: 90 },
+      { task: '«Podshohliq — …» deb boshlanadigan o‘z ta’rifingizni yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 57. Abulfayzxon 3–4 pardalar ===================== */
+  {
+    id: 'ad10-abulfayz-2',
+    source: 'IV chorak • 57-dars • 252–265-betlar',
+    title: '«Abulfayzxon» dramasi. Asar matni bilan ishlash',
+    short: 'Uchinchi parda — Nodirshoh chodirida; to‘rtinchi parda — qamoqdagi xon, Qurbongulning o‘ylari, Ulfatning «qochish» rejasi',
+    theme: { emoji: '⛺', grad: 'from-amber-950 via-orange-800 to-yellow-400', border: 'border-orange-200', tag: '«Abulfayzxon» • 3–4 pardalar' },
+    lesson: [
+      {
+        title: 'Uchinchi parda: Nodirshoh chodiri',
+        emoji: '⛺',
+        text: 'Eron qo‘shini Buxoro yaqinidagi G‘oziobodda. Nodirshoh o‘g‘li Rizoqulixonga siyosat darsini beradi: har o‘lkani urushib olish siyosat emas, urush — eng so‘nggi chora; eng yaxshi yo‘l — o‘sha o‘lkaning ichidan do‘st topib, ularni ishlatish. Hakimbiyni qo‘lga olib, Buxoroni Xivadan uzoqlashtirgan.',
+        reveal: [{ q: 'Nodirshoh siyosatining mohiyati?', a: '«Bo‘lib tashla va hukmronlik qil»: ichki xoinlar orqali o‘lkani jangsiz egallash.' }],
+      },
+      {
+        title: 'Shoh va xon uchrashuvi',
+        emoji: '🤝',
+        text: 'Abulfayzxon, Hakimbiy, Qozi Nizom, Ulfat Nodirshoh huzuriga keladi. Shoh xonni qo‘ltig‘idan olib taxtga o‘tqazadi, qimmatli chopon va qilich hadya qiladi, o‘zini «qarindosh o‘lkaga qo‘noq» deb ataydi. Amaldorlar ham xil’at oladi.',
+        reveal: [
+          { q: 'Nodirshoh nega «taxt olgani kelmadim» deydi?', a: 'Hokimiyat aslida uning qo‘lida: xon — qo‘g‘irchoq; hurmat ko‘rsatish — siyosiy o‘yin.' },
+          { q: 'Buxoro amaldorlari o‘zini qanday tutadi?', a: 'Xushomadgo‘ylik bilan, yurtni bosqinchiga «tortiq» qiladi.' },
+        ],
+      },
+      {
+        title: 'To‘rtinchi parda: qamoqda',
+        emoji: '🕯️',
+        text: 'Bir yil o‘tgan. Xon eski gilam to‘shalgan uyda qamoqda. Xizmatkor Qurbongul o‘ylaydi: bu xon akasini o‘ldirib taxtga chiqdi, Karmina begini bola-chaqasi bilan bo‘g‘dirdi; endi uni Rahimbiy qamab qo‘ygan, ertaga o‘ldiradi va o‘zi «xudoning soyasi» bo‘ladi, bir-ikki yildan so‘ng boshqasi chiqadi…',
+        reveal: [{ q: 'Qurbongul monologining g‘oyasi?', a: 'Zulm aylanma: har bir «soyayi xudo» oldingisini o‘ldirib taxtga chiqadi — bu zanjir uziladigan emas.' }],
+      },
+      {
+        title: 'Ulfatning rejasi',
+        emoji: '🐍',
+        steps: [
+          { e: '📰', t: 'Xabar', d: 'Ulfat: Nodirshoh o‘ldirildi, Rahimbiy xonni Eronga yuborish fikridan qaytdi.' },
+          { e: '🏃', t: 'Taklif', d: 'Eron sardorlari xonni qutqarmoqchi — hozir yashirin yo‘l bilan qochish kerak.' },
+          { e: '👦', t: 'Bolalar', d: 'Xon bolalarini so‘raydi; Ulfat taxtga faqat Chingiz avlodi chiqishini, Rahimbiy katta o‘g‘lini xon qilishini aytadi.' },
+          { e: '🚪', t: 'Tuzoq', d: 'Xon Ulfatga ishonib, eshikka kiradi…' },
+        ],
+        reveal: [{ q: 'Ulfat rost gapiryaptimi?', a: 'Yo‘q: beshinchi pardada ma’lum bo‘ladi — bu tuzoq; xon o‘ldiriladi, Rahimbiy esa «o‘zini pichoqladi» deb e’lon qiladi.' }],
+        mission: { t: 'Juftlikda', d: 'Jadvalingizga Nodirshoh va Ulfat qatorlarini to‘ldiring: eng muhim gapi va harakati, ular obrazni qanday ochadi.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Nodirshoh', 'Eron shohi'],
+      ['Rizoqulixon', 'Nodirshohning o‘g‘li'],
+      ['G‘oziobod', 'Eron qo‘shini qo‘ngan qishloq'],
+      ['Qurbongul', 'xon xizmatkori'],
+      ['Karmina begi', 'xon bo‘g‘dirtirgan bek'],
+      ['soyayi xudo', 'xonga berilgan unvon'],
+      ['xil’at', 'qimmatbaho to‘n'],
+      ['Chingiz avlodi', 'taxtga chiqa oladiganlar'],
+    ],
+    quiz: [
+      { q: 'Nodirshoh fikricha eng yaxshi bosqin yo‘li?', options: ['o‘lka ichidan do‘st topib ishlatish', 'ochiq urush', 'savdo', 'qo‘shinni ko‘paytirish'], answer: 0 },
+      { q: 'Eron qo‘shini qayerga qo‘ngan?', options: ['G‘oziobod', 'Karmana', 'Chorjo‘y', 'Qarshi'], answer: 0 },
+      { q: 'Nodirshoh xonga nima hadya qiladi?', options: ['chopon va qilich', 'toj', 'ot', 'kitob'], answer: 0 },
+      { q: '3- va 4-pardalar orasida qancha vaqt o‘tadi?', options: ['bir yil', 'yetti yil', 'bir oy', 'o‘n yil'], answer: 0 },
+      { q: 'To‘rtinchi pardada xon qayerda?', options: ['qamoqda', 'Eronda', 'taxtda', 'Xivada'], answer: 0 },
+      { q: 'Ulfat qanday yangilik keltiradi?', options: ['Nodirshoh o‘ldirilgani', 'Rahimbiy qochgani', 'Xiva qo‘shini kelgani', 'xon oqlangani'], answer: 0 },
+      { q: 'Ulfat xonga nima taklif qiladi?', options: ['qochishni', 'taxtga qaytishni', 'hajga borishni', 'Rahimbiy bilan yarashishni'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Uchinchi parda', 'To‘rtinchi parda'],
+      items: [
+        { text: 'Nodirshoh chodiri', cat: 0 }, { text: 'eski gilamli xona', cat: 1 },
+        { text: 'siyosat darsi', cat: 0 }, { text: 'Qurbongul o‘ylari', cat: 1 },
+        { text: 'chopon va qilich', cat: 0 }, { text: 'Nodirshoh o‘limi xabari', cat: 1 },
+        { text: 'xonni taxtga o‘tqazish', cat: 0 }, { text: 'qochish rejasi', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: '3–4-pardalar', items: ['Nodirshoh o‘g‘liga siyosat haqida gapiradi', 'Abulfayzxon shoh huzuriga keladi', 'Amaldorlar xil’at oladi', 'Xon qamoqqa olinadi', 'Ulfat Nodirshoh o‘limini aytadi', 'Xon «qochish» uchun eshikka kiradi'] },
+    ],
+    qa: [
+      { q: 'Nodirshoh qanday siyosatchi?', a: 'Ayyor, sabrli, ichki xoinlardan foydalanadigan, jangsiz g‘alabani afzal ko‘radigan.' },
+      { q: 'Buxoro amaldorlarining fojiasi nimada?', a: 'Shaxsiy manfaat uchun yurtni bosqinchiga topshirishadi.' },
+      { q: 'Qurbongul obrazining vazifasi?', a: 'Xalq ko‘zi bilan saroydagi zulmni baholash, zulmning aylanma ekanini ko‘rsatish.' },
+      { q: 'Ulfat qanday odam?', a: 'Xiyonatkor, ayyor; manfaati uchun avvalgi xo‘jasini ham sotadi.' },
+      { q: 'Xon nega Ulfatga ishonadi?', a: 'Qo‘rquv va najot umidi uni ko‘r qilgan; yolg‘iz qolgan.' },
+    ],
+    odd: [
+      { items: ['Nodirshoh', 'Rizoqulixon', 'Aliqulixon', 'Hakimbiy'], answer: 3, why: 'Hakimbiy — buxorolik bek.' },
+      { items: ['chopon', 'qilich', 'xil’at', 'kamon'], answer: 3, why: 'Kamon hadyalar orasida yo‘q.' },
+      { items: ['xiyonat', 'xushomad', 'fitna', 'sadoqat'], answer: 3, why: 'Qolganlari saroy illatlari.' },
+    ],
+    debate: [
+      { claim: 'Buxoroning inqirozi tashqi dushman tufayli bo‘ldi.', pro: 'Nodirshoh xonlikni bo‘ysundirdi.', con: 'Asosiy sabab — ichki xiyonat va zulm.' },
+      { claim: 'Qurbongul — asardagi eng dono obraz.', pro: 'U zulm zanjirini aniq ko‘radi.', con: 'U faqat kuzatadi, hech narsani o‘zgartirmaydi.' },
+    ],
+    creative: [
+      { task: 'Nodirshohning siyosat darsiga Rizoqulixon nomidan bitta savol yozing.', time: 60 },
+      { task: 'Qurbongul monologini bugungi tilda 2 gapda bayon qiling.', time: 90 },
+      { task: 'Xon Ulfatga ishonmaganda nima bo‘lardi? 2 gap.', time: 90 },
+    ],
+  },
+
+  /* ===================== 58. Abulfayzxon 5-parda va muhokama ===================== */
+  {
+    id: 'ad10-abulfayz-3',
+    source: 'IV chorak • 58-dars • 266–277-betlar',
+    title: '«Abulfayzxon» dramasi. Muhokama. Guruhlarda ishlash',
+    short: 'Beshinchi parda: zindon va salomxona, Ibrohimbiy la’nati, Abdumo‘minxon zaharlanishi, Siyovush ruhi; fojia janri va Shekspir bilan qiyos',
+    theme: { emoji: '⚱️', grad: 'from-black via-red-950 to-amber-600', border: 'border-red-200', tag: '«Abulfayzxon» • 5-parda' },
+    lesson: [
+      {
+        title: 'Beshinchi parda: zindon va taxt',
+        emoji: '⛓️',
+        text: 'Sahna to‘rida Chil duxtaron zindoni: Ulfat, Davlat to‘qsoba va beklarning jasadlari. So‘ng Buxoro arkining salomxonasi. Rahimbiy taxt zinasiga oyog‘ini qo‘yib, otasining yo‘lini oxiriga yetkazganini aytadi; endi qolgani — «chumchuqdek kichkina xon».',
+        reveal: [
+          { q: 'Zindon va salomxona kontrasti nimani anglatadi?', a: 'Taxtga yo‘l qon va jasadlar ustidan o‘tadi: hashamat ortida zindon turibdi.' },
+          { q: 'Ulfat nega zindonda?', a: 'Xoin o‘zi ham xiyonat qurboni bo‘ldi — zulm o‘z xizmatchilarini ham yutadi.' },
+        ],
+      },
+      {
+        title: 'Yolg‘on va zahar',
+        emoji: '🧪',
+        steps: [
+          { e: '🗣️', t: 'Yolg‘on', d: 'Rahimbiy Eron sardorlariga Abulfayzxon «o‘zini pichoqlab o‘ldirdi» deydi va ularga pul berib jo‘natmoqchi bo‘ladi.' },
+          { e: '⚠️', t: 'La’nat', d: 'Ibrohimbiy: sen Abdumo‘minni ham o‘ldirasan, lekin bu taxt bolalaringga yuqmaydi.' },
+          { e: '🧪', t: 'Zahar', d: 'Rahimbiy sharbatga zahar solib, taxtga o‘tqazilgan 15 yashar Abdumo‘minxonga beradi.' },
+          { e: '💔', t: 'O‘lim', d: 'Bola «Jallod! Meni ham o‘ldirdingmi?!» deb jon beradi.' },
+        ],
+      },
+      {
+        title: 'Siyovush ruhi',
+        emoji: '👻',
+        text: 'Momaqaldiroq, shamlar o‘chadi. Boshi kesilgan yigit xayoli — Siyovush paydo bo‘lib, taxtga qarab hayqiradi: bu qora taxt uchun millionlab begunohlar qurbon bo‘ladi; u bilimlarning qanotini qirqdi, ota pichog‘i bilan bolani, bola xanjari bilan otani yiqitdi, Afrosiyobdan Rahimxongacha minglab xoinlarni yaratdi.',
+        quote: { text: 'Ey qora kuch, qurub ketgur taxt!', by: 'Siyovush xayoli, «Abulfayzxon»' },
+        reveal: [{ q: 'Fitrat nega Siyovush obrazini kiritgan?', a: '«Shohnoma»da Afrosiyob begunoh kuyovi Siyovushni o‘ldirtiradi; u ham Abdumo‘min kabi mazlum. Bu taxt uchun qon to‘kish asrlar davomida takrorlanayotganini ko‘rsatadi.' }],
+      },
+      {
+        title: 'Fojia janri',
+        emoji: '🎭',
+        rule: 'Tragediya (fojia) — kuchli ziddiyat, qahramonlar halokati va katta g‘oyaviy xulosa bilan tugaydigan dramatik asar.',
+        ruleLabel: 'Ta’rif',
+        reveal: [
+          { q: 'Asar kimning inqirozi bilan tugaydi?', a: 'Abulfayzxon va ashtarxoniylar sulolasining, kengroq ma’noda — zulmga asoslangan hokimiyatning.' },
+          { q: 'Inqirozning asosiy sababi?', a: 'Taxt uchun qonli kurash, xiyonat, xushomad va el manfaatining unutilishi.' },
+          { q: 'Akademik Mamajon Rahmonov fikri?', a: 'Tarixiy voqealarning haqqoniy tasviri va syujet-obrazlar ishlanishida Fitrat Shekspir uslubiga ergashgan.' },
+        ],
+      },
+      {
+        title: 'Guruhlarda ishlaymiz',
+        emoji: '👥',
+        steps: [
+          { e: '1️⃣', t: '1-guruh', d: '«Abulfayzxon» va «Makbet» (yoki boshqa Shekspir dramasi): o‘xshash va farqli jihatlar.' },
+          { e: '2️⃣', t: '2-guruh', d: 'Asardagi ijtimoiy-siyosiy muammolar va Fitrat davri bilan bog‘liqlik.' },
+          { e: '3️⃣', t: '3-guruh', d: 'Eng ta’sirli epizodni nasrda bayon qilish (loyiha).' },
+        ],
+        mission: { t: 'Guruh ishi', d: 'Har guruh 3 asosiy fikr va asardan 2 dalil tayyorlab, 3 daqiqada taqdim etadi.', sec: 900 },
+      },
+    ],
+    pairs: [
+      ['Rahimbiy', 'taxtni egallagan'],
+      ['Abdumo‘minxon', 'zaharlangan bola xon'],
+      ['Ibrohimbiy', 'Rahimbiyni la’natlagan'],
+      ['Siyovush', 'begunoh o‘ldirilgan shahzoda'],
+      ['Afrosiyob', 'Siyovushni o‘ldirtirgan shoh'],
+      ['salomxona', 'arzchilar qabul qilinadigan joy'],
+      ['tragediya', 'fojia'],
+      ['Mamajon Rahmonov', 'Fitratni Shekspirga qiyoslagan olim'],
+    ],
+    quiz: [
+      { q: 'Beshinchi parda qaysi zindon tasviri bilan boshlanadi?', options: ['Chil duxtaron', 'Kallaxona', 'Obxona', 'Ark zindoni'], answer: 0 },
+      { q: 'Rahimbiy Eron sardorlariga xon haqida nima deydi?', options: ['o‘zini pichoqlab o‘ldirdi', 'qochib ketdi', 'hajga ketdi', 'kasal'], answer: 0 },
+      { q: 'Abdumo‘minxon qanday o‘ladi?', options: ['zaharlanib', 'qilichdan', 'bo‘g‘ilib', 'jangda'], answer: 0 },
+      { q: 'Oxirida kimning ruhi paydo bo‘ladi?', options: ['Siyovush', 'Abulfayzxon', 'Farhod otaliq', 'Nodirshoh'], answer: 0 },
+      { q: 'Siyovush qaysi asardan olingan obraz?', options: ['«Shohnoma»', '«Xamsa»', '«Iliada»', '«Qutadg‘u bilig»'], answer: 0 },
+      { q: 'Ibrohimbiy Rahimbiyga nima deydi?', options: ['bu taxt bolalaringga yuqmaydi', 'seni qo‘llayman', 'Eronga qayt', 'xon bo‘l'], answer: 0 },
+      { q: '«Abulfayzxon» qaysi janrda?', options: ['tragediya', 'komediya', 'roman', 'doston'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Zulm qurbonlari', 'Zulm egalari'],
+      items: [
+        { text: 'Abdumo‘minxon', cat: 0 }, { text: 'Rahimbiy', cat: 1 },
+        { text: 'Siyovush', cat: 0 }, { text: 'Afrosiyob', cat: 1 },
+        { text: 'Farhod otaliq', cat: 0 }, { text: 'Ulfat', cat: 1 },
+        { text: 'Karmina begining oilasi', cat: 0 }, { text: 'Nodirshoh', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Beshinchi parda', items: ['Rahimbiy zindonni aylanadi', 'Taxt zinasiga oyoq qo‘yadi', 'Eron sardorlariga yolg‘on gapiradi', 'Ibrohimbiy uni la’natlaydi', 'Abdumo‘minxon zaharlanadi', 'Siyovush ruhi paydo bo‘ladi'] },
+    ],
+    qa: [
+      { q: 'Asarda qanday ijtimoiy-siyosiy muammolar bor?', a: 'Taxt uchun qonli kurash, xiyonat, xushomad, tashqi bosqinchiga tayanish, el manfaatining unutilishi.' },
+      { q: 'Siyovush taxtni nimada ayblaydi?', a: 'Bilim va adiblarni bo‘g‘ishda, ota-bolani urushtirishda, millionlab begunohlarni qurbon qilishda.' },
+      { q: 'Fojia janrining belgilari asarda qanday?', a: 'Keskin ziddiyat, ko‘p halokat, vijdon azobi, katta g‘oyaviy xulosa.' },
+      { q: 'Asarning bugungi ahamiyati?', a: 'Hokimiyat qon va xiyonat bilan qurilsa, hech kimga baxt keltirmasligini eslatadi (o‘quvchi fikri).' },
+      { q: 'Fitrat va Shekspir o‘xshashligi?', a: 'Tarixiy mavzu, arvoh va tush sahnalari, hokimiyat uchun kurash va vijdon azobi.' },
+    ],
+    odd: [
+      { items: ['Rahimbiy', 'Ibrohimbiy', 'Abdumo‘minxon', 'Lenskiy'], answer: 3, why: 'Lenskiy «Yevgeniy Onegin»dan.' },
+      { items: ['zindon', 'salomxona', 'taxt', 'mayxona'], answer: 3, why: 'Qolganlari beshinchi parda makonlari.' },
+      { items: ['Siyovush', 'Afrosiyob', 'Kayxusrav', 'Iskandar'], answer: 3, why: 'Qolganlari Siyovush haqidagi rivoyat qahramonlari.' },
+    ],
+    debate: [
+      { claim: 'Rahimbiy g‘olib bo‘ldi.', pro: 'U taxtni egalladi.', con: 'Vijdon azobi va la’nat uni yengdi — u ma’naviy mag‘lub.' },
+      { claim: 'Taxt — asardagi bosh «qahramon».', pro: 'Hamma unga intiladi va u hammani halok qiladi.', con: 'Asosiy masala — insonlarning tanlovi.' },
+    ],
+    creative: [
+      { task: 'Siyovush nutqidan bitta fikrni bugungi tilda shior qilib yozing.', time: 60 },
+      { task: 'Dramaga yangi so‘nggi sahna yozing: Rahimbiy nima qiladi? 3 gap.', time: 150 },
+      { task: 'Asarga mos musiqa tanlab, bir gapda asoslang.', time: 60 },
+    ],
+  },
+
+  /* ===================== 59. 4-BSB. Asar tahlili ===================== */
+  {
+    id: 'ad10-bsb-4',
+    source: 'IV chorak • 59-dars • 4-BSB (50 ball)',
+    title: '4-BSB. Asar tahlili (50 ball)',
+    short: '«Abulfayzxon» yoki jadid adabiyoti asari tahlili: reja, obraz va g‘oya tahlili, baholash mezoni',
+    theme: { emoji: '✍️', grad: 'from-gray-900 via-indigo-800 to-sky-600', border: 'border-sky-200', tag: 'Bo‘lim summativ baholash' },
+    lesson: [
+      {
+        title: 'Asar tahlili nima?',
+        emoji: '🔍',
+        text: 'Asar tahlili — asarning mavzusi, g‘oyasi, obrazlari va badiiy xususiyatlarini dalillar asosida ochib beruvchi yozma ish.',
+        facts: [
+          { n: '50', l: 'ball — maksimal' },
+          { n: '250–350', l: 'so‘z (tavsiya)' },
+          { n: '40', l: 'daqiqa' },
+        ],
+      },
+      {
+        title: 'Mavzu variantlari (taxminiy)',
+        emoji: '🎯',
+        cards: [
+          { e: '👑', t: '1-variant', d: 'Abulfayzxon obrazi: zolimmi yoki zulm qurbonimi?' },
+          { e: '🪑', t: '2-variant', d: '«Abulfayzxon»da taxt ramzi va Siyovush ruhi.' },
+          { e: '🐍', t: '3-variant', d: 'Ulfat va Qozi Nizom: saroy xizmatkorlari qiyofasi.' },
+          { e: '📰', t: '4-variant', d: 'Jadid adabiyotida ma’rifat va ozodlik g‘oyasi.' },
+        ],
+        note: 'Mavzularni ustoz o‘zgartirishi mumkin.',
+      },
+      {
+        title: 'Tahlil rejasi',
+        emoji: '🏗️',
+        steps: [
+          { e: '🚪', t: 'Kirish', d: 'Asar, muallif, davr va tezis.' },
+          { e: '🎭', t: 'Obraz yoki g‘oya', d: 'Asosiy obrazning gapi va harakatidan 2 dalil.' },
+          { e: '🎨', t: 'Badiiy vositalar', d: 'Solilokviy, kontrast, ramz (tush, taxt, zindon).' },
+          { e: '🌍', t: 'Davr va bugun', d: 'Fitrat davri va bugungi ahamiyat.' },
+          { e: '🏁', t: 'Xulosa', d: 'Tezisni tasdiqlash.' },
+        ],
+      },
+      {
+        title: 'Baholash mezoni (50 ball)',
+        emoji: '📊',
+        text: 'Taxminiy — ustoz o‘zgartirishi mumkin:',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Tezis va mavzuning ochilishi', '10'],
+            ['Matndan dalil va tahlil', '15'],
+            ['Badiiy vositalarni ko‘rsatish', '10'],
+            ['Tuzilish va uslub', '5'],
+            ['Imlo va tinish belgilari', '10'],
+            ['Jami', '50'],
+          ],
+        },
+        mission: { t: 'Asar tahlili', d: 'Variantni tanlab, 3 daqiqada reja tuzing va tahlil yozing.', sec: 2400 },
+      },
+    ],
+    pairs: [
+      ['tezis', 'asosiy fikr'],
+      ['obraz', 'asar qahramoni'],
+      ['g‘oya', 'asarning asosiy fikri'],
+      ['solilokviy', 'o‘z-o‘ziga nutq'],
+      ['kontrast', 'qarama-qarshi qo‘yish'],
+      ['ramz', 'majoziy belgi'],
+      ['xulosa', 'tezisni tasdiqlash'],
+      ['50', 'BSB maksimal bali'],
+    ],
+    quiz: [
+      { q: 'Tahlilning asosiy fikri nima deyiladi?', options: ['tezis', 'syujet', 'epigraf', 'remarka'], answer: 0 },
+      { q: 'Dalil sifatida nima keltiriladi?', options: ['qahramon gapi yoki harakati', 'reklama', 'taxmin', 'hech narsa'], answer: 0 },
+      { q: '4-BSB necha ball?', options: ['50', '40', '20', '100'], answer: 0 },
+      { q: 'Zindon va salomxona — qaysi badiiy vosita?', options: ['kontrast', 'talmeh', 'qofiya', 'radif'], answer: 0 },
+      { q: 'Eng ko‘p ball nimaga?', options: ['matndan dalil va tahlilga', 'hajmga', 'husnixatga', 'sarlavhaga'], answer: 0 },
+      { q: 'Tahlil qanday tugaydi?', options: ['xulosa bilan', 'savol bilan', 'reja bilan', 'iqtibos bilan'], answer: 0 },
+      { q: 'Xonning tushi qaysi vositaga misol?', options: ['ramziy sahna', 'qofiya', 'tuyuq', 'radif'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Tahlilga foydali', 'Tahlilga zarar'],
+      items: [
+        { text: 'aniq tezis', cat: 0 }, { text: 'voqeani to‘liq qayta aytish', cat: 1 },
+        { text: 'qahramon gapidan dalil', cat: 0 }, { text: 'dalilsiz baho', cat: 1 },
+        { text: 'ramzni izohlash', cat: 0 }, { text: 'mavzudan chetga chiqish', cat: 1 },
+        { text: 'davr bilan bog‘lash', cat: 0 }, { text: 'ko‘chirib yozish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Tahlil rejasining qismlari?', a: 'Kirish va tezis, obraz yoki g‘oya, badiiy vositalar, davr va bugun, xulosa.' },
+      { q: 'Abulfayzxon obrazini qaysi dalillar ochadi?', a: 'Farhod otaliqni qatl ettirishi, solilokviydagi iqrori, qo‘rqinchli tushi.' },
+      { q: 'Dramadagi asosiy ramzlar?', a: 'Taxt, zindon, tush, Siyovush ruhi.' },
+      { q: 'Tahlil va qayta hikoya farqi?', a: 'Tahlilda «nega» va «qanday» savollariga javob beriladi, hikoyada faqat «nima bo‘ldi».' },
+      { q: 'Davr bilan bog‘lash nega kerak?', a: 'Muallif niyatini va asarning ahamiyatini tushunish uchun.' },
+    ],
+    odd: [
+      { items: ['tezis', 'dalil', 'xulosa', 'qofiya'], answer: 3, why: 'Qofiya — she’r unsuri.' },
+      { items: ['taxt', 'zindon', 'tush', 'Rosinant'], answer: 3, why: 'Qolganlari «Abulfayzxon» ramzlari.' },
+      { items: ['solilokviy', 'monolog', 'dialog', 'tuyuq'], answer: 3, why: 'Tuyuq — lirik janr.' },
+    ],
+    debate: [
+      { claim: 'Tahlilda shaxsiy fikr bo‘lishi shart.', pro: 'Tahlil — o‘quvchining talqini.', con: 'Asosiysi matnga sodiqlik.' },
+      { claim: 'Drama tahlili roman tahlilidan qiyin.', pro: 'Muallif ovozi yo‘q, faqat dialog.', con: 'Drama qisqa va ixcham.' },
+    ],
+    creative: [
+      { task: 'Tanlagan variantingiz uchun bir gaplik tezis yozing.', time: 60 },
+      { task: 'Tezisingizga dramadan bitta dalil topib, 2 gapda izohlang.', time: 120 },
+      { task: 'Tahlilingiz uchun ta’sirli birinchi gap yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 60. XX asr birinchi yarmi jahon adabiyoti ===================== */
+  {
+    id: 'ad10-xx-jahon',
+    source: 'IV chorak • 60-dars • 278–281-betlar',
+    title: 'XX asrning birinchi yarmi jahon adabiyoti (1900–1950). Umumlashtiruvchi kirish darsi',
+    short: 'Modernizm va uning xususiyatlari, XX asr realizmi, «boy berilgan avlod», qarshilik adabiyoti, antiutopiya',
+    theme: { emoji: '🌀', grad: 'from-zinc-950 via-slate-700 to-cyan-400', border: 'border-cyan-200', tag: 'Jahon adabiyoti • 1900–1950' },
+    lesson: [
+      {
+        title: 'Ziddiyatlar asri',
+        emoji: '⚡',
+        cards: [
+          { e: '💣', t: 'Fojialar', d: 'Ikki jahon urushi, totalitar tuzumlar, qurollanish poygasi, texnogen falokatlar.' },
+          { e: '🚀', t: 'Taraqqiyot', d: 'Ilm-fan, transport, aloqa rivoji, insonning koinotga chiqishi.' },
+        ],
+        reveal: [{ q: 'Bu ziddiyat adabiyotga qanday ta’sir qildi?', a: 'Hayotni badiiy idrok etishning yangi yo‘llari izlandi — modernizm paydo bo‘ldi.' }],
+      },
+      {
+        title: 'Modernizm',
+        emoji: '🌀',
+        rule: 'Modernizm (fransuzcha «modern» — yangi, zamonaviy) — hayot haqiqatiga rioya qilishni muhim sanamay, yangi shakllar orqali yolg‘iz insonning ruhiy kechinmalarini ochishga intilgan yo‘nalish.',
+        ruleLabel: 'Ta’rif',
+        list: [
+          'an’anaviy qonuniyatlarni inkor etish — «eskini to‘la rad qilish» (Ortega-i-Gasset);',
+          'yaxlit dunyo va tugal syujet emas, ichki olamning shartli tasviri;',
+          'real voqelik va xayolot qorishuvi, ongosti, absurd obrazlar (Kafka, «Evrilish»);',
+          'tarqoq fikrlar oqimi (Joys, «Uliss»);',
+          'tarbiyaviy xulosa berilmaydi — o‘quvchi o‘zi xulosa chiqaradi.',
+        ],
+        note: 'Diqqat: darslikda «Qichqiriq» rasmi muallifi Edvard Munk «niderlandiyalik» deyilgan; aslida u norvegiyalik rassom.',
+      },
+      {
+        title: '«Evrilish»',
+        emoji: '🪲',
+        text: 'Kafka hikoyasi shunday boshlanadi: kommivoyajer Gregor Zamza bir kuni ertalab o‘zini bahaybat hasharotga aylanib qolgan holda ko‘radi — va birinchi o‘ylagani ishga kech qolish bo‘ladi.',
+        reveal: [{ q: 'Bu absurd obraz nimaga ishora bo‘lishi mumkin?', a: 'Insonning mehnat va jamiyat mashinasida «hasharotga» aylanishi, yolg‘izlik va begonalashuv (taxminiy talqin).' }],
+      },
+      {
+        title: 'Boshqa yo‘nalishlar',
+        emoji: '🗂️',
+        table: {
+          head: ['Yo‘nalish', 'Vakillar'],
+          rows: [
+            ['XX asr realizmi', 'Romen Rollan, Golsuorsi, Fitsjerald, Heminguey, Bulgakov, Hamsun'],
+            ['«Boy berilgan avlod»', 'Remark, Heminguey, Barbyus, Fitsjerald'],
+            ['Qarshilik adabiyoti', 'Pol Elyuar, Sent-Ekzyuperi, Yulius Fuchik'],
+            ['Antiutopiya', 'Zamyatin («Biz»), Xaksli («Ajib yangi dunyo»), Oruell («1984»)'],
+          ],
+        },
+        note: 'Sent-Ekzyuperining «Kichkina shahzoda» ertagi XX asr gumanistik adabiyotining nodir namunasi.',
+      },
+      {
+        title: 'Ijodiy ish',
+        emoji: '✉️',
+        vs: {
+          q: 'Qaysi yo‘nalish sizga yaqinroq?',
+          a: { t: 'Modernizm', pts: ['Ichki dunyo', 'G‘ayrioddiy shakl'] },
+          b: { t: 'Realizm', pts: ['Hayot haqiqati', 'Tushunarli syujet'] },
+        },
+        mission: { t: 'Maktub (darslik)', d: 'XX asr birinchi yarmi adiblaridan biriga 4–5 gaplik maktub rejasini tuzing: ijodining xususiyati, o‘qigan asaringiz, tanqidiy fikr va taklif.', sec: 480 },
+      },
+    ],
+    pairs: [
+      ['modernizm', 'yangi shakllar yo‘nalishi'],
+      ['Kafka', '«Evrilish»'],
+      ['Joys', '«Uliss»'],
+      ['Zamyatin', '«Biz»'],
+      ['Oruell', '«1984»'],
+      ['Sent-Ekzyuperi', '«Kichkina shahzoda»'],
+      ['antiutopiya', 'qo‘rqinchli kelajak jamiyati'],
+      ['Edvard Munk', '«Qichqiriq»'],
+    ],
+    quiz: [
+      { q: '«Modern» so‘zining ma’nosi?', options: ['yangi, zamonaviy', 'eski', 'go‘zal', 'qorong‘i'], answer: 0 },
+      { q: 'Gregor Zamza kimga aylanadi?', options: ['hasharotga', 'qushga', 'toshga', 'daraxtga'], answer: 0 },
+      { q: '«1984» muallifi?', options: ['Oruell', 'Xaksli', 'Zamyatin', 'Remark'], answer: 0 },
+      { q: '«Boy berilgan avlod» vakili?', options: ['Remark', 'Kafka', 'Joys', 'Zamyatin'], answer: 0 },
+      { q: 'Modern asarlarda nima berilmaydi?', options: ['tarbiyaviy xulosa', 'shakl', 'obraz', 'til'], answer: 0 },
+      { q: 'Qarshilik adabiyoti nimaga qarshi?', options: ['fashizmga', 'romantizmga', 'tabiatga', 'ilmga'], answer: 0 },
+      { q: '«Qichqiriq» muallifi Edvard Munk qayerlik?', options: ['Norvegiya', 'Niderlandiya', 'Fransiya', 'Italiya'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Modernizm', 'XX asr realizmi'],
+      items: [
+        { text: 'Kafka', cat: 0 }, { text: 'Heminguey', cat: 1 },
+        { text: 'Joys', cat: 0 }, { text: 'Golsuorsi', cat: 1 },
+        { text: 'ongosti olami', cat: 0 }, { text: 'hayot haqiqati', cat: 1 },
+        { text: 'absurd obraz', cat: 0 }, { text: 'tipik xarakter', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'XX asr qanday ikki holat bilan ajralib turadi?', a: 'Urush va falokatlar bilan birga ilm-fan va texnikaning tez rivoji.' },
+      { q: 'Modernizmning asosiy maqsadi?', a: 'Yolg‘iz inson ruhiy kechinmalarini ochishning yangi shakllarini topish.' },
+      { q: '«Boy berilgan avlod» kimlar?', a: 'Birinchi jahon urushini ko‘rib, urushdan keyingi hayotga moslasha olmagan yoshlar.' },
+      { q: 'Antiutopiya nima?', a: 'Farovon tuyulsa ham, inson o‘zligidan mahrum bo‘lgan qo‘rqinchli jamiyat tasviri.' },
+      { q: 'Romantizm, realizm va modernizm farqi?', a: 'Romantizm ideal dunyoga, realizm hayot haqiqatiga, modernizm ichki olam va yangi shaklga e’tibor beradi.' },
+    ],
+    odd: [
+      { items: ['Kafka', 'Joys', 'Lorka', 'Dikkens'], answer: 3, why: 'Dikkens — XIX asr realisti.' },
+      { items: ['«Biz»', '«1984»', '«Ajib yangi dunyo»', '«Robinzon Kruzo»'], answer: 3, why: 'Qolganlari antiutopiyalar.' },
+      { items: ['Remark', 'Heminguey', 'Barbyus', 'Pushkin'], answer: 3, why: 'Qolganlari «boy berilgan avlod» adiblari.' },
+    ],
+    debate: [
+      { claim: 'Modern asar tushunarsiz bo‘lsa, demak yomon.', pro: 'Adabiyot o‘quvchiga yetib borishi kerak.', con: 'U o‘quvchini fikrlashga majbur qiladi.' },
+      { claim: 'Antiutopiyalar bugun ham dolzarb.', pro: 'Nazorat va texnologiya xavfi bor.', con: 'Ular o‘tgan asr qo‘rquvlari.' },
+    ],
+    creative: [
+      { task: 'Bir kuni ertalab narsaga aylanib qolsangiz, nimaga aylanardingiz? Modernistcha 2 gap yozing.', time: 120 },
+      { task: 'Antiutopiya uchun bitta qo‘rqinchli qoida o‘ylab toping.', time: 60 },
+      { task: 'Uyqudan uyg‘ongandagi o‘ylaringizni «ong oqimi» uslubida 3 qisqa gapda yozing.', time: 90 },
+    ],
+  },
+];
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4] },
+  adabiyot: { 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6] },
   'ona-tili': { 8: [...ONA_TILI_8, ...ONA_TILI_8_PART2, ...ONA_TILI_8_PART3, ...ONA_TILI_8_PART4, ...ONA_TILI_8_PART5, ...ONA_TILI_8_PART6, ...ONA_TILI_8_PART7, ...ONA_TILI_8_PART8], 9: [...ONA_TILI_9, ...ONA_TILI_9_P2, ...ONA_TILI_9_P3, ...ONA_TILI_9_P4, ...ONA_TILI_9_P5, ...ONA_TILI_9_P6, ...ONA_TILI_9_P7, ...ONA_TILI_9_P8], 10: [...ONA_TILI_10, ...ONA_TILI_10_P2, ...ONA_TILI_10_P3, ...ONA_TILI_10_P4, ...ONA_TILI_10_P5, ...ONA_TILI_10_P6] },
 };
 
