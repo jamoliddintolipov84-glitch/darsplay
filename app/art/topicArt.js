@@ -308,6 +308,22 @@ export const TOPIC_ART = {
   'ad10-motivlar': 'karvon',
   'ad10-vii-xiv': 'alloma',
   'ad10-qutadgu-bilig': 'bahor',
+  'ad10-qutadgu-loyiha': 'bayroq',
+  'ad10-xiv-xix': 'madrasa',
+  'ad10-xamsa': 'registon',
+  'ad10-saddi-tuzilish': 'jang',
+  'ad10-saddi-sad': 'shahar',
+  'ad10-uygonish': 'rassom',
+  'ad10-don-kixot-davr': 'kitob',
+  'ad10-don-kixot-matn': 'qishloq',
+  'ad10-mashrab': 'tun',
+  'ad10-mashrab-ortar': 'sher',
+  'ad10-mashrab-gazallar': 'sahro',
+  'ad10-ogahiy': 'qalam',
+  'ad10-ogahiy-sanat': 'gul',
+  'ad10-ogahiy-tuyuq': 'bahor',
+  'ad10-shoiralar': 'gilam',
+  'ad10-anbar-otin': 'maktub',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */
