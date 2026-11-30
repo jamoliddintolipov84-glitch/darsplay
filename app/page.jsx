@@ -41540,9 +41540,835 @@ const ADABIYOT_10_P6 = [
   },
 ];
 
+const ADABIYOT_10_P7 = [
+  /* ===================== 61. Remark. Muallif ===================== */
+  {
+    id: 'ad10-remark',
+    source: 'IV chorak • 61-dars • 282–284-betlar',
+    title: 'Erix Mariya Remark. «G‘arbiy frontda o‘zgarish yo‘q» romani. Muallif hayoti va ijodi. Asarning yozilish tarixi',
+    short: 'Remark hayoti: front, yarador bo‘lish, natsistlar ta’qibi va surgun; romanning yaratilishi, «boy berilgan avlod»',
+    theme: { emoji: '🪖', grad: 'from-stone-900 via-zinc-700 to-amber-500', border: 'border-stone-200', tag: 'Erix Mariya Remark (1898–1970)' },
+    lesson: [
+      {
+        title: 'Muallif haqida',
+        emoji: '🧑',
+        facts: [
+          { n: '1898', l: 'Osnabrukda tug‘ilgan' },
+          { n: '1929', l: 'roman chop etilgan' },
+          { n: '1970', l: 'Shveytsariyada vafot etgan' },
+        ],
+        steps: [
+          { e: '📚', t: 'Yoshlik', d: 'Asl ismi Erix Paul Remark; kitob muqovachisi oilasida tug‘ilib, o‘qituvchilar bilim yurtida o‘qigan, musiqaga qiziqqan.' },
+          { e: '🪖', t: 'Front', d: '1916-yilda talabaligida harbiy xizmatga chaqirilib, g‘arbiy frontda yaralangan, uzoq davolangan.' },
+          { e: '🔧', t: 'Urushdan keyin', d: 'O‘qituvchi, kutubxonachi, organchi, tijoratchi bo‘lib ishlagan.' },
+          { e: '🔥', t: 'Ta’qib', d: 'Natsistlar hokimiyatga kelgach, kitoblari yoqildi, fuqaroligidan mahrum qilindi.' },
+          { e: '🌍', t: 'Surgun', d: 'Shveytsariya, keyin AQSh; urushdan keyin Yevropaga qaytgan.' },
+        ],
+      },
+      {
+        title: 'Asarlari',
+        emoji: '📚',
+        cards: [
+          { e: '🪖', t: '«G‘arbiy frontda o‘zgarish yo‘q»', d: '1929-yil, Birinchi jahon urushi haqida.' },
+          { e: '🚶', t: '«Qaytish»', d: '1931-yil, urushdan qaytganlar haqida.' },
+          { e: '🤝', t: '«Uch og‘ayni»', d: '1936-yil, do‘stlik va muhabbat haqida.' },
+          { e: '🏛️', t: '«Zafar darvozasi»', d: '1945-yil.' },
+          { e: '🌃', t: '«Lissabondagi tun»', d: '1962-yil.' },
+        ],
+      },
+      {
+        title: 'Roman qanday tug‘ildi?',
+        emoji: '✍️',
+        text: 'Remark 1918-yilda urushdan qaytdi: jarohati tufayli pianinochi bo‘lish orzusi puchga chiqdi, urush paytida onasidan ham ayrildi. Jismoniy va ruhiy jarohatlar uni umrbod ta’qib qildi. U urush xotiralarini o‘zini tahlil qilish orqali jonlantirganini, do‘stlarida ham shunday holatni ko‘rganini aytadi: urush soyasi ularni hatto unutishga uringanda ham tark etmasdi.',
+        rule: '«Boy berilgan avlod» — Birinchi jahon urushini boshdan kechirib, urushdan keyingi hayotga moslasha olmagan yoshlar avlodi.',
+        ruleLabel: 'Tushuncha',
+      },
+      {
+        title: 'Roman haqida',
+        emoji: '🪖',
+        text: 'Voqealar 20 yashar askar Paul Boymer tilidan hikoya qilinadi. Paul va sinfdoshlari o‘qituvchisi Kantorekning vatanparvarlik haqidagi balandparvoz gaplariga ishonib, ko‘ngilli askarlikka yoziladi va qisqa tayyorgarlikdan so‘ng g‘arbiy frontga jo‘natiladi.',
+        reveal: [{ q: 'Muqaddimada muallif kitobni qanday ta’riflaydi (mazmuni)?', a: 'Bu aybnoma ham, oqlov ham emas: o‘qdan omon qolsa ham, urush qurboniga aylangan avlod haqidagi samimiy so‘z.' }],
+        mission: { t: 'Juftlikda', d: '«Boy berilgan avlod» deganda nimani tushunasiz? Nega bu avlod «boy berilgan»? 2 gap yozing.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Remark', '«G‘arbiy frontda o‘zgarish yo‘q»'],
+      ['Osnabruk', 'Remark tug‘ilgan shahar'],
+      ['Erix Paul Remark', 'yozuvchining asl ismi'],
+      ['Paul Boymer', 'roman hikoyachisi'],
+      ['Kantorek', 'Paulning o‘qituvchisi'],
+      ['boy berilgan avlod', 'urushdan keyin moslasha olmagan yoshlar'],
+      ['«Uch og‘ayni»', '1936-yilgi roman'],
+      ['natsistlar', 'Remark kitoblarini yoqqanlar'],
+    ],
+    quiz: [
+      { q: 'Remark qachon tug‘ilgan?', options: ['1898', '1929', '1970', '1918'], answer: 0 },
+      { q: 'Roman qachon chop etilgan?', options: ['1929', '1918', '1945', '1936'], answer: 0 },
+      { q: 'Romanning hikoyachisi kim?', options: ['Paul Boymer', 'Kantorek', 'Kat', 'Ximmelshtos'], answer: 0 },
+      { q: 'Paul va sinfdoshlarini askarlikka kim undagan?', options: ['o‘qituvchi Kantorek', 'otasi', 'komandir', 'gazeta'], answer: 0 },
+      { q: 'Natsistlar Remarkni nima qildi?', options: ['kitoblarini yoqib, fuqarolikdan mahrum qildi', 'mukofotladi', 'vazir qildi', 'gazeta muharriri qildi'], answer: 0 },
+      { q: 'Remark qayerda vafot etgan?', options: ['Shveytsariyada', 'Germaniyada', 'AQShda', 'Fransiyada'], answer: 0 },
+      { q: 'Remarkning qaysi orzusi jarohati tufayli ro‘yobga chiqmadi?', options: ['pianinochi bo‘lish', 'uchuvchi bo‘lish', 'shifokor bo‘lish', 'rassom bo‘lish'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Remark hayoti', 'Roman haqida'],
+      items: [
+        { text: 'Osnabruk', cat: 0 }, { text: 'Paul Boymer', cat: 1 },
+        { text: 'frontda yaralanish', cat: 0 }, { text: 'Kantorek nutqi', cat: 1 },
+        { text: 'kitoblari yoqilgan', cat: 0 }, { text: 'g‘arbiy front', cat: 1 },
+        { text: 'AQShga ko‘chish', cat: 0 }, { text: '20 yashar sinfdoshlar', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Remark hayoti', items: ['Osnabrukda tug‘iladi', 'Frontga jo‘natiladi', 'Yaralanadi', 'Romanni chop etadi', 'Kitoblari yoqiladi', 'Shveytsariya va AQShga ko‘chadi'] },
+    ],
+    qa: [
+      { q: 'Remark urushdan keyin qanday ishlarda ishlagan?', a: 'O‘qituvchi, kutubxonachi, tijoratchi, organchi, shina firmasida.' },
+      { q: 'Natsistlar Remarkning kitoblarini nega yoqqan bo‘lishi mumkin?', a: 'Roman urushni ulug‘lamay, uning dahshatini ko‘rsatadi — bu ularning targ‘ibotiga zid edi.' },
+      { q: 'Remarkning shaxsiy fojiasi asarga qanday ta’sir qilgan?', a: 'Front tajribasi, jarohat va ruhiy azob romanni haqqoniy qildi.' },
+      { q: 'Paul nima uchun askar bo‘ldi?', a: 'O‘qituvchining vatanparvarlik haqidagi balandparvoz gaplariga ishonib.' },
+      { q: '«Boy berilgan avlod» adiblari?', a: 'Remark, Heminguey, Barbyus, Fitsjerald.' },
+    ],
+    odd: [
+      { items: ['Remark', 'Heminguey', 'Barbyus', 'Pushkin'], answer: 3, why: 'Qolganlari «boy berilgan avlod» adiblari.' },
+      { items: ['«Qaytish»', '«Uch og‘ayni»', '«Zafar darvozasi»', '«Abulfayzxon»'], answer: 3, why: '«Abulfayzxon» — Fitrat dramasi.' },
+      { items: ['Osnabruk', 'Shveytsariya', 'AQSh', 'Buxoro'], answer: 3, why: 'Qolganlari Remark hayotiga oid joylar.' },
+    ],
+    debate: [
+      { claim: 'Urush haqida faqat uni ko‘rgan odam yoza oladi.', pro: 'Remark kabi haqqoniy bo‘ladi.', con: 'Iste’dodli adib tadqiqot orqali ham yoza oladi.' },
+      { claim: 'O‘qituvchining so‘zi o‘quvchi taqdirini hal qiladi.', pro: 'Kantorek yoshlarni frontga undadi.', con: 'Har kim o‘z tanlovi uchun javobgar.' },
+    ],
+    creative: [
+      { task: 'Remarkka bitta savol yozing.', time: 60 },
+      { task: '«Boy berilgan avlod» iborasiga o‘xshash o‘z iborangizni o‘ylab toping va izohlang.', time: 90 },
+      { task: 'Kantorek o‘rnida o‘quvchilarga nima degan bo‘lardingiz? 2 gap.', time: 90 },
+    ],
+  },
+
+  /* ===================== 62. Matn bilan ishlash 1 ===================== */
+  {
+    id: 'ad10-remark-matn-1',
+    source: 'IV chorak • 62-dars • 285–297-betlar',
+    title: 'Erix Mariya Remark. «G‘arbiy frontda o‘zgarish yo‘q» romani. Asar matni bilan ishlash (1)',
+    short: 'Yigirma yoshlilar fojiasi, Kemmerixning botinkasi, kazarma va Ximmelshtos, Kemmerixning o‘limi, frontdagi birodarlik',
+    theme: { emoji: '🥾', grad: 'from-zinc-900 via-stone-700 to-lime-500', border: 'border-lime-200', tag: '«G‘arbiy frontda o‘zgarish yo‘q» • 1' },
+    lesson: [
+      {
+        title: 'Yigirma yoshlilar',
+        emoji: '🧑‍🎓',
+        text: 'Paul eslaydi: uyida tugallanmagan dramasi va she’rlari yotibdi, endi bu mashg‘ulot unga g‘ayritabiiy tuyuladi. Kattalarning oilasi, kasbi, o‘tmishi bor — urush bu rishtalarni uzolmaydi. Yigirma yoshlilarda esa hali hech narsa yo‘q edi: ildiz otmasdan urush ularni yulib oldi.',
+        reveal: [{ q: 'Nega yigirma yoshlilar eng ko‘p jabr ko‘radi?', a: 'Ularning hayoti endi boshlanayotgan edi: tayanch, kasb, oila yo‘q — urushdan keyin qaytadigan joyi ham yo‘q.' }],
+      },
+      {
+        title: 'Kemmerixning botinkasi',
+        emoji: '🥾',
+        text: 'Sinfdoshlari Kemmerix shifoxonada o‘lim to‘shagida. Myuller uning chiroyli botinkasiga ko‘z tikadi. Bu shafqatsizlik emas: botinka Kemmerixga endi kerak emas, Myullerga esa juda zarur. Paul yozadi: askarlar boshqacha fikrlashni unutgan, faqat bor narsani tan oladi.',
+        reveal: [{ q: 'Botinka nimaning ramzi?', a: 'Hayot va o‘limning qo‘ldan-qo‘lga o‘tishi: bir askar o‘lsa, botinkasi boshqasiga o‘tadi — inson qadrining buyum darajasiga tushishi.' }],
+      },
+      {
+        title: 'Kazarma va Ximmelshtos',
+        emoji: '🏚️',
+        text: 'O‘n haftalik ta’lim ularni o‘n yillik maktabdan ham ko‘proq «tarbiyaladi»: yaltiroq tugma falsafa kitoblaridan afzal, aql emas, buyruq hal qiladi. Sobiq pochtachi, kichik zobit Ximmelshtos yigitlarni tahqirlaydi. Ular bukilmay, moslashdi — toshbag‘ir, qasoskor bo‘ldi, lekin qalbida birodarlik tuyg‘usi uyg‘ondi.',
+        quote: { text: 'Biz bukilmadik, biz moslashdik', by: 'Paul Boymer (N. Komil tarjimasi)' },
+        reveal: [{ q: 'Urush «hadya» qilgan birdan-bir fazilat?', a: 'Askarlar o‘rtasidagi hamjihatlik, birodarlik.' }],
+      },
+      {
+        title: 'Kemmerixning o‘limi',
+        emoji: '🕯️',
+        text: 'Paul do‘stining yonida o‘tiradi. Oyog‘i kesilganini bilgan Kemmerix bolaligida o‘rmonchi bo‘lishni orzu qilganini aytadi. Paul uni yupatishga urinadi, lekin do‘sti ko‘z oldida so‘nadi. Sanitarlar karavotni tezda bo‘shatadi; Paul botinkani Myullerga olib boradi.',
+        reveal: [{ q: 'Bu lavhada urushning qaysi tomoni ochiladi?', a: 'O‘limning oddiy, kundalik hodisaga aylanishi va yosh orzularning puchga chiqishi.' }],
+        mission: { t: 'Juftlikda', d: 'Urushdan oldingi va urushdagi Paulni solishtiring: 3 ta farqni jadvalga yozing.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Kemmerix', 'o‘lim to‘shagidagi sinfdosh'],
+      ['Myuller', 'botinkaga ko‘z tikkan askar'],
+      ['Ximmelshtos', 'sobiq pochtachi kichik zobit'],
+      ['Kropp', 'Paulning do‘sti Albert'],
+      ['botinka', 'hayotning qo‘ldan-qo‘lga o‘tishi'],
+      ['kazarma', 'askarlar yotoqxonasi'],
+      ['birodarlik', 'urush bergan yagona fazilat'],
+      ['o‘rmonchi', 'Kemmerixning bolalik orzusi'],
+    ],
+    quiz: [
+      { q: 'Paul uyida qanday asar yozib qo‘ygan?', options: ['drama va she’rlar', 'roman', 'kundalik', 'maqola'], answer: 0 },
+      { q: 'Myuller nimaga ko‘z tikadi?', options: ['Kemmerixning botinkasiga', 'soatiga', 'miltig‘iga', 'xatlariga'], answer: 0 },
+      { q: 'Ximmelshtos avval kim bo‘lgan?', options: ['pochtachi', 'o‘qituvchi', 'dehqon', 'shifokor'], answer: 0 },
+      { q: 'Harbiy ta’lim necha hafta davom etgan?', options: ['o‘n', 'ikki', 'bir', 'qirq'], answer: 0 },
+      { q: 'Kemmerix bolaligida kim bo‘lishni orzu qilgan?', options: ['o‘rmonchi', 'uchuvchi', 'o‘qituvchi', 'askar'], answer: 0 },
+      { q: 'Urush askarlarga qanday fazilat bergan?', options: ['birodarlik', 'boylik', 'shon-shuhrat', 'bilim'], answer: 0 },
+      { q: 'Askarlar Ximmelshtosdan qanday o‘ch oladi?', options: ['unga chelakni ag‘darib, shikoyat qilish bilan qo‘rqitadi', 'urib', 'qochib', 'unga xat yozib'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Urushdan oldin', 'Urushda'],
+      items: [
+        { text: 'she’r va drama', cat: 0 }, { text: 'botinka uchun tashvish', cat: 1 },
+        { text: 'maktab', cat: 0 }, { text: 'kazarma', cat: 1 },
+        { text: 'mubham orzular', cat: 0 }, { text: 'toshbag‘irlik', cat: 1 },
+        { text: 'Kantorek darslari', cat: 0 }, { text: 'Ximmelshtos buyruqlari', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Voqealar', items: ['Kantorek yigitlarni askarlikka undaydi', 'O‘n haftalik harbiy ta’lim', 'Ximmelshtosning tahqirlari', 'Frontga jo‘natilish', 'Kemmerix yaralanadi', 'Kemmerix vafot etadi'] },
+    ],
+    qa: [
+      { q: 'Paul nega urushdan oldingi hayotini tushuntirib berolmaydi?', a: 'Urush uni butkul o‘zgartirdi, oldingi qiziqishlar endi g‘ayritabiiy tuyuladi.' },
+      { q: 'Myullerning xatti-harakatini qanday baholaysiz?', a: 'Shafqatsiz ko‘rinadi, lekin urush sharoitida amaliy fikrlashning natijasi.' },
+      { q: 'Kazarma ta’limi yigitlarga nima o‘rgatdi?', a: 'Aql emas, buyruq va tartib hal qilishini; tahqirga chidash va moslashishni.' },
+      { q: 'Ximmelshtos obrazi nimani ko‘rsatadi?', a: 'Kichik hokimiyat ham insonni zolimga aylantirishi mumkin.' },
+      { q: 'Kemmerixning o‘rmonchi bo‘lish orzusi nima uchun keltirilgan?', a: 'Urush tufayli so‘ngan yosh orzularni ko‘rsatish uchun.' },
+    ],
+    odd: [
+      { items: ['Kropp', 'Myuller', 'Kemmerix', 'Lenskiy'], answer: 3, why: 'Lenskiy — «Yevgeniy Onegin»dan.' },
+      { items: ['kazarma', 'okop', 'shifoxona', 'saroy'], answer: 3, why: 'Qolganlari romandagi makonlar.' },
+      { items: ['botinka', 'miltiq', 'kaska', 'toj'], answer: 3, why: 'Toj askar buyumi emas.' },
+    ],
+    debate: [
+      { claim: 'Myuller to‘g‘ri qildi.', pro: 'Botinka tirik askarga kerak.', con: 'O‘layotgan do‘st oldida bu odobsizlik.' },
+      { claim: 'Qattiq harbiy tarbiya askarni qutqaradi.', pro: 'Paul: chiniqmaganlar aqldan ozardi.', con: 'Tahqir insonni toshbag‘ir qiladi.' },
+    ],
+    creative: [
+      { task: 'Kemmerix tilidan onasiga 2 gaplik xat yozing.', time: 120 },
+      { task: 'Botinkaning «hikoyasi»ni bir gapda yozing.', time: 60 },
+      { task: 'Ximmelshtosga Paul nomidan bir gaplik javob yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 63. Matn bilan ishlash 2 ===================== */
+  {
+    id: 'ad10-remark-matn-2',
+    source: 'IV chorak • 63-dars • 297–307-betlar',
+    title: 'Erix Mariya Remark. «G‘arbiy frontda o‘zgarish yo‘q» romani. Asar matni bilan ishlash (2)',
+    short: 'Ta’tilda uyda: begonalik, kasal ona, kitoblar oldida «sud», Kemmerixning onasi; Paulning halok bo‘lishi va sarlavha sirri',
+    theme: { emoji: '🏠', grad: 'from-slate-900 via-indigo-700 to-orange-300', border: 'border-indigo-200', tag: '«G‘arbiy frontda o‘zgarish yo‘q» • 2' },
+    lesson: [
+      {
+        title: 'Uyga qaytish',
+        emoji: '🏠',
+        text: 'Paul ta’tilga uyiga keladi. Opasi «Oyi, Paul keldi!» deb chaqiradi, lekin Paulning oyoqlari qimirlamaydi. Onasi yotibdi — og‘ir kasal, buni undan yashirishgan. Onasi «Frontda qiynaldingmi?» deb so‘raydi; Paul yo‘q, deydi: onasi buni hech qachon tushunmasligi yaxshi.',
+        reveal: [{ q: 'Paul nega onasiga haqiqatni aytmaydi?', a: 'Uni ayaydi va front dahshatini so‘z bilan tushuntirib bo‘lmasligini biladi.' }],
+      },
+      {
+        title: 'O‘z uyida begona',
+        emoji: '🚪',
+        text: 'Paul o‘z xonasida, kitoblari oldida go‘yo sud qarshisida turgandek his qiladi. Shahardagi odamlar, ularning tashvishlari unga tor va begona; xayoli frontdagi do‘stlari — Kat, Albert, Myuller, Tyadenda.',
+        reveal: [
+          { q: 'Kitoblar oldida «sud» nimani anglatadi?', a: 'Oldingi Paul — orzuli o‘quvchi — hozirgi askarni ayblayotgandek; u o‘z yoshligiga qaytolmaydi.' },
+          { q: 'Paul va oilasi orasidagi «to‘siq» nima?', a: 'Urush tajribasi: front ko‘rgan odam bilan ko‘rmagan odam bir-birini to‘liq tushunolmaydi.' },
+        ],
+      },
+      {
+        title: 'Kemmerixning onasi',
+        emoji: '💔',
+        text: 'Paul Kemmerixning onasiga boradi. Ayol yig‘lab, «U o‘lgan bo‘lsa, sen nega tiriksan?» deydi va o‘g‘li qanday jon berganini so‘raydi. Paul do‘sti og‘riqsiz, uxlab qolgandek o‘lganini aytib, hatto qasam ichadi — garchi bu yolg‘on bo‘lsa ham.',
+        reveal: [{ q: 'Paul nega aldaydi? Bu to‘g‘rimi?', a: 'Onaning dardini yengillatish uchun. Rahm-shafqat yolg‘oni haqida fikrlar har xil — muhokama qiling.' }],
+      },
+      {
+        title: 'Yakun',
+        emoji: '🍂',
+        text: '1918-yilning oktyabrida, butun frontda sokinlik hukm surgan kuni Paul halok bo‘ladi. O‘sha kungi harbiy axborot bitta jumladan iborat edi: «G‘arbiy frontda o‘zgarish yo‘q». Uni ag‘darib qarashganda, yuzi xotirjam edi — go‘yo hammasi shunday tugaganidan mamnundek.',
+        reveal: [
+          { q: 'Sarlavha nega aynan shu jumla?', a: 'Rasmiy axborot uchun bir askarning o‘limi «o‘zgarish» emas — bu urushning insonga befarqligini ko‘rsatadi.' },
+          { q: 'Ilk o‘zbekcha nashr sarlavhasi?', a: '«Esizgina yoshligim» — asarning yosh avlod fojiasi haqidagi mohiyatini ifodalaydi.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'Paul halok bo‘lmaganida urushdan keyingi hayoti qanday kechardi? 3 gapda yozing.', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['ta’til', 'Paulning uyga kelishi'],
+      ['Kat', 'Paulning frontdagi tajribali do‘sti'],
+      ['Albert Kropp', 'Paulning sinfdoshi'],
+      ['Kemmerixning onasi', 'o‘g‘lining o‘limini so‘ragan ayol'],
+      ['1918-yil oktyabr', 'Paul halok bo‘lgan vaqt'],
+      ['«Esizgina yoshligim»', 'ilk o‘zbekcha nashr nomi'],
+      ['to‘siq', 'front ko‘rgan va ko‘rmaganlar orasidagi tafovut'],
+      ['kitoblar', 'Paulning eski hayoti'],
+    ],
+    quiz: [
+      { q: 'Paul uyga kelganda onasi qanday ahvolda?', options: ['og‘ir kasal', 'sog‘lom', 'safarda', 'ishda'], answer: 0 },
+      { q: 'Paul onasiga frontni qanday tasvirlaydi?', options: ['qiynalmadim, deydi', 'haqiqatni aytadi', 'umuman gapirmaydi', 'kuladi'], answer: 0 },
+      { q: 'Paul kitoblari oldida o‘zini qanday his qiladi?', options: ['sud oldida turgandek', 'baxtli', 'g‘olib', 'zerikkan'], answer: 0 },
+      { q: 'Kemmerixning onasi Paulga nima deydi?', options: ['U o‘lgan bo‘lsa, sen nega tiriksan?', 'Rahmat senga', 'Ketaver', 'Kel, ovqatlan'], answer: 0 },
+      { q: 'Paul Kemmerix qanday o‘ldi deydi?', options: ['og‘riqsiz, uxlagandek', 'uzoq qiynalib', 'qochib', 'asirlikda'], answer: 0 },
+      { q: 'Paul qachon halok bo‘ladi?', options: ['1918-yil oktyabrda', '1916-yilda', '1914-yilda', '1929-yilda'], answer: 0 },
+      { q: 'Romanning ilk o‘zbekcha nashri nomi?', options: ['«Esizgina yoshligim»', '«Uch og‘ayni»', '«Qaytish»', '«Yoshlik»'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Uyda', 'Frontda'],
+      items: [
+        { text: 'kasal ona', cat: 0 }, { text: 'Kat va Albert', cat: 1 },
+        { text: 'kitoblar «sudi»', cat: 0 }, { text: 'okop', cat: 1 },
+        { text: 'brusnika murabbosi', cat: 0 }, { text: 'harbiy axborot', cat: 1 },
+        { text: 'Kemmerixning onasi', cat: 0 }, { text: 'sokin front', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Ta’til va yakun', items: ['Paul uyga keladi', 'Onasi kasal ekanini biladi', 'Xonasida o‘zini begona his qiladi', 'Kemmerixning onasiga boradi', 'Frontga qaytadi', '1918-yil oktyabrda halok bo‘ladi'] },
+    ],
+    qa: [
+      { q: 'Paul uyiga kelganidan nega pushaymon bo‘ladi?', a: 'O‘zini begona his qiladi, onasining kasali va xayrlashuv og‘irligi uni battar qiynaydi.' },
+      { q: 'Paul nega onasining tizzasiga bosh qo‘yib yig‘lay olmaydi?', a: 'Urush uni toshbag‘ir qilgan; onasini ham qo‘rqitishni istamaydi.' },
+      { q: 'Kemmerixning onasi uchun nega og‘riqsiz o‘lim haqidagi xabar muhim?', a: 'O‘g‘lining azob chekmaganiga ishonish onalik dardini yengillatadi.' },
+      { q: 'Paulning o‘limi qanday tasvirlanadi?', a: 'Sokin kun, qisqa axborot, xotirjam yuz — bu sokinlik fojiani kuchaytiradi.' },
+      { q: 'Sarlavhaning kinoyasi nimada?', a: 'Inson uchun dunyo qulagan kuni rasmiy xabarda «o‘zgarish yo‘q» deyiladi.' },
+    ],
+    odd: [
+      { items: ['Kat', 'Albert', 'Tyaden', 'Ulfat'], answer: 3, why: 'Ulfat — «Abulfayzxon»dan.' },
+      { items: ['ona', 'opa', 'Kemmerixning onasi', 'Ximmelshtos'], answer: 3, why: 'Qolganlari ta’til lavhalarida uchraydi.' },
+      { items: ['begonalik', 'sog‘inch', 'pushaymonlik', 'zavq'], answer: 3, why: 'Qolganlari Paulning uydagi kechinmalari.' },
+    ],
+    debate: [
+      { claim: 'Paul Kemmerixning onasini aldab to‘g‘ri qildi.', pro: 'Rahm-shafqat yolg‘oni onaning dardini yengillatdi.', con: 'Ona haqiqatni bilishni so‘radi.' },
+      { claim: 'Urushdan qaytgan odam avvalgi hayotiga qayta oladi.', pro: 'Vaqt va oila yordam beradi.', con: 'Paul ta’tildayoq qaytolmasligini his qildi.' },
+    ],
+    creative: [
+      { task: 'Paulning onasiga yozmagan xatidan 2 gap yozing.', time: 120 },
+      { task: 'Bugun «G‘arbiy frontda o‘zgarish yo‘q» sarlavhasini qanday o‘zgartirardingiz? Asoslang.', time: 90 },
+      { task: 'Paulning kitoblari unga nima degan bo‘lardi? Bir gap.', time: 60 },
+    ],
+  },
+
+  /* ===================== 64. Muhokama ===================== */
+  {
+    id: 'ad10-remark-muhokama',
+    source: 'IV chorak • 64-dars • 308-bet',
+    title: 'Erix Mariya Remark. «G‘arbiy frontda o‘zgarish yo‘q». Muhokama',
+    short: 'Sarlavha va muqaddima, ramzlar (botinka, kapalaklar), natsistlar taqiqi, eposlardagi urush bilan qiyos',
+    theme: { emoji: '🦋', grad: 'from-zinc-900 via-violet-800 to-sky-300', border: 'border-violet-200', tag: '«G‘arbiy frontda o‘zgarish yo‘q» • muhokama' },
+    lesson: [
+      {
+        title: 'Ramzlar',
+        emoji: '🦋',
+        cards: [
+          { e: '🥾', t: 'Botinka', d: 'Askar o‘lgach boshqasiga o‘tadi: hayotning buyumdek qo‘ldan-qo‘lga o‘tishi, inson qadrining yo‘qolishi.' },
+          { e: '🦋', t: 'Kapalaklar', d: 'Paul urushdan oldin yig‘gan kapalaklar: nozik, go‘zal, qaytmas bolalik va tinch hayot.' },
+        ],
+        reveal: [{ q: 'Ikki ramz bir-biriga qanday bog‘lanadi? (taxminiy)', a: 'Kapalaklar — urushdan oldingi go‘zallik, botinka — urushdagi qo‘pol reallik: ular orasidagi masofa Paulning yo‘qotgan yoshligi.' }],
+      },
+      {
+        title: 'Taqiq',
+        emoji: '🚫',
+        text: 'Natsistlar hokimiyatga kelgach, roman va u asosida suratga olingan film taqiqlandi.',
+        reveal: [{ q: 'Sababi nima bo‘lishi mumkin?', a: 'Roman urushni qahramonlik sifatida emas, ma’nosiz qirg‘in sifatida ko‘rsatadi; bu urushga tayyorlanayotgan rejim targ‘ibotiga zid edi.' }],
+      },
+      {
+        title: 'Eposlar va Remark',
+        emoji: '⚔️',
+        table: {
+          head: ['', '«Iliada», «Alpomish»', 'Remark'],
+          rows: [
+            ['Urush', 'shon-shuhrat, qahramonlik maydoni', 'ma’nosiz qirg‘in, azob'],
+            ['Qahramon', 'yengilmas botir', 'oddiy, qo‘rquvli yigit'],
+            ['O‘lim', 'sharafli', 'kundalik, ko‘pincha bema’ni'],
+          ],
+        },
+        reveal: [{ q: 'Munosabat nega o‘zgargan?', a: 'Zamonaviy qurollar, ommaviy qirg‘in va oddiy odamlarning urushga tortilishi; insonparvarlik qarashlarining kuchayishi.' }],
+      },
+      {
+        title: 'Muhokama savollari',
+        emoji: '💬',
+        list: [
+          '«Boy berilgan avlod» faqat Birinchi jahon urushiga xosmi?',
+          'Paul halok bo‘lmaganida qanday hayot kechirardi?',
+          'Muqaddimadagi «o‘qdan omon qolsa ham, urush qurboni» degan fikrni izohlang.',
+        ],
+        vs: {
+          q: 'Romanning asosiy g‘oyasi?',
+          a: { t: 'Urushga qarshi so‘z', pts: ['Urush — ma’nosiz qirg‘in'] },
+          b: { t: 'Avlod fojiasi', pts: ['Yoshlikning yo‘qolishi'] },
+        },
+        mission: { t: 'Guruhlarda', d: 'O‘zbek adabiyotidagi urush haqidagi bitta asarni (o‘qiganlaringizdan) Remark romani bilan solishtiring: 2 o‘xshashlik, 2 farq.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['botinka', 'qo‘ldan-qo‘lga o‘tgan hayot'],
+      ['kapalaklar', 'yo‘qolgan bolalik'],
+      ['natsistlar', 'romanni taqiqlaganlar'],
+      ['«Iliada»', 'urushni ulug‘lagan epos'],
+      ['Remark', 'urushni qoralagan adib'],
+      ['muqaddima', 'aybnoma ham, oqlov ham emas'],
+      ['sarlavha', 'rasmiy axborot jumlasi'],
+      ['«Esizgina yoshligim»', 'ilk o‘zbekcha sarlavha'],
+    ],
+    quiz: [
+      { q: 'Paul urushdan oldin nima yig‘gan?', options: ['kapalaklar', 'markalar', 'tangalar', 'toshlar'], answer: 0 },
+      { q: 'Botinka ramzi nimani bildiradi?', options: ['hayotning qo‘ldan-qo‘lga o‘tishini', 'boylikni', 'safarni', 'bayramni'], answer: 0 },
+      { q: 'Romanni kim taqiqlagan?', options: ['natsistlar', 'Remark', 'fransuzlar', 'noshirlar'], answer: 0 },
+      { q: 'Eposlarda urush qanday ko‘rsatiladi?', options: ['qahramonlik maydoni', 'ma’nosiz qirg‘in', 'kulgili', 'ko‘rsatilmaydi'], answer: 0 },
+      { q: 'Remark qahramoni qanday?', options: ['oddiy, qo‘rquvli yigit', 'yengilmas botir', 'shoh', 'sehrgar'], answer: 0 },
+      { q: 'Kapalaklar nimaning ramzi?', options: ['qaytmas bolalik va go‘zallik', 'urush', 'o‘lim', 'boylik'], answer: 0 },
+      { q: 'Muqaddimaga ko‘ra kitob nima emas?', options: ['aybnoma ham, oqlov ham', 'roman', 'xotira', 'hikoya'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Eposlardagi urush', 'Remarkdagi urush'],
+      items: [
+        { text: 'shon-shuhrat', cat: 0 }, { text: 'ma’nosiz qirg‘in', cat: 1 },
+        { text: 'yengilmas botir', cat: 0 }, { text: 'qo‘rquvli yigit', cat: 1 },
+        { text: 'sharafli o‘lim', cat: 0 }, { text: 'kundalik o‘lim', cat: 1 },
+        { text: 'Axilles', cat: 0 }, { text: 'Paul Boymer', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Roman nima uchun hozir ham o‘qiladi?', a: 'Urushning insonga ta’siri har davrda dolzarb; asar rostgo‘y va insonparvar.' },
+      { q: '«Boy berilgan avlod» tushunchasi boshqa urushlarga ham tegishlimi?', a: 'Ha, har qanday urush yoshlarning hayotini buzadi (o‘quvchi fikri).' },
+      { q: 'Muqaddimadagi fikr mazmuni?', a: 'O‘qdan omon qolganlar ham ruhan yarador — ular ham urush qurboni.' },
+      { q: 'Ikki ramzning ahamiyati?', a: 'Urushdan oldingi go‘zallik va urushdagi shafqatsiz reallik qarama-qarshiligini ko‘rsatadi.' },
+      { q: 'Remark va eposlar farqining sababi?', a: 'Zamonaviy urushning ommaviy qirg‘inga aylanishi va insonparvarlik qarashlari.' },
+    ],
+    odd: [
+      { items: ['botinka', 'kapalaklar', 'kitoblar', 'toj'], answer: 3, why: 'Qolganlari romandagi muhim buyum-ramzlar.' },
+      { items: ['Axilles', 'Alpomish', 'Hektor', 'Paul'], answer: 3, why: 'Paul — oddiy askar, qolganlari epos qahramonlari.' },
+      { items: ['Remark', 'Heminguey', 'Barbyus', 'Homer'], answer: 3, why: 'Homer urushni ulug‘lagan qadimgi shoir.' },
+    ],
+    debate: [
+      { claim: 'Urush haqidagi asarlar maktabda o‘qitilishi shart.', pro: 'Ular tinchlik qadrini o‘rgatadi.', con: 'Og‘ir mavzu yosh o‘quvchini tushkunlikka soladi.' },
+      { claim: 'Remark romani — urushga qarshi eng kuchli asar.', pro: 'U urushni ichidan ko‘rsatadi.', con: 'Boshqa xalqlar adabiyotida ham shunday kuchli asarlar bor.' },
+    ],
+    creative: [
+      { task: 'Kapalak va botinka o‘rtasida qisqa dialog yozing — 3 qator.', time: 150 },
+      { task: 'Romanga yangi ramziy buyum taklif qiling va izohlang.', time: 90 },
+      { task: '«Tinchlik — …» deb boshlanadigan shior yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 65. Loyiha ===================== */
+  {
+    id: 'ad10-remark-loyiha',
+    source: 'IV chorak • 65-dars • 308-bet',
+    title: 'Erix Mariya Remark. «G‘arbiy frontda o‘zgarish yo‘q». Loyiha',
+    short: 'Paul yoki uning onasi nomidan siyosatchilarga tinchlik maktubi: dalillar, tuzilish va taqdimot',
+    theme: { emoji: '🕊️', grad: 'from-sky-900 via-blue-700 to-emerald-300', border: 'border-sky-200', tag: '«G‘arbiy frontda o‘zgarish yo‘q» • loyiha' },
+    lesson: [
+      {
+        title: 'Loyiha vazifasi',
+        emoji: '🕊️',
+        text: 'Kichik guruhlarda Paul yoki uning onasi nomidan siyosatchilarga maktub yozamiz. Maqsad — har qanday kelishmovchilikni urushsiz, diplomatiya va muzokaralar yo‘li bilan hal qilish kerakligiga ishontirish.',
+      },
+      {
+        title: 'Maktub tuzilishi',
+        emoji: '✉️',
+        steps: [
+          { e: '🙏', t: 'Murojaat', d: '«Hurmatli davlat rahbarlari!»' },
+          { e: '🪖', t: 'Shaxsiy tajriba', d: 'Romandan 2 lavha: Kemmerixning o‘limi, uydagi begonalik yoki boshqa.' },
+          { e: '⚖️', t: 'Dalil', d: 'Urush kimga foyda, kimga zarar? Oddiy odamlar nima yo‘qotadi?' },
+          { e: '🤝', t: 'Taklif', d: 'Muzokara, diplomatiya, murosa yo‘llari.' },
+          { e: '🌅', t: 'Yakun', d: 'Kelajak avlod nomidan iltimos.' },
+        ],
+        mission: { t: 'Guruh ishi', d: 'Maktubni 8–10 gapda yozing va guruhdan bir kishi ovoz chiqarib o‘qiydi.', sec: 900 },
+      },
+      {
+        title: 'Kim nomidan?',
+        emoji: '🎭',
+        vs: {
+          q: 'Qaysi ovoz ta’sirliroq?',
+          a: { t: 'Paul', pts: ['Front haqiqati', 'Yo‘qotilgan yoshlik'] },
+          b: { t: 'Ona', pts: ['Farzand dardi', 'Kutish azobi'] },
+        },
+        reveal: [{ q: 'Maktubni nima kuchli qiladi?', a: 'Aniq lavha va tuyg‘u, ishonarli dalil, hurmatli ohang va amaliy taklif.' }],
+      },
+      {
+        title: 'Baholash (taxminiy)',
+        emoji: '📊',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Romandan dalil', '3'],
+            ['Ishontirish kuchi', '3'],
+            ['Maktub shakli va uslubi', '2'],
+            ['Taqdimot va hamkorlik', '2'],
+            ['Jami', '10'],
+          ],
+        },
+      },
+    ],
+    pairs: [
+      ['diplomatiya', 'davlatlar orasidagi muzokara san’ati'],
+      ['muzokara', 'kelishuv uchun suhbat'],
+      ['murosa', 'o‘zaro yon berish'],
+      ['murojaat', 'maktub boshi'],
+      ['dalil', 'romandan lavha'],
+      ['taklif', 'muammoni hal qilish yo‘li'],
+      ['Paul', 'askar nomidan maktub'],
+      ['ona', 'farzand dardi ovozi'],
+    ],
+    quiz: [
+      { q: 'Maktub kimlarga yoziladi?', options: ['siyosatchilarga', 'askarlarga', 'o‘qituvchilarga', 'noshirlarga'], answer: 0 },
+      { q: 'Maktubning maqsadi?', options: ['nizolarni urushsiz hal qilishga ishontirish', 'urushga chaqirish', 'pul so‘rash', 'baho olish'], answer: 0 },
+      { q: '«Diplomatiya» nima?', options: ['davlatlar orasidagi muzokara san’ati', 'qurol turi', 'qo‘shin', 'soliq'], answer: 0 },
+      { q: 'Maktubda dalil sifatida nima keltiriladi?', options: ['romandan lavha', 'reklama', 'ob-havo', 'sport natijasi'], answer: 0 },
+      { q: 'Maktub nima bilan boshlanadi?', options: ['murojaat bilan', 'xulosa bilan', 'imzo bilan', 'jadval bilan'], answer: 0 },
+      { q: '«Murosa» nima?', options: ['o‘zaro yon berish', 'urush', 'taslim bo‘lish', 'qochish'], answer: 0 },
+      { q: 'Maktub kim nomidan yoziladi?', options: ['Paul yoki uning onasi', 'Ximmelshtos', 'Kantorek', 'muallif'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ishontiruvchi', 'Ishontirmaydi'],
+      items: [
+        { text: 'aniq lavha', cat: 0 }, { text: 'umumiy quruq gap', cat: 1 },
+        { text: 'hurmatli ohang', cat: 0 }, { text: 'haqorat', cat: 1 },
+        { text: 'amaliy taklif', cat: 0 }, { text: 'faqat shikoyat', cat: 1 },
+        { text: 'samimiy tuyg‘u', cat: 0 }, { text: 'dalilsiz da’vo', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Maktubning besh qismi?', a: 'Murojaat, shaxsiy tajriba, dalil, taklif, yakun.' },
+      { q: 'Romandan qaysi lavhalar dalil bo‘la oladi?', a: 'Kemmerixning o‘limi, Kemmerix onasining savoli, Paulning uydagi begonaligi, Paulning halok bo‘lishi.' },
+      { q: 'Nega maktub hurmatli ohangda bo‘lishi kerak?', a: 'Haqorat tinglovchini ishontirmaydi, aksincha qarshilik uyg‘otadi.' },
+      { q: 'Urushsiz hal qilish yo‘llari?', a: 'Muzokara, vositachilik, xalqaro tashkilotlar, murosa.' },
+      { q: 'Loyihaning bugungi ahamiyati?', a: 'Tinchlik qadrini anglash va fikrni dalil bilan himoya qilishni o‘rganish.' },
+    ],
+    odd: [
+      { items: ['muzokara', 'diplomatiya', 'murosa', 'bosqin'], answer: 3, why: 'Qolganlari tinch yo‘llar.' },
+      { items: ['murojaat', 'dalil', 'taklif', 'reklama'], answer: 3, why: 'Qolganlari maktub qismlari.' },
+      { items: ['Paul', 'ona', 'Kemmerix', 'Rahimbiy'], answer: 3, why: 'Rahimbiy — «Abulfayzxon»dan.' },
+    ],
+    debate: [
+      { claim: 'Adabiyot urushlarni to‘xtata oladi.', pro: 'U odamlar qalbini o‘zgartiradi.', con: 'Urushni siyosiy va iqtisodiy manfaatlar boshlaydi.' },
+      { claim: 'Har qanday nizoni muzokara bilan hal qilish mumkin.', pro: 'Tarixda ko‘p urush muzokarada tugagan.', con: 'Ba’zan bir tomon muzokaraga rozi bo‘lmaydi.' },
+    ],
+    creative: [
+      { task: 'Maktubingiz uchun ta’sirli birinchi gap yozing.', time: 60 },
+      { task: 'Tinchlik haqida bitta qisqa shior yozing.', time: 60 },
+      { task: 'Paulning onasi nomidan bir gaplik iltimos yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 66. Mustaqil o‘qish ===================== */
+  {
+    id: 'ad10-mustaqil-oqish',
+    source: 'IV chorak • 66-dars • mustaqil o‘qish',
+    title: 'Mustaqil o‘qilgan asarlar muhokamasi',
+    short: 'Yil davomida mustaqil o‘qilgan asarlar haqida taqdimot: kitob kartochkasi, tavsiya, o‘qish rejalari',
+    theme: { emoji: '📖', grad: 'from-emerald-900 via-teal-700 to-amber-300', border: 'border-teal-200', tag: 'Mustaqil o‘qish' },
+    lesson: [
+      {
+        title: 'Kitoblar kuni',
+        emoji: '📖',
+        text: 'Bugun har kim yil davomida mustaqil o‘qigan bitta asari haqida gapiradi. Darslik «G‘arbiy frontda o‘zgarish yo‘q»ni ham to‘liq o‘qishni tavsiya qiladi.',
+        facts: [
+          { n: '2', l: 'daqiqa — har bir taqdimot' },
+          { n: '1', l: 'kitob — 1 kartochka' },
+          { n: '3', l: 'savol — tinglovchilardan' },
+        ],
+      },
+      {
+        title: 'Kitob kartochkasi',
+        emoji: '🗂️',
+        steps: [
+          { e: '📕', t: 'Asar va muallif', d: 'Nomi, muallifi, janri, yozilgan davri.' },
+          { e: '🧩', t: 'Mavzu va g‘oya', d: 'Asar nima haqida va asosiy fikri nima?' },
+          { e: '👤', t: 'Sevimli obraz', d: 'Qaysi qahramon yoqdi va nega?' },
+          { e: '💬', t: 'Sevimli lavha', d: 'Eng ta’sirli lavhani o‘z so‘zingiz bilan aytib bering.' },
+          { e: '⭐', t: 'Tavsiya', d: 'Kimga va nima uchun tavsiya qilasiz? 5 balldan baho.' },
+        ],
+        mission: { t: 'Tayyorgarlik', d: 'Kartochkani to‘ldiring va 2 daqiqalik chiqishni mashq qiling.', sec: 420 },
+      },
+      {
+        title: 'Yil asarlari bilan bog‘lang',
+        emoji: '🔗',
+        reveal: [
+          { q: 'Kitobingiz qaysi yo‘nalishga yaqin?', a: 'Romantizm, realizm, modernizm yoki mumtoz an’ana — dalil bilan ayting.' },
+          { q: 'Yil davomida o‘qigan qaysi asarga o‘xshaydi?', a: 'Mavzu, qahramon yoki g‘oya bo‘yicha bitta o‘xshashlik toping.' },
+        ],
+        vs: {
+          q: 'Kitob tanlashda nima muhim?',
+          a: { t: 'Mashhurligi', pts: ['Ko‘pchilik o‘qigan', 'Mukofotlar'] },
+          b: { t: 'Shaxsiy qiziqish', pts: ['O‘z mavzuim', 'Do‘st tavsiyasi'] },
+        },
+      },
+      {
+        title: 'Yozgi o‘qish rejasi',
+        emoji: '☀️',
+        list: [
+          'Sinfdoshlar tavsiyasidan 3 ta kitobni yozib oling.',
+          'Har birini qachon o‘qishingizni belgilang.',
+          'Ustozdan qo‘shimcha tavsiya so‘rang.',
+        ],
+        note: 'Bu reja ixtiyoriy — o‘z qiziqishingizga qarab tuzing.',
+      },
+    ],
+    pairs: [
+      ['kartochka', 'kitob haqida qisqa ma’lumot'],
+      ['mavzu', 'asar nima haqida'],
+      ['g‘oya', 'asarning asosiy fikri'],
+      ['obraz', 'asar qahramoni'],
+      ['tavsiya', 'kitobni boshqalarga maslahat berish'],
+      ['janr', 'asar turi'],
+      ['taqdimot', '2 daqiqalik chiqish'],
+      ['mustaqil o‘qish', 'darsdan tashqari o‘qish'],
+    ],
+    quiz: [
+      { q: 'Kitob kartochkasi nima bilan boshlanadi?', options: ['asar va muallif bilan', 'baho bilan', 'savol bilan', 'rasm bilan'], answer: 0 },
+      { q: 'Asarning asosiy fikri nima deyiladi?', options: ['g‘oya', 'syujet', 'janr', 'kompozitsiya'], answer: 0 },
+      { q: 'Har bir taqdimot necha daqiqa?', options: ['2', '10', '30', '1 soat'], answer: 0 },
+      { q: 'Darslik qaysi romanni to‘liq o‘qishni tavsiya qiladi?', options: ['«G‘arbiy frontda o‘zgarish yo‘q»', '«Don Kixot»', '«Faust»', '«1984»'], answer: 0 },
+      { q: 'Tavsiyada nima aytiladi?', options: ['kimga va nima uchun', 'faqat narxi', 'muallif manzili', 'sahifalar soni'], answer: 0 },
+      { q: 'Lavhani qanday aytib berish kerak?', options: ['o‘z so‘zingiz bilan', 'yodlab, to‘liq', 'umuman aytmaslik', 'faqat rasm bilan'], answer: 0 },
+      { q: '«Janr» nima?', options: ['asar turi', 'muallif', 'qahramon', 'muqova'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Yaxshi taqdimot', 'Zaif taqdimot'],
+      items: [
+        { text: 'aniq g‘oya', cat: 0 }, { text: 'butun syujetni aytish', cat: 1 },
+        { text: 'sevimli lavha', cat: 0 }, { text: 'qog‘ozdan o‘qib berish', cat: 1 },
+        { text: 'asoslangan tavsiya', cat: 0 }, { text: '«zo‘r kitob» — xolos', cat: 1 },
+        { text: 'vaqtga rioya', cat: 0 }, { text: '10 daqiqa gapirish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Kitob kartochkasining qismlari?', a: 'Asar va muallif, mavzu va g‘oya, sevimli obraz, sevimli lavha, tavsiya.' },
+      { q: 'Nega syujetni to‘liq aytib bermaslik kerak?', a: 'Boshqalarning qiziqishini so‘ndirmaslik va vaqtni tejash uchun.' },
+      { q: 'Kitobni qanday tavsiya qilish kerak?', a: 'Kimga mosligini va nima berishini aniq aytish bilan.' },
+      { q: 'Mustaqil o‘qish nima beradi?', a: 'So‘z boyligi, fikrlash, dunyoqarash va o‘z didini shakllantirish.' },
+      { q: 'Tinglovchi qanday savol berishi mumkin?', a: 'Qahramon nega shunday qildi? Oxiri sizga yoqdimi? Kimga tavsiya qilasiz?' },
+    ],
+    odd: [
+      { items: ['mavzu', 'g‘oya', 'obraz', 'narx'], answer: 3, why: 'Qolganlari asar tahlili tushunchalari.' },
+      { items: ['roman', 'qissa', 'hikoya', 'muqova'], answer: 3, why: 'Muqova janr emas.' },
+      { items: ['tavsiya', 'baho', 'izoh', 'reklama'], answer: 3, why: 'Reklama — xolis fikr emas.' },
+    ],
+    debate: [
+      { claim: 'Elektron kitob qog‘oz kitobdan qolishmaydi.', pro: 'Qulay va arzon.', con: 'Qog‘oz kitob diqqatni yaxshiroq saqlaydi.' },
+      { claim: 'Maktab o‘quvchiga kitob tanlashda erkinlik berishi kerak.', pro: 'Qiziqish o‘qishga undaydi.', con: 'Mumtoz asarlarni ham albatta o‘qish kerak.' },
+    ],
+    creative: [
+      { task: 'O‘qigan kitobingizga bir gaplik «reklama» yozing.', time: 60 },
+      { task: 'Kitob qahramoniga bir gaplik xat yozing.', time: 90 },
+      { task: 'Sinf uchun «Yozda o‘qiladigan 3 kitob» ro‘yxatini tuzing.', time: 90 },
+    ],
+  },
+
+  /* ===================== 67. 4-CHSB ===================== */
+  {
+    id: 'ad10-chsb-4',
+    source: 'IV chorak • 67-dars • 4-CHSB (40 ball)',
+    title: '4-CHSB (40 ball)',
+    short: 'IV chorak asarlari bo‘yicha tez takrorlash, ish tuzilmasi va tayyorgarlik o‘yinlari',
+    theme: { emoji: '🏁', grad: 'from-gray-900 via-indigo-800 to-sky-600', border: 'border-sky-200', tag: 'Chorak summativ baholash' },
+    lesson: [
+      {
+        title: 'Yil yakuni — 40 ball',
+        emoji: '🏁',
+        text: 'Bugun IV chorak bo‘yicha yozma ish. Avval tez takrorlash.',
+        facts: [
+          { n: '40', l: 'ball — maksimal' },
+          { n: '3', l: 'asosiy mavzu' },
+          { n: '68', l: 'dars — butun yil' },
+        ],
+      },
+      {
+        title: 'Tez takrorlash',
+        emoji: '⚡',
+        reveal: [
+          { q: 'Jadidchilik dastlab nimani maqsad qilgan?', a: 'Ma’rifat; keyin mustaqil davlat.' },
+          { q: '«Padarkush» muallifi?', a: 'Mahmudxo‘ja Behbudiy.' },
+          { q: '«Abulfayzxon» qachon chop etilgan?', a: '1924-yilda.' },
+          { q: '«Podshohliq qon bilan sug‘orilaturg‘an bir og‘och» kimning gapi?', a: 'Ulfatning.' },
+          { q: 'Oxirida kimning ruhi paydo bo‘ladi?', a: 'Siyovushning.' },
+          { q: 'Modernizm nimaga e’tibor beradi?', a: 'Yangi shakl va insonning ichki olamiga.' },
+          { q: 'Paul qachon halok bo‘ladi?', a: '1918-yil oktyabrda.' },
+        ],
+      },
+      {
+        title: 'Ish tuzilmasi (taxminiy)',
+        emoji: '🧾',
+        text: 'Ustoz o‘z topshiriqlariga ko‘ra o‘zgartirishi mumkin:',
+        table: {
+          head: ['Qism', 'Topshiriq', 'Ball'],
+          rows: [
+            ['1', 'Test: 20 ta savol (har biri 1 ball)', '20'],
+            ['2', 'Moslashtirish: asar — muallif — obraz (10 juft)', '10'],
+            ['3', 'Qisqa javob: «Abulfayzxon» yoki Remark romani haqida 5–6 gap', '10'],
+          ],
+        },
+      },
+      {
+        title: 'Muvaffaqiyat sirlari',
+        emoji: '🔑',
+        cards: [
+          { e: '👀', t: 'Diqqat bilan o‘qing', d: 'Savoldagi kalit so‘zni belgilang.' },
+          { e: '🎭', t: 'Obrazlarni farqlang', d: 'Hakimbiy — Rahimbiy — Ibrohimbiy; Kat — Kropp — Kemmerix.' },
+          { e: '📚', t: 'Dalil keltiring', d: 'Qisqa javobda matndan lavha keltiring.' },
+          { e: '✅', t: 'Tekshiring', d: 'Oxirgi 3 daqiqani tekshirishga qoldiring.' },
+        ],
+        mission: { t: 'Yozma ish', d: 'Ish varaqasini oling, vaqt boshlandi! Omad!', sec: 1800 },
+      },
+    ],
+    pairs: [
+      ['Behbudiy', '«Padarkush»'],
+      ['Fitrat', '«Abulfayzxon»'],
+      ['Qodiriy', '«O‘tkan kunlar»'],
+      ['Cho‘lpon', '«Kecha va kunduz»'],
+      ['Kafka', '«Evrilish»'],
+      ['Oruell', '«1984»'],
+      ['Remark', '«G‘arbiy frontda o‘zgarish yo‘q»'],
+      ['Avloniy', '«Turon» teatri'],
+    ],
+    quiz: [
+      { q: '«Turon» teatri qachon ochilgan?', options: ['1913', '1924', '1938', '1892'], answer: 0 },
+      { q: 'Fitrat qayerda tug‘ilgan?', options: ['Buxoro', 'Samarqand', 'Toshkent', 'Qo‘qon'], answer: 0 },
+      { q: 'Farhod otaliqni o‘ldirtirgan kim?', options: ['Abulfayzxon', 'Rahimbiy', 'Nodirshoh', 'Hakimbiy'], answer: 0 },
+      { q: 'Nodirshoh qaysi davlat shohi?', options: ['Eron', 'Xiva', 'Turkiya', 'Hindiston'], answer: 0 },
+      { q: 'Abdumo‘minxonni kim zaharlaydi?', options: ['Rahimbiy', 'Ulfat', 'Qozi Nizom', 'Ibrohimbiy'], answer: 0 },
+      { q: 'O‘z-o‘ziga qaratilgan nutq?', options: ['solilokviy', 'monolog', 'dialog', 'remarka'], answer: 0 },
+      { q: 'Antiutopiya «Biz» muallifi?', options: ['Zamyatin', 'Oruell', 'Xaksli', 'Kafka'], answer: 0 },
+      { q: 'Remark qaysi avlod vakili?', options: ['boy berilgan avlod', 'oltin asr', 'jadidlar', 'romantiklar'], answer: 0 },
+      { q: 'Myuller nimaga ko‘z tikadi?', options: ['Kemmerixning botinkasiga', 'Paulning kitoblariga', 'Katning pishlog‘iga', 'miltiqqa'], answer: 0 },
+      { q: 'Paulning urushdan oldingi ramziy kolleksiyasi?', options: ['kapalaklar', 'markalar', 'tangalar', 'medallar'], answer: 0 },
+    ],
+    sort: {
+      categories: ['«Abulfayzxon»', '«G‘arbiy frontda o‘zgarish yo‘q»'],
+      items: [
+        { text: 'Ulfat', cat: 0 }, { text: 'Paul Boymer', cat: 1 },
+        { text: 'Siyovush ruhi', cat: 0 }, { text: 'Kemmerix', cat: 1 },
+        { text: 'Chil duxtaron', cat: 0 }, { text: 'kazarma', cat: 1 },
+        { text: 'Nodirshoh', cat: 0 }, { text: 'Ximmelshtos', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Jadid adabiyotining asosiy g‘oyalari?', a: 'Ma’rifat, zulm va tengsizlikdan xalos bo‘lish, mustaqillik.' },
+      { q: '«Abulfayzxon» kimning inqirozi bilan tugaydi?', a: 'Abulfayzxon va ashtarxoniylar sulolasining, zulmga asoslangan hokimiyatning.' },
+      { q: 'Modernizmning belgilari?', a: 'An’anani inkor, ichki olam, absurd va ramziy obrazlar, tarbiyaviy xulosasizlik.' },
+      { q: '«Boy berilgan avlod» kimlar?', a: 'Urushni ko‘rib, keyingi hayotga moslasha olmagan yoshlar.' },
+      { q: 'Remark romani sarlavhasining kinoyasi?', a: 'Paul o‘lgan kuni rasmiy axborotda «o‘zgarish yo‘q» deyiladi.' },
+    ],
+    odd: [
+      { items: ['Behbudiy', 'Fitrat', 'Avloniy', 'Remark'], answer: 3, why: 'Remark — nemis yozuvchisi.' },
+      { items: ['Hakimbiy', 'Rahimbiy', 'Ibrohimbiy', 'Kropp'], answer: 3, why: 'Kropp — Remark romanidan.' },
+      { items: ['Kafka', 'Joys', 'Lorka', 'Fitrat'], answer: 3, why: 'Qolganlari modernizm vakillari.' },
+    ],
+    debate: [
+      { claim: 'IV chorakning eng kuchli asari — «Abulfayzxon».', pro: 'Milliy fojia va katta g‘oya.', con: 'Remark romani butun insoniyatga tegishli.' },
+      { claim: 'Tarixiy drama va urush romani bir g‘oyani aytadi.', pro: 'Ikkalasi ham hokimiyat va urush qurbonlari haqida.', con: 'Biri saroy fitnasi, ikkinchisi oddiy askar fojiasi.' },
+    ],
+    creative: [
+      { task: 'Chorak asarlaridan biriga bitta test savoli tuzing.', time: 60 },
+      { task: 'Yil davomida o‘rgangan eng sevimli asaringizni bir gapda tavsiya qiling.', time: 60 },
+      { task: 'Abulfayzxon va Paul uchrashsa, nima deb gaplashardi? 2 gap.', time: 120 },
+    ],
+  },
+
+  /* ===================== 68. CHSB tahlili ===================== */
+  {
+    id: 'ad10-chsb-4-tahlil',
+    source: 'IV chorak • 68-dars • CHSB tahlili',
+    title: 'CHSB tahlili',
+    short: '4-CHSB natijalari, ko‘p uchragan xatolar va yil yakuni: o‘rganilganlar xaritasi',
+    theme: { emoji: '🌱', grad: 'from-gray-800 via-emerald-700 to-sky-500', border: 'border-sky-200', tag: 'Xatolar ustida ishlash • yil yakuni' },
+    lesson: [
+      {
+        title: 'Xato — o‘sish nuqtasi',
+        emoji: '🌱',
+        text: 'Natijalarni birga ko‘rib chiqamiz va butun yilni yakunlaymiz.',
+      },
+      {
+        title: 'Natijalar xaritasi',
+        emoji: '📊',
+        text: 'Ustoz sinf natijalarini shu jadvalga to‘ldiradi:',
+        table: {
+          head: ['Qism', 'Eng yaxshi bajarildi', 'Eng ko‘p xato'],
+          rows: [
+            ['Test', '…', '…'],
+            ['Moslashtirish', '…', '…'],
+            ['Qisqa javob', '…', '…'],
+          ],
+        },
+        note: 'Maslahat: «Natijalar» bo‘limidagi sinf statistikasidan foydalaning.',
+      },
+      {
+        title: 'Ko‘p uchraydigan xatolar',
+        emoji: '⚠️',
+        cards: [
+          { e: '🔀', t: 'Obrazlarni chalkashtirish', d: 'Hakimbiy (ota) va Rahimbiy (o‘g‘il); Kemmerix va Kropp.' },
+          { e: '📅', t: 'Sanalarni adashtirish', d: '1913 — «Turon», 1924 — «Abulfayzxon», 1929 — Remark romani.' },
+          { e: '🌀', t: 'Yo‘nalishlarni aralashtirish', d: 'Modernizm (ichki olam, yangi shakl) va realizm (hayot haqiqati).' },
+          { e: '✏️', t: 'Dalilsiz javob', d: 'Qisqa javobda matndan lavha keltirmaslik.' },
+        ],
+      },
+      {
+        title: 'Qanday tuzatamiz?',
+        emoji: '🛠️',
+        steps: [
+          { e: '1️⃣', t: 'Xatoni toping', d: 'Ish varaqangizdagi har bir xatoni doiraga oling.' },
+          { e: '2️⃣', t: 'Sababini aniqlang', d: 'Bilmadimmi? Shoshildimmi? Savolni noto‘g‘ri tushundimmi?' },
+          { e: '3️⃣', t: 'To‘g‘risini yozing', d: 'Darslikdan topib, yoniga to‘g‘ri javobni yozing.' },
+          { e: '4️⃣', t: 'Qoida chiqaring', d: '«Keyingi safar … qilaman» deb bir gap yozing.' },
+        ],
+        mission: { t: 'Xatolar daftari', d: 'Daftaringizda «Xatolar ustida ishlash» sahifasini oching va 4 qadamni bajaring.', sec: 600 },
+      },
+      {
+        title: 'Yil xaritasi',
+        emoji: '🗺️',
+        steps: [
+          { e: '🍂', t: 'I chorak', d: '«Go‘ro‘g‘li», «Iliada», «Odisseya» va «Alpomish».' },
+          { e: '❄️', t: 'II chorak', d: '«Qutadg‘u bilig», «Saddi Iskandariy», «Don Kixot».' },
+          { e: '🌷', t: 'III chorak', d: 'Mashrab, Ogahiy, shoiralar, Muqimiy, «Yevgeniy Onegin».' },
+          { e: '☀️', t: 'IV chorak', d: 'Jadidlar, «Abulfayzxon», modernizm, Remark.' },
+        ],
+        vs: {
+          q: 'Yilning eng esda qolgan asari?',
+          a: { t: 'O‘zbek adabiyoti', pts: ['«Saddi Iskandariy»', '«Abulfayzxon»'] },
+          b: { t: 'Jahon adabiyoti', pts: ['«Don Kixot»', '«G‘arbiy frontda o‘zgarish yo‘q»'] },
+        },
+      },
+    ],
+    pairs: [
+      ['Hakimbiy', 'Rahimbiyning otasi'],
+      ['Rahimbiy', 'taxtni egallagan o‘g‘il'],
+      ['1913', '«Turon» teatri'],
+      ['1924', '«Abulfayzxon» nashri'],
+      ['1929', 'Remark romani'],
+      ['modernizm', 'ichki olam va yangi shakl'],
+      ['realizm', 'hayot haqiqati'],
+      ['Kemmerix', 'botinkasi qolgan askar'],
+    ],
+    quiz: [
+      { q: 'Rahimbiyning otasi?', options: ['Hakimbiy', 'Ibrohimbiy', 'Abulfayzxon', 'Nodirshoh'], answer: 0 },
+      { q: '«Abulfayzxon» qachon chop etilgan?', options: ['1924', '1913', '1929', '1938'], answer: 0 },
+      { q: 'Remark romani qachon chop etilgan?', options: ['1929', '1924', '1918', '1970'], answer: 0 },
+      { q: 'Modernizmning belgisi?', options: ['ichki olam va yangi shakl', 'tipik xarakter', 'epik qahramon', 'aruz vazni'], answer: 0 },
+      { q: 'Xato ustida ishlashning oxirgi qadami?', options: ['qoida chiqarish', 'xatoni topish', 'ishni yashirish', 'baho so‘rash'], answer: 0 },
+      { q: 'I chorakda qaysi doston o‘rganilgan?', options: ['«Go‘ro‘g‘li»', '«Saddi Iskandariy»', '«Yevgeniy Onegin»', '«Abulfayzxon»'], answer: 0 },
+      { q: '«Don Kixot» qaysi chorakda o‘rganilgan?', options: ['II chorak', 'I chorak', 'III chorak', 'IV chorak'], answer: 0 },
+    ],
+    sort: {
+      categories: ['I–II chorak', 'III–IV chorak'],
+      items: [
+        { text: '«Iliada»', cat: 0 }, { text: '«Yevgeniy Onegin»', cat: 1 },
+        { text: '«Qutadg‘u bilig»', cat: 0 }, { text: 'Mashrab', cat: 1 },
+        { text: '«Don Kixot»', cat: 0 }, { text: '«Abulfayzxon»', cat: 1 },
+        { text: '«Go‘ro‘g‘li»', cat: 0 }, { text: 'Remark', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Yil davomida', items: ['«Go‘ro‘g‘li»', '«Iliada»', '«Qutadg‘u bilig»', '«Saddi Iskandariy»', '«Don Kixot»', 'Mashrab', '«Yevgeniy Onegin»', '«Abulfayzxon»', 'Remark'] },
+    ],
+    qa: [
+      { q: 'Xato ustida ishlashning 4 qadami?', a: 'Xatoni topish, sababini aniqlash, to‘g‘risini yozish, qoida chiqarish.' },
+      { q: 'Obrazlarni chalkashtirmaslik uchun nima qilish kerak?', a: 'Har asar uchun obrazlar jadvalini yuritish.' },
+      { q: 'Modernizm va realizmni qanday farqlaymiz?', a: 'Realizm hayotni boricha, modernizm ichki olamni shartli va yangi shaklda tasvirlaydi.' },
+      { q: 'Yil davomida qaysi davrlar o‘rganildi?', a: 'Qadimgi dunyodan XX asr birinchi yarmigacha: o‘zbek va jahon adabiyoti.' },
+      { q: 'Kelasi yilga qanday maslahat?', a: 'Asarlarni to‘liq o‘qish, obrazlar jadvali, dalil bilan javob berish.' },
+    ],
+    odd: [
+      { items: ['xatoni topish', 'sababini aniqlash', 'qoida chiqarish', 'ishni yashirish'], answer: 3, why: 'Qolganlari xato ustida ishlash qadamlari.' },
+      { items: ['1913', '1924', '1929', '2029'], answer: 3, why: 'Qolganlari IV chorak sanalari.' },
+      { items: ['Hakimbiy', 'Rahimbiy', 'Ulfat', 'Kat'], answer: 3, why: 'Kat — Remark romanidan.' },
+    ],
+    debate: [
+      { claim: 'Xatolarni tahlil qilish yangi mavzudan muhimroq.', pro: 'Xato tuzatilmasa, takrorlanadi.', con: 'Vaqt cheklangan, oldinga yurish kerak.' },
+      { claim: 'Adabiyot darsi hayotga tayyorlaydi.', pro: 'Asarlar insonni tushunishga o‘rgatadi.', con: 'Amaliy ko‘nikmalar boshqa fanlarda.' },
+    ],
+    creative: [
+      { task: '«Bu yil adabiyot menga … o‘rgatdi» deb bir gap yozing.', time: 60 },
+      { task: 'Yilning eng sevimli qahramoniga bir gaplik xat yozing.', time: 90 },
+      { task: 'Kelasi yil 10-sinfga keladiganlarga bitta maslahat yozing.', time: 60 },
+    ],
+  },
+];
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6] },
+  adabiyot: { 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 8: ONA_TILI_8_ALL, 9: [...ONA_TILI_9, ...ONA_TILI_9_P2, ...ONA_TILI_9_P3, ...ONA_TILI_9_P4, ...ONA_TILI_9_P5, ...ONA_TILI_9_P6, ...ONA_TILI_9_P7, ...ONA_TILI_9_P8], 10: [...ONA_TILI_10, ...ONA_TILI_10_P2, ...ONA_TILI_10_P3, ...ONA_TILI_10_P4, ...ONA_TILI_10_P5, ...ONA_TILI_10_P6] },
 };
 

@@ -340,6 +340,12 @@ export const TOPIC_ART = {
   'ad10-abulfayz-2': 'jang',
   'ad10-abulfayz-3': 'sud',
   'ad10-xx-jahon': 'samolyot',
+  'ad10-remark': 'jang',
+  'ad10-remark-matn-1': 'kuz',
+  'ad10-remark-matn-2': 'oila',
+  'ad10-remark-muhokama': 'tabiat',
+  'ad10-remark-loyiha': 'maktub',
+  'ad10-mustaqil-oqish': 'kitob',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */
