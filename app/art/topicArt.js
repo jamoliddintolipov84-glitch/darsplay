@@ -14,6 +14,14 @@ export const TOPIC_ART = {
   'ot7-6': 'jang',
   'ot7-8': 'sport',
   'ot7-10': 'qushlar',
+  'ot7-13': 'tabiat',
+  'ot7-14': 'tun',
+  'ot7-15': 'rasadxona',
+  'ot7-16': 'kitob',
+  'ot7-17': 'orzu',
+  'ot7-18': 'immunitet',
+  'ot7-19': 'immunitet',
+  'ot7-20': 'bog',
 
   /* ---------- Ona tili, 8-sinf ---------- */
   dalillash: 'qishloq',
