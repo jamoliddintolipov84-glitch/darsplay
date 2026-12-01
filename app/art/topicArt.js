@@ -5,6 +5,16 @@
  * Yangi mavzu qo‘shilganda shu yerga bitta qator qo‘shing.
  */
 export const TOPIC_ART = {
+  /* ---------- Ona tili, 7-sinf ---------- */
+  'ot7-1': 'telefon',
+  'ot7-2': 'telefon',
+  'ot7-3': 'robot',
+  'ot7-4': 'kitob',
+  'ot7-5': 'kasb',
+  'ot7-6': 'jang',
+  'ot7-8': 'sport',
+  'ot7-10': 'qushlar',
+
   /* ---------- Ona tili, 8-sinf ---------- */
   dalillash: 'qishloq',
   manodosh: 'vatan',
