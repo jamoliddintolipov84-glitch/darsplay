@@ -32,6 +32,7 @@ import { FIZIKA_9 } from './fizika/fizika9';
 import { FIZIKA_9_P2 } from './fizika/fizika9b';
 import { Scene } from './art/scenes';
 import { artOf } from './art/topicArt';
+import { AD9_MEDIA } from './adabiyot/ad9-media';
 
 /* ============================================================
    1. MOCK MA’LUMOTLAR
@@ -8279,6 +8280,7 @@ const ADABIYOT_9 = [
       },
       {
         title: 'Qo‘shiq bo‘lib yangragan she’r',
+        audio: AD9_MEDIA.karvon,
         emoji: '🎧',
         text: 'Bu she’rni O‘zbekiston xalq artisti Sherali Jo‘rayev qo‘shiq qilib kuylagan. Qo‘shiqni tinglang va kuy she’r mazmuniga qanchalik mos ekanini baholang.',
         mission: { t: 'Tinglash topshirig‘i', d: 'Qo‘shiqni tinglab, 3 so‘z bilan kayfiyatingizni yozing. Kuy she’rning qaysi tuyg‘usini eng kuchli yetkazdi?', sec: 180 },
@@ -11095,6 +11097,7 @@ const ADABIYOT_9_P3 = [
       },
       {
         title: 'Ijtimoiy adolat',
+        audio: AD9_MEDIA.koring,
         emoji: '🏛️',
         cards: [
           { e: '💰', t: 'Zakotsiz boy', d: 'Tangri undan bezor — siz ham undan qoching.' },
@@ -11204,6 +11207,7 @@ const ADABIYOT_9_P3 = [
       },
       {
         title: '«Yoshlik so‘qmog‘i»',
+        video: AD9_MEDIA.yoshlik,
         emoji: '🛤️',
         text: 'Shoir bir kuni ko‘zguga qarab, oqargan sochlarini ko‘radi va yoshlik so‘qmog‘ini eslaydi: ilk muhabbat, uyqusiz tunlar, maktublar, ilk she’rlar, to‘ng‘ich qo‘shiqlar...',
         steps: [
@@ -12295,6 +12299,7 @@ const ADABIYOT_9_P4 = [
       },
       {
         title: 'Musajja g‘azal',
+        video: AD9_MEDIA.lola,
         emoji: '🎼',
         rule: 'Musajja g‘azalda bayt teng to‘rt bo‘lakka bo‘linadi: 1-, 2-, 3-bo‘laklar o‘zaro qofiyalanadi (ichki qofiya — saj’), 4-bo‘lak esa matladagi asosiy qofiya bilan ohangdosh bo‘ladi.',
         ruleLabel: 'Nazariya',
@@ -12432,6 +12437,7 @@ const ADABIYOT_9_P4 = [
       },
       {
         title: 'Guruh ishi',
+        video: AD9_MEDIA.tishingDur,
         emoji: '👥',
         cards: [
           { e: '1️⃣', t: '1-guruh', d: 'Toq misralar bilan boshlanuvchi baytlarni yozing; qofiya tizimi va raviyni aniqlang.' },
@@ -12498,6 +12504,7 @@ const ADABIYOT_9_P5 = [
     lesson: [
       {
         title: 'To‘rt manba — bitta dard',
+        video: AD9_MEDIA.buyuklar,
         emoji: '🧩',
         cards: [
           { e: '📖', t: '«Boburnoma»dagi lavha', d: 'Toshkentdagi muhtojlik va xorlik (1500–1501).' },
@@ -13434,6 +13441,7 @@ const ADABIYOT_9_P5 = [
     lesson: [
       {
         title: 'Jim turing...',
+        video: AD9_MEDIA.uyqu,
         emoji: '🤫',
         text: 'Bugun sinfda sukunat: she’rni avval she’r ritmida, keyin «Bormayman dedi» kuyiga — qo‘shiq ohangida o‘qiymiz.',
         reveal: [{ q: 'Ikki xil o‘qishda qanday farq sezdingiz?', a: 'Qo‘shiqda misralar cho‘ziladi, kayfiyat yanada sokin va mungli; she’rda esa so‘z ma’nosi aniqroq eshitiladi.' }],
@@ -14310,10 +14318,11 @@ const ADABIYOT_9_P6 = [
       },
       {
         title: 'Yashash — tansiq taom',
+        audio: AD9_MEDIA.dorilomon,
         emoji: '🍯',
         text: 'Shoira yashashni tansiq taomga qiyoslaydi: unga qo‘l urgan sari ishtaha ochilaveradi.',
         mission: { t: 'Ona uchun', d: 'Onangizga bahor haqida 3 qatorlik nasriy murojaat yozing: «Onajon, dorilomon kunlar keldi...».', sec: 300 },
-        note: 'Uyda Sherali Jo‘rayev ijrosidagi «Onaginam» qo‘shig‘ini tinglang va undagi dardni so‘z bilan tasvirlang.',
+        note: 'Audioni sinfda birga tinglang va undagi tuyg‘uni bir-ikki so‘z bilan tasvirlang.',
       },
     ],
     pairs: [
@@ -32205,7 +32214,7 @@ function XAudio({ a }) {
         onError={() => { setPlaying(false); setState('error'); }}
       />
       <div className="flex items-center gap-2 text-sm md:text-base font-extrabold uppercase tracking-wide text-amber-300">
-        <Headphones size={20} /> Audiomatn{a.page ? ` • ${a.page}-bet` : ''}
+        <Headphones size={20} /> {a.label || 'Audiomatn'}{a.page ? ` • ${a.page}-bet` : ''}
         {playing && (
           <span className="ml-1 flex h-4 items-end gap-0.5" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => <span key={i} className="dp-eq w-1 rounded-full bg-firuza-400" style={{ animationDelay: `${i * 120}ms` }} />)}
@@ -32270,7 +32279,7 @@ function XVideoLink({ v }) {
       <span className="pointer-events-none absolute -left-12 -bottom-16 h-48 w-48 rounded-full bg-anor-500/30 blur-3xl" />
       <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-anor-500 text-white shadow-[0_14px_30px_-12px_rgba(226,70,63,.9)] transition group-hover:scale-110"><Play size={30} fill="currentColor" className="ml-1" /></span>
       <span className="relative flex-1">
-        <span className="block text-sm md:text-base font-extrabold uppercase tracking-wide text-amber-300">Darslik videosi{v.page ? ` • ${v.page}-bet` : ''}</span>
+        <span className="block text-sm md:text-base font-extrabold uppercase tracking-wide text-amber-300">{v.label || 'Darslik videosi'}{v.page ? ` • ${v.page}-bet` : ''}</span>
         <span className="block text-xl md:text-2xl font-black leading-snug">{v.title || 'Videoni ochish'}</span>
       </span>
       <ExternalLink size={26} className="relative shrink-0 text-blue-200 transition group-hover:text-white" />
@@ -32299,11 +32308,12 @@ function ArtFigure({ id, title }) {
 
 function SlideExtras({ s }) {
   const audios = s.audio ? (Array.isArray(s.audio) ? s.audio : [s.audio]) : [];
+  const videos = s.video ? (Array.isArray(s.video) ? s.video : [s.video]) : [];
   return (
     <>
       {s.art && <ArtFigure id={s.art} title={s.title} />}
       {audios.map((a) => <XAudio key={a.src} a={a} />)}
-      {s.video && <XVideoLink v={s.video} />}
+      {videos.map((v) => <XVideoLink key={v.href} v={v} />)}
 
       {s.quote && (
         <figure className="relative mt-6 overflow-hidden rounded-3xl bg-gradient-to-br from-stone-50 to-amber-50 p-6 md:p-8 ring-2 ring-amber-100">
