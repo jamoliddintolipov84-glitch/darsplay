@@ -25367,9 +25367,1036 @@ const ADABIYOT_7_P2 = [
 ];
 
 
+const ADABIYOT_7_P3 = [
+  /* ===================== 21. Hamza va Sirojiddin Sayyid ===================== */
+  {
+    id: 'ad7-hamza-sayyid',
+    source: 'II chorak • 21-dars • 88–91-betlar',
+    title: 'Hamza: «Jonlarni jononi Vatan». Sirojiddin Sayyid: «Vatanni o‘rganish». Tahlil. Solishtirish',
+    short: 'Ikki shoir hayoti; Vatan — jon va tomirdagi qon; Vatanni onadan, so‘qmoq va giyohlardan o‘rganish; kayfiyatlar qiyosi',
+    theme: { emoji: '🏞️', grad: 'from-sky-800 via-emerald-600 to-white', border: 'border-emerald-200', tag: 'Vatan lirikasi' },
+    lesson: [
+      {
+        title: 'Mualliflar bilan tanishamiz',
+        emoji: '✍️',
+        cards: [
+          { e: '📜', t: 'Hamza Hakimzoda Niyoziy (1889–1929)', d: 'Qo‘qonda tabib oilasida tug‘ilgan. Fors, arab, rus tillarini bilgan; ilk devoni 25 yoshida tuzilgan. Maktablar ochgan, darslik yozgan; musiqashunos, rejissyor, jurnalist va pedagog.' },
+          { e: '🌾', t: 'Sirojiddin Sayyid (1958-y. tug‘ilgan)', d: 'Surxondaryoda tug‘ilgan. Onasi aytgan xalq qo‘shiqlari, ertak va dostonlar adabiyotga mehr uyg‘otgan. TDUni bitirgan; she’riy to‘plamlari davlat mukofotlari bilan taqdirlangan.' },
+        ],
+        reveal: [{ q: 'Siz Vatanni qanday tasavvur qilasiz? Vatan siz uchun kim yoki nima?', a: 'O‘quvchi fikri: ona, uy, hovli, ko‘cha, til, xalq…' }],
+      },
+      {
+        title: '«Jonlarni jononi Vatan»',
+        emoji: '❤️',
+        poem: {
+          lines: [
+            'Vatan, Vatan der edilar, na der edim bilmay oni,',
+            'Endi bilsam, Vatan erkon bu tanlarning shirin joni.',
+            'Bir jon emas, ey suyguli, tomirlarning qoni Vatan,',
+            'Sensan, bale, bilganlara jonlarni jononi Vatan!',
+          ],
+          author: 'Hamza',
+        },
+        text: 'Lug‘at: erkon — ekan; ano — ona; bale — ha, to‘g‘ri; og‘lo — yig‘la; o‘ng‘aylamoq — tuzatmoq; kechmoq — kechirmoq. Har bandda takrorlanuvchi satrlar (naqarot) g‘oyani kuchaytiradi.',
+        reveal: [
+          { q: 'Nega shoir Vatanni shirin jonga, tomirdagi qonga o‘xshatadi?', a: 'Jon va qonsiz inson yashamaydi — Vatan ham inson hayotining asosi, undan ajralib bo‘lmaydi.' },
+          { q: '«Tug‘g‘onlaring… sotub sani» satrlarida kimlar nazarda tutilgan?', a: 'Vatanni yovuzlarga sotgan, unga xiyonat qilgan o‘z farzandlari — xoinlar.' },
+          { q: 'Shoir nega Vatandan kechirim so‘raydi?', a: 'Bilimlilar xalqqa Vatanni tanitmagani, xalq uni himoya qilolmagani uchun o‘zini ham aybdor sanaydi.' },
+        ],
+      },
+      {
+        title: '«Vatanni o‘rganish»',
+        emoji: '👣',
+        text: 'Lirik qahramon Vatanni oltindan yoki ertakdagi pari-yu hurlardan emas, onasining kaftidagi chiziqlar va ajinlardan, mehrli ko‘zlaridan o‘rgangan. U Vatanni kiyik so‘qmoqlaridan, giyoh va rayhonlardan, buloq va egatlardan, ushoq nonning qadridan, keksalar mehnatidan o‘rganadi. Begona, nokas odamlardan esa Vatanni o‘rganmagan.',
+        quote: { text: 'O‘z onamdan o‘rgandim men Vatanni', by: 'Sirojiddin Sayyid' },
+        reveal: [
+          { q: 'Nega onaning ajinlari «xarita» bo‘ldi?', a: 'Ilk Vatan — ona; uning mehnat izlari Vatan tarixi va mehrini ko‘rsatadi.' },
+          { q: 'Shoir nega Vatanga «ustoz», «mangu muallim» deydi?', a: 'Vatan har qadamda saboq beradi: mehnatni, non qadrini, hikmatni o‘rgatadi.' },
+        ],
+      },
+      {
+        title: 'Solishtiramiz',
+        emoji: '⚖️',
+        vs: {
+          q: 'Ikki she’rda Vatan',
+          a: { t: 'Hamza', pts: ['Vatan — jon, qon, ona', 'og‘riq, armon, tushkunlik', 'xiyonat va bilimsizlik tanqidi', 'naqarotli murojaat'] },
+          b: { t: 'Sirojiddin Sayyid', pts: ['Vatan — ona, so‘qmoq, giyoh', 'mehr, faxr, ko‘tarinkilik', 'Vatanni o‘rganish yo‘li', '«o‘rgandim» takrori'] },
+        },
+        note: 'Kayfiyat farqining sababi — davr: Hamza Vatan erki toptalgan zamonda yozgan, Sirojiddin Sayyid esa Vatanni sevib o‘rganish haqida kuylaydi (taxminiy talqin).',
+        mission: { t: 'Juftlikda', d: 'Ikki she’rdan Vatanga berilgan ta’riflarni toping va 2 ustunli jadval tuzing: o‘xshash va farqli jihatlar.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Hamza', '«Jonlarni jononi Vatan»'],
+      ['Sirojiddin Sayyid', '«Vatanni o‘rganish»'],
+      ['erkon', 'ekan'],
+      ['ano', 'ona'],
+      ['bale', 'ha, to‘g‘ri'],
+      ['og‘lo', 'yig‘la'],
+      ['kechmoq', 'kechirmoq'],
+      ['naqarot', 'har bandda takrorlanuvchi satr'],
+    ],
+    quiz: [
+      { q: '«Jonlarni jononi Vatan» muallifi?', options: ['Hamza', 'Sirojiddin Sayyid', 'Muhammad Ali', 'Asqad Muxtor'], answer: 0 },
+      { q: 'Hamza qayerda tug‘ilgan?', options: ['Qo‘qonda', 'Andijonda', 'Surxondaryoda', 'Samarqandda'], answer: 0 },
+      { q: '«Erkon» so‘zining ma’nosi?', options: ['ekan', 'erkin', 'erkak', 'yer'], answer: 0 },
+      { q: 'Sirojiddin Sayyid Vatanni birinchi kimdan o‘rgangan?', options: ['onasidan', 'kitobdan', 'begonalardan', 'paridan'], answer: 0 },
+      { q: 'Hamza Vatanni nimaga o‘xshatadi?', options: ['shirin jon va tomirdagi qonga', 'bog‘ga', 'kitobga', 'quyoshga'], answer: 0 },
+      { q: '«Vatanni o‘rganish»da Vatan qayerdan o‘rganilmaydi?', options: ['nokas va yot kaslardan', 'so‘qmoqlardan', 'giyohlardan', 'egatlardan'], answer: 0 },
+      { q: 'Hamza she’rida qaysi kayfiyat ustun?', options: ['og‘riq va armon', 'quvonch', 'hazil', 'befarqlik'], answer: 0 },
+      { q: 'Har bandda takrorlanuvchi satrlar nima vazifa bajaradi?', options: ['asosiy g‘oyani kuchaytiradi', 'she’rni cho‘zadi', 'qofiyani buzadi', 'hech narsa'], answer: 0 },
+      { q: 'Onaning ajinlari «xarita» deyilishining ma’nosi?', options: ['ilk Vatan — ona, uning mehnati Vatan tarixi', 'onaning qariganini ko‘rsatish', 'geografiya darsi', 'yo‘l topish'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Hamza she’ri', 'S. Sayyid she’ri'],
+      items: [
+        { text: 'tomirlarning qoni', cat: 0 }, { text: 'onaning kafti', cat: 1 },
+        { text: 'Vatanni sotganlar', cat: 0 }, { text: 'kiyik so‘qmoqlari', cat: 1 },
+        { text: 'kechirim so‘rash', cat: 0 }, { text: 'mangu muallim', cat: 1 },
+        { text: 'bilimsizlar', cat: 0 }, { text: 'ushoq non qadri', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Hamza she’rining g‘oyasi?', a: 'Vatan — inson joni; uni tanimaslik va sotish — eng katta gunoh.' },
+      { q: '«Biluvchilar» kimlar?', a: 'Ilmli, ziyoli odamlar: ular xalqqa Vatanni tanitishi kerak edi, lekin qilmadi.' },
+      { q: 'Vatanni egatlardan qanday o‘rganish mumkin?', a: 'Dehqon mehnatini ko‘rib, yer qadrini, non qadrini anglab.' },
+      { q: 'Sayyid she’rida qaysi so‘z takrorlanadi va nega?', a: '«O‘rgandim» — Vatanni anglash bir umrlik o‘rganish ekanini ta’kidlaydi.' },
+      { q: 'Qaysi she’rda ko‘tarinkilik ustun?', a: '«Vatanni o‘rganish» — mehr va faxr tuyg‘ulari.' },
+    ],
+    odd: [
+      { items: ['erkon', 'ano', 'bale', 'egat'], answer: 3, why: 'Qolganlari Hamza she’ridagi eski so‘zlar.' },
+      { items: ['so‘qmoq', 'giyoh', 'egat', 'zar'], answer: 3, why: 'Shoir Vatanni zardan o‘rganmagan.' },
+      { items: ['Hamza', 'Sirojiddin Sayyid', 'Muhammad Ali', 'Heminguey'], answer: 3, why: 'Qolganlari o‘zbek shoirlari.' },
+    ],
+    debate: [
+      { claim: 'Vatanni kitobdan emas, hayotdan o‘rganish kerak.', pro: 'So‘qmoq, egat, ona mehri — jonli saboq.', con: 'Kitob tarixni va butun yurtni tanitadi.' },
+      { claim: 'Hamza she’ri bugun ham dolzarb.', pro: 'Vatanga sadoqat va bilim burchi doim kerak.', con: 'Uning og‘riqli kayfiyati boshqa davrga tegishli.' },
+    ],
+    creative: [
+      { task: '«Vatan — bu…» deb boshlanadigan bitta o‘xshatish yozing.', time: 60 },
+      { task: '«Men Vatanni … o‘rgandim» qolipida 2 misra yozing.', time: 120 },
+      { task: '«Vatan mening nigohimda» essesi uchun reja tuzing (3 band).', time: 150 },
+    ],
+  },
+
+  /* ===================== 22. Lirikani solishtirish ===================== */
+  {
+    id: 'ad7-hamza-sayyid-qiyos',
+    source: 'II chorak • 22-dars • 92–95-betlar',
+    title: 'Hamza va Sirojiddin Sayyid lirikasini solishtirish',
+    short: 'Mustaqil tahlil: «Salom ayting», «Qalam», «Mensiz yasholmaydi…», «Onamning kalishlari» — g‘oya, kalit so‘z, obraz, tasvir vositalari',
+    theme: { emoji: '🪶', grad: 'from-teal-900 via-cyan-600 to-lime-200', border: 'border-cyan-200', tag: 'Mustaqil mutolaa va tahlil' },
+    lesson: [
+      {
+        title: 'Tahlil rejasi',
+        emoji: '🧭',
+        steps: [
+          { e: '💡', t: 'G‘oya', d: 'She’rda qanday fikr ilgari surilgan?' },
+          { e: '🔑', t: 'Kalit so‘z va obraz', d: 'G‘oyani qaysi so‘z va obrazlar ochadi?' },
+          { e: '🎨', t: 'Tasvir vositalari', d: 'O‘xshatish, jonlantirish, takror, zidlantirish.' },
+        ],
+      },
+      {
+        title: 'Hamza she’rlari',
+        emoji: '📜',
+        cards: [
+          { e: '✉️', t: '«Salom ayting»', d: 'G‘urbatda betob yotgan farzand yurtga ketayotgan og‘adan ota-onasi, aka-uka, qo‘ni-qo‘shniga salom yo‘llaydi va «sog‘ deng, onamni yig‘latmang» deb iltimos qiladi.' },
+          { e: '🖋️', t: '«Qalam»', d: 'Qalam — ilm va ma’rifat ramzi: zulmatni yorug‘ qiladi, cho‘lni guliston etadi, adabsizga adab o‘rgatadi. Xulosa: maqsading bo‘lsa, qalam tut.' },
+        ],
+        poem: {
+          lines: ['Qoradir garchi, izi nuri haqiqatdir o‘zi,', 'Chunki bosgan yerda zulmatni ziyo qildi qalam.'],
+          author: 'Hamza',
+        },
+        reveal: [{ q: '«Salom ayting»da farzand nega kasalini yashiradi?', a: 'Onasini, oilasini qayg‘uga solmaslik uchun — farzandlik mehri.' }],
+      },
+      {
+        title: 'Sirojiddin Sayyid she’rlari',
+        emoji: '🥿',
+        cards: [
+          { e: '🏠', t: '«Mensiz yasholmaydi…»', d: 'Qalam, daftar, uy, kovush, bog‘, hatto qayg‘u ham lirik qahramonsiz «yashay olmaydi» — buyumlar jonlantirilgan.' },
+          { e: '👟', t: '«Onamning kalishlari»', d: 'Dahlizdagi kalishlar ona sog‘inchi, farzand qarzining ramziga aylanadi; ular go‘yo yig‘laydi, hamma dardni biladi.' },
+        ],
+        quote: { text: 'Onamning kalishlari... Bir umrlik qarzimday', by: 'Sirojiddin Sayyid' },
+        reveal: [{ q: 'Kalishlar nega «yig‘laydi»?', a: 'Jonlantirish: ona sog‘inchi va farzandning aybdorlik hissi buyum orqali beriladi.' }],
+      },
+      {
+        title: 'Qiyoslaymiz',
+        emoji: '⚖️',
+        table: {
+          head: ['Belgi', 'Hamza', 'S. Sayyid'],
+          rows: [
+            ['Mavzu', 'Vatan, oila, ilm', 'Vatan, ona, sog‘inch'],
+            ['Til', 'eski so‘zlar ko‘p', 'zamonaviy, sodda'],
+            ['Asosiy vosita', 'murojaat, takror', 'jonlantirish, ramz'],
+            ['Umumiylik', 'ona mehri va farzandlik burchi', 'ona mehri va farzandlik burchi'],
+          ],
+        },
+        mission: { t: 'Guruhlarda', d: 'Har guruh bitta she’rni olib, reja bo‘yicha tahlil qiladi: g‘oya, 2 kalit so‘z, 1 tasvir vositasi. 1 daqiqalik taqdimot.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['«Salom ayting»', 'Hamza'],
+      ['«Qalam»', 'ilm va ma’rifat madhi'],
+      ['«Onamning kalishlari»', 'Sirojiddin Sayyid'],
+      ['«Mensiz yasholmaydi…»', 'jonlantirilgan buyumlar'],
+      ['hamshira', 'opa yoki singil'],
+      ['jonlantirish', 'jonsizga jonli xususiyat berish'],
+      ['kalishlar', 'ona sog‘inchi ramzi'],
+      ['qalam', 'zulmatni yorituvchi'],
+    ],
+    quiz: [
+      { q: '«Qalam» she’ri muallifi?', options: ['Hamza', 'Sirojiddin Sayyid', 'Abdulla Oripov', 'Zulfiya'], answer: 0 },
+      { q: '«Onamning kalishlari» muallifi?', options: ['Sirojiddin Sayyid', 'Hamza', 'Nabi Jaloliddin', 'Muhammad Ali'], answer: 0 },
+      { q: '«Hamshira» so‘zi she’rda nimani bildiradi?', options: ['opa yoki singil', 'shifokor', 'qo‘shni', 'ona'], answer: 0 },
+      { q: '«Salom ayting»da farzand qayerda?', options: ['yurtdan uzoqda, betob', 'uyda', 'maktabda', 'dalada'], answer: 0 },
+      { q: '«Qalam» she’rida qalam nimani yorug‘ qiladi?', options: ['zulmatni', 'uyni', 'daftarni', 'osmonni'], answer: 0 },
+      { q: '«Mensiz yasholmaydi…»dagi asosiy tasvir vositasi?', options: ['jonlantirish', 'qofiyasizlik', 'retrospektiva', 'masal'], answer: 0 },
+      { q: 'Farzand «sog‘ deng» deb nega iltimos qiladi?', options: ['onasini qayg‘uga solmaslik uchun', 'yolg‘onni yoqtirgani uchun', 'sog‘ bo‘lgani uchun', 'og‘adan qo‘rqqani uchun'], answer: 0 },
+      { q: '«Qalam»dagi xulosa nimaga chaqiradi?', options: ['maqsadga ilm bilan erishishga', 'ko‘p yozishga', 'qalam sotib olishga', 'rasm chizishga'], answer: 0 },
+      { q: 'Ikki shoirni nima yaqinlashtiradi?', options: ['ona mehri va farzandlik burchi', 'bir davrda yashagani', 'bir xil til', 'bir shaharda tug‘ilgani'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Hamza', 'Sirojiddin Sayyid'],
+      items: [
+        { text: '«Salom ayting»', cat: 0 }, { text: '«Onamning kalishlari»', cat: 1 },
+        { text: '«Qalam»', cat: 0 }, { text: '«Mensiz yasholmaydi…»', cat: 1 },
+        { text: '«Jonlarni jononi Vatan»', cat: 0 }, { text: '«Vatanni o‘rganish»', cat: 1 },
+        { text: '1889–1929', cat: 0 }, { text: 'Surxondaryoda tug‘ilgan', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: '«Salom ayting»ning g‘oyasi?', a: 'Farzandning ota-ona va yurtga mehri, ularni qayg‘udan asrash istagi.' },
+      { q: 'Qalam nega «qora, lekin izi nur»?', a: 'Siyoh qora, lekin yozilgan bilim insonga yorug‘lik beradi — zidlantirish.' },
+      { q: '«Mensiz yasholmaydi…»da g‘am ham nega «yasholmaydi»?', a: 'Lirik qahramon bilan qayg‘u ajralmas — yengil kinoya va armon.' },
+      { q: 'Kalishlar nega «bir umrlik qarz»?', a: 'Ona mehrini farzand hech qachon to‘liq qaytara olmaydi.' },
+      { q: 'Hamza tilining o‘ziga xosligi?', a: 'Eski o‘zbek so‘zlari va shakllari: erkon, ano, sani, o‘lub.' },
+    ],
+    odd: [
+      { items: ['qalam', 'daftar', 'kovush', 'qilich'], answer: 3, why: 'Qolganlari «Mensiz yasholmaydi…»dagi buyumlar.' },
+      { items: ['dadam', 'onam', 'ukam', 'shohim'], answer: 3, why: '«Salom ayting»da shoh yo‘q.' },
+      { items: ['jonlantirish', 'o‘xshatish', 'zidlantirish', 'tugun'], answer: 3, why: 'Tugun — syujet qismi.' },
+    ],
+    debate: [
+      { claim: 'Yaqinlardan kasallikni yashirish to‘g‘ri.', pro: 'Ularni qayg‘udan asraydi.', con: 'Yaqinlar haqiqatni bilishi va yordam berishi kerak.' },
+      { claim: 'Qalam bugun ham qilichdan kuchli.', pro: 'Bilim dunyoni o‘zgartiradi.', con: 'Bugun qalam o‘rnini klaviatura egalladi.' },
+    ],
+    creative: [
+      { task: 'Uyingizdagi bir buyumni jonlantirib, 2 misra yozing.', time: 120 },
+      { task: 'Uzoqdagi yaqiningizga «Salom ayting» uslubida 2 qator salom yozing.', time: 90 },
+      { task: 'Qalam haqida bitta hikmatli gap o‘ylab toping.', time: 60 },
+    ],
+  },
+
+  /* ===================== 23. Ota — muallif ===================== */
+  {
+    id: 'ad7-ota-muallif',
+    source: 'II chorak • 23-dars • 96–98-betlar',
+    title: 'Nabi Jaloliddin. «Ota» hikoyasi: Muallif hayoti va ijodi. «Asarni o‘qishga tayyorlanamiz»',
+    short: 'Shoir, yozuvchi va rassom Nabi Jaloliddin; ota obrazi; hikoya boshlanishi — daryo bo‘yidagi chol, bolalik va keksalik',
+    theme: { emoji: '👴', grad: 'from-amber-900 via-orange-600 to-sky-300', border: 'border-amber-200', tag: 'Nabi Jaloliddin (1962-y. tug‘ilgan)' },
+    lesson: [
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '🎨',
+        facts: [
+          { n: '1962', l: 'Andijon viloyatida tug‘ilgan' },
+          { n: '16 yosh', l: 'ilk she’ri gazetada' },
+          { n: '3', l: 'kasb: shoir, yozuvchi, rassom' },
+        ],
+        list: [
+          'Ota-onasidan erta judo bo‘lgan, qishloqdagi rassomchilik maktab-internatida o‘qigan.',
+          'Harbiy xizmatdan keyin Toshkent davlat universitetida tahsil olgan, maktabda o‘qituvchilik qilgan.',
+          'Keyin bir qancha nashriyotlarda ishlagan.',
+        ],
+      },
+      {
+        title: 'O‘qishga tayyorlanamiz',
+        emoji: '👣',
+        text: 'Hikoya halol, diyonatli, boshqalar hayoti uchun jonini fido qilishga tayyor chin otalar haqida. Darslikda Van Gogning «Ilk qadamlar» surati berilgan: ota farzandining birinchi qadamlarini kutib, qo‘llarini yozib turibdi.',
+        reveal: [
+          { q: 'Farzandning hayotdagi qadamlarida otaning o‘rni qanday?', a: 'Ota — tayanch, namuna, yo‘l ko‘rsatuvchi va himoyachi (o‘quvchi fikri).' },
+          { q: 'Otalar obrazi bor qaysi asarlarni bilasiz?', a: 'Masalan, «Chol va dengiz»dagi chol-bola munosabati, xalq ertaklari (o‘quvchi misollari).' },
+        ],
+      },
+      {
+        title: 'Hikoya boshlanishi',
+        emoji: '🌊',
+        text: 'Chol daryo bo‘yida o‘tirib, ko‘prikda o‘ynayotgan bolalarni kuzatadi. Bu ko‘prik uning bolaligida yo‘q edi — qirq yilcha oldin qurilgan. Bolaligida bu tezoqar daryodan o‘n-o‘n ikki yoshida bemalol suzib o‘tardi; endi suvga qo‘l solishga ham o‘ylanadi, o‘ng oyog‘ining paylari tortishib qoladi. U hali ham suzib o‘ta olsa kerak, deb jilmayadi — ko‘ngil qarilikni tan olgisi kelmaydi.',
+        reveal: [
+          { q: 'Bolalik va keksalik zidlantirilishi nimaga xizmat qiladi?', a: 'Umrning tez o‘tishini, ruhning yoshligi va tananing qariganini ko‘rsatadi; oxiridagi fojiaga ishora beradi.' },
+          { q: 'Oyoq paylarining tortishishi haqidagi detal nega muhim?', a: 'Bu detal hikoya oxirida — cholning cho‘kishida hal qiluvchi rol o‘ynaydi.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'Ota so‘zi bilan bog‘liq 5 ta kalit so‘z yozing va eng muhimini tanlab, sababini aytib bering.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Nabi Jaloliddin', '«Ota» hikoyasi'],
+      ['1962', 'yozuvchi tug‘ilgan yil'],
+      ['Andijon', 'yozuvchi tug‘ilgan viloyat'],
+      ['Van Gog', '«Ilk qadamlar» surati'],
+      ['ko‘prik', 'qirq yilcha oldin qurilgan'],
+      ['yandi', 'koyidi'],
+      ['tasbeh', 'cholning qo‘lidagi narsa'],
+      ['chakmon', 'cholning ustki kiyimi'],
+    ],
+    quiz: [
+      { q: '«Ota» hikoyasi muallifi?', options: ['Nabi Jaloliddin', 'Normurod Norqobilov', 'Muhammad Ali', 'Shodiqul Hamro'], answer: 0 },
+      { q: 'Nabi Jaloliddin qaysi viloyatda tug‘ilgan?', options: ['Andijon', 'Qashqadaryo', 'Surxondaryo', 'Xorazm'], answer: 0 },
+      { q: 'Yozuvchi qaysi maktab-internatda o‘qigan?', options: ['rassomchilik', 'musiqa', 'sport', 'harbiy'], answer: 0 },
+      { q: 'Hikoya boshida chol qayerda o‘tiradi?', options: ['daryo bo‘yida', 'masjidda', 'bozorda', 'maktabda'], answer: 0 },
+      { q: 'Chol bolaligida daryodan nima qila olardi?', options: ['suzib o‘ta olardi', 'baliq tutardi', 'qayiq yasardi', 'ko‘prik qurardi'], answer: 0 },
+      { q: 'Cholning qaysi a’zosi uni bezovta qiladi?', options: ['o‘ng oyog‘i', 'ko‘zi', 'qo‘li', 'qulog‘i'], answer: 0 },
+      { q: 'Ko‘prikning «azaldan bor»dek tuyulishi nimani bildiradi?', options: ['yillarning tez o‘tishini', 'ko‘prik eskiligini', 'cholning unutuvchanligini', 'bolalarning ko‘pligini'], answer: 0 },
+      { q: 'Chol nega «hali ham suzib o‘ta olaman» deb jilmayadi?', options: ['ko‘ngli qarilikni tan olmaydi', 'u sportchi', 'daryo sayozlashgan', 'u hazilkash emas'], answer: 0 },
+      { q: 'Boshidagi oyoq og‘rig‘i detali qaysi vazifani bajaradi?', options: ['keyingi fojiaga ishora', 'faqat bezak', 'kulgi uyg‘otish', 'joyni tasvirlash'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Bolalik', 'Keksalik'],
+      items: [
+        { text: 'daryodan suzib o‘tish', cat: 0 }, { text: 'paylar tortishishi', cat: 1 },
+        { text: 'soatlab suvda yurish', cat: 0 }, { text: 'junpaypoq kiyib yotish', cat: 1 },
+        { text: 'sho‘xlik', cat: 0 }, { text: 'tasbeh', cat: 1 },
+        { text: 'kechuvdan o‘tish', cat: 0 }, { text: 'qiyalikdan engashib chiqish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Yozuvchining bolaligi qanday kechgan?', a: 'Ota-onasidan erta ayrilgan, internatda o‘qigan — bu ota mavzusiga alohida his beradi (taxminiy).' },
+      { q: 'Hikoya kimlar haqida?', a: 'Halol, diyonatli, jonini boshqalar uchun fido qila oladigan otalar haqida.' },
+      { q: 'Nega chol bolaligini esladi?', a: 'Ko‘prikdagi bolalar ovozi va daryo uning xotirasini uyg‘otdi.' },
+      { q: 'Suv cholga endi nega sovuqroq tuyuladi?', a: 'Qarilik — eti yupqalashgan; vaqt o‘zgargan.' },
+      { q: 'Hikoya qanday boshlanadi: harakatmi yoki tasvirmi?', a: 'Tasvir va xotira bilan — joy, qahramon va kayfiyat beriladi.' },
+    ],
+    odd: [
+      { items: ['shoir', 'yozuvchi', 'rassom', 'shifokor'], answer: 3, why: 'Nabi Jaloliddin shifokor emas.' },
+      { items: ['daryo', 'ko‘prik', 'kechuv', 'cho‘l'], answer: 3, why: 'Hikoya boshi daryo bo‘yida.' },
+      { items: ['tasbeh', 'chakmon', 'do‘ppi', 'garpun'], answer: 3, why: 'Garpun — «Chol va dengiz»dan.' },
+    ],
+    debate: [
+      { claim: 'Ota bo‘lish — eng og‘ir kasb.', pro: 'Ota oila uchun javobgar, namuna bo‘lishi kerak.', con: 'Onalik ham shunchalik og‘ir mas’uliyat.' },
+      { claim: 'Keksalik — donolik davri.', pro: 'Tajriba va sabr ko‘payadi.', con: 'Donolik yoshga emas, aqlga bog‘liq.' },
+    ],
+    creative: [
+      { task: 'Otangiz yoki bobongiz bilan bog‘liq bitta yorqin xotirani 2 gapda yozing.', time: 120 },
+      { task: '«Ota — bu…» deb bitta o‘xshatish yozing.', time: 60 },
+      { task: 'Chol bolaligidagi daryo kunini 2 gapda tasvirlang.', time: 120 },
+    ],
+  },
+
+  /* ===================== 24. Ota — matn ===================== */
+  {
+    id: 'ad7-ota-matn',
+    source: 'II chorak • 24-dars • 98–106-betlar',
+    title: 'Nabi Jaloliddin. «Ota» hikoyasi: Asar matni bilan ishlash',
+    short: 'Yetti o‘g‘il va «Chaman qiz», Hamidullo janjali va otaning tanbehi, «maylis», hayot kitobi, daryo bo‘yidagi qahramonlik',
+    theme: { emoji: '🏡', grad: 'from-emerald-900 via-green-600 to-amber-200', border: 'border-emerald-200', tag: '«Ota» • matn bilan ishlash' },
+    lesson: [
+      {
+        title: 'Oila',
+        emoji: '👨‍👩‍👧‍👦',
+        table: {
+          head: ['Farzand', 'Kasbi'],
+          rows: [
+            ['to‘ng‘ich o‘g‘il', 'xo‘jalik raisi'],
+            ['ikkinchi o‘g‘il', 'vazir, Toshkentda'],
+            ['keyingi ikki o‘g‘il', 'muallim (biri direktor)'],
+            ['beshinchi o‘g‘il', 'jurnalist'],
+            ['Hamidullo (oltinchi)', 'haydovchi'],
+            ['kenja o‘g‘il', 'hozircha ishsiz, ota-onaga qaraydi'],
+            ['Gulira’no — «Chaman qiz»', 'eng kenjasi, erkasi'],
+          ],
+        },
+        note: 'Ota baqir-chaqirli oilalarni yoqtirmaydi: «Ahillik, baraka — xotirjamlikda».',
+      },
+      {
+        title: 'Hamidullo janjali',
+        emoji: '🐔',
+        text: 'Qo‘shnining tovuqlari ekinni cho‘qigani uchun kelin qo‘shni bilan urishadi. Hamidullo xotiniga «qo‘shni bilan bunday urishib bo‘lmaydi» deydi, gap cho‘zilib, xotiniga shapaloq tushiradi. Kelin onasinikiga ketadi. Ota kelinni uyiga qaytartiradi va o‘g‘linikiga boradi: qo‘shni bilan urishmaslikni to‘g‘ri, lekin ayolga qo‘l ko‘tarishni, ayniqsa bolalar oldida, eng noma’qul ish deydi. Tanbehni faqat o‘g‘liga beradi — kelin esa bundan battar uyaladi.',
+        reveal: [
+          { q: 'Nega ota faqat o‘g‘liga tanbeh berdi?', a: 'Ayolga qo‘l ko‘tarish — eng og‘ir ayb; kelinni esa jim turishi bilan o‘z xatosini anglashga majbur qildi.' },
+          { q: 'Ota farzandlar oldida janjal nega noma’qul deydi?', a: 'Bolalar ko‘rganini o‘rganadi; oiladan baraka qochadi.' },
+        ],
+      },
+      {
+        title: '«Maylis»',
+        emoji: '🍚',
+        steps: [
+          { e: '📣', t: 'Chaqiriq', d: 'Ota kenjasiga yakshanba kuni barcha akalarini to‘plashni aytadi — farzandlarini sog‘inganini bildirmay.' },
+          { e: '🫡', t: '«Janob prezident»', d: 'Kenja o‘g‘il hazil bilan «hisobot» beradi: vazir o‘g‘il chet elda.' },
+          { e: '🌸', t: 'Chaman qiz', d: 'Qizi kelib otasini quchoqlaydi: «Sog‘inib ketdim, otajon!»' },
+          { e: '📖', t: 'Hayot kitobi', d: 'Ota niyat, oila birligi va otaga itoat haqida gapiradi; «qaysi kitobdan?» savoliga «hayot kitobidan» deydi.' },
+        ],
+        quote: { text: 'Hayot kitobidan, bolam, hayot kitobidan', by: 'Nabi Jaloliddin, «Ota»' },
+      },
+      {
+        title: 'Daryo bo‘yida',
+        emoji: '🌊',
+        text: 'Ota xursand kayfiyatda daryo bo‘yiga keladi — u quvonsa ham, xafa bo‘lsa ham shu yerga kelib, oqar suvga termilardi. Birdan to‘lqinlar orasida kichkina qo‘l ko‘rinadi: yetti-sakkiz yoshli bola cho‘kmoqda. Chol tasbehini tashlab, chakmonini yechib, suvga o‘zini otadi va bolani qirg‘oqqa chiqaradi. Lekin sovuqdan oyoq paylari tortishib, o‘zi oqim bag‘riga g‘arq bo‘ladi. Uzoqda faqat do‘ppisi yiltiraydi.',
+        reveal: [
+          { q: 'Chol nega ikkilanmay suvga tashlandi?', a: 'Uning uchun boshqa birovning bolasi ham farzand; «jon berishdan muhimroq ishlar bor» degan gapi amalda isbotlanadi.' },
+          { q: 'Oxirgi nasihat va qirg‘oqqa kelish o‘rtasida qanday bog‘liqlik bor?', a: 'Chol go‘yo vasiyatini aytib bo‘lgan edi: niyat, birlik, fidoyilik — so‘ng uni hayoti bilan tasdiqladi.' },
+        ],
+        mission: { t: 'Guruhlarda', d: 'Hikoyadagi 3 ta muhim detalni toping (oyoq og‘rig‘i, tasbeh, do‘ppi…) va har biri nimaga xizmat qilishini bir gapda yozing.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Hamidullo', 'oltinchi o‘g‘il, haydovchi'],
+      ['Gulira’no', '«Chaman qiz»'],
+      ['vazir o‘g‘il', 'chet elda'],
+      ['kenja o‘g‘il', '«Janob prezident» deb hazillashgan'],
+      ['maylis', 'majlis — oila yig‘ini'],
+      ['dilbuzar', 'televizor'],
+      ['hayot kitobi', 'otaning hikmatlari manbai'],
+      ['do‘ppi', 'oqib ketayotgan oxirgi belgi'],
+    ],
+    quiz: [
+      { q: 'Cholning nechta o‘g‘li bor?', options: ['yetti', 'besh', 'uch', 'o‘n'], answer: 0 },
+      { q: 'Cholning qizi qanday erkalab ataladi?', options: ['Chaman qiz', 'Oy qiz', 'Gul qiz', 'Kenjatoy'], answer: 0 },
+      { q: 'Hamidulloning kasbi?', options: ['haydovchi', 'vazir', 'jurnalist', 'muallim'], answer: 0 },
+      { q: 'Janjal nimadan boshlangan?', options: ['qo‘shnining tovug‘idan', 'puldan', 'mashinadan', 'mehmondan'], answer: 0 },
+      { q: 'Chol nevaralariga nima olib boradi?', options: ['konfet', 'o‘yinchoq', 'kitob', 'olma'], answer: 0 },
+      { q: 'Chol oxirida kimni qutqaradi?', options: ['cho‘kayotgan bolani', 'nevarasini', 'kenja o‘g‘lini', 'qo‘shnisini'], answer: 0 },
+      { q: 'Kelin qaynotasining faqat eriga tanbeh berganidan nega iztirobga tushdi?', options: ['o‘z aybini anglab uyaldi', 'jahli chiqdi', 'quvondi', 'qo‘rqdi'], answer: 0 },
+      { q: 'Ota farzandlarini sog‘inganini nega bildirmaydi?', options: ['vazmin, o‘ktam ota obrazi', 'sog‘inmagan', 'unutgan', 'jahli chiqqan'], answer: 0 },
+      { q: 'Chol nega cho‘kib ketdi?', options: ['sovuqdan oyoq paylari tortishib qoldi', 'suzishni bilmasdi', 'bola uni tortdi', 'ko‘prikdan yiqildi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Uydagi voqealar', 'Daryo bo‘yidagi voqealar'],
+      items: [
+        { text: 'kampir bilan suhbat', cat: 0 }, { text: 'bolalikni eslash', cat: 1 },
+        { text: 'tomorqada ketmon chopish', cat: 0 }, { text: 'to‘lqinda kichkina qo‘l', cat: 1 },
+        { text: 'oila yig‘ini — maylis', cat: 0 }, { text: 'tasbehni tashlash', cat: 1 },
+        { text: 'Chaman qizning kelishi', cat: 0 }, { text: 'oqib ketgan do‘ppi', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Voqealar', items: ['Chol daryo bo‘yida bolaligini eslaydi', 'Kampir Hamidullo janjalini aytadi', 'Ota o‘g‘liga tanbeh beradi', 'Yakshanba kuni farzandlar yig‘iladi', 'Ota «hayot kitobi»dan nasihat qiladi', 'Chol daryo bo‘yiga boradi', 'Cho‘kayotgan bolani qutqaradi', 'O‘zi oqim bag‘riga g‘arq bo‘ladi'] },
+    ],
+    qa: [
+      { q: 'Ota kenjasini nega uncha tergamaydi?', a: '«Kenjatoy-da, esi kirguncha yayravolsin» — mehr va bag‘rikenglik.' },
+      { q: 'Kenja o‘g‘il nega otasini «prezident» deydi?', a: 'Hazil: ota oilada eng katta bosh, hammasi unga hisob beradi.' },
+      { q: 'Hamidullo nega otasining kayfiyatini buzishdan qo‘rqdi?', a: 'Xatosidan uyalgan, otasini hurmat qiladi va ranjitishni istamaydi.' },
+      { q: 'Chol nega daryo bo‘yiga kelishni odat qilgan?', a: 'Oqar suv xayolni tinchitadi; u voqealarni qayta yashab, kechiradi, xatolarini anglaydi.' },
+      { q: 'Qutqarilgan bola kimning o‘g‘li?', a: 'Vazir o‘g‘lining oshnasi Jo‘ravoyning o‘g‘li.' },
+    ],
+    odd: [
+      { items: ['rais', 'vazir', 'jurnalist', 'baliqchi'], answer: 3, why: 'Cholning o‘g‘illari orasida baliqchi yo‘q.' },
+      { items: ['tasbeh', 'chakmon', 'do‘ppi', 'qayiq'], answer: 3, why: 'Cholda qayiq yo‘q.' },
+      { items: ['Hamidullo', 'Gulira’no', 'Jo‘ravoy', 'Manolin'], answer: 3, why: 'Manolin — «Chol va dengiz»dan.' },
+    ],
+    debate: [
+      { claim: 'Ota kelinga ham tanbeh berishi kerak edi.', pro: 'Janjalga kelin ham sababchi.', con: 'Jim turish kelinga eng yaxshi saboq bo‘ldi.' },
+      { claim: 'Farzand otaga to‘liq itoat qilishi kerak.', pro: 'Ota tajribali va yaxshilik istaydi.', con: 'Farzand o‘z fikriga ham ega bo‘lishi kerak.' },
+    ],
+    creative: [
+      { task: 'Qutqarilgan bola katta bo‘lgach, cholga atab nima deydi? Bir gap yozing.', time: 60 },
+      { task: 'Chaman qiz tilidan otasiga 2 gaplik xat yozing.', time: 120 },
+      { task: '«Hayot kitobi»dan o‘zingiz o‘rgangan bitta saboqni yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 25. Ota — muhokama ===================== */
+  {
+    id: 'ad7-ota-muhokama',
+    source: 'II chorak • 25-dars • 107-bet',
+    title: 'Nabi Jaloliddin. «Ota» hikoyasi: «Muhokama qilamiz»',
+    short: 'Hikoya g‘oyasi va nomi, zidlantirish (keksalik–bolalik, o‘lim–hayot), qahramonlar nutqidagi sheva, ota–Vatan–millat',
+    theme: { emoji: '💬', grad: 'from-orange-900 via-amber-600 to-sky-300', border: 'border-orange-200', tag: '«Ota» • muhokama' },
+    lesson: [
+      {
+        title: 'Muhokama qilamiz',
+        emoji: '🗣️',
+        reveal: [
+          { q: 'Hikoyada qanday g‘oya ilgari surilgan?', a: 'Chin ota — oila va xalq uchun tayanch; u o‘zgalar hayoti uchun ham jonini fido qila oladi.' },
+          { q: 'Asar nega «Ota» deb nomlangan?', a: 'Chol faqat o‘z farzandlarining emas, notanish bolaning ham otasi kabi yashadi — ota umumlashgan obraz.' },
+          { q: 'Muallif asarni cholning o‘limi bilan nega yakunladi?', a: 'Otaning «jon berishdan ham muhimroq ishlar bor» degan so‘zlari amalda isbotlansin, o‘quvchi qalbida chuqur iz qolsin.' },
+        ],
+      },
+      {
+        title: 'Zidlantirish',
+        emoji: '☯️',
+        table: {
+          head: ['Qarama-qarshi tushunchalar', 'Asardagi o‘rni'],
+          rows: [
+            ['bolalik — keksalik', 'boshida cholning xotirasi va oyoq og‘rig‘i'],
+            ['chol — bola', 'oxirida cho‘kayotgan bolani qutqarish'],
+            ['o‘lim — hayot', 'chol halok bo‘ladi, bola hayot topadi'],
+            ['shovqin — huvullash', 'oila yig‘ini va bo‘m-bo‘sh hovli'],
+          ],
+        },
+        note: 'Zidlantirish asar boshini oxiri bilan bog‘laydi: bolaligida daryodan suzib o‘tgan chol oxirgi marta shu daryoga tashlanadi.',
+      },
+      {
+        title: 'Qahramonlar nutqi — sheva',
+        emoji: '🗨️',
+        text: 'Muallif qahramonlar nutqini adabiy tilda emas, Andijon shevasida bergan: «nimcha» (namuncha), «jijisiminan» (chaqalog‘i bilan), «dilbuzar» (televizor), «buvi» (ona), «ashi» (ana shu), «abtamat» (avtomat).',
+        reveal: [{ q: 'Sheva qanday maqsadga xizmat qiladi?', a: 'Qahramonlarni jonli, samimiy va hayotiy qiladi, joy ruhini his qildiradi.' }],
+        mission: { t: 'Guruhlarda (darslik)', d: 'Hikoyadagi sheva so‘zlarini o‘z hududingiz shevasi bilan solishtiring: 3 ta o‘xshash va 3 ta farqli so‘z yozing.', sec: 420 },
+      },
+      {
+        title: 'Ota — Vatan — millat',
+        emoji: '🏛️',
+        text: 'Ota nasihatida oila birligi millat kuchi deb aytiladi: otasiga itoat etgan millatni yengib bo‘lmaydi. Cholning notanish bolani qutqarib halok bo‘lishi «ota» tushunchasini oiladan xalq va Vatan darajasiga ko‘taradi.',
+        reveal: [{ q: 'Asarni boshqacha yakunlash mumkinmidi?', a: 'O‘quvchi fikri: chol qutulib qolsa, hikoya yengilroq, lekin ta’siri kuchsizroq bo‘lardi.' }],
+        mission: { t: 'Loyiha (sinfda)', d: 'Guruhlar mahalladagi bobolarga intervyu uchun 3 ta savol tayyorlaydi: yoshlarga maslahati, uning sababi, hayotidan misol.', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['nimcha', 'namuncha'],
+      ['jijisiminan', 'chaqalog‘i bilan'],
+      ['dilbuzar', 'televizor'],
+      ['buvi', 'ona'],
+      ['ashi', 'ana shu'],
+      ['abtamat', 'avtomat'],
+      ['sheva', 'hududiy til ko‘rinishi'],
+      ['«Bayroq»', 'mustaqil o‘qish uchun hikoya'],
+    ],
+    quiz: [
+      { q: 'Qahramonlar nutqi qaysi shaklda berilgan?', options: ['shevada', 'faqat adabiy tilda', 'she’rda', 'rus tilida'], answer: 0 },
+      { q: '«Dilbuzar» so‘zi nimani bildiradi?', options: ['televizor', 'telefon', 'radio', 'mashina'], answer: 0 },
+      { q: 'Mustaqil o‘qish uchun tavsiya qilingan hikoya?', options: ['«Bayroq»', '«Lobo»', '«Oqbo‘yin»', '«Qalam»'], answer: 0 },
+      { q: 'Hikoya qanday yakunlanadi?', options: ['cholning halok bo‘lishi bilan', 'oila yig‘ini bilan', 'cholning tuzalishi bilan', 'to‘y bilan'], answer: 0 },
+      { q: '«O‘lim — hayot» zidlantirishi qayerda?', options: ['chol halok bo‘lib, bola omon qoladi', 'maylis paytida', 'janjal paytida', 'bozorda'], answer: 0 },
+      { q: 'Sheva qahramonlarni qanday qiladi?', options: ['jonli va samimiy', 'tushunarsiz', 'kulgili', 'rasmiy'], answer: 0 },
+      { q: 'Asar nima uchun «Ota» deb nomlangan?', options: ['chol umumlashgan ota obrazi', 'otaning ismi shunday', 'tasodifan', 'qofiya uchun'], answer: 0 },
+      { q: 'Boshidagi suzish xotirasi va oxiridagi fojia qanday bog‘langan?', options: ['bir daryo, bolalik va keksalik zidlanadi', 'bog‘liq emas', 'ikkalasi tush', 'boshqa daryo'], answer: 0 },
+      { q: 'Chol halokati «ota» tushunchasini qaysi darajaga ko‘taradi?', options: ['xalq va Vatan darajasiga', 'faqat oila darajasiga', 'qishloq darajasiga', 'hech qaysi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Sheva so‘zi', 'Adabiy til'],
+      items: [
+        { text: 'nimcha', cat: 0 }, { text: 'namuncha', cat: 1 },
+        { text: 'jijisi', cat: 0 }, { text: 'chaqalog‘i', cat: 1 },
+        { text: 'dilbuzar', cat: 0 }, { text: 'televizor', cat: 1 },
+        { text: 'abtamat', cat: 0 }, { text: 'avtomat', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Otaga xos qaysi xususiyatlar yaxshi ochilgan?', a: 'Adolat, vazminlik, oilaparvarlik, fidoyilik — janjalni hal qilish va qutqarish lavhalarida.' },
+      { q: 'Ota, ona va farzandlar nutqi qanday farqlanadi?', a: 'Ota — vazmin, hikmatli; ona — erkalovchi; kenja o‘g‘il — hazilkash; Chaman qiz — erka.' },
+      { q: 'Ota tushunchasi Vatan bilan qanday bog‘lanadi?', a: 'Ota oilani, Vatan xalqni boqadi va himoya qiladi; ikkalasida fidoyilik bor.' },
+      { q: 'Cholning qaysi gapi uning taqdirini oldindan aytadi?', a: '«Jon berishdan ham muhimroq, og‘irroq ishlar bor» degan so‘zlari.' },
+      { q: 'Shevadagi qaysi so‘z adabiy tilga kirishi mumkin?', a: 'O‘quvchi fikri, asoslab beriladi.' },
+    ],
+    odd: [
+      { items: ['nimcha', 'dilbuzar', 'abtamat', 'televizor'], answer: 3, why: 'Televizor — adabiy so‘z.' },
+      { items: ['bolalik', 'keksalik', 'hayot', 'tovuq'], answer: 3, why: 'Tovuq zidlantirish juftligi emas.' },
+      { items: ['g‘oya', 'zidlantirish', 'sheva', 'garpun'], answer: 3, why: 'Garpun tahlil tushunchasi emas.' },
+    ],
+    debate: [
+      { claim: 'Asarda sheva ishlatish kerak.', pro: 'Qahramonlar jonli chiqadi.', con: 'Boshqa hudud o‘quvchisi qiynaladi.' },
+      { claim: 'Chol to‘g‘ri qildi: o‘z hayotini xavf ostiga qo‘ydi.', pro: 'Bola hayoti eng ulug‘ qadriyat.', con: 'Qariya o‘z kuchini hisobga olib, yordamga odam chaqirishi mumkin edi.' },
+    ],
+    creative: [
+      { task: 'Hikoyaga boshqacha yakun yozing — 2 gap.', time: 120 },
+      { task: 'O‘z shevangizdagi bitta so‘zni va uning adabiy shaklini yozing.', time: 60 },
+      { task: 'Bobongizga beradigan bitta intervyu savolini yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 26. 2-BSB ===================== */
+  {
+    id: 'ad7-bsb-2',
+    source: 'II chorak • 26-dars • 2-BSB (50 ball)',
+    title: '2-BSB. Taassurot yozish (50 ball)',
+    short: 'O‘qilgan asar yoki diqqatga sazovor joy haqida taassurot: reja, til vositalari, baholash mezoni',
+    theme: { emoji: '📝', grad: 'from-gray-900 via-rose-800 to-amber-400', border: 'border-rose-200', tag: 'Bo‘lim summativ baholash' },
+    lesson: [
+      {
+        title: 'Taassurot nima?',
+        emoji: '💭',
+        text: 'Taassurot — biror asar, joy yoki voqeaning qalbda qoldirgan izi haqidagi yozma ish. Unda nimani ko‘rganingiz yoki o‘qiganingiz emas, nimani his qilganingiz va nega shunday bo‘lgani muhim.',
+        facts: [
+          { n: '50', l: 'ball — maksimal' },
+          { n: '150–200', l: 'so‘z (tavsiya)' },
+          { n: '40', l: 'daqiqa' },
+        ],
+      },
+      {
+        title: 'Mavzu variantlari (taxminiy)',
+        emoji: '🎯',
+        cards: [
+          { e: '🕌', t: '1-variant', d: '«Gumbazdagi nur» dostonidan olgan taassurotim.' },
+          { e: '👴', t: '2-variant', d: '«Ota» hikoyasi meni nimaga o‘ylantirdi?' },
+          { e: '🏞️', t: '3-variant', d: 'Vatanimizdagi diqqatga sazovor joyga birinchi borganim.' },
+          { e: '🪶', t: '4-variant', d: 'Vatan haqidagi eng yoqqan she’rim.' },
+        ],
+        note: 'Mavzularni ustoz o‘zgartirishi mumkin.',
+      },
+      {
+        title: 'Taassurot rejasi',
+        emoji: '🏗️',
+        steps: [
+          { e: '🚪', t: 'Kirish', d: 'Asar yoki joy nomi va birinchi tuyg‘u.' },
+          { e: '✨', t: 'Eng yorqin lavha', d: 'Qaysi o‘rin yoki manzara esda qoldi?' },
+          { e: '❤️', t: 'His-tuyg‘u', d: 'Sizda qanday tuyg‘u uyg‘ondi va nega?' },
+          { e: '🔗', t: 'Hayot bilan bog‘lash', d: 'Bu taassurot o‘z hayotingiz bilan qanday bog‘liq?' },
+          { e: '🏁', t: 'Xulosa', d: 'Nima o‘zgardi, nimani anglab yetdingiz?' },
+        ],
+      },
+      {
+        title: 'Baholash mezoni (50 ball)',
+        emoji: '📊',
+        text: 'Taxminiy — ustoz o‘zgartirishi mumkin:',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Mavzuning ochilishi va samimiylik', '15'],
+            ['Aniq lavha va dalil', '10'],
+            ['Badiiy tasvir vositalari', '10'],
+            ['Tuzilish va mantiq', '5'],
+            ['Imlo va tinish belgilari', '10'],
+            ['Jami', '50'],
+          ],
+        },
+        mission: { t: 'Taassurot yozish', d: 'Variantni tanlab, 3 daqiqada reja tuzing va taassurotingizni yozing.', sec: 2400 },
+      },
+    ],
+    pairs: [
+      ['taassurot', 'qalbda qolgan iz'],
+      ['kirish', 'nom va birinchi tuyg‘u'],
+      ['lavha', 'esda qolgan o‘rin'],
+      ['xulosa', 'anglangan fikr'],
+      ['o‘xshatish', 'taqqoslab tasvirlash'],
+      ['jonlantirish', 'jonsizga jon berish'],
+      ['samimiylik', 'chin dildan yozish'],
+      ['50', 'BSB maksimal bali'],
+    ],
+    quiz: [
+      { q: '2-BSB necha ball?', options: ['50', '40', '30', '100'], answer: 0 },
+      { q: 'Taassurotda eng muhim narsa?', options: ['his-tuyg‘u va uning sababi', 'voqeani to‘liq aytish', 'sanalar', 'qofiya'], answer: 0 },
+      { q: 'Taassurot nima bilan boshlanadi?', options: ['nom va birinchi tuyg‘u bilan', 'xulosa bilan', 'imzo bilan', 'savol bilan'], answer: 0 },
+      { q: 'Qaysi gap taassurotga mos?', options: ['Gumbazga qaraganimda nafasim to‘xtaganday bo‘ldi', 'Gumbaz XV asrda qurilgan', 'Maqbara Samarqandda', 'Kitob 224 bet'], answer: 0 },
+      { q: 'Taassurot va tahlilning farqi?', options: ['taassurotda shaxsiy his ustun', 'farqi yo‘q', 'tahlil qisqa', 'taassurot she’riy'], answer: 0 },
+      { q: 'Eng ko‘p ball qaysi mezonga?', options: ['mavzuning ochilishi va samimiylik', 'imlo', 'tuzilish', 'hajm'], answer: 0 },
+      { q: 'Taassurotni hayot bilan bog‘lash nega kerak?', options: ['fikr chuqur va samimiy chiqadi', 'hajm oshadi', 'shart emas', 'ustoz so‘ragani uchun'], answer: 0 },
+      { q: 'Badiiy vosita taassurotga nima beradi?', options: ['tasvirni yorqin qiladi', 'xatoni ko‘paytiradi', 'qisqartiradi', 'hech narsa'], answer: 0 },
+      { q: 'Xulosada nima bo‘ladi?', options: ['nimani anglaganingiz', 'yangi mavzu', 'ro‘yxat', 'savollar'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Taassurotga mos', 'Taassurotga mos emas'],
+      items: [
+        { text: 'shaxsiy his-tuyg‘u', cat: 0 }, { text: 'quruq ma’lumotlar ro‘yxati', cat: 1 },
+        { text: 'esda qolgan lavha', cat: 0 }, { text: 'darslikdan ko‘chirish', cat: 1 },
+        { text: 'o‘xshatish', cat: 0 }, { text: 'mavzudan chetga chiqish', cat: 1 },
+        { text: 'hayot bilan bog‘lash', cat: 0 }, { text: 'faqat «zo‘r edi» deyish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Taassurot rejasi?', a: 'Kirish, yorqin lavha, his-tuyg‘u, hayot bilan bog‘lash, xulosa.' },
+      { q: 'Nega «juda zo‘r edi» deyish yetarli emas?', a: 'Tuyg‘u aniq lavha va sabab bilan ko‘rsatilishi kerak.' },
+      { q: '«Ota» bo‘yicha qanday kirish yozish mumkin?', a: 'Masalan: hikoyaning so‘nggi satrlarini o‘qib, uzoq jim qoldim.' },
+      { q: 'Taassurotda qaysi tasvir vositalari foydali?', a: 'O‘xshatish, jonlantirish, sifatlash.' },
+      { q: 'Samimiylik qanday ko‘rinadi?', a: 'O‘z so‘zlaringiz, haqiqiy his va shaxsiy misol bilan.' },
+    ],
+    odd: [
+      { items: ['kirish', 'lavha', 'xulosa', 'mundarija'], answer: 3, why: 'Qolganlari taassurot qismlari.' },
+      { items: ['o‘xshatish', 'jonlantirish', 'sifatlash', 'ro‘yxat'], answer: 3, why: 'Ro‘yxat badiiy vosita emas.' },
+      { items: ['«Ota»', '«Gumbazdagi nur»', '«Vatanni o‘rganish»', '«Lobo»'], answer: 3, why: '«Lobo» I chorakda o‘rganilgan.' },
+    ],
+    debate: [
+      { claim: 'Taassurotda xato tuyg‘u bo‘lmaydi.', pro: 'His — shaxsiy, uni hech kim inkor etolmaydi.', con: 'Tuyg‘u asar mazmuniga zid bo‘lmasligi kerak.' },
+      { claim: 'Qisqa taassurot uzunidan yaxshiroq.', pro: 'Aniq va ta’sirli bo‘ladi.', con: 'Chuqur fikr uchun joy kerak.' },
+    ],
+    creative: [
+      { task: 'Tanlagan mavzungiz uchun ta’sirli birinchi gap yozing.', time: 60 },
+      { task: 'Eng yorqin lavhani bitta o‘xshatish bilan tasvirlang.', time: 90 },
+      { task: 'Taassurotingiz xulosasini bir gapda yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 27. Yesenin va Hamzatov ===================== */
+  {
+    id: 'ad7-yesenin-hamzatov',
+    source: 'II chorak • 27-dars • 108–111-betlar',
+    title: 'Sergey Yesenin: «Shahinam, o, mening Shahinam». Rasul Hamzatov: «Qushqanotli, hoy karvon…». Tahlil. Solishtirish. Barmoq tizimi',
+    short: 'Yesenin va Hamzatov; Sheroz–Ryazan zidlanishi, bug‘doy dalalari, karvon bilan savol-javob; barmoq vazni: bo‘g‘in va turoq',
+    theme: { emoji: '🕊️', grad: 'from-indigo-900 via-sky-600 to-yellow-200', border: 'border-sky-200', tag: 'Vatan sog‘inchi • barmoq tizimi' },
+    lesson: [
+      {
+        title: 'Mualliflar bilan tanishamiz',
+        emoji: '✍️',
+        cards: [
+          { e: '🌾', t: 'Sergey Yesenin (1895–1925)', d: 'Rossiyaning Ryazan viloyatida dehqon oilasida tug‘ilgan, bobosi qo‘lida o‘sgan. 1920-yillarda bir muddat Toshkentda yashagan, Samarqandni ziyorat qilgan. Janub taassurotlari asosida «Fors taronalari» turkumi yaratilgan.' },
+          { e: '⛰️', t: 'Rasul Hamzatov (1923–2003)', d: 'Dog‘istonda tug‘ilgan avar shoiri. She’riyatni otasidan o‘rgangan; maktabda, teatrda ishlagan, Moskvadagi Adabiyot institutida o‘qigan.' },
+        ],
+        reveal: [{ q: 'Uydan uzoqda yashasangiz, nimalarni ko‘proq sog‘inasiz?', a: 'O‘quvchi fikri: ota-ona, uy, taom, ona tili, do‘stlar…' }],
+      },
+      {
+        title: '«Shahinam, o, mening Shahinam…»',
+        emoji: '🌕',
+        text: 'Lirik qahramon go‘zal Sherozda Shahina ismli qizga murojaat qiladi: menga Vatan — shimol; u yerdagi dalalar, oy nur sepgan boshoqlar haqida so‘ylamoqchi bo‘ladi. Shimolda Shahinaga o‘xshash bir nozanin uni kutayotgandir. Sheroz qanchalik chiroyli bo‘lmasin, unga aziz o‘lka — Ryazan; u yerda oy ham «yuz bora ulkan». Erkin Vohidov tarjimasi.',
+        quote: { text: 'Bilsang, shimol Vatandir menga', by: 'Sergey Yesenin (E. Vohidov tarjimasi)' },
+        reveal: [
+          { q: 'Ryazan oyi Sheroz oyidan «yuz bora ulkan» bo‘lishi mumkinmi?', a: 'Yo‘q — bu mubolag‘a: Vatan sog‘inchi hamma narsani ulug‘ ko‘rsatadi.' },
+          { q: 'Birinchi banddagi misralar nega takrorlanadi?', a: 'Takror qo‘shiqdek ohang beradi va sog‘inchni kuchaytiradi.' },
+        ],
+      },
+      {
+        title: '«Qushqanotli, hoy karvon…»',
+        emoji: '🦅',
+        text: 'Lirik qahramon uchib kelayotgan qushlar karvonidan Dog‘iston haqida so‘raydi: quyosh, oy, binafsha, odamlar qanday? Karvon har safar «Dog‘istonda hali ham…» deb javob beradi va «Dog‘i-dog‘i-Dog‘iston» deb qurqurlaydi. Oxirida karvon tuman ichiga uchib ketadi. Ergash Muhammad tarjimasi.',
+        reveal: [
+          { q: 'Karvon javobi nega «hali ham» bilan boshlanadi?', a: 'Vatan o‘zgarmagan, hamon go‘zal — bu shoirga taskin beradi.' },
+          { q: 'Oxirida qurqurlab uchayotgan kim?', a: 'Karvon, lekin go‘yo lirik qahramon qalbi ham u bilan Vatanga uchadi (talqin).' },
+        ],
+      },
+      {
+        title: 'Barmoq tizimi',
+        emoji: '🖐️',
+        rule: 'Barmoq tizimida misralardagi bo‘g‘inlar soni teng bo‘ladi; misralar turoqlarga (pauzagacha bo‘lgan guruhlarga) bo‘linadi va turoqlardagi bo‘g‘inlar soni ham teng bo‘ladi.',
+        ruleLabel: 'Qoida',
+        examples: [
+          'Yur-tim, sen-ga | she’r bit-dim bu kun — 4 + 5 = 9 bo‘g‘in',
+          'Qi-yo-sing-ni | top-ma-dim as-lo — 4 + 5 = 9 bo‘g‘in (Abdulla Oripov)',
+          'Qush-qa-not-li, | hoy kar-von — 4 + 3 = 7 bo‘g‘in (taxminiy)',
+        ],
+        mission: { t: 'Juftlikda', d: '«Qushqanotli, hoy karvon…» she’ridan 4 misrani bo‘g‘inlarga va turoqlarga ajrating, chapak bilan ohangini chalib ko‘ring.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Yesenin', '«Shahinam, o, mening Shahinam»'],
+      ['Hamzatov', '«Qushqanotli, hoy karvon…»'],
+      ['Ryazan', 'Yesenin Vatani'],
+      ['Dog‘iston', 'Hamzatov Vatani'],
+      ['Sheroz', 'Shahina yashaydigan shahar'],
+      ['turoq', 'pauzagacha bo‘lgan bo‘g‘inlar guruhi'],
+      ['barmoq', 'bo‘g‘inlar soniga asoslangan vazn'],
+      ['Erkin Vohidov', 'Yesenin she’ri tarjimoni'],
+    ],
+    quiz: [
+      { q: '«Fors taronalari» turkumi muallifi?', options: ['Sergey Yesenin', 'Rasul Hamzatov', 'Lermontov', 'Krilov'], answer: 0 },
+      { q: 'Rasul Hamzatov qaysi xalq vakili?', options: ['avar', 'rus', 'gruzin', 'qozoq'], answer: 0 },
+      { q: 'Yesenin uchun aziz o‘lka?', options: ['Ryazan', 'Sheroz', 'Toshkent', 'Dog‘iston'], answer: 0 },
+      { q: 'Barmoq tizimida misralarda nima teng bo‘ladi?', options: ['bo‘g‘inlar soni', 'so‘zlar soni', 'harflar soni', 'gaplar soni'], answer: 0 },
+      { q: '«Yurtim, senga she’r bitdim bu kun» misrasi necha bo‘g‘in?', options: ['9', '7', '11', '8'], answer: 0 },
+      { q: 'Karvon qanday tovush bilan uchadi?', options: ['«Dog‘i-dog‘i-Dog‘iston»', '«Ryazan»', '«Shahinam»', '«Vatan»'], answer: 0 },
+      { q: 'Oyning «yuz bora ulkan»ligi qaysi vosita?', options: ['mubolag‘a', 'jonlantirish', 'retrospektiva', 'masal'], answer: 0 },
+      { q: 'Lirik qahramon Shahinadan dalalar haqida nega gapirmaslikni so‘raydi?', options: ['sog‘inch yuragini ezadi', 'dalani yomon ko‘radi', 'Shahina bilmaydi', 'vaqti yo‘q'], answer: 0 },
+      { q: '«Sheroz — Ryazan» zidlanishining maqsadi?', options: ['begona go‘zallikdan Vatan azizroq ekanini ko‘rsatish', 'geografiya o‘rgatish', 'Sherozni maqtash', 'qofiya topish'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Yesenin she’ri', 'Hamzatov she’ri'],
+      items: [
+        { text: 'Shahina', cat: 0 }, { text: 'qushlar karvoni', cat: 1 },
+        { text: 'bug‘doy dalalari', cat: 0 }, { text: 'binafsha', cat: 1 },
+        { text: 'Sheroz', cat: 0 }, { text: '«hali ham»', cat: 1 },
+        { text: 'oltin soch', cat: 0 }, { text: 'tog‘ va buloq', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Yesenin she’rida qaysi obrazlar zidlanadi?', a: 'Sheroz — Ryazan, Shahina — shimoldagi nozanin.' },
+      { q: 'Bug‘doy dalalari nega qayta-qayta eslanadi?', a: 'Ular Vatan ramzi, lirik qahramonning sochi ham bug‘doy rangida — u Vatan bilan bir.' },
+      { q: 'Hamzatov qahramoni karvondan nimalarni so‘raydi?', a: 'Quyosh, oy, binafsha, favvora, ayol-erkak va bolalar — Vatanning butun hayoti haqida.' },
+      { q: 'Turoq nima?', a: 'Misradagi pauzagacha bo‘lgan bo‘g‘inlar guruhi.' },
+      { q: 'Ikki she’rni nima birlashtiradi?', a: 'Vatanni sog‘inish, uzoqda turib uni ulug‘lash.' },
+    ],
+    odd: [
+      { items: ['Ryazan', 'Dog‘iston', 'Sheroz', 'Kurrumpo'], answer: 3, why: 'Kurrumpo — «Lobo»dan.' },
+      { items: ['bo‘g‘in', 'turoq', 'misra', 'syujet'], answer: 3, why: 'Syujet vazn tushunchasi emas.' },
+      { items: ['Yesenin', 'Hamzatov', 'Lermontov', 'Heminguey'], answer: 3, why: 'Heminguey — nosir va amerikalik.' },
+    ],
+    debate: [
+      { claim: 'Begona yurt qanchalik go‘zal bo‘lmasin, Vatan azizroq.', pro: 'Vatan — ildiz va xotira.', con: 'Inson qayerda baxtli bo‘lsa, o‘sha yer ham aziz.' },
+      { claim: 'Tarjima she’r ruhini saqlay oladi.', pro: 'Usta tarjimon ohang va tuyg‘uni beradi.', con: 'Asl tildagi ohang baribir yo‘qoladi.' },
+    ],
+    creative: [
+      { task: 'Karvondan o‘z shahringiz haqida bitta savol so‘rang.', time: 60 },
+      { task: 'Ismingizni bo‘g‘inlarga ajratib, 7 bo‘g‘inli bitta misra yozing.', time: 120 },
+      { task: 'Vatan haqida mubolag‘ali bitta gap yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 28. Yesenin va Hamzatov lirikasini solishtirish ===================== */
+  {
+    id: 'ad7-yesenin-qiyos',
+    source: 'II chorak • 28-dars • 112–115-betlar',
+    title: 'Sergey Yesenin va Rasul Hamzatov lirikasini solishtirish',
+    short: 'Mustaqil tahlil: «Ona ibodati», «Bizlar asta ketayotirmiz…», «Ona tilim», «Turnalar» — mavzu, obraz, kayfiyat qiyosi',
+    theme: { emoji: '🕊️', grad: 'from-slate-900 via-indigo-700 to-rose-300', border: 'border-indigo-200', tag: 'Mustaqil mutolaa va tahlil' },
+    lesson: [
+      {
+        title: 'Yesenin she’rlari',
+        emoji: '🌾',
+        cards: [
+          { e: '🙏', t: '«Ona ibodati»', d: 'Qishloq chetidagi pastak uyda ona yurt uchun jang qilayotgan yolg‘iz o‘g‘lini eslab duo qiladi; xayolida o‘g‘lining jang maydonidagi qahramonona o‘limi gavdalanadi.' },
+          { e: '🍂', t: '«Bizlar asta ketayotirmiz…»', d: 'Lirik qahramon umr safariga otlanayotganini sezadi va qayinzor, dasht, o‘tloqlari, hatto itlarigacha — yurtidagi har narsani sevganini aytadi.' },
+        ],
+        reveal: [{ q: 'Ikki she’rni qanday tuyg‘u birlashtiradi?', a: 'Vatan va yaqinlarga muhabbat, ayriliq dardi.' }],
+      },
+      {
+        title: 'Hamzatov she’rlari',
+        emoji: '🗣️',
+        cards: [
+          { e: '💬', t: '«Ona tilim»', d: 'Lirik qahramon tushida o‘lib yotgan emish; yonidan o‘tganlar avar tilida gaplashganini eshitib, «tiriladi». Ona tili unga jon beruvchi davo.' },
+          { e: '🕊️', t: '«Turnalar»', d: 'Jangdan qaytmagan askarlar go‘yo oq turnalarga aylanib, osmonda uchib yurgandek. Turnalar safida shoir o‘ziga ham joy ko‘radi.' },
+        ],
+        quote: { text: 'Jonimga masihdir shu ona tilim', by: 'Rasul Hamzatov (E. Vohidov tarjimasi)' },
+        reveal: [{ q: '«Turnalar»da turnalar nimaning ramzi?', a: 'Urushda halok bo‘lganlar xotirasi, abadiy yod.' }],
+      },
+      {
+        title: 'Qiyoslaymiz',
+        emoji: '⚖️',
+        table: {
+          head: ['Belgi', 'Yesenin', 'Hamzatov'],
+          rows: [
+            ['Vatan obrazi', 'dala, bug‘doy, qayin, qishloq', 'tog‘, ovul, ona tili'],
+            ['Asosiy tuyg‘u', 'sog‘inch, ma’yuslik', 'faxr, xotira, sadoqat'],
+            ['Sevimli ramz', 'boshoq, oy', 'turnalar, burgut'],
+            ['Umumiylik', 'Vatan va ona mehri', 'Vatan va ona mehri'],
+          ],
+        },
+        mission: { t: 'Guruhlarda', d: 'Har guruh bitta she’rni tahlil qiladi: mavzu, 2 kalit obraz, kayfiyat va bitta tasvir vositasi. 1 daqiqalik taqdimot.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['«Ona ibodati»', 'Yesenin'],
+      ['«Ona tilim»', 'Hamzatov'],
+      ['«Turnalar»', 'halok bo‘lganlar xotirasi'],
+      ['avar tili', 'shoirni «tiriltirgan» til'],
+      ['kadar', 'mung, mahzunlik'],
+      ['Razzoq Abdurashid', '«Turnalar» tarjimoni'],
+      ['oq qayin', 'Yesenin Vatani ramzi'],
+      ['Hamzat Sadasa', 'Rasul Hamzatovning otasi'],
+    ],
+    quiz: [
+      { q: '«Ona tilim» she’ri muallifi?', options: ['Rasul Hamzatov', 'Sergey Yesenin', 'Hamza', 'Abdulla Oripov'], answer: 0 },
+      { q: '«Ona ibodati»da ona kim uchun duo qiladi?', options: ['jangdagi yolg‘iz o‘g‘li uchun', 'qizi uchun', 'eri uchun', 'qo‘shnisi uchun'], answer: 0 },
+      { q: '«Turnalar»da turnalarga kimlar aylangan?', options: ['jangdan qaytmagan askarlar', 'bolalar', 'shoirlar', 'ovchilar'], answer: 0 },
+      { q: '«Kadar» so‘zining ma’nosi?', options: ['mung, mahzunlik', 'quvonch', 'kuch', 'yo‘l'], answer: 0 },
+      { q: '«Ona tilim»da shoirni nima «tiriltiradi»?', options: ['avar tilidagi suhbat', 'dori', 'onasining ovozi', 'burgut'], answer: 0 },
+      { q: 'Hamzatov otasining ismi?', options: ['Hamzat Sadasa', 'Mahmud', 'Hasan', 'Ali'], answer: 0 },
+      { q: 'Yesenin she’rlarida qaysi kayfiyat ustun?', options: ['sog‘inch va ma’yuslik', 'hazil', 'g‘azab', 'befarqlik'], answer: 0 },
+      { q: '«Turnalar» safidagi bo‘sh joy nimani bildiradi?', options: ['shoirning ham bir kun shu safga qo‘shilishini', 'turnaning yo‘qolishini', 'ovchini', 'qishni'], answer: 0 },
+      { q: 'Ikki shoir lirikasini nima birlashtiradi?', options: ['Vatan va ona mehri', 'bir tilda yozgani', 'bir yurtdan ekani', 'faqat urush mavzusi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Yesenin', 'Hamzatov'],
+      items: [
+        { text: '«Ona ibodati»', cat: 0 }, { text: '«Ona tilim»', cat: 1 },
+        { text: '«Shahinam…»', cat: 0 }, { text: '«Turnalar»', cat: 1 },
+        { text: 'Ryazan', cat: 0 }, { text: 'Dog‘iston', cat: 1 },
+        { text: 'qayinzor', cat: 0 }, { text: 'avar tili', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: '«Ona tilim»ning g‘oyasi?', a: 'Ona tili — xalq va shoirning joni; u yo‘qolsa, inson ham yo‘qoladi.' },
+      { q: 'Nega shoir «avarning so‘nggi shoiri» bo‘lishdan qo‘rqadi?', a: 'Ona tili unutilsa, avlodlar uning she’rini faqat tarjimada o‘qiydi.' },
+      { q: '«Bizlar asta ketayotirmiz…»da lirik qahramon nimani sevgan?', a: 'Yurtining dashti, qayinzori, o‘tloqlari, hayvonlari — butun borlig‘ini.' },
+      { q: '«Ona ibodati»da qanday zidlik bor?', a: 'Tinch qishloq uyi va uzoqdagi jang maydoni; ona duosi va o‘g‘il qurboni.' },
+      { q: 'Qaysi she’r sizga ta’sirliroq va nega?', a: 'O‘quvchi fikri, matn bilan asoslanadi.' },
+    ],
+    odd: [
+      { items: ['«Ona tilim»', '«Turnalar»', '«Qushqanotli, hoy karvon…»', '«Ona ibodati»'], answer: 3, why: '«Ona ibodati» — Yesenin she’ri.' },
+      { items: ['turna', 'burgut', 'ohu', 'akula'], answer: 3, why: 'Akula Hamzatov she’rlarida yo‘q.' },
+      { items: ['Erkin Vohidov', 'Razzoq Abdurashid', 'Ergash Muhammad', 'Hamid Olimjon'], answer: 3, why: 'Qolganlari darslikdagi tarjimonlar.' },
+    ],
+    debate: [
+      { claim: 'Ona tilini bilmagan odam Vatanini to‘liq sevolmaydi.', pro: 'Til — xalq ruhi.', con: 'Muhabbat amalda ko‘rinadi, tilda emas.' },
+      { claim: 'Urush haqidagi she’rlar bugun ham kerak.', pro: 'Xotira tinchlikni qadrlashga o‘rgatadi.', con: 'Bugun tinchlik va bunyodkorlik haqida yozish muhimroq.' },
+    ],
+    creative: [
+      { task: 'Ona tilingizdagi eng sevimli so‘zni yozing va nega sevishingizni bir gapda ayting.', time: 60 },
+      { task: 'Turnalarga murojaat qilib 2 misra yozing.', time: 120 },
+      { task: 'Onangiz duosi haqida bir gaplik o‘xshatish yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 29. Adabiyot va musiqa ===================== */
+  {
+    id: 'ad7-musiqa',
+    source: 'II chorak • 29-dars • 116–117-betlar',
+    title: 'Fanlararo aloqa: Adabiyot va musiqa',
+    short: 'Abdulla Oripovning «O‘zbekiston — Vatanim manim» she’ri va uning turli ijrolari; she’rni kuyga solish loyihasi',
+    theme: { emoji: '🎵', grad: 'from-fuchsia-900 via-purple-600 to-amber-200', border: 'border-fuchsia-200', tag: 'Fanlararo aloqa' },
+    lesson: [
+      {
+        title: 'She’r va kuy',
+        emoji: '🎼',
+        text: 'Musiqa she’rning mazmunini kuchaytiradi: ohang, sur’at va cholg‘u tuyg‘uni yanada yaqqol yetkazadi. Ko‘p mashhur qo‘shiqlar she’r asosida yaratilgan.',
+        reveal: [{ q: 'Siz bilgan she’r asosidagi qo‘shiqlardan misol keltiring.', a: 'O‘quvchi misollari.' }],
+      },
+      {
+        title: '«O‘zbekiston — Vatanim manim»',
+        emoji: '🏞️',
+        text: 'Abdulla Oripov — O‘zbekiston xalq shoiri va O‘zbekiston Qahramoni, Davlat madhiyamiz matni muallifi. She’rda shoir yurtiga qiyos topolmaydi, uni hali bitilmagan doston deb ataydi; o‘tmishni maqtamaydi, lekin buyuk jahongir bobolarni faxr bilan eslaydi. Har band «O‘zbekiston, Vatanim manim» naqaroti bilan tugaydi.',
+        quote: { text: 'Faqat ojiz qalamim manim, O‘zbekiston, Vatanim manim', by: 'Abdulla Oripov' },
+        reveal: [{ q: 'She’r sizda qanday tuyg‘u uyg‘otdi?', a: 'Faxr, mehr, Vatanga sadoqat (o‘quvchi fikri).' }],
+      },
+      {
+        title: 'Uch ijro',
+        emoji: '🎤',
+        cards: [
+          { e: '🎙️', t: 'Sherali Jo‘rayev', d: 'She’rni kuyga solib ijro etgan xonandalardan biri.' },
+          { e: '🎙️', t: 'Bahrom Nazarov', d: 'Xuddi shu she’r asosidagi boshqa talqin.' },
+          { e: '🎙️', t: 'Umarjon Mahkamboyev', d: 'Yana bir ijro — o‘z ohangi va kayfiyati bilan.' },
+        ],
+        steps: [
+          { e: '🎧', t: 'Tinglang', d: 'Ijrolarni ketma-ket tinglang.' },
+          { e: '📝', t: 'Taqqoslang', d: 'Sur’at, ohang, cholg‘u, kayfiyat qanday farq qiladi?' },
+          { e: '❤️', t: 'Tanlang', d: 'Qaysi kuy she’r uyg‘otgan hislarga yaqinroq va nega?' },
+        ],
+        note: 'Ijrolarni ustoz darsda tinglatadi.',
+      },
+      {
+        title: 'Loyiha',
+        emoji: '🥁',
+        text: 'Darslikda Abdulla Oripovning yana bir she’ri berilgan: g‘urbatda xastalanib qolgan lirik qahramon «Meni olib keting o‘z diyorimga!» deb iltijo qiladi.',
+        mission: { t: 'Guruhlarda (darslik)', d: 'She’rni kuyga solib ko‘ring: chapak, stol urish yoki ovoz bilan ohang toping. Qaysi guruh kayfiyatni yaqqolroq berdi — sinf ovoz beradi.', sec: 900 },
+      },
+    ],
+    pairs: [
+      ['Abdulla Oripov', '«O‘zbekiston — Vatanim manim»'],
+      ['naqarot', 'har band oxirida takrorlanuvchi satr'],
+      ['Sherali Jo‘rayev', 'she’rni ijro etgan xonanda'],
+      ['sur’at', 'musiqaning tez-sekinligi'],
+      ['madhiya', 'Oripov matnini yozgan davlat qo‘shig‘i'],
+      ['kuy', 'she’rga musiqiy libos'],
+      ['xonanda', 'qo‘shiq ijrochisi'],
+      ['cholg‘u', 'musiqa asbobi'],
+    ],
+    quiz: [
+      { q: '«O‘zbekiston — Vatanim manim» she’ri muallifi?', options: ['Abdulla Oripov', 'Erkin Vohidov', 'Hamza', 'Sirojiddin Sayyid'], answer: 0 },
+      { q: 'Abdulla Oripov qaysi qo‘shiq matni muallifi?', options: ['Davlat madhiyasi', '«Turnalar»', '«Shahinam»', '«Qalam»'], answer: 0 },
+      { q: 'She’rni kuyga solgan xonandalardan biri?', options: ['Sherali Jo‘rayev', 'Rasul Hamzatov', 'Nabi Jaloliddin', 'Muhammad Ali'], answer: 0 },
+      { q: 'Har band oxirida takrorlanuvchi satr qanday ataladi?', options: ['naqarot', 'turoq', 'syujet', 'epigraf'], answer: 0 },
+      { q: 'Shoir yurtini nimaga o‘xshatadi?', options: ['bitilmagan dostonga', 'kitobga', 'bog‘ga', 'qushga'], answer: 0 },
+      { q: 'Loyihadagi she’r qahramoni nimani so‘raydi?', options: ['o‘z diyoriga olib ketishni', 'dori', 'pul', 'kitob'], answer: 0 },
+      { q: 'Bir she’rga turli kuylar bastalanishi nimani ko‘rsatadi?', options: ['she’rni turlicha talqin qilish mumkinligini', 'she’r yomonligini', 'xatoni', 'hech narsani'], answer: 0 },
+      { q: 'Musiqa she’rga nima beradi?', options: ['tuyg‘uni kuchaytiradi', 'ma’noni o‘chiradi', 'qofiyani buzadi', 'qisqartiradi'], answer: 0 },
+      { q: 'Shoirning «ojiz qalamim» deyishi nimani bildiradi?', options: ['Vatan ulug‘ligini so‘z bilan to‘liq aytib bo‘lmasligini', 'qalami singanini', 'yozishni bilmasligini', 'charchaganini'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Adabiyot tushunchasi', 'Musiqa tushunchasi'],
+      items: [
+        { text: 'misra', cat: 0 }, { text: 'kuy', cat: 1 },
+        { text: 'qofiya', cat: 0 }, { text: 'cholg‘u', cat: 1 },
+        { text: 'turoq', cat: 0 }, { text: 'sur’at', cat: 1 },
+        { text: 'lirik qahramon', cat: 0 }, { text: 'xonanda', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Adabiyot va musiqa qanday bog‘langan?', a: 'She’r ohangdor; musiqa uning tuyg‘usini kuchaytiradi, ko‘p qo‘shiqlar she’r asosida yaratiladi.' },
+      { q: 'Barmoq vazni qo‘shiqqa nega qulay?', a: 'Bo‘g‘inlar va turoqlar teng — ritm aniq, kuyga tushadi.' },
+      { q: 'Ijrolarni qaysi belgilar bo‘yicha taqqoslash mumkin?', a: 'Sur’at, ohang, cholg‘u, ijrochining ovozi va kayfiyati.' },
+      { q: 'Hamzaning musiqaga aloqasi?', a: 'U musiqashunos ham bo‘lgan.' },
+      { q: 'O‘zingiz qaysi she’rni kuyga solardingiz?', a: 'O‘quvchi fikri.' },
+    ],
+    odd: [
+      { items: ['Sherali Jo‘rayev', 'Bahrom Nazarov', 'Umarjon Mahkamboyev', 'Abdulla Oripov'], answer: 3, why: 'Oripov — shoir, qolganlari xonanda.' },
+      { items: ['dutor', 'rubob', 'doira', 'qalam'], answer: 3, why: 'Qalam cholg‘u emas.' },
+      { items: ['kuy', 'ohang', 'sur’at', 'syujet'], answer: 3, why: 'Syujet musiqa tushunchasi emas.' },
+    ],
+    debate: [
+      { claim: 'Qo‘shiq she’rdan ta’sirliroq.', pro: 'Musiqa tuyg‘uni kuchaytiradi.', con: 'O‘qilgan she’rda so‘zning har bir ma’nosi aniqroq seziladi.' },
+      { claim: 'Har she’rni kuyga solish mumkin.', pro: 'Har bir she’rda ohang bor.', con: 'Ba’zi she’rlar faqat o‘qish uchun yozilgan.' },
+    ],
+    creative: [
+      { task: 'Sevimli she’ringizdan 2 misrani tanlab, unga qanday kuy mos kelishini yozing.', time: 90 },
+      { task: 'Vatan haqida 2 misralik naqarot yozing.', time: 120 },
+      { task: 'Bitta ijroga 3 so‘zli taqriz yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 30. Takrorlash ===================== */
+  {
+    id: 'ad7-takrorlash-2',
+    source: 'II chorak • 30-dars • 118–121-betlar',
+    title: 'Takrorlash',
+    short: 'Lermontovning «Mtsiri» dostoni asosida: janr, epigraf, zidlantirish, retrospektiva, jonlantirish; II chorak tushunchalari',
+    theme: { emoji: '🔁', grad: 'from-violet-900 via-indigo-600 to-teal-300', border: 'border-violet-200', tag: 'II chorak • takrorlash' },
+    lesson: [
+      {
+        title: 'II chorak xaritasi',
+        emoji: '🗺️',
+        table: {
+          head: ['Asar', 'Muallif', 'Tushuncha'],
+          rows: [
+            ['«Gumbazdagi nur»', 'Muhammad Ali', 'doston'],
+            ['«Jonlarni jononi Vatan», «Vatanni o‘rganish»', 'Hamza, S. Sayyid', 'qiyos, naqarot'],
+            ['«Ota»', 'Nabi Jaloliddin', 'zidlantirish, sheva'],
+            ['«Shahinam…», «Qushqanotli, hoy karvon…»', 'Yesenin, Hamzatov', 'barmoq tizimi'],
+          ],
+        },
+      },
+      {
+        title: '«Mtsiri» — mazmun',
+        emoji: '🏔️',
+        text: 'Mixail Lermontovning dostoni (Hamid G‘ulom tarjimasi). Aragva va Kura daryolari qo‘shilgan yerdagi monastirga rus generali tog‘lardan olti yoshlar chamasidagi asir bolani olib keladi. Bola kasal, nonni rad etadi; bir rahmdil monax uni olib qoladi. Bola yurtini sog‘inib, yakka yuradi. Bir kuz kechasi qochib ketadi, uch kundan so‘ng behush holda topiladi. O‘lim oldidan u monaxga erkinlikdagi uch kuni — ona yurt manzaralari, qoplon bilan olishuvi haqida so‘zlaydi va o‘zini Kavkaz ko‘rinadigan bog‘ga dafn etishni so‘raydi.',
+        reveal: [
+          { q: 'Asar janri?', a: 'Doston — she’riy yirik asar, voqea va qahramon kechinmalari bor.' },
+          { q: 'Epigraf («Asaldan ozgina totib…») g‘oyani qanday ochadi?', a: 'Mtsiri erkinlikni atigi uch kun totdi — to‘liq yashashga ulgurmadi.' },
+        ],
+      },
+      {
+        title: 'Tushunchalarni topamiz',
+        emoji: '🔍',
+        reveal: [
+          { q: 'Zidlantirish qayerda?', a: 'Monastirning tund devorlari — erkin tog‘ va bog‘lar; zindon — erk; monaxning cholligi — Mtsirining yoshligi.' },
+          { q: 'Retrospektiva qayerda?', a: 'Mtsirining ona yurti, otasi va opalari haqidagi xotiralari.' },
+          { q: '«Quchoqlashib Aragva, Kura…» qaysi vosita?', a: 'Jonlantirish: daryolar opa-singildek quchoqlashadi.' },
+          { q: 'Mtsiri nega o‘zini gullar tagiga yotqizishni so‘raydi?', a: 'U yerdan uning tug‘ilgan yurti — Kavkaz ko‘rinadi.' },
+        ],
+        mission: { t: 'Juftlikda', d: '«Mtsiri»ning asosiy g‘oyasini bir gapda yozing va «Ota» yoki «Shahinam…» bilan bitta umumiy jihatni toping.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Mtsiri', 'monax shogirdi'],
+      ['Lermontov', '«Mtsiri» muallifi'],
+      ['Hamid G‘ulom', '«Mtsiri» tarjimoni'],
+      ['Aragva va Kura', 'daryo nomlari'],
+      ['monastir', 'rohiblar yashaydigan joy'],
+      ['Tiflis', 'Tbilisi'],
+      ['epigraf', 'asar boshidagi ko‘chirma'],
+      ['barmoq', 'bo‘g‘inlar soniga asoslangan vazn'],
+    ],
+    quiz: [
+      { q: '«Mtsiri» muallifi?', options: ['Mixail Lermontov', 'Sergey Yesenin', 'Rasul Hamzatov', 'Ivan Krilov'], answer: 0 },
+      { q: '«Mtsiri» janri?', options: ['doston', 'hikoya', 'qissa', 'masal'], answer: 0 },
+      { q: 'Monastir qaysi daryolar qo‘shilgan joyda?', options: ['Aragva va Kura', 'Amudaryo va Sirdaryo', 'Volga va Don', 'Zarafshon va Chirchiq'], answer: 0 },
+      { q: 'Bolani monastirga kim olib keladi?', options: ['rus generali', 'otasi', 'monax', 'ovchi'], answer: 0 },
+      { q: 'Mtsiri erkinlikda necha kun bo‘ldi?', options: ['uch', 'bir', 'o‘n', 'qirq'], answer: 0 },
+      { q: 'Mtsiri kim bilan olishib yaralanadi?', options: ['qoplon bilan', 'ayiq bilan', 'bo‘ri bilan', 'monax bilan'], answer: 0 },
+      { q: 'Bolaning g‘amgin yurishi sababi?', options: ['tug‘ilgan yurtini sog‘inardi', 'tilni bilmasdi', 'ishsiz edi', 'kasal emasdi'], answer: 0 },
+      { q: 'Mtsirining yurti haqidagi xotiralari qaysi usul?', options: ['retrospektiva', 'masal', 'naqarot', 'mubolag‘a'], answer: 0 },
+      { q: '«Mtsiri», «Shahinam…» va «Qushqanotli…»ni nima birlashtiradi?', options: ['ona yurt sog‘inchi', 'dengiz mavzusi', 'hazil', 'urush'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Monastir (asirlik)', 'Ozodlik (uch kun)'],
+      items: [
+        { text: 'tund devorlar', cat: 0 }, { text: 'bo‘ron sari yugurish', cat: 1 },
+        { text: 'yot til', cat: 0 }, { text: 'qushlar sayrashi', cat: 1 },
+        { text: 'burchakda berkinish', cat: 0 }, { text: 'qoplon bilan olishuv', cat: 1 },
+        { text: 'monax nasihati', cat: 0 }, { text: 'uzum ishkomlari', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: '«Mtsiri»ning asosiy g‘oyasi?', a: 'Erkinlik va ona yurt inson uchun hayotdan ham qimmat.' },
+      { q: 'Doston boshida nima tasvirlanadi?', a: 'Voqea sodir bo‘ladigan joy — monastir va daryolar.' },
+      { q: 'Monax bolani nega olib qoldi?', a: 'Bolaning kasalligini ko‘rib, unga rahmi keldi.' },
+      { q: 'Barmoq tizimining asosiy belgisi?', a: 'Misralarda bo‘g‘inlar va turoqlar soni teng.' },
+      { q: 'II chorakning bosh mavzusi?', a: 'Vatan, ota-ona, xotira va sadoqat.' },
+    ],
+    odd: [
+      { items: ['Aragva', 'Kura', 'Tiflis', 'Ryazan'], answer: 3, why: 'Ryazan — Yesenin yurti, «Mtsiri»da yo‘q.' },
+      { items: ['doston', 'epigraf', 'retrospektiva', 'tasbeh'], answer: 3, why: 'Tasbeh — adabiy tushuncha emas.' },
+      { items: ['Lermontov', 'Yesenin', 'Krilov', 'Hamza'], answer: 3, why: 'Hamza — o‘zbek shoiri.' },
+    ],
+    debate: [
+      { claim: 'Mtsiri qochmasa, uzoq yashardi — qochish xato edi.', pro: 'Monastirda xavfsiz edi.', con: 'Erksiz uzoq umrdan erkin uch kun afzal.' },
+      { claim: 'Ona yurt sog‘inchi — eng kuchli tuyg‘u.', pro: 'Barcha o‘rganilgan asarlar shuni ko‘rsatadi.', con: 'Ona mehri yoki do‘stlik ham shunchalik kuchli.' },
+    ],
+    creative: [
+      { task: 'Mtsiri tilidan monaxga bir gaplik so‘nggi so‘z yozing.', time: 60 },
+      { task: 'Ikki daryoni jonlantirib, bitta gap yozing.', time: 60 },
+      { task: 'II chorakdagi eng yoqqan asaringizni bitta gapda tavsiya qiling.', time: 60 },
+    ],
+  },
+];
+
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
+  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 

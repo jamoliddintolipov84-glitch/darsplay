@@ -372,6 +372,14 @@ export const TOPIC_ART = {
   'ad7-tabiatshunoslik': 'tabiat',
   'ad7-gumbaz-matn': 'registon',
   'ad7-gumbaz-doston': 'doston',
+  'ad7-hamza-sayyid': 'vatan',
+  'ad7-hamza-sayyid-qiyos': 'qalam',
+  'ad7-ota-muallif': 'oila',
+  'ad7-ota-matn': 'qishloq',
+  'ad7-ota-muhokama': 'oila',
+  'ad7-yesenin-hamzatov': 'karvon',
+  'ad7-yesenin-qiyos': 'qushlar',
+  'ad7-musiqa': 'dombra',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */
