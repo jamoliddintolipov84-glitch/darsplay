@@ -366,6 +366,12 @@ export const TOPIC_ART = {
   'ad7-lobo-matn': 'kuz',
   'ad7-lobo-peyzaj': 'tabiat',
   'ad7-lobo-loyiha': 'sahro',
+  'ad7-chol-muallif': 'dengiz',
+  'ad7-chol-matn': 'dengiz',
+  'ad7-chol-ramz': 'tong',
+  'ad7-tabiatshunoslik': 'tabiat',
+  'ad7-gumbaz-matn': 'registon',
+  'ad7-gumbaz-doston': 'doston',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */
