@@ -346,6 +346,16 @@ export const TOPIC_ART = {
   'ad10-remark-muhokama': 'tabiat',
   'ad10-remark-loyiha': 'maktub',
   'ad10-mustaqil-oqish': 'kitob',
+  'ad7-kirish': 'chinor',
+  'ad7-oqboyin-muallif': 'qishloq',
+  'ad7-oqboyin-matn': 'tun',
+  'ad7-oqboyin-syujet': 'qor',
+  'ad7-zulfiya-asqad': 'bahor',
+  'ad7-lirika-qiyos': 'bog',
+  'ad7-lobo-muallif': 'rassom',
+  'ad7-lobo-matn': 'kuz',
+  'ad7-lobo-peyzaj': 'tabiat',
+  'ad7-lobo-loyiha': 'sahro',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */

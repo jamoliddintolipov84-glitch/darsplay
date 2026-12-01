@@ -23309,9 +23309,1036 @@ const ADABIYOT_10_P7 = [
   },
 ];
 
+const ADABIYOT_7 = [
+  /* ===================== 1. Kirish ===================== */
+  {
+    id: 'ad7-kirish',
+    source: 'I chorak • 1-dars • 3–9-betlar',
+    title: 'Kirish: Badiiy tahlil asoslari',
+    short: 'Asarning «yozilmagan qismi», sarlavha va ilk satrlar, kalit so‘zlar, hikoyachi, ziddiyat, retrospektiva — «Hovlidagi daraxt» misolida',
+    theme: { emoji: '🌳', grad: 'from-emerald-900 via-teal-700 to-amber-300', border: 'border-emerald-200', tag: 'Kirish • badiiy tahlil' },
+    lesson: [
+      {
+        title: 'Yozilmagan qism',
+        emoji: '🧊',
+        quote: { text: 'Badiiy asarning yozilgan qismidan yozilmagani muhimroq.', by: 'Ernest Heminguey' },
+        text: 'Muallif eng muhim fikrlarini ko‘pincha ochiq aytmaydi. Biz matn, obrazlar, voqealar va tasvir vositalarini tahlil qilib, asarning tagma’nosini — «yozilmagan» qismini kashf qilamiz.',
+        reveal: [{ q: 'Aysberg bilan qanday o‘xshashlik bor?', a: 'Aysbergning kichik qismi suv ustida, kattasi ostida: asarda ham ko‘rinib turgan matn ostida katta ma’no yashiringan.' }],
+      },
+      {
+        title: 'Sarlavha va boshlanish',
+        emoji: '🔑',
+        text: 'Shodiqul Hamroning «Hovlidagi daraxt» hikoyasi misolida: «hovli» — tug‘ilib o‘sgan joy, kichik vatan; «daraxt» — uzoq umr, sabr, oila. Asarning ilk satrlari (tabiat, joy, obraz yoki muammoli vaziyat tasviri) keyingi voqealar va g‘oyaga ishora beradi.',
+        cards: [
+          { e: '🌸', t: 'Yilda ikki gullaydi', d: 'Bahor va kuzda, lekin meva tugmaydi — sirli, yagona daraxt.' },
+          { e: '🦯', t: 'Bobomning hassasi', d: 'Daraxt tanasi bobo hassasiga o‘xshatiladi — ajdodlar xotirasi.' },
+          { e: '👨‍👩‍👦', t: 'Otaning javobi', d: 'Daraxt mevasi — oila a’zolari: «biz shu daraxtning mevalarimiz».' },
+        ],
+      },
+      {
+        title: 'Tahlil savollari',
+        emoji: '❓',
+        steps: [
+          { e: '🗣️', t: 'Hikoyachi kim?', d: 'Birinchi shaxs (ishtirokchi) yoki uchinchi shaxs («begona ko‘z»).' },
+          { e: '⚔️', t: 'Ziddiyat qanday?', d: 'Voqealar qaysi qarama-qarshilik asosida rivojlanadi?' },
+          { e: '💬', t: 'Nutq va harakat', d: 'Qahramonlar gapi va ishi voqeaga qanday ta’sir qiladi?' },
+          { e: '⏪', t: 'Vaqt tartibi', d: 'Muallif o‘tmishga qaytadimi (retrospektiva)?' },
+          { e: '🎨', t: 'Tasvir vositalari', d: 'Sifatlash, o‘xshatish, metafora, jonlantirish — ular nimaga xizmat qiladi?' },
+        ],
+      },
+      {
+        title: 'Ota va Muhojir',
+        emoji: '⚖️',
+        text: 'Qishloqqa chetdan kelgan, ismi unutilib laqabi qolgan Muhojir daraxtdan «havas uchun» payvand so‘raydi. Ota rad etadi: bu havasga o‘stiriladigan daraxt emas. Keyin daraxt ostiga zahar sepilgani ma’lum bo‘ladi, lekin tomirlarida hali namlik bor — ota uni qutqarish uchun «oyoqqa turishi» kerak.',
+        reveal: [
+          { q: '«Muhojir» laqabi nimaga ishora?', a: 'U qishloq va uning qadriyatlariga begona: daraxtning ota uchun qadrini his qilmaydi.' },
+          { q: 'Daraxt kim yoki nimaning ramzi bo‘lishi mumkin?', a: 'Ajdodlar merosi, oila, millat yoki qadriyatlar — har bir kitobxon o‘z talqinini asoslaydi.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'Hikoyadan 3 ta kalit so‘z tanlang va har biri asar g‘oyasini qanday ochishini bir gapda yozing.', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['tagma’no', 'yashirin ma’no'],
+      ['sarlavha', 'asar nomi'],
+      ['birinchi shaxs', 'voqea ishtirokchisi hikoya qiladi'],
+      ['uchinchi shaxs', '«begona ko‘z» hikoya qiladi'],
+      ['retrospektiva', 'o‘tmishga qaytish'],
+      ['ziddiyat', 'qarama-qarshilik'],
+      ['Muhojir', 'qadriyatlarga begona obraz'],
+      ['hassa', 'daraxt paydo bo‘lgan narsa'],
+    ],
+    quiz: [
+      { q: '«Hovlidagi daraxt» muallifi kim?', options: ['Shodiqul Hamro', 'Normurod Norqobilov', 'Asqad Muxtor', 'Zulfiya'], answer: 0 },
+      { q: 'Hikoya qaysi shaxs tilidan bayon qilinadi?', options: ['birinchi shaxs — bola', 'uchinchi shaxs', 'Muhojir', 'ota'], answer: 0 },
+      { q: 'Daraxt bir yilda necha marta gullaydi?', options: ['ikki marta', 'bir marta', 'hech qachon', 'uch marta'], answer: 0 },
+      { q: 'Ota daraxtning mevasi deb kimlarni aytadi?', options: ['oila a’zolarini', 'qo‘shnilarni', 'qushlarni', 'Muhojirni'], answer: 0 },
+      { q: 'Muhojir daraxtdan nima so‘raydi?', options: ['payvandlik', 'meva', 'barg', 'ildiz'], answer: 0 },
+      { q: 'Daraxt nega quriy boshlaydi?', options: ['ostiga zahar sepilgani uchun', 'qurg‘oqchilikdan', 'qarib qolgani uchun', 'bolta urilgani uchun'], answer: 0 },
+      { q: 'Muhojirning soyabonli kepkasi nimani bildiradi?', options: ['uning bu yurtga begonaligini', 'boyligini', 'kasbini', 'yoshini'], answer: 0 },
+      { q: 'Daraxtning paydo bo‘lishi haqidagi rivoyat qaysi usulga misol?', options: ['retrospektiva', 'peyzaj', 'monolog', 'zidlantirish'], answer: 0 },
+      { q: 'Heminguey fikricha asarning qaysi qismi muhimroq?', options: ['yozilmagan qismi', 'sarlavhasi', 'oxirgi bobi', 'muqovasi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ota', 'Muhojir'],
+      items: [
+        { text: 'daraxtni ajdodlar yodgorligi deb biladi', cat: 0 }, { text: 'havas uchun payvand so‘raydi', cat: 1 },
+        { text: '«jahl bilan» gapiradi', cat: 0 }, { text: '«bilag‘onlik bilan» gapiradi', cat: 1 },
+        { text: 'daraxtga tig‘ urdirmaydi', cat: 0 }, { text: 'ko‘zlarini ayyorona qisadi', cat: 1 },
+        { text: 'yashillikni sevadi', cat: 0 }, { text: 'soyabonli kepka kiyadi', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Tahlil yo‘li', items: ['Sarlavhaga e’tibor berish', 'Ilk satrlarni o‘qish', 'Kalit so‘zlarni topish', 'Hikoyachini aniqlash', 'Ziddiyatni ko‘rish', 'Xulosa — yozilmagan qismni kashf qilish'] },
+    ],
+    qa: [
+      { q: 'Badiiy matnning asosiy xususiyati nima?', a: 'Qator tagma’nolarga egaligi va turli talqinlarga imkon berishi.' },
+      { q: 'Birinchi shaxs hikoyasi o‘quvchiga qanday ta’sir qiladi?', a: 'Voqealarni ishtirokchi ko‘zi bilan, uning subyektiv fikri va kechinmalari orqali ko‘ramiz.' },
+      { q: 'Ota bilan Muhojir orasidagi ziddiyat nimani ochadi?', a: 'Ikki xil munosabat: ajdodlar merosini asrash va qadriyatlarga befarqlik.' },
+      { q: 'Tabiat tasviridagi «o‘lik», «ruhsiz» sifatlashlari nimaga xizmat qiladi?', a: 'Qahramonlardagi lanjlik va qurigan daraxt holatini kuchaytiradi.' },
+      { q: 'Tahlil qilishda qanday savollar beriladi?', a: '«Nima uchun?», «Nega?» — ular asarning yozilmagan qismini ochadi.' },
+    ],
+    odd: [
+      { items: ['sifatlash', 'o‘xshatish', 'jonlantirish', 'sarlavha'], answer: 3, why: 'Qolganlari tasvir vositalari.' },
+      { items: ['ota', 'bola', 'Muhojir', 'Oqbo‘yin'], answer: 3, why: 'Oqbo‘yin «Hovlidagi daraxt»da yo‘q.' },
+      { items: ['hovli', 'daraxt', 'hassa', 'kema'], answer: 3, why: 'Qolganlari hikoyadagi muhim obrazlar.' },
+    ],
+    debate: [
+      { claim: 'Bitta asarni har kim har xil tushunishi tabiiy.', pro: 'Adabiyot — san’at, har kim o‘z tajribasi bilan o‘qiydi.', con: 'Muallif aytmoqchi bo‘lgan aniq g‘oya bor.' },
+      { claim: 'Ota Muhojirga payvand bermasligi to‘g‘ri edi.', pro: 'Daraxt — muqaddas meros, havas uchun emas.', con: 'Bersa, nizo chiqmas va daraxt zaharlanmas edi.' },
+    ],
+    creative: [
+      { task: 'Oilangizda avloddan avlodga o‘tib kelayotgan bitta narsa haqida 2 gap yozing.', time: 120 },
+      { task: '«Hovlidagi daraxt» uchun boshqa sarlavha o‘ylab, asoslang.', time: 60 },
+      { task: 'Bitta oddiy narsani (masalan, eski kalit) ramz qilib, uning «yozilmagan» ma’nosini yozing.', time: 90 },
+    ],
+  },
+
+  /* ===================== 2. Oqbo‘yin — muallif ===================== */
+  {
+    id: 'ad7-oqboyin-muallif',
+    source: 'I chorak • 2-dars • 12–15-betlar',
+    title: 'Normurod Norqobilov: «Oqbo‘yin» hikoyasi: Muallif hayoti va ijodi. «Asarni o‘qishga tayyorlanamiz»',
+    short: 'Muallif bilan tanishuv, it va inson munosabati, kuchukchalar: Oqbo‘yin, Malla, Oqto‘sh; Karim podachi va Sodiq aka savdosi',
+    theme: { emoji: '🐕', grad: 'from-amber-900 via-orange-700 to-yellow-300', border: 'border-amber-200', tag: 'Normurod Norqobilov (1953-y. tug‘ilgan)' },
+    lesson: [
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '✍️',
+        facts: [
+          { n: '1953', l: 'Qashqadaryoda tug‘ilgan' },
+          { n: 'TV', l: 'ko‘rsatuvlar tayyorlagan' },
+          { n: '«Shuhrat»', l: 'medali sohibi' },
+        ],
+        list: [
+          'Bolaligida kitob topish qiyin bo‘lgan; onasining qorachiroq nurida aytgan ertaklari adabiyotga havas uyg‘otgan.',
+          'Toshkent davlat universitetini (hozirgi O‘zMU) bitirib, gazeta va televideniyeda ishlagan.',
+          'Ko‘rsatuvlar uchun yurtimiz bo‘ylab sayohat qilib, hayvonot dunyosini o‘rgangan — bu hayvonlar haqidagi asarlariga turtki bergan.',
+          '«O‘zbekistonda xizmat ko‘rsatgan madaniyat xodimi» unvoni bilan taqdirlangan.',
+        ],
+      },
+      {
+        title: 'O‘qishga tayyorlanamiz',
+        emoji: '🐾',
+        text: 'It — inson qo‘lga o‘rgatgan ilk hayvonlardan biri. U qo‘riqchi, cho‘pon yordamchisi, ovchi hamrohi va sodiq do‘st.',
+        reveal: [{ q: 'Odamlar itni nega birinchilardan bo‘lib qo‘lga o‘rgatgan bo‘lishi mumkin?', a: 'U uy-joy va podani qo‘riqlaydi, ovda yordam beradi, sodiq va o‘rgatishga oson (o‘quvchi fikri).' }],
+      },
+      {
+        title: 'Uch kuchukcha',
+        emoji: '🐶',
+        cards: [
+          { e: '⚪', t: 'Oqbo‘yin', d: 'Bardoshli, o‘z qadrini biladi, otasi Olaparga tortgan; Rasulning sevimlisi.' },
+          { e: '🟤', t: 'Malla', d: 'Tajang, salga zardasi qaynaydigan, «mushtga musht bilan» javob beradigan aka.' },
+          { e: '🤍', t: 'Oqto‘sh', d: 'Yaltoq, ko‘ringanga suykaladigan, jur’atsiz va bo‘shang uka.' },
+        ],
+        reveal: [{ q: 'Muallif kuchukchalar farqini qanday ko‘rsatadi?', a: 'Har birining xatti-harakati (podachiga munosabati, o‘yindagi fe’li) va sifatlashlar orqali.' }],
+      },
+      {
+        title: 'Karim podachining savdosi',
+        emoji: '🐑',
+        text: 'Ferma podachisi Karim bo‘rilar — ayniqsa arloni Yoldor — dastidan kuygan, yaxshi it qidiradi. U Oqbo‘yinni sinchkovlik bilan tanlab, bir qo‘y, keyin ikki qo‘y taklif qiladi. Sodiq aka qat’iy rad etadi. Podachi Mallani olib ketayotib, Oqbo‘yinni zarda bilan tepib o‘tadi — kuchukcha birinchi marta g‘azab bilan akillaydi.',
+        reveal: [
+          { q: 'Sodiq aka nega Oqbo‘yinni bermadi?', a: 'Itning nodirligini sezdi: qishda qor ham ravo ko‘rmaydigan odam qo‘y taklif qilyaptimi — demak, kuchukda gap bor.' },
+          { q: 'Karim podachi qanday odam?', a: 'Hayvonni zarurat uchun asraydi, qahri qattiq, rashkchi; birovning narsasiga ko‘z olaytiradi.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'Oqbo‘yin, Malla va Oqto‘sh uchun bittadan sifat va uni tasdiqlovchi bitta lavha yozing.', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['Oqbo‘yin', 'bardoshli kuchukcha'],
+      ['Malla', 'tajang aka'],
+      ['Oqto‘sh', 'yaltoq uka'],
+      ['Karim podachi', 'ferma podachisi'],
+      ['Sodiq aka', 'uy egasi'],
+      ['Olapar', 'Oqbo‘yinning otasi'],
+      ['Yoldor', 'arloni bo‘ri'],
+      ['sinchi', 'hayvon zotini farqlovchi kishi'],
+    ],
+    quiz: [
+      { q: 'Normurod Norqobilov qayerda tug‘ilgan?', options: ['Qashqadaryoda', 'Toshkentda', 'Farg‘onada', 'Xorazmda'], answer: 0 },
+      { q: 'Yozuvchiga hayvonlar haqida yozishga nima turtki bergan?', options: ['televideniye uchun sayohatlar', 'harbiy xizmat', 'ovchilik', 'zoopark ishi'], answer: 0 },
+      { q: 'Oqbo‘yin otasi kim?', options: ['Olapar', 'Yoldor', 'To‘rtko‘z', 'Malla'], answer: 0 },
+      { q: 'Karim podachi oxiri qaysi kuchukchani olib ketadi?', options: ['Mallani', 'Oqbo‘yinni', 'Oqto‘shni', 'hech birini'], answer: 0 },
+      { q: 'Karim podachi nega yaxshi it qidiradi?', options: ['bo‘rilar mollarini qiradi', 'ovga chiqadi', 'itlarni sotadi', 'ko‘rgazmaga olib boradi'], answer: 0 },
+      { q: 'Oqbo‘yin podachining ezg‘ilashiga qanday javob beradi?', options: ['jimgina turib beradi', 'tishlaydi', 'qochadi', 'yig‘laydi'], answer: 0 },
+      { q: '«Sinchi» so‘zining ma’nosi?', options: ['hayvon zotini farqlay oladigan kishi', 'ovchi', 'cho‘pon', 'mol doktori'], answer: 0 },
+      { q: 'Sodiq aka Oqbo‘yinni sotmasligiga asosiy sabab nima deb o‘ylaysiz?', options: ['kuchukning nodirligini sezgani', 'pul kamligi', 'Rasul yig‘lagani', 'podachini tanimagani'], answer: 0 },
+      { q: 'Podachining tepishi Oqbo‘yinda qanday o‘zgarish yasaydi?', options: ['qadrini himoya qilib akillashni o‘rganadi', 'qo‘rqoq bo‘lib qoladi', 'Mallani sog‘inadi', 'ovqat yemay qo‘yadi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Oqbo‘yin', 'Oqto‘sh'],
+      items: [
+        { text: 'bardoshli', cat: 0 }, { text: 'yaltoq', cat: 1 },
+        { text: 'o‘z qadrini biladi', cat: 0 }, { text: 'jur’atsiz', cat: 1 },
+        { text: 'otasi Olaparga tortgan', cat: 0 }, { text: 'xo‘rozdan qo‘rqib qochadi', cat: 1 },
+        { text: 'Rasulning sevimlisi', cat: 0 }, { text: 'salga dodlaydi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Yozuvchi bolaligida kitobni qanday o‘qigan?', a: 'Kitob topish qiyin bo‘lgan, topilganini birpasda o‘qib tashlashgan.' },
+      { q: 'Onasining ertaklari unga qanday ta’sir qilgan?', a: 'Adabiyotga havas uyg‘otgan: ertak boshlanganda uy kengayib, yorishib ketgandek bo‘lgan.' },
+      { q: 'Karim podachi Oqbo‘yinni nega tanladi?', a: 'Arloni it naslidan, mingtadan biri chiqadigan zotdorligini ko‘rdi.' },
+      { q: 'Oqbo‘yinning qaysi xususiyati otasidan?', a: 'O‘z qadr-qimmatini yaxshi bilishi, ko‘rkam va bardoshli bo‘lishi.' },
+      { q: 'Karim podachi Yoldorni yengish uchun nimalar qilgan?', a: 'Qopqon qo‘ygan, go‘shtni zaharlagan, it asragan — hech biri natija bermagan.' },
+    ],
+    odd: [
+      { items: ['Oqbo‘yin', 'Malla', 'Oqto‘sh', 'Lobo'], answer: 3, why: 'Lobo — Seton-Tompson hikoyasidagi bo‘ri.' },
+      { items: ['Karim podachi', 'Sodiq aka', 'Rasul', 'Muhojir'], answer: 3, why: 'Muhojir — «Hovlidagi daraxt»dan.' },
+      { items: ['gazeta', 'televideniye', 'universitet', 'ferma'], answer: 3, why: 'Qolganlari yozuvchi hayotiga oid.' },
+    ],
+    debate: [
+      { claim: 'Itni faqat zarurat uchun asrash kerak.', pro: 'Karim podachi kabi qo‘riqchi kerak bo‘lganda.', con: 'It — do‘st, unga mehr bilan qarash kerak.' },
+      { claim: 'Hayvonlarning ham xarakteri bor.', pro: 'Uch kuchukcha uch xil fe’lli.', con: 'Bu insonning hayvonga o‘z his-tuyg‘usini yuklashi.' },
+    ],
+    creative: [
+      { task: 'Sevimli uy hayvoningizni (yoki orzu qilganingizni) 2 gapda tasvirlang.', time: 90 },
+      { task: 'Oqbo‘yin tilidan Karim podachiga bir gaplik javob yozing.', time: 60 },
+      { task: 'Uch kuchukchaga yangi laqab o‘ylab, nega shunday nomlaganingizni ayting.', time: 90 },
+    ],
+  },
+
+  /* ===================== 3. Oqbo‘yin — matn ===================== */
+  {
+    id: 'ad7-oqboyin-matn',
+    source: 'I chorak • 3-dars • 15–20-betlar',
+    title: 'Normurod Norqobilov: «Oqbo‘yin» hikoyasi: Asar matni bilan ishlash',
+    short: 'Rasul va Oqbo‘yin, Malla bilan birinchi to‘qnashuv va firib, jarohat, Salom do‘xtir, qasos va yangi «hukmdor»',
+    theme: { emoji: '🌕', grad: 'from-indigo-950 via-slate-700 to-amber-300', border: 'border-slate-200', tag: '«Oqbo‘yin» • matn bilan ishlash' },
+    lesson: [
+      {
+        title: 'Rasul va Oqbo‘yin',
+        emoji: '👦',
+        text: 'Uy egasining o‘rtancha o‘g‘li Rasul Oqbo‘yinga alohida mehr qo‘yadi. Kuchukcha uni intiq kutadi, eshik tirqishidan mo‘ralab, g‘ingshib yo‘qlaydi. Rasul ba’zan uni akasi Malla va ukasi Oqto‘sh bilan o‘chakishtiradi — Oqbo‘yinda intiqom tuyg‘usi shu o‘yinlardan tug‘iladi.',
+        reveal: [{ q: 'Rasulning «o‘yini» qanday oqibatga olib keladi?', a: 'Oqbo‘yinda qasoskorlik va Mallaga adovat uyg‘otadi — keyingi to‘qnashuvlarga zamin bo‘ladi.' }],
+      },
+      {
+        title: 'Birinchi to‘qnashuv',
+        emoji: '🔫',
+        steps: [
+          { e: '🌙', t: 'Oydin tun', d: 'Oqbo‘yin devor oshib, Mallaning «hududi» — fermaxona tomonga boradi.' },
+          { e: '😨', t: 'Mallaning qo‘rquvi', d: 'Malla bahaybat raqibni ko‘rib talvasaga tushadi.' },
+          { e: '🦊', t: 'Firib', d: 'Eshik g‘ijirlashini eshitib, raqibini podachining uychasi yoniga chalg‘itib olib boradi.' },
+          { e: '💥', t: 'O‘q', d: 'Karim podachi o‘q uzadi; Oqbo‘yin yaralanib, sharmandalarcha qochadi.' },
+        ],
+        reveal: [{ q: 'Nega Oqbo‘yin firibni sezmadi?', a: 'U sodda edi, intiqom tuyg‘usi butun vujudini egallab, ehtiyotni unutdi.' }],
+      },
+      {
+        title: 'Salom do‘xtir',
+        emoji: '🩺',
+        text: 'Yaraga qurt tushib, it o‘lim holatiga keladi. Rasul mol do‘xtiri Salom pakanadan yordam so‘raydi — bunday iltimos bilan hech kim kelmagan, odatda kasal itni otib tashlashardi. Rasul evaziga piyoz o‘tashni, sigiriga o‘t yulib kelishni va’da qiladi. Ishyoqmas o‘g‘illaridan kuygan do‘xtirning mehri qo‘ziydi va itni davolaydi.',
+        reveal: [
+          { q: 'Salom do‘xtirni nima yumshatdi?', a: 'Bolaning mehnatsevarligi va jonivorga fidoyi mehri — o‘z o‘g‘illaridagi dangasalikka zid.' },
+          { q: 'Bu lavhada qaysi ziddiyat bor?', a: 'Rasulning mehnatsevarligi va do‘xtir o‘g‘illarining ishyoqmasligi; mehr va befarqlik.' },
+        ],
+      },
+      {
+        title: 'Qasos va yangi «hukmdor»',
+        emoji: '👑',
+        text: 'Kuz kelib, Oqbo‘yin tuzalgach, yana Mallani izlaydi. Malla eski firibni takrorlaydi, lekin bu gal Oqbo‘yin o‘zi qochgan bo‘lib, birdan burilib hujum qiladi va Mallani yengadi. Keyin Sariqtepada uvlaydi — qishloq itlari jim qoladi, keyin go‘yo yangi hukmdorni olqishlagandek javob qaytaradi.',
+        reveal: [{ q: 'Oqbo‘yin qanday saboq olgan?', a: 'Shoshilmaslik va hiylaga hiyla bilan javob berishni: endi u kuch bilan birga aql ishlatadi.' }],
+        mission: { t: 'Juftlikda', d: 'Ikki to‘qnashuvni solishtiring: birinchisida nega yutqazdi, ikkinchisida nega yutdi? 2 sababdan yozing.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['Rasul', 'Oqbo‘yinning mehribon egasi'],
+      ['Salom do‘xtir', 'mol doktori'],
+      ['To‘rtko‘z', 'qo‘shni it'],
+      ['Sariqtepa', 'Oqbo‘yin uvlagan tepalik'],
+      ['intiqom', 'qasos'],
+      ['firib', 'aldov, hiyla'],
+      ['tanda qo‘yish', 'serqatnov bo‘lib qolish'],
+      ['kulliklash', 'birlashtirib bog‘lash'],
+    ],
+    quiz: [
+      { q: 'Oqbo‘yinni kim yaralaydi?', options: ['Karim podachi', 'Malla', 'Rasul', 'Salom do‘xtir'], answer: 0 },
+      { q: 'Itni kim davolaydi?', options: ['Salom do‘xtir', 'Sodiq aka', 'Karim podachi', 'Kimsan xola'], answer: 0 },
+      { q: 'Rasul davolash evaziga nima qilib beradi?', options: ['piyoz o‘taydi', 'pul beradi', 'kuchuk beradi', 'hech narsa'], answer: 0 },
+      { q: 'Malla birinchi to‘qnashuvda qanday hiyla ishlatadi?', options: ['raqibini podachining uychasiga chalg‘itadi', 'qochib ketadi', 'boshqa itlarni chaqiradi', 'yashirinadi'], answer: 0 },
+      { q: 'Salom do‘xtir nega hayron bo‘ladi?', options: ['hech kim kasal it bilan kelmagan edi', 'Rasul kichkina edi', 'u itlarni yoqtirardi', 'pul berilmadi'], answer: 0 },
+      { q: 'Ikkinchi to‘qnashuvda Oqbo‘yin qanday g‘alaba qiladi?', options: ['qochgan bo‘lib, birdan burilib hujum qiladi', 'tunda uxlab yotganda', 'Olapar yordamida', 'Rasul yordamida'], answer: 0 },
+      { q: 'Qishloq itlari oxirida nimani «olqishlaydi»?', options: ['yangi hukmdorni', 'Mallani', 'podachini', 'bo‘rilarni'], answer: 0 },
+      { q: 'Birinchi mag‘lubiyatning asosiy sababi nima?', options: ['intiqom tuyg‘usi ehtiyotni unuttirgani', 'Malla kuchliroq edi', 'kasal edi', 'tun qorong‘i edi'], answer: 0 },
+      { q: 'Salom do‘xtir lavhasida muallif nimani zidlantiradi?', options: ['Rasulning mehnatsevarligi va do‘xtir o‘g‘illarining ishyoqmasligini', 'it va mushukni', 'yoz va qishni', 'shahar va qishloqni'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Birinchi to‘qnashuv', 'Ikkinchi to‘qnashuv'],
+      items: [
+        { text: 'oydin yoz kechasi', cat: 0 }, { text: 'barglar sarg‘aygan kuz', cat: 1 },
+        { text: 'Malla firib ishlatadi', cat: 0 }, { text: 'Oqbo‘yin hiyla ishlatadi', cat: 1 },
+        { text: 'podachining o‘qi', cat: 0 }, { text: 'Malla yengiladi', cat: 1 },
+        { text: 'sharmandalarcha qochish', cat: 0 }, { text: 'Sariqtepada uvlash', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Voqealar', items: ['Rasul kuchukchalarni o‘chakishtiradi', 'Oqbo‘yin fermaxonaga boradi', 'Podachi o‘q uzadi', 'Salom do‘xtir itni davolaydi', 'Oqbo‘yin Mallani yengadi', 'Sariqtepada uvlaydi', 'Birinchi qor yog‘adi'] },
+    ],
+    qa: [
+      { q: 'Oqbo‘yin Rasulni qanday kutadi?', a: 'Eshik yonida mo‘ralab, g‘ingshib va akillab yo‘qlaydi.' },
+      { q: 'Nega o‘sha davrda kasal itni davolatmas edilar?', a: 'Odamlar itga befarq edi: joni qiynalmasin deb otib tashlashardi.' },
+      { q: 'Rasul obrazi qanday fazilatlarni ko‘rsatadi?', a: 'Mehr, mas’uliyat, mehnatsevarlik, fidoyilik.' },
+      { q: 'Malla nega qishloq yoniga kela boshladi?', a: 'Haddidan oshib, hududini kengaytirmoqchi bo‘ldi; qishloq itlari undan qo‘rqardi.' },
+      { q: 'Oqbo‘yin g‘alabadan keyin qanday holatda?', a: 'Shafqat sezmaydi, g‘olibona sarmast; yangi kuchini his qiladi.' },
+    ],
+    odd: [
+      { items: ['qurt', 'sochma o‘q', 'jarohat', 'tovuq pati'], answer: 3, why: 'Qolganlari davolash lavhasiga oid.' },
+      { items: ['Rasul', 'Salom do‘xtir', 'Kimsan xola', 'Blanka'], answer: 3, why: 'Blanka — «Lobo» hikoyasidan.' },
+      { items: ['kul', 'qoramtir dori', 'tig‘', 'miltiq'], answer: 3, why: 'Qolganlari davolashda ishlatilgan.' },
+    ],
+    debate: [
+      { claim: 'Rasul kuchukchalarni o‘chakishtirib noto‘g‘ri qildi.', pro: 'Bu adovat va fojiaga yo‘l ochdi.', con: 'U shunchaki bola, o‘yin qilgan.' },
+      { claim: 'Oqbo‘yinning qasosi oqlanadi.', pro: 'Malla avval uni aldab o‘qqa tutdirgan.', con: 'Qasos zanjiri yaxshilikka olib bormaydi.' },
+    ],
+    creative: [
+      { task: 'Rasulning Salom do‘xtirga aytgan iltimosini o‘z so‘zingiz bilan 2 gapda yozing.', time: 90 },
+      { task: 'Oqbo‘yin Sariqtepada uvlaganda nima «degan» bo‘lardi? Bir gap.', time: 60 },
+      { task: 'Malla tilidan to‘qnashuvni 3 gapda hikoya qiling.', time: 150 },
+    ],
+  },
+
+  /* ===================== 4. Oqbo‘yin — muhokama, syujet ===================== */
+  {
+    id: 'ad7-oqboyin-syujet',
+    source: 'I chorak • 4-dars • 19–21-betlar',
+    title: 'Normurod Norqobilov: «Oqbo‘yin» hikoyasi: «Muhokama qilamiz». Syujet',
+    short: 'Olapar bilan «kelishuv», bo‘rilar, Karim podachining nafrati; syujet tushunchasi va retrospektiva',
+    theme: { emoji: '🧭', grad: 'from-stone-900 via-amber-800 to-orange-300', border: 'border-amber-200', tag: '«Oqbo‘yin» • syujet' },
+    lesson: [
+      {
+        title: 'Birinchi qor va sirli ovoz',
+        emoji: '❄️',
+        text: 'Birinchi qor tushgan kechasi Oqbo‘yin itnikiga o‘xshab-o‘xshamaydigan uzun uvlash ovozini eshitadi. Qiziqish uni tepalikka boshlaydi, lekin do‘nglikdan narisi Olaparning hududi ekanini eslab to‘xtaydi. Asarning davomini o‘quvchi mustaqil o‘qiydi.',
+        reveal: [{ q: 'Ovoz egasi kim bo‘lishi mumkin?', a: 'Bo‘ri: qishloq itlarining bezovtaligi va Yoldor haqidagi hikoya shunga ishora qiladi (taxmin).' }],
+      },
+      {
+        title: 'Muhokama qilamiz',
+        emoji: '💬',
+        reveal: [
+          { q: 'Oqbo‘yin va Olapar «kelishuvi» nimani ko‘rsatadi?', a: 'Hayvonlar ham hudud va kuch qonunlariga bo‘ysunadi; ota-bola orasidagi o‘ziga xos «hurmat».' },
+          { q: 'Karim podachi Oqbo‘yindagi ko‘rkni ko‘rib ham unga o‘q uzganini qanday izohlaysiz?', a: 'Rashk va nafrat: o‘zi ololmagan itni boshqalarga ham ravo ko‘rmaydi («birda bo‘lmasa, birda otib o‘ldiraman»).' },
+          { q: 'Sodiq aka itni bersa, fojia bo‘lmasmidi?', a: 'Munozarali: podachida it qadrlanarmidi yoki baribir zarurat quroli bo‘lib qolarmidi? Dalil bilan javob bering.' },
+        ],
+        quote: { text: 'tabiatga ozor beruvchi yolg‘iz jon odam bolasi', by: 'Normurod Norqobilov (maqoladan)' },
+      },
+      {
+        title: 'Syujet',
+        emoji: '🗺️',
+        rule: 'Badiiy asarda bayon qilingan voqealar syujet deyiladi. Syujet qahramonlar xarakterini, ularning xatti-harakatlari sabab va oqibatlarini tushunishga yordam beradi.',
+        ruleLabel: 'Ta’rif',
+        table: {
+          head: ['Oqbo‘yin xususiyati', 'Uni ochgan voqea'],
+          rows: [
+            ['o‘z qadrini biladi', 'podachi tepganda g‘azab bilan akillaydi'],
+            ['sodda, qasoskor', 'Malla firibini sezmay o‘qqa duch keladi'],
+            ['sodiq', 'Rasulni eshik oldida intiq kutadi'],
+            ['tajribadan saboq oladi', 'ikkinchi to‘qnashuvda hiyla ishlatadi'],
+          ],
+        },
+      },
+      {
+        title: 'Retrospektiva',
+        emoji: '⏪',
+        rule: 'Muallif voqealarning vaqt tartibini buzib, oldin bo‘lib o‘tgan hodisaga qaytishi retrospektiva deyiladi.',
+        ruleLabel: 'Ta’rif',
+        steps: [
+          { e: '1️⃣', t: 'Xronologik tartib', d: 'Oqbo‘yin Malla bilan o‘ynaydi → Karim podachi Mallani olib ketadi.' },
+          { e: '2️⃣', t: 'Asardagi tartib', d: 'Karim podachi Mallani olib ketadi → Oqbo‘yin Malla bilan o‘ynaganini eslaydi.' },
+        ],
+        reveal: [{ q: 'Yana qaysi o‘rinda retrospektiva bor?', a: 'Karim podachining Yoldor va oldingi itlari haqidagi hikoyasi; Olaparning ogohlantirishi esga olinishi.' }],
+        mission: { t: 'Guruhlarda', d: 'Asar uchun boshqacha yakun o‘ylab toping: Oqbo‘yin va odamlar munosabati qanday tugashi mumkin? 3 gap.', sec: 480 },
+      },
+    ],
+    pairs: [
+      ['syujet', 'asardagi voqealar tizimi'],
+      ['retrospektiva', 'oldingi voqeaga qaytish'],
+      ['xronologik tartib', 'vaqt bo‘yicha ketma-ketlik'],
+      ['Olapar', 'Oqbo‘yinni ogohlantirgan ota it'],
+      ['hudud', 'itning «yeri»'],
+      ['qo‘ton', 'qo‘yxona'],
+      ['nishxo‘rd', 'yem qoldig‘i'],
+      ['juvoz', 'moy chiqaradigan qurilma'],
+    ],
+    quiz: [
+      { q: 'Badiiy asarda bayon qilingan voqealar nima deyiladi?', options: ['syujet', 'peyzaj', 'ramz', 'qofiya'], answer: 0 },
+      { q: 'Oldin bo‘lgan voqeaga qaytish usuli?', options: ['retrospektiva', 'zidlantirish', 'portret', 'monolog'], answer: 0 },
+      { q: 'Birinchi qor tushganda Oqbo‘yin nimani eshitadi?', options: ['uzun uvlash ovozini', 'miltiq ovozini', 'Rasulning chaqirig‘ini', 'xo‘roz qichqirig‘ini'], answer: 0 },
+      { q: 'Oqbo‘yin nega do‘nglik tomonga bormay to‘xtaydi?', options: ['u Olaparning hududi edi', 'qor chuqur edi', 'Rasul chaqirdi', 'charchagan edi'], answer: 0 },
+      { q: 'Yozuvchi maqolasida tabiatga ozor beruvchi yolg‘iz jon deb kimni aytadi?', options: ['odam bolasini', 'bo‘rini', 'itni', 'shamolni'], answer: 0 },
+      { q: 'Qaysi voqea Oqbo‘yinning tajribadan saboq olishini ko‘rsatadi?', options: ['ikkinchi to‘qnashuvdagi hiyla', 'tovuq pati bilan o‘yin', 'birinchi qor', 'Rasulni kutish'], answer: 0 },
+      { q: 'Muallif retrospektivani nima uchun qo‘llaydi?', options: ['qahramon xarakteri va voqea sababini ochish uchun', 'hajmni oshirish uchun', 'qofiya uchun', 'kulgi uchun'], answer: 0 },
+      { q: 'Karim podachining Oqbo‘yinga nafrati asosan nimadan?', options: ['o‘zi ololmagan itga rashkidan', 'it uni tishlaganidan', 'Rasul bilan janjaldan', 'it qo‘yini yeganidan'], answer: 0 },
+      { q: '«Qo‘ton» so‘zining ma’nosi?', options: ['qo‘yxona', 'yem', 'bez', 'tepalik'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Asarda yozilgan', 'Asarning davomi (mustaqil o‘qish)'],
+      items: [
+        { text: 'Karim podachining savdosi', cat: 0 }, { text: 'Olapar bilan kelishuv', cat: 1 },
+        { text: 'Salom do‘xtir davolashi', cat: 0 }, { text: 'bo‘rilar bilan to‘qnashuv', cat: 1 },
+        { text: 'Malla ustidan g‘alaba', cat: 0 }, { text: 'Karim podachining so‘nggi o‘qi', cat: 1 },
+        { text: 'birinchi qor', cat: 0 }, { text: 'asar yakuni', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Syujet nima uchun kerak?', a: 'Qahramon xarakteri, xatti-harakat sabablari va muallif fikrini tushunishga yordam beradi.' },
+      { q: 'Retrospektivaga misol keltiring.', a: 'Mallani olib ketishgandan keyin Oqbo‘yin u bilan o‘ynaganini eslashi.' },
+      { q: 'Asarda hayvonlar dunyosi qanday real tasvirlangan?', a: 'Hid bilish, hudud uchun kurash, o‘yin va janjal, kuchukcha va ona it munosabati tabiiy berilgan.' },
+      { q: 'Yozuvchining tabiat haqidagi fikriga qo‘shilasizmi?', a: 'O‘quvchi fikri: tabiatdagi uyg‘unlikni ko‘pincha inson buzadi — Karim podachi misolida.' },
+      { q: 'Oqbo‘yin Olaparsiz ham bo‘rilarga bas kela olarmidi?', a: 'Munozarali: kuchli, lekin hali tajribasiz; ota tajribasi muhim bo‘lishi mumkin.' },
+    ],
+    odd: [
+      { items: ['syujet', 'retrospektiva', 'xronologiya', 'qofiya'], answer: 3, why: 'Qofiya — she’r unsuri.' },
+      { items: ['qo‘ton', 'nishxo‘rd', 'juvoz', 'kema'], answer: 3, why: 'Qolganlari asar lug‘atidan.' },
+      { items: ['Olapar', 'Yoldor', 'To‘rtko‘z', 'Rosinant'], answer: 3, why: 'Qolganlari «Oqbo‘yin» hayvonlari.' },
+    ],
+    debate: [
+      { claim: 'Asarda eng katta aybdor — Karim podachi.', pro: 'U ikki marta o‘q uzadi, rashkdan nafratlanadi.', con: 'Rasulning o‘chakishtirishi ham fojiaga hissa qo‘shgan.' },
+      { claim: 'Hayvonlar haqidagi asar aslida odamlar haqida.', pro: 'Ularda inson illatlari va fazilatlari ko‘rinadi.', con: 'Muallif hayvonlar dunyosini real ko‘rsatmoqchi.' },
+    ],
+    creative: [
+      { task: 'O‘z hayotingizdan bir voqeani retrospektiva bilan 3 gapda yozing.', time: 150 },
+      { task: 'Oqbo‘yin haqida syujet jadvaliga yana bitta qator qo‘shing.', time: 90 },
+      { task: '«Kapalak» hikoyasini o‘qishga undovchi bir gaplik tavsiya yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 5. Zulfiya va Asqad Muxtor ===================== */
+  {
+    id: 'ad7-zulfiya-asqad',
+    source: 'I chorak • 5-dars • 22–25-betlar',
+    title: 'Zulfiya: «Sog‘inib». Asqad Muxtor: «Oliy butunlik». Tahlil va solishtirish. Zidlantirish',
+    short: 'Mualliflar haqida; «Sog‘inib» — bahorga zorlik va yoshlik sog‘inchi; «Oliy butunlik» — inson va tabiat birligi; zidlantirish',
+    theme: { emoji: '🌸', grad: 'from-rose-900 via-pink-600 to-lime-300', border: 'border-rose-200', tag: 'Zulfiya (1915–1996) • Asqad Muxtor (1920–1997)' },
+    lesson: [
+      {
+        title: 'Mualliflar bilan tanishamiz',
+        emoji: '👥',
+        cards: [
+          { e: '🌷', t: 'Zulfiya (1915–1996)', d: 'Toshkentda temirchi oilasida tug‘ilgan; jurnalist, noshir, shoira, tarjimon; Hamid Olimjonning rafiqasi. Uning nomida iqtidorli qizlarga beriladigan davlat mukofoti bor.' },
+          { e: '🌿', t: 'Asqad Muxtor (1920–1997)', d: 'Farg‘onada tug‘ilgan; 11 yoshida otasidan ayrilib, bolalar uyida tarbiyalangan; shoir, yozuvchi, dramaturg, tarjimon.' },
+        ],
+        reveal: [{ q: 'Inson va tabiat o‘rtasida qanday bog‘liqlik bor?', a: 'Inson tabiatning bir qismi: undan nafas, rizq, quvonch oladi; tabiat fasllari inson umri va kayfiyatiga o‘xshatiladi.' }],
+      },
+      {
+        title: '«Sog‘inib»',
+        emoji: '🍂',
+        text: 'Lirik qahramon har band boshida bahorga zorligini takrorlaydi. U o‘zini kuzdek za’faron yuzli, mevasi uzilgan shoxga o‘xshatadi, tanxastalikdan ezilgan. Lekin yolg‘iz emas — qalami yori, u dilidagini so‘zlab turadi. Oxirida «o‘z bahori» qaytmasligini anglab, o‘zini yonayotgan qorga, no‘noq butagan niholga qiyoslaydi.',
+        quote: { text: 'Shu kunlarda bahorga zorman', by: 'Zulfiya, «Sog‘inib»' },
+        reveal: [{ q: 'Lirik qahramon «o‘z bahori» deganda nimani nazarda tutishi mumkin?', a: 'Yoshligini, navqironlik va sevgi yillarini — qaytmas umr bahorini.' }],
+      },
+      {
+        title: '«Oliy butunlik»',
+        emoji: '🌍',
+        text: 'Shoir ona tabiatga murojaat qilib, u bilan bir butunligini aytadi: tabiat ham erki, ham «qafasi»; tirikligi, nafasi, rizqi undan. Quyoshga har tong tiz cho‘ksa arziydi; gullar va kamalak — uning hislari. Inson tabiatning zarrasi ekan, o‘lim yo‘q — u abadiy hayotning bir qismi. Oxirida tabiatdan azobli o‘ylarga yog‘du sochishni so‘raydi.',
+        reveal: [
+          { q: 'Tabiat qanday qilib ham erk, ham qafas bo‘ladi?', a: 'U insonga hayot va kenglik beradi, lekin inson uning qonunlaridan chiqolmaydi.' },
+          { q: 'Nega she’r «Oliy butunlik» deb nomlangan?', a: 'Inson va tabiat — ajralmas yaxlitlik, hayotning eng yuksak birligi.' },
+        ],
+      },
+      {
+        title: 'Zidlantirish',
+        emoji: '⚖️',
+        rule: 'Bir-biriga zid obraz yoki tushunchalarning qarama-qarshi qo‘yilishi zidlantirish (antiteza, tazod) deyiladi.',
+        ruleLabel: 'Ta’rif',
+        table: {
+          head: ['Tushkunlik', 'Unga zid tasvir'],
+          rows: [
+            ['kuz, za’far yuz, uzilgan meva', 'bahor, navjuvonlik'],
+            ['tanxastalik', 'shaffof, yorqin kuy'],
+            ['bahor qaytmas', 'qalam — yor, so‘zlab turar'],
+          ],
+        },
+        note: '«Sog‘inib»dagi zidlantirishlar sog‘inch kuchini oshiradi va umidni ko‘rsatadi: qalam, ijod — qahramonning tayanchi.',
+        mission: { t: 'Juftlikda', d: '«Oliy butunlik»dan ikkita zid tushuncha toping va ular she’r g‘oyasiga qanday xizmat qilishini yozing.', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['Zulfiya', '«Sog‘inib»'],
+      ['Asqad Muxtor', '«Oliy butunlik»'],
+      ['zidlantirish', 'antiteza, tazod'],
+      ['lirik qahramon', 'she’rdagi «men»'],
+      ['za’far', 'sariq, zafaron rang'],
+      ['suq', 'havas'],
+      ['yak son', 'bir, yagona'],
+      ['navjuvonlik', 'yoshlik, navqironlik'],
+    ],
+    quiz: [
+      { q: '«Sog‘inib» she’ri muallifi?', options: ['Zulfiya', 'Asqad Muxtor', 'Muhammad Yusuf', 'Hamid Olimjon'], answer: 0 },
+      { q: 'Asqad Muxtor qayerda tug‘ilgan?', options: ['Farg‘onada', 'Toshkentda', 'Samarqandda', 'Buxoroda'], answer: 0 },
+      { q: 'Zid tushunchalarni qarama-qarshi qo‘yish nima deyiladi?', options: ['zidlantirish', 'o‘xshatish', 'syujet', 'retrospektiva'], answer: 0 },
+      { q: '«Sog‘inib»da lirik qahramon nimaga zor?', options: ['bahorga', 'qishga', 'dengizga', 'shaharga'], answer: 0 },
+      { q: '«Oliy butunlik»da tabiat insonga ham erk, ham nima?', options: ['qafas', 'dushman', 'mehmon', 'musofir'], answer: 0 },
+      { q: 'Zulfiya lirik qahramoni yolg‘izlikda nimaga tayanadi?', options: ['qalamga', 'do‘stlarga', 'safarga', 'musiqaga'], answer: 0 },
+      { q: '«Oliy butunlik»dagi «Menga o‘lim yo‘q» fikri nimaga asoslanadi?', options: ['inson tirik tabiatning zarrasi ekaniga', 'dori-darmonga', 'boylikka', 'shuhratga'], answer: 0 },
+      { q: '«Sog‘inib»da bahor ko‘proq nimaning ramzi?', options: ['qaytmas yoshlik va sevgi', 'mehnat', 'safar', 'urush'], answer: 0 },
+      { q: 'Ikki she’rning umumiy jihati?', options: ['tabiat orqali inson kechinmalarini ifodalash', 'ikkalasi ham hajviy', 'ikkalasi ham doston', 'ikkalasida ham syujet bor'], answer: 0 },
+    ],
+    sort: {
+      categories: ['«Sog‘inib»', '«Oliy butunlik»'],
+      items: [
+        { text: 'bahorga zorlik', cat: 0 }, { text: 'ona tabiatga murojaat', cat: 1 },
+        { text: 'za’far yuz', cat: 0 }, { text: 'quyoshga tashakkur', cat: 1 },
+        { text: 'qalam — yor', cat: 0 }, { text: 'tabiatning zarrasi', cat: 1 },
+        { text: 'qaytmas bahor', cat: 0 }, { text: 'erk va qafas', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: '«Sog‘inib» she’rida qanday g‘oya bor?', a: 'O‘tgan yoshlik va sevgi sog‘inchi, umrning kuzida ham ijod orqali yashash.' },
+      { q: 'Lirik qahramon nega «shu kunlar»da bahorga intiq?', a: 'U xasta, kayfiyati tushkun; bahor yoshlik va quvonchni eslatadi.' },
+      { q: '«Oliy butunlik»da qanday tasvir vositalari bor?', a: 'Murojaat (O, ona tabiat!), metafora (gullar — hislarim), zidlantirish (erk — qafas), takror.' },
+      { q: 'Bahor nega hayot ishqini yangilaydi?', a: 'Tabiat uyg‘onadi, yangilanadi — inson ham shu yangilanishni his qiladi.' },
+      { q: 'Ikki lirik qahramonning farqi?', a: 'Zulfiyada sog‘inch va mahzunlik, Asqad Muxtorda tabiat bilan birlikdan shukronalik va kenglik.' },
+    ],
+    odd: [
+      { items: ['bahor', 'kuz', 'qor', 'qalam'], answer: 3, why: 'Qolganlari fasl va tabiat obrazlari.' },
+      { items: ['Zulfiya', 'Asqad Muxtor', 'Muhammad Yusuf', 'Seton-Tompson'], answer: 3, why: 'Seton-Tompson — kanadalik yozuvchi.' },
+      { items: ['erk', 'qafas', 'nafas', 'Malla'], answer: 3, why: 'Qolganlari «Oliy butunlik»dagi tushunchalar.' },
+    ],
+    debate: [
+      { claim: 'Mahzun she’r ham kitobxonga quvvat beradi.', pro: 'Dardni tushunish yengillik beradi.', con: 'Quvnoq she’r ko‘proq ruhlantiradi.' },
+      { claim: 'Inson tabiatdan kuchli.', pro: 'U tabiatni o‘zgartira oladi.', con: 'Asqad Muxtorcha — inson tabiatning zarrasi xolos.' },
+    ],
+    creative: [
+      { task: 'Bitta faslni tanlab, unga o‘z tuyg‘ularingizni 2 gapda bayon qiling.', time: 120 },
+      { task: 'Zidlantirish bilan bitta gap tuzing (masalan, kun va tun).', time: 60 },
+      { task: '«O, ona tabiat!» deb boshlanadigan bitta misra yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 6. Lirikani solishtirish ===================== */
+  {
+    id: 'ad7-lirika-qiyos',
+    source: 'I chorak • 6-dars • 25–29-betlar',
+    title: 'Zulfiya va Asqad Muxtor lirikasini solishtirish',
+    short: '«Bahor keldi seni so‘roqlab», «Daraxt», «Nihol», «Sog‘inish» she’rlari asosida ikki shoir uslubini qiyoslash',
+    theme: { emoji: '🌱', grad: 'from-green-900 via-emerald-600 to-pink-300', border: 'border-emerald-200', tag: 'Zulfiya va Asqad Muxtor • qiyos' },
+    lesson: [
+      {
+        title: '«Bahor keldi seni so‘roqlab»',
+        emoji: '🌬️',
+        text: 'Zulfiya she’rida bahor jonli obrazga aylanadi: u shoiraning vafot etgan turmush o‘rtog‘ini izlab bog‘larni, qirg‘oqlarni kezadi, topolmay bo‘ronga aylanadi, so‘ng yotoqqa jilo bo‘lib kirib, bolalar yuzidan o‘padi. Oxirida shoira yorining qo‘shig‘i elda yashayotganini his qiladi: u o‘lmagan, u — hayot.',
+        reveal: [
+          { q: 'She’rdagi asosiy badiiy vosita?', a: 'Jonlantirish: bahor izlaydi, so‘raydi, yosh to‘kadi, bo‘ronga aylanadi.' },
+          { q: 'Hijron qanday yengiladi?', a: 'Yor qoldirgan qo‘shiq va xotira orqali: «men hayot ekanman, hayotsan sen ham» degan fikr.' },
+        ],
+      },
+      {
+        title: '«Daraxt» va «Nihol»',
+        emoji: '🌳',
+        cards: [
+          { e: '🍂', t: '«Daraxt» (Zulfiya)', d: 'Yo‘l chetidagi daraxtni shamol to‘xtovsiz uradi; u qurib, yiqiladi. Lirik qahramon o‘zini shu daraxtga qiyoslaydi: men qulasam, hayot bog‘im huvullab qoladi.' },
+          { e: '🌱', t: '«Nihol» (Asqad Muxtor)', d: 'Yiqilgan keksa qayrag‘ochni zaif nihol suyab turgandek: yoshlar keksalarga suyanch bo‘lishi haqida ertakdek, lekin ishongisi keladigan manzara.' },
+        ],
+        reveal: [{ q: 'Ikki she’rda daraxt nimaning ramzi?', a: 'Inson umri: Zulfiyada — qiyinchiliklarga yolg‘iz qarshilik, Asqad Muxtorda — avlodlar davomiyligi.' }],
+      },
+      {
+        title: '«Sog‘inish» (Asqad Muxtor)',
+        emoji: '🌿',
+        text: 'Lirik qahramon bolalik hovlisidagi anhor bo‘yidagi yolg‘iz tolni sog‘inadi: u tug‘ishgan singildek mehribon. Tol soyasi, barglarining shivirlashi, tagida o‘ynagan bolalar, unga o‘yib yozilgan ism — hammasi xotirada jonli. U yana o‘sha tolning qaddini ko‘rarmikinman, deb o‘ylaydi.',
+        reveal: [{ q: 'Nega oddiy tol shunchalik qadrdon?', a: 'U bolalik, uy va vatan xotirasi bilan bog‘langan — sog‘inch narsaga emas, o‘tgan kunlarga.' }],
+      },
+      {
+        title: 'Qiyosiy jadval',
+        emoji: '📋',
+        table: {
+          head: ['Zulfiya', 'Ikkalasiga xos', 'Asqad Muxtor'],
+          rows: [
+            ['hijron, mahzun kayfiyat', 'tabiat orqali kechinmani ifodalash', 'tabiat bilan birlikdan shukronalik'],
+            ['bahor — yo‘qotilgan yor va yoshlik', 'bahor va daraxt obrazlari', 'daraxt — avlodlar davomiyligi'],
+            ['jonlantirish, zidlantirish', 'samimiy lirik qahramon', 'murojaat, falsafiy xulosa'],
+          ],
+        },
+        note: 'Jadval namunaviy — o‘z kuzatishlaringizni qo‘shing.',
+        mission: { t: 'Guruhlarda', d: 'Har guruh bitta she’rni tanlab: g‘oya, lirik qahramon kechinmasi, 2 ta tasvir vositasini jadvalga yozadi va sinfga o‘qib beradi.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['«Bahor keldi seni so‘roqlab»', 'Zulfiya'],
+      ['«Daraxt»', 'Zulfiyaning shamol va daraxt haqidagi she’ri'],
+      ['«Nihol»', 'Asqad Muxtor'],
+      ['«Sog‘inish»', 'anhor bo‘yidagi tol'],
+      ['jonlantirish', 'jonsizga jonli xususiyat berish'],
+      ['qayrag‘och', 'yiqilgan keksa daraxt'],
+      ['hijron', 'ayriliq'],
+      ['to‘nmoq', 'tikilmoq'],
+    ],
+    quiz: [
+      { q: '«Nihol» she’ri muallifi?', options: ['Asqad Muxtor', 'Zulfiya', 'Hamid Olimjon', 'Muhammad Yusuf'], answer: 0 },
+      { q: '«Bahor keldi seni so‘roqlab»da bahor kimni izlaydi?', options: ['shoiraning yorini', 'bolalarni', 'qushlarni', 'shoirani'], answer: 0 },
+      { q: '«Sog‘inish»da lirik qahramon nimani sog‘inadi?', options: ['anhor bo‘yidagi tolni', 'dengizni', 'tog‘ni', 'shaharni'], answer: 0 },
+      { q: '«Nihol»da yiqilgan qayrag‘ochni kim suyab turadi?', options: ['zaif nihol', 'shamol', 'odam', 'tosh'], answer: 0 },
+      { q: '«Daraxt» she’rida daraxtni nima yiqitadi?', options: ['to‘xtovsiz shamol', 'bolta', 'suv', 'olov'], answer: 0 },
+      { q: '«Bahor keldi seni so‘roqlab»dagi asosiy tasvir vositasi?', options: ['jonlantirish', 'retrospektiva', 'syujet', 'peyzaj'], answer: 0 },
+      { q: '«Nihol» she’rining g‘oyasi?', options: ['yoshlar keksalarga suyanch bo‘lishi', 'shamolning kuchi', 'qishning sovuqligi', 'yolg‘izlik'], answer: 0 },
+      { q: 'Zulfiya she’rlarida ko‘proq qanday kayfiyat ustun?', options: ['hijron va mahzunlik', 'hajv', 'jangovarlik', 'befarqlik'], answer: 0 },
+      { q: '«Sog‘inish»da tol nega qadrdon?', options: ['bolalik va uy xotirasi bilan bog‘langani uchun', 'mevali bo‘lgani uchun', 'eng baland bo‘lgani uchun', 'qimmat bo‘lgani uchun'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Zulfiya she’rlari', 'Asqad Muxtor she’rlari'],
+      items: [
+        { text: '«Sog‘inib»', cat: 0 }, { text: '«Oliy butunlik»', cat: 1 },
+        { text: '«Bahor keldi seni so‘roqlab»', cat: 0 }, { text: '«Nihol»', cat: 1 },
+        { text: '«Daraxt»', cat: 0 }, { text: '«Sog‘inish»', cat: 1 },
+        { text: 'bahor yorni izlaydi', cat: 0 }, { text: 'nihol qayrag‘ochni suyaydi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Zulfiya she’riyatining asosiy xususiyati?', a: 'Samimiy hijron va sog‘inch, tabiatni jonlantirish, tushkunlikdan umidga o‘tish.' },
+      { q: 'Asqad Muxtor she’riyatining asosiy xususiyati?', a: 'Tabiat va inson birligi haqida falsafiy mushohada, xotira va avlodlar mavzusi.' },
+      { q: 'Ikkala shoirda umumiy obrazlar?', a: 'Bahor, daraxt, sog‘inch.' },
+      { q: '«Daraxt» she’ridagi qiyos nima?', a: 'Lirik qahramon o‘zini shamolga yolg‘iz qarshilik qilgan daraxtga o‘xshatadi.' },
+      { q: 'Sog‘inch qanday narsalarga bog‘lanadi?', a: 'Yaqin inson, yoshlik, bolalik hovlisi, ona tabiat.' },
+    ],
+    odd: [
+      { items: ['bahor', 'tol', 'nihol', 'miltiq'], answer: 3, why: 'Qolganlari she’rlardagi tabiat obrazlari.' },
+      { items: ['«Sog‘inib»', '«Nihol»', '«Daraxt»', '«Lobo»'], answer: 3, why: '«Lobo» — hikoya.' },
+      { items: ['hijron', 'sog‘inch', 'xotira', 'hajv'], answer: 3, why: 'Hajv bu she’rlarga xos emas.' },
+    ],
+    debate: [
+      { claim: 'Zulfiya she’rlari Asqad Muxtornikidan ta’sirliroq.', pro: 'Shaxsiy dard samimiy.', con: 'Asqad Muxtor falsafasi chuqurroq.' },
+      { claim: 'Sog‘inch insonni zaif qiladi.', pro: 'O‘tmishga bog‘lanib qoladi.', con: 'Sog‘inch insonni ildizlariga bog‘laydi va kuch beradi.' },
+    ],
+    creative: [
+      { task: 'Bolalikda sevgan bitta joyingiz haqida 2 gap yozing.', time: 120 },
+      { task: '«Nihol» she’ridagi manzarani rasm g‘oyasi sifatida tasvirlang.', time: 60 },
+      { task: 'Bahorni jonlantirib, bitta gap yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 7. Lobo — muallif ===================== */
+  {
+    id: 'ad7-lobo-muallif',
+    source: 'I chorak • 7-dars • 30–33-betlar',
+    title: 'Ernest Seton-Tompson: «Lobo» hikoyasi: Muallif hayoti va ijodi. «Asarni o‘qishga tayyorlanamiz»',
+    short: 'Yozuvchi, rassom va tabiatshunos; bo‘rilar haqida ensiklopedik ma’lumot; Kurrumpo yaylovi va Lobo galasi',
+    theme: { emoji: '🐺', grad: 'from-slate-900 via-gray-600 to-amber-200', border: 'border-gray-200', tag: 'Ernest Seton-Tompson (1860–1946)' },
+    lesson: [
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '🎨',
+        facts: [
+          { n: '1860', l: 'Angliyada tug‘ilgan' },
+          { n: '6 yosh', l: 'Kanadaga ko‘chgan' },
+          { n: '1946', l: 'vafot etgan' },
+        ],
+        list: [
+          'Yozuvchi, rassom va tabiatshunos olim; hayoti Shimoliy Amerika o‘rmon va adirlarida kechgan.',
+          'Bolaligidan hayvonlarni kuzatib o‘rgangan; asarlariga o‘zi rasm chizgan.',
+          'Bolalar va o‘smirlarni tabiat bilan tanishtiruvchi skautlar harakatining asoschilaridan.',
+        ],
+      },
+      {
+        title: 'Bo‘ri — zararlimi, foydalimi?',
+        emoji: '📚',
+        text: 'Ensiklopediyaga ko‘ra, bu savolning o‘zi noto‘g‘ri: bo‘ri uy hayvonlariga hujum qilib zarar keltiradi, lekin o‘rmonda kasal va nimjon hayvonlarni ovlab «o‘rmon sanitari» vazifasini bajaradi, hayvonlarning haddan ziyod ko‘payishiga yo‘l qo‘ymaydi.',
+        cards: [
+          { e: '🧠', t: 'Aqlli va ayyor', d: 'Ta’qibni darhol sezib, xavfli joyni tark etadi.' },
+          { e: '🫥', t: 'Yashirinishga usta', d: 'Tajribali ovchi ham bo‘ri uyasini topa olmasligi mumkin.' },
+          { e: '❄️', t: 'Qishda to‘da bo‘lib', d: 'Qopqon qo‘yilgan joylarni aylanib o‘tadi.' },
+        ],
+        reveal: [{ q: 'Siz ko‘rgan film va ertaklarda bo‘ri qanday tasvirlangan?', a: 'Ko‘pincha yovuz va ochko‘z; ba’zan esa sodiq, mard va erksevar. Ensiklopediya bilan solishtiring.' }],
+      },
+      {
+        title: 'Kurrumpo va Lobo galasi',
+        emoji: '🏞️',
+        text: 'Yangi Meksika shimolidagi Kurrumpo yaylovida qari arloni bo‘ri Lobo hukm suradi. Uning uvlashini podachilar ovozidan taniydi va tahlikaga tushadi. Galasi kichik — umrining so‘ngida atigi beshta, lekin kuchli bo‘rilar.',
+        cards: [
+          { e: '👑', t: 'Lobo', d: 'Bahaybat, ayyor, kuchli arloni.' },
+          { e: '🤍', t: 'Blanka', d: 'Oppoq, go‘zal bo‘ri; meksikaliklar uni Loboning jufti deb o‘ylaydi.' },
+          { e: '💨', t: 'Sariq bo‘ri', d: 'Juda uchqur, jayronni ham quvib yetadi.' },
+        ],
+        note: '«Lobo» ispanchada — bo‘ri, «Blanka» — oq.',
+        mission: { t: 'Juftlikda', d: 'Lobo haqida 3 ta bashorat yozing: u qanday bo‘ri, ovchilar uni qanday qo‘lga olishga urinadi, hikoya qanday tugaydi?', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Seton-Tompson', '«Lobo»'],
+      ['Lobo', 'ispancha «bo‘ri»'],
+      ['Blanka', 'ispancha «oq»'],
+      ['Kurrumpo', 'chorva yaylovi va daryo'],
+      ['arloni', 'yetakchi, sardor'],
+      ['o‘rmon sanitari', 'kasal hayvonlarni ovlovchi bo‘ri'],
+      ['g‘unajin', 'urg‘ochi qoramol'],
+      ['Kanada', 'muallif oilasi ko‘chgan mamlakat'],
+    ],
+    quiz: [
+      { q: 'Seton-Tompson qayerda tug‘ilgan?', options: ['Angliyada', 'Kanadada', 'AQShda', 'Meksikada'], answer: 0 },
+      { q: '«Lobo» so‘zi ispanchada nima degani?', options: ['bo‘ri', 'qirol', 'oq', 'tog‘'], answer: 0 },
+      { q: 'Lobo qaysi yaylovda hukm suradi?', options: ['Kurrumpo', 'Syerra Grande', 'Sahroi Kabir', 'Kanada o‘rmoni'], answer: 0 },
+      { q: 'Blanka qanday rangda?', options: ['oppoq', 'qora', 'sariq', 'kulrang'], answer: 0 },
+      { q: 'Nega bo‘rini «o‘rmon sanitari» deyishadi?', options: ['kasal va nimjon hayvonlarni ovlagani uchun', 'o‘rmonni tozalagani uchun', 'daraxt ekkani uchun', 'odamlarga yordam bergani uchun'], answer: 0 },
+      { q: 'Muallif yana qaysi kasb egasi bo‘lgan?', options: ['rassom va tabiatshunos', 'shifokor', 'dengizchi', 'muhandis'], answer: 0 },
+      { q: 'Lobo galasi umrining so‘ngida nechta bo‘ridan iborat?', options: ['beshta', 'o‘nta', 'bitta', 'yigirmata'], answer: 0 },
+      { q: 'Ensiklopediyaga ko‘ra «bo‘ri foydalimi yoki zararlimi?» savoli nega noto‘g‘ri?', options: ['bitta hayvon ham foydali, ham zararli bo‘lishi mumkin', 'bo‘ri faqat foydali', 'bo‘ri faqat zararli', 'bo‘rilar yo‘q bo‘lib ketgan'], answer: 0 },
+      { q: 'Podachilar nega Lobo uvlashidan qo‘rqadi?', options: ['ertalab mollari kamayadi', 'u odamga hujum qiladi', 'u kasallik tarqatadi', 'u qishloqni yoqadi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Bo‘rining foydasi', 'Bo‘rining zarari'],
+      items: [
+        { text: 'kasal hayvonlarni ovlaydi', cat: 0 }, { text: 'qo‘tondagi qo‘yni olib qochadi', cat: 1 },
+        { text: 'hayvonlar ko‘payib ketishini to‘xtatadi', cat: 0 }, { text: 'uy hayvonlariga hujum qiladi', cat: 1 },
+        { text: '«o‘rmon sanitari»', cat: 0 }, { text: 'podachilarga zarar', cat: 1 },
+        { text: 'o‘rmon muvozanatini saqlaydi', cat: 0 }, { text: 'chorvani qiradi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Muallif hayvonlarni qanday o‘rgangan?', a: 'Bolaligidan o‘rmon va adirlarda kuzatib, ularning rasmini chizib.' },
+      { q: 'Skautlar harakati nima uchun kerak?', a: 'Bolalar va o‘smirlarni tabiat bilan tanishtirish, mustaqillikka o‘rgatish.' },
+      { q: 'Bo‘rining qanday xususiyatlari ensiklopediyada aytilgan?', a: 'Aqlli, ayyor, ehtiyotkor, yashirinishga usta, to‘da bo‘lib yuradi.' },
+      { q: 'Lobo galasi nega kichik bo‘lishi mumkin?', a: 'Muallif taxmini: Lobo galasi ko‘payishini xohlamagan yoki jahldorligi boshqalarni qo‘shilishdan to‘xtatgan.' },
+      { q: 'Blanka kim deb o‘ylangan?', a: 'Meksikaliklar uni Loboning jufti deb bilgan.' },
+    ],
+    odd: [
+      { items: ['Lobo', 'Blanka', 'sariq bo‘ri', 'Malla'], answer: 3, why: 'Malla — «Oqbo‘yin»dagi it.' },
+      { items: ['yozuvchi', 'rassom', 'tabiatshunos', 'dengizchi'], answer: 3, why: 'Qolganlari Seton-Tompsonning kasblari.' },
+      { items: ['Angliya', 'Kanada', 'Yangi Meksika', 'Qashqadaryo'], answer: 3, why: 'Qolganlari muallif va hikoyaga oid joylar.' },
+    ],
+    debate: [
+      { claim: 'Bo‘rilarni yo‘q qilish kerak.', pro: 'Ular chorvani qiradi.', con: 'Ular tabiat muvozanati uchun zarur.' },
+      { claim: 'Hayvonlar haqida yozuvchi ularni o‘zi ko‘rgan bo‘lishi shart.', pro: 'Seton-Tompson kabi haqqoniy bo‘ladi.', con: 'Tasavvur va kitoblar ham yetarli.' },
+    ],
+    creative: [
+      { task: 'Bo‘ri haqida bilgan bitta qiziq faktni yozing va manbasini ayting.', time: 60 },
+      { task: 'Lobo uchun «tashrif qog‘ozi» yozing: ismi, makoni, xususiyatlari.', time: 90 },
+      { task: 'Bo‘ri tilidan odamlarga bir gaplik murojaat yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 8. Lobo — matn ===================== */
+  {
+    id: 'ad7-lobo-matn',
+    source: 'I chorak • 8-dars • 32–39-betlar',
+    title: 'Ernest Seton-Tompson: «Lobo» hikoyasi: Asar matni bilan ishlash',
+    short: 'Galaning ovi, zaharlar va pishloq hiylasi, Blankaning qo‘lga tushishi, Loboning qayg‘usi, tuzoq va so‘nggi kecha',
+    theme: { emoji: '🌘', grad: 'from-zinc-950 via-slate-700 to-sky-300', border: 'border-slate-200', tag: '«Lobo» • matn bilan ishlash' },
+    lesson: [
+      {
+        title: 'Yengilmas arloni',
+        emoji: '🐺',
+        text: 'Besh yil davomida Lobo galasi har kuni bittadan, jami ikki mingdan ortiq sara molni yo‘q qiladi. Podachilar zaharli go‘sht qo‘yadi — bo‘rilar zaharlangan joylarni ajratib tashlab yeydi. Lobo terisi uchun mukofot ming dollarga yetadi; ovchilar zahar, hatto afsun bilan urinib, hafsalasi pir bo‘lib ketadi.',
+        reveal: [{ q: 'Muallif Loboning kuchini qanday ko‘rsatadi?', a: 'G‘unajinni yiqitgan ov lavhasi, zahardan qochishi, katta mukofot va podachilarning qo‘rquvi orqali.' }],
+      },
+      {
+        title: 'Pishloq hiylasi',
+        emoji: '🧀',
+        text: '1893-yil kuzida hikoyachi Kurrumpoga keladi. U temir va inson hidi kelmasligi uchun barcha ehtiyot choralarini ko‘rib, pishloq bo‘laklariga zahar joylab yo‘lga tashlaydi. Ertasi kuni izlar bo‘yicha borib ko‘radi: Lobo pishloqlarni yemagan, og‘zida to‘plab bir joyga olib kelib, ustini iflos qilib ketgan.',
+        reveal: [{ q: 'Loboning bu qilig‘i nimani bildiradi?', a: 'Ovchining hiylasini fahmlagani va unga nafratini — u odamdan ham ziyrak ekanini.' }],
+      },
+      {
+        title: 'Blanka',
+        emoji: '🤍',
+        steps: [
+          { e: '👣', t: 'Izlar', d: 'Lobo izlari oldida kichik izlar paydo bo‘ladi — demak, Blanka urg‘ochi va Loboning jufti.' },
+          { e: '🪤', t: 'Tuzoq', d: 'Ovchi buzoq kallasi atrofiga qopqonlar yashiradi.' },
+          { e: '💔', t: 'Qurbon', d: 'Lobo galasini yo‘latmaydi, lekin Blanka qiziqib qopqonga tushadi va o‘ldiriladi.' },
+          { e: '😢', t: 'Qayg‘u', d: 'Lobo tun bo‘yi mungli uvlaydi, Blankani yo‘qlaydi — toshbag‘ir podachilarning ham ko‘ngli buziladi.' },
+        ],
+        reveal: [{ q: 'Hikoyachi qanday xatoni tan oladi?', a: 'Blankani o‘ldirmay, tirik «qopqon» qilganida Loboni darhol tutishi mumkin edi — bu sovuq hisob uning o‘ziga ham og‘ir.' }],
+      },
+      {
+        title: 'Loboning oxiri',
+        emoji: '⛓️',
+        text: 'Ovchi 130 ta qopqonni Blanka izlari bilan niqoblaydi. Lobo qayg‘u ichida ehtiyotni unutib qopqonga tushadi. Ikki kun ikki kecha yotib holsizlansa ham, galasini chaqiradi — javob yo‘q. Uni tirik bog‘lab fermaga olib kelishadi. Lobo ovqat va suvga qaramay, dashtlarga termilib yotadi; ertalab jonsiz topiladi. Uni Blankaning yoniga qo‘yishadi.',
+        reveal: [
+          { q: 'Muallif Loboning o‘limini nima bilan izohlaydi?', a: 'U bir vaqtda kuch-quvvatidan, erkidan va juftidan ayrildi — bu uch musibatni yuragi ko‘tara olmadi.' },
+          { q: 'Hikoyachining munosabati qanday o‘zgaradi?', a: 'Avval qaroqchi deb ovlaydi, oxirida unga hurmat, achinish va o‘z ishidan afsus bildiradi.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'Hikoyachining Loboga munosabati o‘zgargan 3 ta lavhani toping va har birini bir so‘z bilan nomlang (masalan, nafrat, hayrat, achinish).', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['strixnin', 'zaharli modda'],
+      ['yard', 'taxminan 0,95 metr'],
+      ['Jo Kalon', 'Lobo yonida yashagan fermer'],
+      ['1893-yil kuzi', 'hikoyachi Kurrumpoga kelgan vaqt'],
+      ['130', 'qo‘yilgan qopqonlar soni'],
+      ['ming dollar', 'Lobo terisi uchun mukofot'],
+      ['xufton', 'quyosh botgandan keyingi vaqt'],
+      ['matamoq', 'birlashtirib bog‘lamoq'],
+    ],
+    quiz: [
+      { q: 'Lobo terisi uchun mukofot qanchaga yetadi?', options: ['ming dollar', 'yuz dollar', 'o‘n dollar', 'million dollar'], answer: 0 },
+      { q: 'Lobo zaharli pishloqlarni nima qiladi?', options: ['yemay, bir joyga to‘plab iflos qiladi', 'yeb qo‘yadi', 'galasiga beradi', 'ko‘mib ketadi va qaytib keladi'], answer: 0 },
+      { q: 'Birinchi bo‘lib qaysi bo‘ri qopqonga tushadi?', options: ['Blanka', 'Lobo', 'sariq bo‘ri', 'Loboning o‘ng qo‘li'], answer: 0 },
+      { q: 'Blanka o‘ldirilgach, Lobo qanday uvlaydi?', options: ['mungli, qayg‘u bilan', 'qahr bilan', 'umuman uvlamaydi', 'xursand'], answer: 0 },
+      { q: 'Hikoyachi nechta qopqon qo‘yadi?', options: ['130', '13', '30', '1000'], answer: 0 },
+      { q: 'Lobo qopqonga nega tushadi?', options: ['Blankani izlab, ehtiyotni unutgani uchun', 'och qolgani uchun', 'qarigani uchun', 'yo‘ldan adashgani uchun'], answer: 0 },
+      { q: 'Lobo fermada nima qiladi?', options: ['ovqat-suvga qaramay, dashtga termilib yotadi', 'zanjirni uzib qochadi', 'galasini chaqiradi', 'ovqatni yeb tuzaladi'], answer: 0 },
+      { q: 'Muallif Loboning o‘limini qanday uch yo‘qotish bilan izohlaydi?', options: ['kuch, erk va juftidan ayrilish', 'uy, ovqat va suv', 'gala, hudud va tish', 'ko‘z, quloq va burun'], answer: 0 },
+      { q: 'Hikoyachi Blankani o‘ldirganini nega xato deb biladi?', options: ['tirik qopqon qilsa, Loboni tezroq tutardi', 'Blanka kasal edi', 'mukofot kamaydi', 'podachilar xafa bo‘ldi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Lobo — kuchli va ziyrak', 'Lobo — sodiq va ojiz'],
+      items: [
+        { text: 'zaharli go‘shtni ajratib tashlaydi', cat: 0 }, { text: 'Blankani tun bo‘yi yo‘qlaydi', cat: 1 },
+        { text: 'pishloq hiylasini fosh qiladi', cat: 0 }, { text: 'qayg‘uda ehtiyotni unutadi', cat: 1 },
+        { text: 'arqonni g‘ajib tashlaydi', cat: 0 }, { text: 'galasini chaqiradi — javob yo‘q', cat: 1 },
+        { text: 'g‘unajinni yiqitadi', cat: 0 }, { text: 'ovqatga qaramay jon beradi', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Voqealar', items: ['Lobo galasi besh yil chorvani qiradi', 'Hikoyachi 1893-yil kuzida keladi', 'Pishloq hiylasi barbod bo‘ladi', 'Blanka qopqonga tushadi', 'Lobo Blankani yo‘qlab uvlaydi', 'Lobo qopqonga tushadi', 'Lobo fermada jon beradi'] },
+    ],
+    qa: [
+      { q: 'Lobo galasi nega podachilarni dahshatga soldi?', a: 'Besh yilda ikki mingdan ortiq sara molni yo‘q qildi, hech qanday tuzoq va zahar ish bermadi.' },
+      { q: 'Hikoyachi pishloq bilan qanday ehtiyot choralarini ko‘rdi?', a: 'Chinni idish, suyak pichoq, qon surtilgan qo‘lqop ishlatdi, nafasini ham tekkizmaslikka urindi.' },
+      { q: 'Blankaning o‘limi Loboga qanday ta’sir qildi?', a: 'Qayg‘u uni ehtiyotsiz qildi, natijada qopqonga tushdi.' },
+      { q: 'Podachining so‘nggi gapi nimani anglatadi?', a: 'Lobo Blankani izlab yurgan edi — o‘limda ular yana birga.' },
+      { q: 'Lobo nega jag‘i bog‘langach tinchib qoldi?', a: 'O‘z taqdirini anglab, ortiqcha kurashni to‘xtatdi — mag‘rur taslimlik (o‘quvchi talqini).' },
+    ],
+    odd: [
+      { items: ['zahar', 'pishloq', 'qopqon', 'kitob'], answer: 3, why: 'Qolganlari ovchining qurollari.' },
+      { items: ['Lobo', 'Blanka', 'Jo Kalon', 'Rasul'], answer: 3, why: 'Rasul — «Oqbo‘yin»dan.' },
+      { items: ['kuch', 'erk', 'juft', 'boylik'], answer: 3, why: 'Lobo boylikdan emas, qolgan uchtasidan ayrildi.' },
+    ],
+    debate: [
+      { claim: 'Ovchi Blankani qopqon qilib halol yo‘l tutmadi.', pro: 'U Loboning sevgisidan foydalandi.', con: 'U podachilarni xavfdan qutqarishi kerak edi.' },
+      { claim: 'Lobo — qahramon.', pro: 'U mard, sodiq va erksevar.', con: 'U ikki ming molni yo‘q qilgan yirtqich.' },
+    ],
+    creative: [
+      { task: 'Lobo tilidan Blankaga bir gaplik «so‘nggi so‘z» yozing.', time: 60 },
+      { task: 'Hikoyachining kundaligidan bir sahifani 3 gapda yozing.', time: 150 },
+      { task: 'Hikoyaga boshqa yakun o‘ylab toping — 2 gap.', time: 120 },
+    ],
+  },
+
+  /* ===================== 9. Lobo — muhokama, peyzaj ===================== */
+  {
+    id: 'ad7-lobo-peyzaj',
+    source: 'I chorak • 9-dars • 39–40-betlar',
+    title: 'Ernest Seton-Tompson: «Lobo» hikoyasi: «Muhokama qilamiz». Peyzaj',
+    short: 'Hikoyadagi muammolar, sarlavha, ovchining tanlovi, inson va tabiat to‘qnashuviga yechim; peyzaj tushunchasi',
+    theme: { emoji: '🏜️', grad: 'from-orange-900 via-amber-700 to-sky-300', border: 'border-orange-200', tag: '«Lobo» • peyzaj' },
+    lesson: [
+      {
+        title: 'Muhokama qilamiz',
+        emoji: '💬',
+        reveal: [
+          { q: 'Hikoyada qanday muhim masalalar ko‘tarilgan?', a: 'Inson va tabiat to‘qnashuvi, hayvonlardagi sadoqat va erk, ovning halolligi, hayotning qadri.' },
+          { q: 'Asliyatdagi «Lobo — Kurrumpo qiroli» sarlavhasi g‘oyaga mosmi?', a: 'Ha: Lobo yaylovning hukmdori, qirollardek mag‘rur va erksevar; oxirida «taxtidan» ayrilgan qirol fojiasi.' },
+          { q: 'Odamlar va bo‘rilar to‘qnashuviga qanday yechim bo‘lishi mumkin?', a: 'Masalan, chorvani qo‘riqlash, qo‘riqxonalar, hududlarni ajratish — o‘quvchi fikri.' },
+        ],
+      },
+      {
+        title: 'Muallif fikri',
+        emoji: '🌍',
+        text: 'Seton-Tompson har bir jonli mavjudot bebaho xazina ekanini, uni yo‘q qilib, bolalarimizni bu xazinadan mahrum qilishga haqqimiz yo‘qligini aytgan.',
+        reveal: [{ q: '«Lobo» hikoyasi bu fikrga mosmi?', a: 'Ha: hikoyachi Loboni o‘ldirsa ham, oxirida uning ulug‘ligini tan oladi va afsus bildiradi — o‘quvchi hayvonga hurmat bilan qaraydi.' }],
+      },
+      {
+        title: 'Peyzaj',
+        emoji: '🏞️',
+        rule: 'Badiiy asarda tabiat tasviri peyzaj deyiladi. Peyzaj voqealar joyini tasavvur qilishga yordam beradi, kayfiyat uyg‘otadi va qahramon ruhiy holatini tushunishga xizmat qiladi.',
+        ruleLabel: 'Ta’rif',
+        text: 'Hikoya boshida Kurrumpo yaylovi tasvirlanadi: o‘rkach-o‘rkach adirlar, sero‘t o‘tloqlar, poda-poda mollar, zilol suvli soylar. Bu go‘zal, osuda manzara ichida qari Lobo hukm surishi aytiladi.',
+        reveal: [
+          { q: 'Bu peyzaj qanday kayfiyat uyg‘otadi?', a: 'Kenglik, to‘kinlik va osudalik — keyingi qonli voqealar bilan keskin zidlik hosil qiladi.' },
+          { q: 'Fermadagi so‘nggi lavhada tabiat qanday rol o‘ynaydi?', a: 'Lobo o‘zi hukm surgan olis dasht va daralarga termilib yotadi — erk sog‘inchi tabiat orqali ochiladi.' },
+        ],
+      },
+      {
+        title: 'Peyzajni topamiz',
+        emoji: '🔍',
+        cards: [
+          { e: '🌄', t: 'Joy', d: 'Voqea qayerda bo‘lyapti?' },
+          { e: '🎭', t: 'Kayfiyat', d: 'Tasvir qanday his uyg‘otadi?' },
+          { e: '💭', t: 'Ruhiy holat', d: 'Qahramon kechinmasi bilan bog‘liqmi?' },
+          { e: '🔗', t: 'Voqea bilan uyg‘unlik', d: 'Peyzaj keyingi voqealarga mosmi yoki zidmi?' },
+        ],
+        mission: { t: 'Juftlikda', d: '«Oqbo‘yin»dan ham bitta peyzaj toping (masalan, birinchi qor) va uni «Lobo»dagi peyzaj bilan 4 savol bo‘yicha solishtiring.', sec: 480 },
+      },
+    ],
+    pairs: [
+      ['peyzaj', 'tabiat tasviri'],
+      ['Kurrumpo qiroli', 'asliyatdagi sarlavha qismi'],
+      ['kayfiyat', 'tasvir uyg‘otadigan his'],
+      ['ruhiy holat', 'qahramon kechinmasi'],
+      ['konflikt', 'to‘qnashuv'],
+      ['xazina', 'muallif fikricha har bir jonli mavjudot'],
+      ['adir', 'past tepaliklar'],
+      ['zilol', 'tiniq, toza'],
+    ],
+    quiz: [
+      { q: 'Badiiy asarda tabiat tasviri nima deyiladi?', options: ['peyzaj', 'syujet', 'portret', 'zidlantirish'], answer: 0 },
+      { q: 'Hikoyaning asliyatdagi nomi?', options: ['«Lobo — Kurrumpo qiroli»', '«Bo‘rilar galasi»', '«Blanka»', '«Ovchi kundaligi»'], answer: 0 },
+      { q: 'Hikoya boshidagi peyzajda nima tasvirlangan?', options: ['Kurrumpo yaylovi', 'qorli tog‘', 'dengiz', 'shahar'], answer: 0 },
+      { q: 'Peyzaj qanday vazifa bajaradi?', options: ['joy, kayfiyat va ruhiy holatni ochadi', 'faqat bezak', 'voqeani to‘xtatadi', 'qofiya yaratadi'], answer: 0 },
+      { q: 'Muallif fikricha har bir jonli mavjudot nima?', options: ['bebaho xazina', 'dushman', 'o‘lja', 'mulk'], answer: 0 },
+      { q: '«Konflikt» so‘zining ma’nosi?', options: ['to‘qnashuv', 'kelishuv', 'peyzaj', 'tarjima'], answer: 0 },
+      { q: 'Boshlang‘ich osuda peyzaj keyingi voqealar bilan qanday munosabatda?', options: ['keskin zidlik hosil qiladi', 'to‘liq bir xil', 'hech qanday aloqasi yo‘q', 'voqeani takrorlaydi'], answer: 0 },
+      { q: 'So‘nggi lavhada Loboning dashtga termilishi nimani ochadi?', options: ['erk sog‘inchini', 'ochlikni', 'qo‘rquvni', 'g‘azabni'], answer: 0 },
+      { q: 'Nega sarlavhadagi «qirol» so‘zi muhim?', options: ['Loboning mag‘rur hukmdorligi va fojiasini ko‘rsatadi', 'u ispan qiroli edi', 'u oltin taqqan', 'u odamlarga hukmronlik qilgan'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Peyzajga misol', 'Peyzaj emas'],
+      items: [
+        { text: 'o‘rkach-o‘rkach adirlar', cat: 0 }, { text: 'pishloqqa zahar joylash', cat: 1 },
+        { text: 'zilol suvli soylar', cat: 0 }, { text: 'mukofot ming dollar', cat: 1 },
+        { text: 'olis dasht va daralar', cat: 0 }, { text: 'qopqonni yashirish', cat: 1 },
+        { text: 'sero‘t o‘tloqlar', cat: 0 }, { text: 'podachining gapi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Peyzaj nima?', a: 'Badiiy asardagi tabiat tasviri.' },
+      { q: 'Hikoyachining munosabati nega o‘zgaradi?', a: 'Loboning ziyrakligi, sadoqati va mag‘rur o‘limi uni hayratga soladi va afsusga undaydi.' },
+      { q: 'Ovchi kurashning halol yo‘lini tanladimi?', a: 'Munozarali: Blankadan foydalanish sevgiga xiyonatdek, lekin u podachilarni himoya qilmoqchi edi.' },
+      { q: 'Peyzaj qahramon holatini qanday ochadi?', a: 'Masalan, so‘nggi lavhada dasht manzarasi Loboning erk sog‘inchini ko‘rsatadi.' },
+      { q: 'Hikoya qanday boshqacha yakunlanishi mumkin edi?', a: 'Masalan, Lobo qo‘riqxonaga yuborilishi yoki ozod qilinishi — o‘quvchi fikri.' },
+    ],
+    odd: [
+      { items: ['adir', 'soy', 'o‘tloq', 'qopqon'], answer: 3, why: 'Qolganlari peyzaj unsurlari.' },
+      { items: ['peyzaj', 'syujet', 'retrospektiva', 'payvand'], answer: 3, why: 'Payvand adabiy atama emas.' },
+      { items: ['joy', 'kayfiyat', 'ruhiy holat', 'narx'], answer: 3, why: 'Qolganlari peyzaj vazifalari.' },
+    ],
+    debate: [
+      { claim: 'Loboni o‘ldirish zarur edi.', pro: 'U podachilarni xonavayron qildi.', con: 'Uni qo‘riqxonaga ko‘chirish mumkin edi.' },
+      { claim: 'Peyzajsiz hikoya zerikarli.', pro: 'Tabiat tasviri jonlilik beradi.', con: 'Voqealar o‘zi qiziqarli bo‘lsa, yetarli.' },
+    ],
+    creative: [
+      { task: 'Maktabingiz atrofini bitta kayfiyat uyg‘otadigan peyzaj sifatida 2 gapda tasvirlang.', time: 120 },
+      { task: 'Hikoyaga o‘z sarlavhangizni qo‘ying va asoslang.', time: 60 },
+      { task: 'Seton-Tompsonning «xazina» fikrini shior qilib yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 10. Lobo — loyiha ===================== */
+  {
+    id: 'ad7-lobo-loyiha',
+    source: 'I chorak • 10-dars • 40–41-betlar',
+    title: 'Ernest Seton-Tompson: «Lobo» hikoyasi: Loyiha',
+    short: 'Muhammad Ochilning «Bo‘ri haqida ballada yoxud Loboning muhabbati» bilan qiyos: ikki talqindagi Lobo',
+    theme: { emoji: '🧩', grad: 'from-gray-900 via-indigo-700 to-rose-300', border: 'border-indigo-200', tag: '«Lobo» • loyiha' },
+    lesson: [
+      {
+        title: 'Loyiha vazifasi',
+        emoji: '🧩',
+        text: 'Muhammad Ochilning «Bo‘ri haqida ballada yoxud Loboning muhabbati» asaridan parchani o‘qib, Seton-Tompson hikoyasi bilan solishtiramiz: ikki talqindagi Lobo qanday farq qiladi va nega?',
+      },
+      {
+        title: 'Balladadagi voqea',
+        emoji: '🌧️',
+        text: 'Rutubatli tunda Lobo va Oqsiyna o‘ynab-quvlashib, ehtiyotni unutadi. Oqsiyna temir tuzoqqa tushadi. Bo‘rilar qochadi, lekin Lobo qolib, mahbubasi uchun g‘ayritabiiy kuch bilan qopqonni parchalaydi. Shu payt otilgan o‘q yaralangan Oqsiynaga tegadi. Lobo hujum qilish o‘rniga uning poyiga cho‘kadi; ovchilar uni jonsiz sudrab ketadi.',
+        reveal: [{ q: 'Balladadagi oxirgi savol nimaga undaydi?', a: 'Kuchli, bo‘ysunmas bo‘ri so‘nggi yo‘lga nega oson otlandi? — o‘quvchini sevgi va sadoqat kuchi haqida o‘ylashga.' }],
+      },
+      {
+        title: 'Ikki Lobo',
+        emoji: '⚖️',
+        table: {
+          head: ['', 'Seton-Tompson', 'Muhammad Ochil'],
+          rows: [
+            ['Janr', 'hikoya (nasr, kuzatuvchi tilidan)', 'ballada (she’riy nasr, lirik ohang)'],
+            ['Jufti', 'Blanka', 'Oqsiyna'],
+            ['Qopqon', 'Blanka tushadi, o‘ldiriladi', 'Lobo qopqonni parchalaydi'],
+            ['Asosiy g‘oya', 'erk, kuch va juftdan ayrilish fojiasi', 'sevgi uchun jon fido qilish'],
+            ['Lobo obrazi', 'ziyrak arloni, mag‘rur yirtqich', 'oshiq, fidoyi qahramon'],
+          ],
+        },
+        reveal: [{ q: 'Farqlarning sababi nima bo‘lishi mumkin?', a: 'Seton-Tompson tabiatshunos sifatida hayotiy kuzatishni yozgan; Muhammad Ochil esa voqeani muhabbat haqidagi lirik afsonaga aylantirgan (taxminiy).' }],
+      },
+      {
+        title: 'Guruh ishi',
+        emoji: '👥',
+        steps: [
+          { e: '1️⃣', t: 'Jadval', d: 'Har bir talqindagi Loboning 2 xususiyati va uni ochgan voqea.' },
+          { e: '2️⃣', t: 'Farq', d: 'Ikki muallif nimani birinchi o‘ringa qo‘ygan?' },
+          { e: '3️⃣', t: 'Fikr', d: 'Qaysi talqin sizga yaqin va nega?' },
+        ],
+        mission: { t: 'Loyiha', d: 'Guruh jadvalni A3 varaqqa to‘ldirib, 2 daqiqada taqdim etadi.', sec: 900 },
+        vs: {
+          q: 'Qaysi Lobo sizga yaqinroq?',
+          a: { t: 'Seton-Tompson Lobosi', pts: ['Hayotiy', 'Mag‘rur arloni'] },
+          b: { t: 'Muhammad Ochil Lobosi', pts: ['Romantik', 'Fidoyi oshiq'] },
+        },
+      },
+      {
+        title: 'Baholash (taxminiy)',
+        emoji: '📊',
+        table: {
+          head: ['Mezon', 'Ball'],
+          rows: [
+            ['Matndan dalil', '4'],
+            ['Farq va sabablarini tushuntirish', '3'],
+            ['Taqdimot va hamkorlik', '3'],
+            ['Jami', '10'],
+          ],
+        },
+        note: 'Mustaqil o‘qish uchun: Seton-Tompsonning «Yovvoyi yo‘rg‘a» hikoyasi.',
+      },
+    ],
+    pairs: [
+      ['Muhammad Ochil', 'ballada muallifi'],
+      ['Oqsiyna', 'balladadagi Loboning jufti'],
+      ['Blanka', 'hikoyadagi Loboning jufti'],
+      ['ballada', 'lirik-epik she’riy hikoya'],
+      ['talqin', 'asarni tushunish va izohlash'],
+      ['temir tuzoq', 'qopqon'],
+      ['«Yovvoyi yo‘rg‘a»', 'mustaqil o‘qish uchun hikoya'],
+      ['loyiha', 'guruh tadqiqoti'],
+    ],
+    quiz: [
+      { q: 'Balladada Loboning jufti kim?', options: ['Oqsiyna', 'Blanka', 'Malla', 'Lola'], answer: 0 },
+      { q: 'Ballada muallifi kim?', options: ['Muhammad Ochil', 'Seton-Tompson', 'Asqad Muxtor', 'Normurod Norqobilov'], answer: 0 },
+      { q: 'Balladada Lobo qopqonni nima qiladi?', options: ['parchalab tashlaydi', 'ochib qo‘yadi', 'ko‘mib qo‘yadi', 'chetlab o‘tadi'], answer: 0 },
+      { q: 'Balladada o‘q kimga tegadi?', options: ['Oqsiynaga', 'Loboga', 'ovchiga', 'itga'], answer: 0 },
+      { q: 'Seton-Tompson hikoyasi kim tilidan bayon qilinadi?', options: ['ovchi-hikoyachi tilidan', 'Lobo tilidan', 'Blanka tilidan', 'podachi tilidan'], answer: 0 },
+      { q: 'Mustaqil o‘qish uchun qaysi hikoya tavsiya qilinadi?', options: ['«Yovvoyi yo‘rg‘a»', '«Kapalak»', '«Ota»', '«Chol va dengiz»'], answer: 0 },
+      { q: 'Muhammad Ochil talqinida asosiy g‘oya nima?', options: ['sevgi uchun jon fido qilish', 'ovchining g‘alabasi', 'chorvani qo‘riqlash', 'bo‘rilarning zarari'], answer: 0 },
+      { q: 'Ikki talqin farqining asosiy sababi nima bo‘lishi mumkin?', options: ['biri hayotiy kuzatish, biri lirik afsona', 'ikkalasi bir xil', 'tarjimadagi xato', 'davrning farqi yo‘q'], answer: 0 },
+      { q: 'Balladadagi Lobo Oqsiyna o‘lgach nima qiladi?', options: ['uning poyiga cho‘kadi', 'ovchilarga tashlanadi', 'qochib ketadi', 'galasini chaqiradi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Seton-Tompson', 'Muhammad Ochil'],
+      items: [
+        { text: 'Blanka', cat: 0 }, { text: 'Oqsiyna', cat: 1 },
+        { text: '130 ta qopqon', cat: 0 }, { text: 'qopqonni parchalash', cat: 1 },
+        { text: 'pishloq hiylasi', cat: 0 }, { text: 'rutubatli tun', cat: 1 },
+        { text: 'fermada jon berish', cat: 0 }, { text: 'mahbuba poyiga cho‘kish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Loyihaning maqsadi nima?', a: 'Bitta obrazning ikki muallif talqinini solishtirish va farq sabablarini topish.' },
+      { q: 'Seton-Tompson Lobosining asosiy xususiyatlari?', a: 'Ziyrak, kuchli, mag‘rur, sodiq; erksiz va juftsiz yashay olmaydi.' },
+      { q: 'Muhammad Ochil Lobosining asosiy xususiyatlari?', a: 'Oshiq, fidoyi, sevgi uchun g‘ayritabiiy kuch topadigan.' },
+      { q: 'Ikki asarning umumiy jihati?', a: 'Lobo juftiga sodiq va uning o‘limi Loboning ham halokatiga sabab bo‘ladi.' },
+      { q: 'Talqin nima?', a: 'Asar yoki obrazni muallif yoki kitobxonning o‘ziga xos tushunishi va izohlashi.' },
+    ],
+    odd: [
+      { items: ['Lobo', 'Oqsiyna', 'Blanka', 'Oqbo‘yin'], answer: 3, why: 'Qolganlari Lobo haqidagi asarlar obrazlari.' },
+      { items: ['jadval', 'dalil', 'taqdimot', 'uyqu'], answer: 3, why: 'Qolganlari loyiha qismlari.' },
+      { items: ['ballada', 'hikoya', 'qissa', 'qopqon'], answer: 3, why: 'Qolganlari janr nomlari.' },
+    ],
+    debate: [
+      { claim: 'Muhammad Ochil Loboni haddan tashqari romantiklashtirgan.', pro: 'Real bo‘ri bunday qilmaydi.', con: 'Adabiyotda ramziy talqin erkin.' },
+      { claim: 'Bitta voqea haqida turli asarlar bo‘lishi foydali.', pro: 'Turli nigohlar fikrni boyitadi.', con: 'O‘quvchini chalg‘itadi.' },
+    ],
+    creative: [
+      { task: 'Lobo haqida o‘zingiz bitta 4 qatorli she’riy parcha yozing.', time: 180 },
+      { task: 'Ikki talqindan birini tanlab, unga bir gaplik tavsiya yozing.', time: 60 },
+      { task: 'Oqsiyna tilidan Loboga bir gap yozing.', time: 60 },
+    ],
+  },
+];
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
+  adabiyot: { 7: [...ADABIYOT_7], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
