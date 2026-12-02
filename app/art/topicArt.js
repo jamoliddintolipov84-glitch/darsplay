@@ -388,6 +388,14 @@ export const TOPIC_ART = {
   'ad7-yesenin-hamzatov': 'karvon',
   'ad7-yesenin-qiyos': 'qushlar',
   'ad7-musiqa': 'dombra',
+  'ad7-navoiy-qita': 'alloma',
+  'ad7-navoiy-fard': 'kitob',
+  'ad7-mumtoz-janrlar': 'maktub',
+  'ad7-uvaysiy-sogindim': 'gul',
+  'ad7-uvaysiy-gazallar': 'bog',
+  'ad7-uvaysiy-chiston': 'bahor',
+  'ad7-qodiriy-muallif': 'madrasa',
+  'ad7-chayon-namoyishi': 'tun',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */

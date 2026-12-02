@@ -26414,9 +26414,1036 @@ const ADABIYOT_7_P3 = [
 ];
 
 
+const ADABIYOT_7_P4 = [
+  /* ===================== 31. 2-CHSB ===================== */
+  {
+    id: 'ad7-chsb-2',
+    source: 'II chorak • 31-dars • 2-CHSB (40 ball)',
+    title: '2-CHSB (40 ball)',
+    short: 'II chorak bo‘yicha chorak summativ baholash: doston, Vatan lirikasi, «Ota», barmoq tizimi',
+    theme: { emoji: '🏆', grad: 'from-slate-900 via-emerald-800 to-teal-500', border: 'border-emerald-200', tag: 'Chorak summativ baholash' },
+    lesson: [
+      {
+        title: 'Chorak yakuni — 40 ball',
+        emoji: '🏁',
+        facts: [
+          { n: '40', l: 'ball — maksimal' },
+          { n: '7', l: 'muallif' },
+          { n: '5', l: 'adabiy tushuncha' },
+        ],
+      },
+      {
+        title: 'Tez takrorlash',
+        emoji: '⚡',
+        reveal: [
+          { q: 'Doston nima?', a: 'She’riy yo‘lda yozilgan yirik asar: voqea bayoni va muallif munosabati.' },
+          { q: 'Barmoq tizimining belgisi?', a: 'Misralarda bo‘g‘inlar va turoqlar soni teng.' },
+          { q: '«Ota» hikoyasidagi asosiy zidlantirish?', a: 'Keksalik — bolalik, o‘lim — hayot.' },
+          { q: 'Hamza va S. Sayyid she’rlaridagi kayfiyat farqi?', a: 'Hamzada og‘riq va armon, Sayyidda mehr va ko‘tarinkilik.' },
+        ],
+      },
+      {
+        title: 'Ish tuzilmasi (taxminiy)',
+        emoji: '🧩',
+        table: {
+          head: ['Qism', 'Topshiriq', 'Ball'],
+          rows: [
+            ['1', 'Test va moslashtirish', '20'],
+            ['2', 'She’rni bo‘g‘in va turoqqa ajratish', '10'],
+            ['3', 'Qisqa yozma javob', '10'],
+            ['', 'Jami', '40'],
+          ],
+        },
+        note: 'Tuzilma taxminiy — ustoz o‘zgartirishi mumkin.',
+      },
+      {
+        title: 'Muvaffaqiyat sirlari',
+        emoji: '🔑',
+        cards: [
+          { e: '📖', t: 'Savolni oxirigacha o‘qing', d: '«Nega?» savoliga sabab va matndan dalil yozing.' },
+          { e: '🖐️', t: 'Bo‘g‘inni sanang', d: 'Misrani bo‘g‘inlarga ajratib, pauza joyini belgilang.' },
+          { e: '🔍', t: 'Tekshiring', d: 'Oxirgi 3 daqiqada javob va imloni ko‘zdan kechiring.' },
+        ],
+        mission: { t: '2-CHSB', d: 'Topshiriqlarni bajaring.', sec: 1800 },
+      },
+    ],
+    pairs: [
+      ['«Gumbazdagi nur»', 'Muhammad Ali'],
+      ['«Jonlarni jononi Vatan»', 'Hamza'],
+      ['«Vatanni o‘rganish»', 'Sirojiddin Sayyid'],
+      ['«Ota»', 'Nabi Jaloliddin'],
+      ['«Shahinam, o, mening Shahinam»', 'Sergey Yesenin'],
+      ['«Qushqanotli, hoy karvon…»', 'Rasul Hamzatov'],
+      ['«Mtsiri»', 'Mixail Lermontov'],
+      ['«O‘zbekiston — Vatanim manim»', 'Abdulla Oripov'],
+    ],
+    quiz: [
+      { q: '«Gumbazdagi nur» qaysi janrda?', options: ['doston', 'hikoya', 'qissa', 'masal'], answer: 0 },
+      { q: 'Go‘ri Amirni qurgan me’morlar soni?', options: ['o‘n ikki', 'yetti', 'qirq', 'uch'], answer: 0 },
+      { q: '«Ota» hikoyasida chol kimni qutqaradi?', options: ['cho‘kayotgan bolani', 'nevarasini', 'kelinini', 'qo‘shnisini'], answer: 0 },
+      { q: 'Barmoq tizimida misralarda nima teng bo‘ladi?', options: ['bo‘g‘inlar soni', 'so‘zlar soni', 'harflar soni', 'gaplar soni'], answer: 0 },
+      { q: '«Ona tilim» she’rida shoirni nima «tiriltiradi»?', options: ['avar tilidagi suhbat', 'dori', 'turnalar', 'onasining ovozi'], answer: 0 },
+      { q: 'Yesenin uchun aziz o‘lka?', options: ['Ryazan', 'Sheroz', 'Dog‘iston', 'Tiflis'], answer: 0 },
+      { q: 'Hamza Vatanni nega «tomirlarning qoni» deydi?', options: ['Vatansiz inson yashay olmaydi', 'qon qizil bo‘lgani uchun', 'jang haqida', 'qofiya uchun'], answer: 0 },
+      { q: '«Ota»da qahramonlar nutqi nega shevada?', options: ['ular jonli va samimiy chiqadi', 'muallif adabiy tilni bilmaydi', 'tasodifan', 'kulgi uchun'], answer: 0 },
+      { q: '«Gumbazdagi nur» nega bola bilan boshlanib, bola bilan tugaydi?', options: ['o‘tmish va kelajak tutashadi', 'muallif shoshgan', 'bola bosh qahramon', 'hajmni oshirish uchun'], answer: 0 },
+      { q: '«Mtsiri», «Shahinam…» va «Qushqanotli…»ni nima birlashtiradi?', options: ['ona yurt sog‘inchi', 'urush', 'hazil', 'dengiz'], answer: 0 },
+    ],
+    sort: {
+      categories: ['O‘zbek mualliflari', 'Jahon mualliflari'],
+      items: [
+        { text: 'Muhammad Ali', cat: 0 }, { text: 'Sergey Yesenin', cat: 1 },
+        { text: 'Hamza', cat: 0 }, { text: 'Rasul Hamzatov', cat: 1 },
+        { text: 'Nabi Jaloliddin', cat: 0 }, { text: 'Mixail Lermontov', cat: 1 },
+        { text: 'Sirojiddin Sayyid', cat: 0 }, { text: 'Ernest Heminguey', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Turoq nima?', a: 'Misradagi pauzagacha bo‘lgan bo‘g‘inlar guruhi.' },
+      { q: 'Naqarot nima?', a: 'She’rda har band oxirida takrorlanuvchi satr.' },
+      { q: '«Ota» hikoyasining g‘oyasi?', a: 'Chin ota oilasi va xalqi uchun tayanch, o‘zgalar hayoti uchun ham fidoyi.' },
+      { q: '«Gumbazdagi nur»dagi o‘n ikki me’mor nimaning ramzi?', a: 'Xalq mehnati va nomsiz bunyodkorlar.' },
+      { q: 'Lirik qahramon kim?', a: 'She’rda his-tuyg‘ularini ifodalovchi umumlashgan «men».' },
+    ],
+    odd: [
+      { items: ['bo‘g‘in', 'turoq', 'misra', 'kulminatsiya'], answer: 3, why: 'Qolganlari vazn bilan bog‘liq.' },
+      { items: ['Ryazan', 'Dog‘iston', 'Kavkaz', 'Golfstrim'], answer: 3, why: 'Golfstrim I chorak asaridan.' },
+      { items: ['doston', 'hikoya', 'she’r', 'gumbaz'], answer: 3, why: 'Gumbaz — janr emas.' },
+    ],
+    debate: [
+      { claim: 'II chorakning eng ta’sirli asari — «Ota».', pro: 'Fidoyilik lavhasi yurakni larzaga soladi.', con: '«Gumbazdagi nur» yoki Vatan she’rlari ham shunchalik ta’sirli.' },
+      { claim: 'She’rni yod olish tahlildan muhimroq.', pro: 'Yodlangan she’r umrbod qoladi.', con: 'Tushunmasdan yodlash foydasiz.' },
+    ],
+    creative: [
+      { task: 'Chorak asarlaridan bittasini bitta gapda tavsiya qiling.', time: 60 },
+      { task: 'Ikki asar qahramonini bir gapda solishtiring.', time: 90 },
+      { task: 'Vatan haqida 7 bo‘g‘inli bitta misra yozing.', time: 90 },
+    ],
+  },
+
+  /* ===================== 32. 2-CHSB tahlili ===================== */
+  {
+    id: 'ad7-chsb-2-tahlil',
+    source: 'II chorak • 32-dars • CHSB tahlili',
+    title: 'CHSB tahlili',
+    short: '2-CHSB natijalari, ko‘p uchragan xatolar (bo‘g‘in sanash, janrlar, mualliflar); III chorakka tayyorgarlik',
+    theme: { emoji: '📈', grad: 'from-teal-900 via-emerald-600 to-lime-300', border: 'border-emerald-200', tag: 'Xatolar ustida ishlash' },
+    lesson: [
+      {
+        title: 'Natijalar xaritasi',
+        emoji: '🗺️',
+        table: {
+          head: ['Ball', 'Daraja', 'Keyingi qadam'],
+          rows: [
+            ['34–40', 'a’lo', 'mustaqil mutolaa uchun yangi she’r'],
+            ['26–33', 'yaxshi', 'bo‘g‘in va turoqni mashq qilish'],
+            ['18–25', 'qoniqarli', 'mualliflar va janrlarni takrorlash'],
+            ['0–17', 'yordam kerak', 'ustoz bilan qayta ishlash'],
+          ],
+        },
+        note: 'Chegaralar taxminiy.',
+      },
+      {
+        title: 'Ko‘p uchraydigan xatolar',
+        emoji: '⚠️',
+        cards: [
+          { e: '🖐️', t: 'Bo‘g‘in sanash', d: 'Har bir unli — bitta bo‘g‘in: «Yur-tim, sen-ga» — 4 bo‘g‘in.' },
+          { e: '📚', t: 'Janrlar', d: '«Gumbazdagi nur», «Mtsiri» — doston; «Ota» — hikoya.' },
+          { e: '👤', t: 'Mualliflar', d: '«Vatanni o‘rganish» — Sirojiddin Sayyid, «Jonlarni jononi Vatan» — Hamza.' },
+          { e: '🔎', t: 'Dalilsiz javob', d: 'Fikrni misra yoki lavha bilan isbotlang.' },
+        ],
+      },
+      {
+        title: 'Xato ustida ishlash',
+        emoji: '🛠️',
+        steps: [
+          { e: '1️⃣', t: 'Toping', d: 'Xato qilingan savolni belgilang.' },
+          { e: '2️⃣', t: 'Sababini aniqlang', d: 'Bilmadimmi, shoshildimmi, savolni tushunmadimmi?' },
+          { e: '3️⃣', t: 'Tuzating', d: 'To‘g‘ri javobni dalil bilan yozing.' },
+          { e: '4️⃣', t: 'Mustahkamlang', d: 'Shu turdagi bitta savolni o‘zingiz tuzing.' },
+        ],
+        mission: { t: 'Xatolar ustida ishlash', d: 'O‘z ishingizdagi 2 ta xatoni 4 qadam bo‘yicha tuzating.', sec: 600 },
+      },
+      {
+        title: 'III chorak oldidan',
+        emoji: '🚀',
+        vs: {
+          q: 'II chorakdan III chorakka',
+          a: { t: 'II chorak', pts: ['Vatan mavzusi', 'doston, barmoq tizimi', 'zamonaviy va jahon adabiyoti'] },
+          b: { t: 'III chorak — «O‘tmishdan sadolar»', pts: ['Navoiy, Uvaysiy', 'qit’a, fard, g‘azal, chiston', 'Qodiriy, P. Qodirov — epik tur, konflikt'] },
+        },
+      },
+    ],
+    pairs: [
+      ['bo‘g‘in', 'unli tovush atrofidagi tovushlar guruhi'],
+      ['turoq', 'pauzagacha bo‘g‘inlar guruhi'],
+      ['doston', '«Mtsiri» janri'],
+      ['hikoya', '«Ota» janri'],
+      ['qit’a', 'III chorakdagi yangi janr'],
+      ['chiston', 'she’riy topishmoq'],
+      ['«O‘tmishdan sadolar»', 'III chorak fasli'],
+      ['dalil', 'misra yoki lavha'],
+    ],
+    quiz: [
+      { q: '«Yurtim, senga» necha bo‘g‘in?', options: ['4', '3', '5', '6'], answer: 0 },
+      { q: '«Mtsiri» janri?', options: ['doston', 'hikoya', 'roman', 'g‘azal'], answer: 0 },
+      { q: '«Vatanni o‘rganish» muallifi?', options: ['Sirojiddin Sayyid', 'Hamza', 'Muhammad Ali', 'Abdulla Oripov'], answer: 0 },
+      { q: 'III chorak fasli qanday nomlanadi?', options: ['«O‘tmishdan sadolar»', '«Ko‘zim qarog‘idasan, Otayurt!»', '«Tabiat va inson»', '«Kelajak sari»'], answer: 0 },
+      { q: 'III chorakda qaysi janr o‘rganiladi?', options: ['qit’a', 'masal', 'qissa', 'esse'], answer: 0 },
+      { q: 'Xato ustida ishlashning ikkinchi qadami?', options: ['sababini aniqlash', 'yashirish', 'o‘chirish', 'ko‘chirish'], answer: 0 },
+      { q: 'Bo‘g‘inlar soni qanday aniqlanadi?', options: ['unlilarni sanab', 'harflarni sanab', 'so‘zlarni sanab', 'tinish belgilarini sanab'], answer: 0 },
+      { q: 'Nega «Ota» doston emas?', options: ['u nasrda yozilgan', 'u qisqa', 'unda voqea yo‘q', 'u she’riy'], answer: 0 },
+      { q: 'Javobni dalillash nega muhim?', options: ['fikr matnga asoslanadi va ishonarli bo‘ladi', 'hajm oshadi', 'shart emas', 'ustoz yoqtiradi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['II chorak', 'III chorak'],
+      items: [
+        { text: '«Gumbazdagi nur»', cat: 0 }, { text: 'Navoiy qit’alari', cat: 1 },
+        { text: '«Ota»', cat: 0 }, { text: 'Uvaysiy g‘azallari', cat: 1 },
+        { text: 'barmoq tizimi', cat: 0 }, { text: 'chiston', cat: 1 },
+        { text: '«Mtsiri»', cat: 0 }, { text: '«Mehrobdan chayon»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Doston va hikoyaning farqi?', a: 'Doston — she’riy yirik asar; hikoya — nasriy kichik asar.' },
+      { q: 'Qanday qilib bo‘g‘inni tez sanash mumkin?', a: 'Har bir unlini sanab chiqish.' },
+      { q: 'Xato ustida ishlash qadamlari?', a: 'Topish, sababni aniqlash, tuzatish, mustahkamlash.' },
+      { q: 'III chorakda qaysi mumtoz shoirlar o‘rganiladi?', a: 'Alisher Navoiy va Jahon otin Uvaysiy.' },
+      { q: 'Keyingi chorak uchun maqsadingiz?', a: 'O‘quvchi fikri.' },
+    ],
+    odd: [
+      { items: ['topish', 'sababini aniqlash', 'tuzatish', 'yashirish'], answer: 3, why: 'Yashirish xato ustida ishlash emas.' },
+      { items: ['qit’a', 'fard', 'g‘azal', 'doston'], answer: 3, why: 'Doston II chorakda o‘rganilgan.' },
+      { items: ['Navoiy', 'Uvaysiy', 'Qodiriy', 'Yesenin'], answer: 3, why: 'Yesenin II chorakda o‘rganilgan.' },
+    ],
+    debate: [
+      { claim: 'Xato — o‘rganishning bir qismi.', pro: 'Xatodan saboq olamiz.', con: 'Ko‘p xato ishonchni pasaytiradi.' },
+      { claim: 'Mumtoz adabiyotni o‘qish bugun ham kerak.', pro: 'U tilimiz va qadriyatlarimiz ildizi.', con: 'Eski so‘zlar tushunishni qiyinlashtiradi.' },
+    ],
+    creative: [
+      { task: 'Eng ko‘p xato qilgan turdagi savolni o‘zingiz tuzing.', time: 90 },
+      { task: 'III chorak uchun o‘zingizga bitta maqsad yozing.', time: 60 },
+      { task: 'Sinfdoshingizga bo‘g‘in sanash usulini bir gapda tushuntiring.', time: 60 },
+    ],
+  },
+
+  /* ===================== 33. Navoiy qit’alari ===================== */
+  {
+    id: 'ad7-navoiy-qita',
+    source: 'III chorak • 33-dars • 123–127-betlar',
+    title: 'Alisher Navoiy hayoti va ijodi. Navoiy qit’alari tahlili',
+    short: 'Navoiy bolaligi va Lutfiy bahosi; qit’a janri, qofiyalanishi; to‘g‘rilik, ilm va amal, til asrash haqidagi qit’alar',
+    theme: { emoji: '📜', grad: 'from-amber-950 via-yellow-700 to-emerald-400', border: 'border-amber-200', tag: '3-fasl • «O‘tmishdan sadolar»' },
+    lesson: [
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '🕌',
+        facts: [
+          { n: '1441–1501', l: 'yashagan yillari' },
+          { n: '4 yosh', l: 'ilmga qiziqish' },
+          { n: '10–12 yosh', l: 'ilk she’rlar' },
+        ],
+        text: 'Navoiy — shoir, davlat arbobi, olim, buyuk mutafakkir. Tarixchilar yozishicha, mashhur shoir Lutfiy yosh Alisherning bir g‘azalini eshitib, o‘zining forsiy va turkiy tillardagi o‘n-o‘n ikki ming she’rini shu bitta g‘azalga almashishga tayyorligini aytgan.',
+        poem: {
+          lines: ['Orazin yopqoch ko‘zimdin sochilur har lahza yosh,', 'Bo‘ylakim, paydo bo‘lur yulduz, nihon bo‘lg‘och quyosh...'],
+          author: 'Alisher Navoiy',
+        },
+        reveal: [{ q: 'Bu baytda qanday o‘xshatish bor?', a: 'Yor yuzini yopganda oshiqning ko‘z yoshlari quyosh botgach chiqadigan yulduzlarga o‘xshatilgan (oraz — yuz, nihon — yashirin).' }],
+      },
+      {
+        title: 'Qit’a',
+        emoji: '🧩',
+        rule: 'Qit’a (arabcha «bo‘lak, parcha») — mumtoz janr; unda muallifning turli mavzudagi fikr-mulohazalari ifodalanadi. Hajmi ikki bayt (to‘rt misra) va undan ortiq; har ikkinchi misra o‘zaro qofiyalanadi.',
+        ruleLabel: 'Ta’rif',
+        poem: {
+          lines: ['Yuqori o‘lturur kim tilasa,', 'Kishilikdan ani yiroq bilgil.', 'O‘lturur safda yuqorilikdin', 'O‘lturur safda yaxshiroq bilgil.'],
+          author: 'Alisher Navoiy',
+        },
+        reveal: [{ q: 'Nega safda o‘tirish yuqorida o‘tirishdan afzal?', a: 'Kamtarlik — insoniylik belgisi; o‘zini yuqori qo‘yish manmanlikdir.' }],
+      },
+      {
+        title: 'Qit’alar g‘oyalari',
+        emoji: '💡',
+        cards: [
+          { e: '📏', t: 'To‘g‘rilik', d: 'To‘g‘ri yo‘l tutsang, ishing ilgari ketadi: kotib bir qalam bilan yuz sahifa yozadi, cho‘pon bir hassa bilan ming qo‘yni haydaydi.' },
+          { e: '📚', t: 'Ilm va amal', d: 'Ilm o‘rgan, lekin bilganingga amal qilmasang, ilm foyda bermaydi.' },
+          { e: '👅', t: 'Tilni asra', d: 'Tilsiz o‘q podshoh qo‘lini o‘padi; bevaqt qichqirgan xo‘rozning boshi kesiladi.' },
+          { e: '🪙', t: 'Mol hirsi', d: 'Oltin-kumushga qo‘l cho‘zsang, kafing qorayadi; ko‘nglingda uning istagini saqlasang, ko‘ngil zanglaydi.' },
+          { e: '🤝', t: 'Hunar ahli', d: 'Haqiqiy hunar — elning hunarini oshkor etish, aybini yopish.' },
+        ],
+        mission: { t: 'Juftlikda (darslik)', d: 'Ikkita qit’ani tanlab jadval to‘ldiring: asosiy g‘oya va uni ifodalovchi kalit so‘zlar.', sec: 420 },
+      },
+    ],
+    pairs: [
+      ['qit’a', 'arabcha «bo‘lak, parcha»'],
+      ['Lutfiy', 'Navoiyning ustozi'],
+      ['oraz', 'yuz'],
+      ['nihon', 'yashirin'],
+      ['tuzluk', 'to‘g‘rilik, halollik'],
+      ['shubon', 'cho‘pon'],
+      ['xurus', 'xo‘roz'],
+      ['tojvar', 'podshoh'],
+    ],
+    quiz: [
+      { q: 'Alisher Navoiy yashagan yillar?', options: ['1441–1501', '1779–1845', '1894–1938', '1336–1405'], answer: 0 },
+      { q: 'Navoiyning g‘azaliga yuksak baho bergan shoir?', options: ['Lutfiy', 'Bobur', 'Uvaysiy', 'Nodira'], answer: 0 },
+      { q: '«Qit’a» so‘zining ma’nosi?', options: ['bo‘lak, parcha', 'yakka', 'u nima?', 'to‘rtlik'], answer: 0 },
+      { q: 'Qit’a eng kamida necha baytdan iborat?', options: ['ikki', 'bir', 'besh', 'o‘n'], answer: 0 },
+      { q: 'Qit’ada qaysi misralar qofiyalanadi?', options: ['har ikkinchi misra', 'barcha misralar', 'faqat birinchi va uchinchi', 'qofiyalanmaydi'], answer: 0 },
+      { q: '«Shubon» so‘zining ma’nosi?', options: ['cho‘pon', 'kotib', 'podshoh', 'xo‘roz'], answer: 0 },
+      { q: 'Navoiy fikricha, ilm qachon foyda bermaydi?', options: ['bilganingga amal qilmasang', 'kitob kam bo‘lsa', 'ustoz bo‘lmasa', 'yosh bo‘lsang'], answer: 0 },
+      { q: 'Bevaqt qichqirgan xo‘roz misoli nimaga chaqiradi?', options: ['tilni tiyishga, o‘z vaqtida gapirishga', 'erta turishga', 'qo‘shiq aytishga', 'parranda boqishga'], answer: 0 },
+      { q: 'Kotib va cho‘pon misoli qaysi g‘oyani isbotlaydi?', options: ['to‘g‘ri yo‘l qiyinchilikni yengillatadi', 'ko‘p mehnat kerak emas', 'qalam muhimroq', 'qo‘y boqish oson'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Navoiy maqtagan xislat', 'Navoiy qoralagan xislat'],
+      items: [
+        { text: 'to‘g‘rilik', cat: 0 }, { text: 'manmanlik', cat: 1 },
+        { text: 'kamtarlik', cat: 0 }, { text: 'xushomad', cat: 1 },
+        { text: 'ilmga amal qilish', cat: 0 }, { text: 'mol-dunyo hirsi', cat: 1 },
+        { text: 'birovning aybini yopish', cat: 0 }, { text: 'bevaqt gapirish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Navoiy kimlar edi?', a: 'Shoir, davlat arbobi, olim, buyuk mutafakkir.' },
+      { q: 'Lutfiy nega yosh Alisherga shunchalik yuksak baho berdi?', a: 'G‘azaldagi yangi, nozik o‘xshatish va yosh shoirning tug‘ma iste’dodi uchun (taxminiy talqin).' },
+      { q: 'Qit’a qanday qofiyalanadi?', a: 'Har ikkinchi misra o‘zaro qofiyalanadi: yiroq bilgil — yaxshiroq bilgil.' },
+      { q: '«Tiling asrag‘il» qit’asining g‘oyasi?', a: 'Tilni tiygan kishi aziz bo‘ladi, o‘rinsiz gapirgan zarar ko‘radi.' },
+      { q: 'Mol hirsi ko‘ngilga qanday ta’sir qiladi?', a: 'Ko‘ngilni zanglatadi — pokligini yo‘qotadi.' },
+    ],
+    odd: [
+      { items: ['qit’a', 'fard', 'ruboiy', 'roman'], answer: 3, why: 'Qolganlari mumtoz she’riy janrlar.' },
+      { items: ['Lutfiy', 'Navoiy', 'Uvaysiy', 'Yesenin'], answer: 3, why: 'Qolganlari mumtoz o‘zbek shoirlari.' },
+      { items: ['kotib', 'cho‘pon', 'xo‘roz', 'akula'], answer: 3, why: 'Akula Navoiy qit’alarida yo‘q.' },
+    ],
+    debate: [
+      { claim: 'Ilmning o‘zi yetarli, amal ikkinchi darajali.', pro: 'Bilim — kuch.', con: 'Navoiy: amalsiz ilm foyda bermaydi.' },
+      { claim: 'Har doim to‘g‘risini aytish kerak.', pro: 'To‘g‘rilik ishni yengillatadi.', con: 'Navoiy tilni asrashga, o‘z vaqtida gapirishga ham chaqiradi.' },
+    ],
+    creative: [
+      { task: 'Bitta qit’a g‘oyasini bugungi tilda bir gapda ayting.', time: 60 },
+      { task: 'Qit’adagi g‘oyaga mos bitta maqol toping.', time: 60 },
+      { task: 'Ikki misrali o‘z pand-nasihatingizni yozing.', time: 120 },
+    ],
+  },
+
+  /* ===================== 34. Navoiy fardlari ===================== */
+  {
+    id: 'ad7-navoiy-fard',
+    source: 'III chorak • 34-dars • 127–128-betlar',
+    title: 'Alisher Navoiy fardlari tahlili',
+    short: 'Fard — bir baytli janr; yomon bilan ulfatchilik, ayb va ko‘zgu, muruvvat va futuvvat; fardga mos maqollar',
+    theme: { emoji: '🪶', grad: 'from-emerald-950 via-teal-700 to-amber-300', border: 'border-teal-200', tag: 'Alisher Navoiy • fard' },
+    lesson: [
+      {
+        title: 'Fard',
+        emoji: '☝️',
+        rule: 'Fard (arabcha «yakka, yolg‘iz») — mumtoz janr; unda muallifning hayotiy kuzatishlariga asoslangan xulosalari ilgari suriladi. Fard bir bayt (ikki misra)dan iborat.',
+        ruleLabel: 'Ta’rif',
+        poem: {
+          lines: ['Yuqar yamonlig‘ angakim, kirar yamon el aro,', 'Ko‘mur aro ilik urg‘on qilur ilgini qaro.'],
+          author: 'Alisher Navoiy',
+        },
+        reveal: [
+          { q: 'Fardning g‘oyasi nima?', a: 'Yomonlar orasiga kirgan odamga yomonlik yuqadi.' },
+          { q: 'Ikkinchi misra nimaga xizmat qiladi?', a: 'Birinchi misradagi fikrni hayotiy misol bilan isbotlaydi: ko‘mirga qo‘l tiqqanning qo‘li qorayadi.' },
+          { q: 'Qaysi maqol fardga mos?', a: '«Qozonga yaqin yursang, qorasi yuqar, yomonga yaqin yursang — balosi».' },
+        ],
+      },
+      {
+        title: 'Fardlar g‘oyalari',
+        emoji: '💎',
+        cards: [
+          { e: '🪞', t: 'Ayb va ko‘zgu', d: 'Kim aybingni aytsa, jahl qilma — u ko‘zgu; ko‘zgu xira bo‘lsa, aybingni ko‘rsatolmaydi.' },
+          { e: '🤐', t: 'O‘z aybingni o‘yla', d: 'Birovning aybini yuziga aytma, o‘z aybing haqida fikr yurit.' },
+          { e: '🍞', t: 'Rizq', d: 'Rizqing tosh bo‘lsa ham, yoqut bo‘lsa ham yetadi — qayg‘u tog‘ini o‘zingga yuklama.' },
+          { e: '🎁', t: 'Muruvvat va futuvvat', d: 'Muruvvat — berish, yeyish emas; futuvvat — qilish, gapirish emas.' },
+          { e: '😠', t: 'Hasad', d: 'Hasadgo‘y haqqa zid bo‘lgani va baxilligi uchun el ichida xor bo‘ladi.' },
+        ],
+        poem: {
+          lines: ['Muruvvat barcha bermakdur, yemak yo‘q,', 'Futuvvat barcha qilmoqdur, demak yo‘q.'],
+          author: 'Alisher Navoiy',
+        },
+        mission: { t: 'Juftlikda (darslik)', d: 'Har bir fard g‘oyasini bitta gap bilan ifodalang yoki unga mos maqol toping.', sec: 480 },
+      },
+      {
+        title: 'Qit’a va fard',
+        emoji: '⚖️',
+        vs: {
+          q: 'Ikki kichik janr',
+          a: { t: 'Qit’a', pts: ['«bo‘lak, parcha»', 'ikki bayt va undan ortiq', 'har ikkinchi misra qofiyalanadi'] },
+          b: { t: 'Fard', pts: ['«yakka, yolg‘iz»', 'bir bayt', 'hayotiy xulosa, hikmat'] },
+        },
+      },
+    ],
+    pairs: [
+      ['fard', 'arabcha «yakka, yolg‘iz»'],
+      ['tiyra', 'xira'],
+      ['zohir', 'ochiq, ayon'],
+      ['xora', 'tosh'],
+      ['futuvvat', 'oliyjanoblik, saxovat'],
+      ['hasud', 'hasadgo‘y'],
+      ['zalil', 'xor, tuban'],
+      ['qut', 'ovqat'],
+    ],
+    quiz: [
+      { q: 'Fard necha baytdan iborat?', options: ['bir', 'ikki', 'to‘rt', 'yetti'], answer: 0 },
+      { q: '«Fard» so‘zining ma’nosi?', options: ['yakka, yolg‘iz', 'bo‘lak', 'u nima?', 'g‘azal'], answer: 0 },
+      { q: 'Navoiy aybni aytgan kishini nimaga o‘xshatadi?', options: ['ko‘zguga', 'quyoshga', 'tog‘ga', 'daryoga'], answer: 0 },
+      { q: '«Futuvvat» nima?', options: ['oliyjanoblik, saxovat', 'xasislik', 'hasad', 'qo‘rquv'], answer: 0 },
+      { q: 'Ko‘mirga qo‘l urganning qo‘li nima bo‘ladi?', options: ['qorayadi', 'oqaradi', 'kuyadi', 'shishadi'], answer: 0 },
+      { q: '«Yuqar yamonlig‘…» fardiga mos maqol?', options: ['Qozonga yaqin yursang, qorasi yuqar', 'Yomonga aytsang siringni, mingta qilar biringni', 'Zolim oshi osh bo‘lmas', 'Til — dil kaliti'], answer: 0 },
+      { q: 'Muruvvat Navoiy fikricha nima?', options: ['berish, yeyish emas', 'ko‘p yeyish', 'gapirish', 'olish'], answer: 0 },
+      { q: 'Ko‘zgu xira bo‘lsa nima bo‘ladi?', options: ['aybni ko‘rsatolmaydi', 'chiroyli bo‘ladi', 'sinadi', 'yorug‘ bo‘ladi'], answer: 0 },
+      { q: 'Fardda ikkinchi misra ko‘pincha qanday vazifa bajaradi?', options: ['fikrni hayotiy misol bilan isbotlaydi', 'taxallusni beradi', 'savol beradi', 'yangi mavzu ochadi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Qit’a', 'Fard'],
+      items: [
+        { text: 'ikki bayt va undan ortiq', cat: 0 }, { text: 'bir bayt', cat: 1 },
+        { text: '«bo‘lak, parcha»', cat: 0 }, { text: '«yakka, yolg‘iz»', cat: 1 },
+        { text: '«Yuqori o‘lturur kim tilasa…»', cat: 0 }, { text: '«Muruvvat barcha bermakdur…»', cat: 1 },
+        { text: '«Ilmdin kasb qilki…»', cat: 0 }, { text: '«Yuqar yamonlig‘ angakim…»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Fardning mazmuni nimaga asoslanadi?', a: 'Muallifning hayotiy kuzatishlari va xulosalariga.' },
+      { q: 'Nega aybni aytgan odamdan xafa bo‘lmaslik kerak?', a: 'U ko‘zgu kabi aybimizni ko‘rsatib, tuzatishga yordam beradi.' },
+      { q: 'Rizq haqidagi fardning g‘oyasi?', a: 'Taqdirdagi rizq yetadi — ortiqcha tashvish va hirs kerak emas.' },
+      { q: 'Hasadgo‘y nega xor bo‘ladi?', a: 'U nohaq odamlarga zid, haqqa ham baxil — el uni hurmat qilmaydi.' },
+      { q: 'Fard va maqolning o‘xshashligi?', a: 'Ikkalasi ham qisqa, hikmatli, hayotiy xulosa beradi.' },
+    ],
+    odd: [
+      { items: ['tiyra', 'zohir', 'xora', 'garpun'], answer: 3, why: 'Garpun fardlardagi so‘z emas.' },
+      { items: ['muruvvat', 'futuvvat', 'saxovat', 'hasad'], answer: 3, why: 'Hasad — illat, qolganlari fazilat.' },
+      { items: ['fard', 'qit’a', 'ruboiy', 'hikoya'], answer: 3, why: 'Hikoya — nasriy janr.' },
+    ],
+    debate: [
+      { claim: 'Yomon do‘st bilan yursang ham o‘zing yaxshi bo‘lib qolaverasan.', pro: 'Inson o‘z irodasiga ega.', con: 'Navoiy: ko‘mirga qo‘l urgan qorayadi.' },
+      { claim: 'Birovning aybini yuziga aytish to‘g‘ri.', pro: 'U tuzatib oladi.', con: 'Navoiy: o‘z aybingni o‘yla, o‘zgani yuziga aytma.' },
+    ],
+    creative: [
+      { task: 'Navoiy fardlaridan biriga mos bitta maqol yozing.', time: 60 },
+      { task: 'Bugungi hayotdan fard g‘oyasiga bitta misol keltiring.', time: 90 },
+      { task: 'Ikki misrali o‘z «fardingiz»ni yozing.', time: 120 },
+    ],
+  },
+
+  /* ===================== 35. Mumtoz janrlar qiyosi ===================== */
+  {
+    id: 'ad7-mumtoz-janrlar',
+    source: 'III chorak • 35-dars • 128–129-betlar',
+    title: 'Mumtoz adabiyotdagi janrlarni qiyoslaymiz',
+    short: 'Ruboiy, qit’a va fard: hajmi, qofiyalanishi, g‘oyasi; Navoiy namunalari asosida qiyosiy jadval',
+    theme: { emoji: '📚', grad: 'from-indigo-950 via-violet-700 to-amber-300', border: 'border-violet-200', tag: 'Mumtoz janrlar' },
+    lesson: [
+      {
+        title: 'Uch kichik janr',
+        emoji: '🧭',
+        table: {
+          head: ['Janr', 'Hajmi', 'Qofiyalanishi'],
+          rows: [
+            ['ruboiy', 'to‘rt misra', 'a-a-b-a (yoki a-a-a-a)'],
+            ['qit’a', 'ikki bayt va undan ortiq', 'har ikkinchi misra: b-a-c-a'],
+            ['fard', 'bir bayt — ikki misra', 'ko‘pincha a-a'],
+          ],
+        },
+        note: 'Ruboiy oldingi sinflarda o‘rganilgan; qofiya tartibi umumiy qoida sifatida berilgan.',
+      },
+      {
+        title: 'Namunalar',
+        emoji: '📖',
+        cards: [
+          { e: '☝️', t: 'Fard', d: 'Takalluf — tanga horg‘inlik; undan voz kechish — jonga orom (takalluf — yuzaki, zo‘rma-zo‘raki).' },
+          { e: '🔷', t: 'Ruboiy', d: 'Saltanat istagan saxiy va va’dasiga vafodor bo‘lishi, faqr istagan esa rozi bo‘lishi shart.' },
+          { e: '🧩', t: 'Qit’a', d: 'Olimlar orasida gadolikdan or qilma: bu ularga nodonlar podsholigidan ortiq.' },
+          { e: '🎁', t: 'Fard', d: 'Saxiy odamdan elga ham ehson-u bezak, ham axloqidan osoyishtalik keladi.' },
+        ],
+        poem: {
+          lines: ['Kim istasa saltanat, saxodur anga shart,', 'Har va’daki aylasa, vafodur anga shart.', 'Kim faqr talab qilsa, fanodur anga shart,', 'Ollig‘a nekim kelsa, rizodur anga shart.'],
+          author: 'Alisher Navoiy',
+        },
+        reveal: [{ q: 'Bu namuna qaysi janr va nega?', a: 'Ruboiy: to‘rt misra; bu namunada to‘rttala misra «…o, anga shart» bilan qofiyalangan (a-a-a-a).' }],
+      },
+      {
+        title: 'Qiyosiy jadval',
+        emoji: '📊',
+        steps: [
+          { e: '1️⃣', t: 'Janrni aniqlang', d: 'Misralarni sanang.' },
+          { e: '2️⃣', t: 'Qofiyani toping', d: 'Misra oxiridagi ohangdosh so‘zlarni belgilang.' },
+          { e: '3️⃣', t: 'G‘oyani yozing', d: 'Bir gapda.' },
+          { e: '4️⃣', t: 'Kalit so‘zlar', d: 'G‘oyani ifodalovchi 2–3 so‘z.' },
+        ],
+        mission: { t: 'Guruhlarda (darslik)', d: 'To‘rt namunani jadvalga soling: janri, qofiyalanishi, asosiy g‘oyasi, kalit so‘zlari.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['ruboiy', 'to‘rt misrali janr'],
+      ['qit’a', 'ikki bayt va undan ortiq'],
+      ['fard', 'bir baytli janr'],
+      ['takalluf', 'yuzaki, zo‘rma-zo‘raki'],
+      ['saxo', 'saxovat'],
+      ['faqr', 'kambag‘allik, kamtarlik'],
+      ['ahli ma’ni', 'olimlar, bilimdonlar'],
+      ['ahli surat', 'nodon kishilar'],
+    ],
+    quiz: [
+      { q: 'Ruboiy necha misradan iborat?', options: ['to‘rt', 'ikki', 'olti', 'sakkiz'], answer: 0 },
+      { q: 'Fard necha misradan iborat?', options: ['ikki', 'to‘rt', 'bir', 'olti'], answer: 0 },
+      { q: 'Qit’ada qaysi misralar qofiyalanadi?', options: ['har ikkinchi misra', 'faqat birinchi', 'hech qaysi', 'faqat uchinchi'], answer: 0 },
+      { q: '«Ahli ma’ni» kimlar?', options: ['olimlar, bilimdonlar', 'nodonlar', 'podshohlar', 'savdogarlar'], answer: 0 },
+      { q: '«Saxo» so‘zi nimani bildiradi?', options: ['saxovat', 'sahro', 'saroy', 'sabr'], answer: 0 },
+      { q: 'Ruboiyda saltanat istaganga nima shart?', options: ['saxovat va vafo', 'boylik', 'qilich', 'ko‘p qo‘shin'], answer: 0 },
+      { q: 'Nega olimlar orasida gadolik nodonlar podsholigidan ortiq?', options: ['ilm ahli qadri boylik va mansabdan yuqori', 'olimlar boy', 'gadolik oson', 'podsholik yomon'], answer: 0 },
+      { q: 'Janrni aniqlashda birinchi qadam?', options: ['misralarni sanash', 'muallifni topish', 'sarlavha o‘qish', 'rasm chizish'], answer: 0 },
+      { q: 'Uchala janrni nima birlashtiradi?', options: ['qisqa shaklda hikmatli fikr', 'uzun syujet', 'nasriy shakl', 'dialog'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ruboiy', 'Fard'],
+      items: [
+        { text: 'to‘rt misra', cat: 0 }, { text: 'ikki misra', cat: 1 },
+        { text: '«Kim istasa saltanat…»', cat: 0 }, { text: '«Takalluf erur tang‘a farsudaliq…»', cat: 1 },
+        { text: 'a-a-b-a', cat: 0 }, { text: 'bir bayt', cat: 1 },
+        { text: 'ikki bayt — to‘rtlik', cat: 0 }, { text: '«Xaliq o‘lg‘an saxiydin…»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Ruboiy va qit’aning farqi?', a: 'Ruboiy aniq to‘rt misra; qit’a ikki bayt va undan ortiq, faqat juft misralar qofiyalanadi.' },
+      { q: 'Fardni qanday tanib olamiz?', a: 'U bitta baytdan — ikki misradan iborat.' },
+      { q: 'Takalluf haqidagi fard g‘oyasi?', a: 'Soxtalik va zo‘rma-zo‘rakilik odamni charchatadi, samimiylik jonga orom beradi.' },
+      { q: 'Saxiy haqidagi fard g‘oyasi?', a: 'Saxiy odam elga ham moddiy, ham ma’naviy foyda keltiradi.' },
+      { q: 'Kichik janrlar nega xalq orasida tez tarqalgan?', a: 'Qisqa, yodda oson qoladi va hikmatli.' },
+    ],
+    odd: [
+      { items: ['ruboiy', 'qit’a', 'fard', 'qissa'], answer: 3, why: 'Qissa — nasriy janr.' },
+      { items: ['saxo', 'vafo', 'rizo', 'zulm'], answer: 3, why: 'Zulm ruboiyda shart qilingan fazilat emas.' },
+      { items: ['bayt', 'misra', 'qofiya', 'bob'], answer: 3, why: 'Bob — nasriy asar qismi.' },
+    ],
+    debate: [
+      { claim: 'Qisqa she’r uzun she’rdan kuchliroq.', pro: 'Qisqa fikr yodda qoladi.', con: 'Chuqur tuyg‘u uchun keng hajm kerak.' },
+      { claim: 'Samimiylik odobdan muhimroq.', pro: 'Takalluf charchatadi.', con: 'Odob ham jamiyatda zarur.' },
+    ],
+    creative: [
+      { task: 'Bitta fardni bugungi tilga o‘girib yozing.', time: 90 },
+      { task: 'Saxovat haqida 2 misrali «fard» yozing.', time: 120 },
+      { task: 'Uch janrni bir gapda farqlab bering.', time: 60 },
+    ],
+  },
+
+  /* ===================== 36. Uvaysiy — «Sog‘indim» ===================== */
+  {
+    id: 'ad7-uvaysiy-sogindim',
+    source: 'III chorak • 36-dars • 130–132-betlar',
+    title: 'Jahon otin Uvaysiy hayoti va ijodi. G‘azal janri haqida tushuncha. «Sog‘indim» g‘azali tahlili',
+    short: 'Qo‘qon adabiy muhiti; Uvaysiy hayoti; g‘azal tuzilishi va taxallus; ona sog‘inchi — «Sog‘indim» g‘azali',
+    theme: { emoji: '🌹', grad: 'from-rose-950 via-pink-700 to-amber-200', border: 'border-rose-200', tag: 'Jahon otin Uvaysiy (1779–1845)' },
+    lesson: [
+      {
+        title: 'Qo‘qon adabiy muhiti',
+        emoji: '🏰',
+        text: 'XVIII–XIX asrlarda bugungi davlatlar o‘rnida Buxoro, Qo‘qon va Xiva xonliklari bo‘lgan. XIX asr boshida Qo‘qon taxtiga Umarxon o‘tirgach, ilm-ma’rifat, adabiyot va madaniyat rivojlandi. Biroq ichki ziddiyatlar va oddiy xalqqa adolatsizlik og‘ir ijtimoiy muhitni ham yuzaga keltirdi.',
+      },
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '👩‍🏫',
+        facts: [
+          { n: '1779–1845', l: 'yashagan yillari' },
+          { n: 'Marg‘ilon', l: 'tug‘ilgan joyi' },
+          { n: 'Uvaysiy, Vaysiy', l: 'taxalluslari' },
+        ],
+        list: [
+          'Onasi otin — qizlarga ta’lim beruvchi o‘qimishli ayol bo‘lgan.',
+          'Otasi va akasidan musiqa va she’riyat ilmini o‘rgangan.',
+          'Umarxonning rafiqasi, shoira Nodirabegim va boshqa ijodkor ayollarga she’riyatdan dars bergan.',
+          'Muammo — she’rda fikrni yashirin ifodalash san’atini mukammal egallagan.',
+        ],
+      },
+      {
+        title: 'G‘azal',
+        emoji: '📜',
+        rule: 'G‘azal — Sharq adabiyotida keng tarqalgan janr. Birinchi baytdagi ikki misra o‘zaro qofiyalanadi, keyingi baytlarda har ikkinchi misra ularga qofiyadosh bo‘ladi (a-a, b-a, v-a…). Ko‘pincha oxirgi baytda muallif taxallusi keltiriladi.',
+        ruleLabel: 'Ta’rif',
+        text: 'Dastlab ishq-muhabbat mavzusida yozilgan, keyin ijtimoiy, falsafiy, pand-nasihat, hajviy g‘azallar ham paydo bo‘lgan. Qofiyadan keyin takrorlanadigan so‘z yoki so‘zlar radif deyiladi: «qabul etkil», «sog‘indim».',
+      },
+      {
+        title: '«Sog‘indim»',
+        emoji: '💞',
+        poem: {
+          lines: [
+            'Bukun, ey do‘stlar, farzandi jononimni sog‘indim,',
+            'Gado bo‘lsam, ne ayb, ul shohi davronimni sog‘indim.',
+            'Musofirman, g‘aribman, bekas-u ham benavodurman,',
+            'Vujudim darda to‘ldi, emdi darmonimni sog‘indim.',
+          ],
+          author: 'Uvaysiy',
+        },
+        text: 'Lirik qahramon — ona: u farzandini «shohi davronim», «darmonim», «mohi tobonim» (nurli oyim), «uyimning ziynati» deb ataydi; o‘zini esa gado, musofir, bekas deydi.',
+        reveal: [
+          { q: 'Ona nega o‘zini «gado», farzandini «shohi davron» deydi?', a: 'Zidlantirish: farzandsiz ona o‘zini qashshoq his qiladi, farzand esa unga butun dunyodek qadrli.' },
+          { q: 'Farzandga berilgan nomlar g‘oyani qanday ochadi?', a: 'Farzand — davo, nur, boylik va uy ziynati: u yo‘q bo‘lsa, onaga olam qorong‘u.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'G‘azaldan ona farzandini atagan barcha so‘zlarni toping va eng ta’sirlisini tanlab, sababini ayting.', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['Uvaysiy', 'Jahon otinning taxallusi'],
+      ['Marg‘ilon', 'Uvaysiy tug‘ilgan shahar'],
+      ['Nodirabegim', 'Uvaysiydan dars olgan shoira'],
+      ['muammo', 'she’rda fikrni yashirin ifodalash'],
+      ['bekas', 'hech kimi yo‘q'],
+      ['benavo', 'bechora, faqir'],
+      ['mohi tobon', 'nurli oy'],
+      ['ro‘z-shab', 'kecha-kunduz'],
+    ],
+    quiz: [
+      { q: 'Uvaysiy qayerda tug‘ilgan?', options: ['Marg‘ilonda', 'Qo‘qonda', 'Buxoroda', 'Xivada'], answer: 0 },
+      { q: 'Uvaysiy yashagan yillar?', options: ['1779–1845', '1441–1501', '1894–1938', '1889–1929'], answer: 0 },
+      { q: 'Uvaysiydan she’riyat ilmi o‘rgangan shoira?', options: ['Nodirabegim', 'Zulfiya', 'Lutfiy', 'Navoiy'], answer: 0 },
+      { q: 'G‘azalning birinchi baytida qaysi misralar qofiyalanadi?', options: ['ikkala misra', 'faqat birinchi', 'hech biri', 'faqat ikkinchi'], answer: 0 },
+      { q: 'G‘azalning oxirgi baytida ko‘pincha nima keladi?', options: ['taxallus', 'sarlavha', 'sana', 'savol'], answer: 0 },
+      { q: '«Sog‘indim» g‘azalida lirik qahramon kim?', options: ['ona', 'ota', 'farzand', 'shoh'], answer: 0 },
+      { q: '«Sog‘indim» so‘zi g‘azalda qanday vazifada?', options: ['radif — har baytda takrorlanadi', 'taxallus', 'sarlavha emas', 'qofiya emas, tasodifiy so‘z'], answer: 0 },
+      { q: '«Gado — shohi davron» juftligi qaysi vosita?', options: ['zidlantirish', 'retrospektiva', 'syujet', 'portret'], answer: 0 },
+      { q: 'Farzandni «darmonim» deyishining ma’nosi?', options: ['farzand onaga davo', 'farzand shifokor', 'ona kasal emas', 'dori kerak'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Ona o‘zini ataydi', 'Ona farzandini ataydi'],
+      items: [
+        { text: 'gado', cat: 0 }, { text: 'shohi davron', cat: 1 },
+        { text: 'musofir', cat: 0 }, { text: 'darmon', cat: 1 },
+        { text: 'bekas', cat: 0 }, { text: 'mohi tobon', cat: 1 },
+        { text: 'benavo', cat: 0 }, { text: 'uyimning ziynati', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Umarxon davri Qo‘qonda qanday edi?', a: 'Ilm, adabiyot va madaniyat rivojlandi, lekin ijtimoiy adolatsizlik ham bor edi.' },
+      { q: 'Uvaysiyning bilimli bo‘lib yetishishida kimlar o‘rni katta?', a: 'Otin onasi, musiqa va she’riyatni o‘rgatgan otasi va akasi.' },
+      { q: 'Radif nima?', a: 'G‘azalda qofiyadan keyin har baytda takrorlanuvchi so‘z yoki so‘zlar.' },
+      { q: '«Qorong‘u bo‘ldi olam ko‘zima» satri nimani bildiradi?', a: 'Farzandidan judolik onaning olamini zulmatga aylantirgan.' },
+      { q: 'G‘azalning asosiy g‘oyasi?', a: 'Ona mehri va farzand sog‘inchi — dunyodagi eng kuchli tuyg‘ulardan.' },
+    ],
+    odd: [
+      { items: ['matla’ (birinchi bayt)', 'radif', 'taxallus', 'kulminatsiya'], answer: 3, why: 'Kulminatsiya — syujet qismi.' },
+      { items: ['Uvaysiy', 'Nodira', 'Umarxon', 'Lermontov'], answer: 3, why: 'Qolganlari Qo‘qon adabiy muhiti vakillari.' },
+      { items: ['Buxoro', 'Qo‘qon', 'Xiva', 'Ryazan'], answer: 3, why: 'Qolganlari xonliklar.' },
+    ],
+    debate: [
+      { claim: 'Ona mehri dunyodagi eng kuchli tuyg‘u.', pro: 'G‘azal shuni isbotlaydi.', con: 'Vatan, do‘stlik mehri ham shunchalik kuchli.' },
+      { claim: 'Mumtoz g‘azalni bugungi tilga o‘girib o‘qish kerak.', pro: 'Tushunish osonlashadi.', con: 'Asl ohang va ma’no nozikligi yo‘qoladi.' },
+    ],
+    creative: [
+      { task: 'Onangizga atab «sog‘indim» so‘zi bilan tugaydigan bitta misra yozing.', time: 90 },
+      { task: 'G‘azaldan bir baytni bugungi tilda bayon qiling.', time: 90 },
+      { task: 'O‘zingizga taxallus o‘ylab toping va nega shunday ekanini ayting.', time: 60 },
+    ],
+  },
+
+  /* ===================== 37. «Mendin o‘rgandi», «Dog‘ o‘ldi» ===================== */
+  {
+    id: 'ad7-uvaysiy-gazallar',
+    source: 'III chorak • 37-dars • 133–134-betlar',
+    title: '«Mendin o‘rgandi» va «Dog‘ o‘ldi, dog‘ o‘ldi» g‘azallari tahlili',
+    short: 'Bulbul, falak, shafaq va sadaf ham lirik qahramondan o‘rgangan; zamona kulfati va ko‘ngil dog‘i; radif va tabiat tasviri',
+    theme: { emoji: '🐦', grad: 'from-fuchsia-950 via-rose-700 to-orange-300', border: 'border-rose-200', tag: 'Uvaysiy g‘azallari' },
+    lesson: [
+      {
+        title: '«Mendin o‘rgandi»',
+        emoji: '🌅',
+        poem: {
+          lines: [
+            'Ki bulbul nola, afg‘on aylamakni mandin o‘rgandi,',
+            'Vujudin sham’i so‘zon aylamakni mandin o‘rgandi.',
+          ],
+          author: 'Uvaysiy',
+        },
+        text: 'Lirik qahramon aytadi: bulbul nola qilishni, sham yonishni, falak bag‘rini qon qilishni, shafaq qizil etakni, sanam sochini parishon qilishni, hatto quyosh tun-kun shoshib izlashni undan o‘rgangan. Oxirgi baytda: Vaysiy qanoat qilib, ko‘nglidan she’r gavharini topdi — sadaf ham yirik dur yetishtirishni undan o‘rgangan.',
+        reveal: [
+          { q: 'Lirik qahramon nega o‘zini bulbulga o‘xshatadi?', a: 'Ikkalasi ham oshiq: bulbul gulga, lirik qahramon yorga intiladi va nola qiladi.' },
+          { q: 'Tabiat hodisalari g‘azalda nimaga xizmat qiladi?', a: 'Ishq dardini mubolag‘a bilan ulug‘laydi: butun olam lirik qahramondan o‘rgangan.' },
+          { q: 'Sadaf va dur qanoatga qanday aloqador?', a: 'Sadaf ichida sabr bilan dur yetiladi; qanoat qilgan shoir ham ko‘nglidan she’r gavharini topadi.' },
+        ],
+      },
+      {
+        title: '«Dog‘ o‘ldi, dog‘ o‘ldi»',
+        emoji: '💔',
+        poem: {
+          lines: [
+            'Zamona kulfatidin bu ko‘ngul dog‘ o‘ldi, dog‘ o‘ldi,',
+            'Bu charxi bemuruvvatdin ko‘ngul dog‘ o‘ldi, dog‘ o‘ldi.',
+          ],
+          author: 'Uvaysiy',
+        },
+        text: 'Lirik qahramon ko‘nglini zamona kulfati, rahmsiz falak, adolatsiz raqiblar, kaltafahm va yomon so‘zli odamlar jarohatlagan. Ko‘ngli g‘unchadek ochilmay dog‘ bo‘ldi. Oxirgi baytda Umarxon tilga olinadi.',
+        reveal: [
+          { q: '«Ko‘ngli dog‘» odamni qanday tasavvur qilasiz?', a: 'Ko‘p ozor ko‘rgan, ichida dardi bor, lekin uni yashirib yurgan inson.' },
+          { q: 'Radifning ikki marta takrorlanishi («dog‘ o‘ldi, dog‘ o‘ldi») qanday ta’sir beradi?', a: 'Dard chuqurligini kuchaytiradi, nola ohangini beradi.' },
+        ],
+        mission: { t: 'Guruhlarda', d: 'Har bir g‘azaldan radif, qofiya va taxallusni toping; g‘azal kayfiyatini 3 so‘z bilan ifodalang.', sec: 420 },
+      },
+      {
+        title: 'Ikki g‘azal',
+        emoji: '⚖️',
+        vs: {
+          q: 'Kayfiyat va mavzu',
+          a: { t: '«Mendin o‘rgandi»', pts: ['ishq dardi', 'mubolag‘a, tabiat tasviri', 'qanoat — she’r gavhari'] },
+          b: { t: '«Dog‘ o‘ldi»', pts: ['zamona kulfati', 'nola, shikoyat', 'yaxshi so‘zga ilinj'] },
+        },
+      },
+    ],
+    pairs: [
+      ['afg‘on', 'faryod, nola'],
+      ['sham’i so‘zon', 'yonuvchi sham'],
+      ['hilol', 'yangi oy'],
+      ['sadaf', 'durning qobig‘i'],
+      ['durri g‘alton', 'yirik dur'],
+      ['bemuruvvat', 'rahmsiz'],
+      ['andalib', 'bulbul'],
+      ['qabihguftor', 'yomon so‘zlovchi'],
+    ],
+    quiz: [
+      { q: '«Mendin o‘rgandi» g‘azalida nola qilishni kim o‘rgangan?', options: ['bulbul', 'qarg‘a', 'burgut', 'turna'], answer: 0 },
+      { q: '«Andalib» so‘zining ma’nosi?', options: ['bulbul', 'gul', 'oy', 'sham'], answer: 0 },
+      { q: 'Sadaf nimaning qobig‘i?', options: ['durning', 'yong‘oqning', 'tuxumning', 'anorning'], answer: 0 },
+      { q: '«Dog‘ o‘ldi» g‘azalida qaysi xon tilga olinadi?', options: ['Umarxon', 'Xudoyorxon', 'Amir Temur', 'Bobur'], answer: 0 },
+      { q: '«Dog‘ o‘ldi, dog‘ o‘ldi» g‘azalda qanday vazifada?', options: ['radif', 'taxallus', 'sarlavha', 'epigraf'], answer: 0 },
+      { q: 'Oxirgi baytdagi «Vaysiy» nima?', options: ['shoiraning taxallusi', 'shahar nomi', 'qush', 'xon'], answer: 0 },
+      { q: 'Lirik qahramon ko‘nglini nima jarohatlagan?', options: ['zamona kulfati va yomon so‘zli odamlar', 'kasallik', 'sovuq', 'ochlik'], answer: 0 },
+      { q: '«Hatto quyosh mendan o‘rgandi» degan fikr qaysi vosita?', options: ['mubolag‘a', 'retrospektiva', 'syujet', 'kinoya'], answer: 0 },
+      { q: 'Sadaf va dur misoli qaysi fazilatni ulug‘laydi?', options: ['qanoat va sabr', 'boylik', 'jasorat', 'hasad'], answer: 0 },
+    ],
+    sort: {
+      categories: ['«Mendin o‘rgandi»', '«Dog‘ o‘ldi, dog‘ o‘ldi»'],
+      items: [
+        { text: 'bulbul nolasi', cat: 0 }, { text: 'zamona kulfati', cat: 1 },
+        { text: 'shafaq', cat: 0 }, { text: 'rahmsiz falak', cat: 1 },
+        { text: 'sadaf va dur', cat: 0 }, { text: 'ochilmagan g‘uncha', cat: 1 },
+        { text: 'yonuvchi sham', cat: 0 }, { text: 'Umarxon', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: '«Mendin o‘rgandi» g‘azalining g‘oyasi?', a: 'Lirik qahramon ishqi shunchalik kuchliki, tabiat ham undan o‘rgangan.' },
+      { q: 'Lirik qahramon izlayotgan yorni qanday tasavvur qilasiz?', a: 'Oy yuzli, hilol qoshli, sochlari parishon go‘zal (o‘quvchi talqini).' },
+      { q: '«Dog‘ o‘ldi» g‘azalida lirik qahramon kimga murojaat qiladi?', a: 'Suhbatdoshiga: so‘zimdan yomon gumon qilma, yaxshi so‘z bilan ko‘nglimni shod qil, deydi.' },
+      { q: 'Ko‘ngil dog‘idan qanday qutulish mumkin?', a: 'Yaxshi so‘z, samimiy suhbat, do‘stlar mehri (o‘quvchi fikri).' },
+      { q: 'Ikki g‘azalni nima birlashtiradi?', a: 'Dardli kayfiyat, radif va oxirgi baytdagi taxallus.' },
+    ],
+    odd: [
+      { items: ['bulbul', 'sham', 'shafaq', 'turna'], answer: 3, why: 'Turna — Hamzatov she’ridan.' },
+      { items: ['radif', 'qofiya', 'taxallus', 'tugun'], answer: 3, why: 'Tugun — syujet qismi.' },
+      { items: ['afg‘on', 'nola', 'faryod', 'quvonch'], answer: 3, why: 'Qolganlari bir ma’nodosh so‘zlar.' },
+    ],
+    debate: [
+      { claim: 'Mubolag‘a she’rni yolg‘onga aylantiradi.', pro: 'Quyosh hech kimdan o‘rganmaydi.', con: 'Mubolag‘a tuyg‘u kuchini ko‘rsatadi, yolg‘on emas.' },
+      { claim: 'Dardni she’rda aytish yengillik beradi.', pro: 'Ko‘ngil bo‘shaydi.', con: 'Dard ichda saqlansa, yaxshiroq.' },
+    ],
+    creative: [
+      { task: '«…ni mendin o‘rgandi» qolipida o‘zingiz haqingizda bir misra yozing.', time: 90 },
+      { task: 'Ko‘ngli dog‘ do‘stga bitta yaxshi so‘z yozing.', time: 60 },
+      { task: 'Bir tabiat hodisasini mubolag‘a bilan tasvirlang.', time: 60 },
+    ],
+  },
+
+  /* ===================== 38. Uvaysiy chistonlari ===================== */
+  {
+    id: 'ad7-uvaysiy-chiston',
+    source: 'III chorak • 38-dars • 135-bet',
+    title: 'Uvaysiy chistonlari tahlili. Loyiha',
+    short: 'Chiston — she’riy topishmoq; «gumbaz» chistoni va xalq topishmoqlari; belgi va ishoralar; o‘z chistonimizni yozamiz',
+    theme: { emoji: '🧩', grad: 'from-red-900 via-rose-600 to-yellow-200', border: 'border-red-200', tag: 'Uvaysiy • chiston' },
+    lesson: [
+      {
+        title: 'Chiston',
+        emoji: '❓',
+        rule: 'Mumtoz adabiyotda she’riy topishmoq chiston (forscha «U nima?») deb ataladi.',
+        ruleLabel: 'Ta’rif',
+        poem: {
+          lines: [
+            'Ul na gumbazdur, eshigi, tuynugidin yo‘q nishon,',
+            'Necha gulgunpo‘sh qizlar anda aylabdur makon.',
+            'Sindurub gumbazni qizlar holidin olsam xabar,',
+            'Yuzlariga parda tortig‘liq turarlar bag‘ri qon.',
+          ],
+          author: 'Uvaysiy',
+        },
+        reveal: [{ q: 'Bu gumbaz nima?', a: 'Anor: eshiksiz «gumbaz» ichida parda ortida qizil donalar — «bag‘ri qon qizlar».' }],
+      },
+      {
+        title: 'Xalq topishmoqlari bilan qiyos',
+        emoji: '🍎',
+        cards: [
+          { e: '🏺', t: 'Xalq topishmog‘i', d: '«Kichkina dekcha, ichi to‘la mixcha.»' },
+          { e: '🏠', t: 'Xalq topishmog‘i', d: '«Qirq hujrada qirq qizlar.»' },
+          { e: '🕌', t: 'Uvaysiy chistoni', d: 'Gumbaz, gulgun libosli qizlar, parda — nozik she’riy obrazlar.' },
+        ],
+        reveal: [{ q: 'Bir narsani tasvirlashda qanday farq bor?', a: 'Xalq topishmog‘i qisqa va sodda; chistonda vazn, qofiya, go‘zal o‘xshatish va his bor.' }],
+      },
+      {
+        title: 'Belgi va ishoralar',
+        emoji: '🔎',
+        reveal: [
+          { q: '«Poyi yo‘q, yursa boshi birla yurar…» — bu nima?', a: 'Qalam: oyog‘i yo‘q, uchi (boshi) bilan yuradi.' },
+          { q: '«Sabz to‘nliq, yoz yog‘ochning boshida, qish yalang‘och…» — bu nima?', a: 'Daraxt bargi (yaproq).' },
+        ],
+        note: 'Darslikdagi boshqa chistonlar javobini sinf bilan birga toping — qaysi belgi yordam berganini ayting.',
+        mission: { t: 'Loyiha (darslik)', d: 'Guruhlar tanish bir narsani tanlab, 2–4 misrali chiston yozadi. Boshqa guruhlar javobini topadi.', sec: 900 },
+      },
+    ],
+    pairs: [
+      ['chiston', 'forscha «U nima?»'],
+      ['gumbaz chistoni', 'anor'],
+      ['poy', 'oyoq'],
+      ['mahbub', 'sevikli'],
+      ['so‘ngok', 'suyak'],
+      ['kasir', 'ko‘p, mo‘l'],
+      ['gulgunpo‘sh', 'qizil libosli'],
+      ['topishmoq', 'chistonning xalqdagi o‘xshashi'],
+    ],
+    quiz: [
+      { q: 'Chiston nima?', options: ['she’riy topishmoq', 'qisqa hikoya', 'maqol', 'g‘azal turi'], answer: 0 },
+      { q: '«Chiston» so‘zi qaysi tildan?', options: ['forscha', 'arabcha', 'ruscha', 'turkcha'], answer: 0 },
+      { q: '«Ul na gumbazdur…» chistonining javobi?', options: ['anor', 'olma', 'tarvuz', 'yong‘oq'], answer: 0 },
+      { q: '«Poy» so‘zining ma’nosi?', options: ['oyoq', 'bosh', 'qo‘l', 'ko‘z'], answer: 0 },
+      { q: '«Poyi yo‘q, yursa boshi birla yurar» — bu nima?', options: ['qalam', 'ilon', 'daryo', 'soat'], answer: 0 },
+      { q: '«So‘ngok» so‘zining ma’nosi?', options: ['suyak', 'qanot', 'tumshuq', 'pat'], answer: 0 },
+      { q: 'Chistondagi «bag‘ri qon qizlar» nimaga ishora?', options: ['anorning qizil donalariga', 'gullarga', 'qushlarga', 'yulduzlarga'], answer: 0 },
+      { q: 'Chistonni xalq topishmog‘idan nima ajratadi?', options: ['vazn, qofiya va nozik she’riy obrazlar', 'javobi yo‘qligi', 'nasrda yozilgani', 'uzun hikoya'], answer: 0 },
+      { q: 'Chiston yozishda eng muhimi?', options: ['narsaning aniq belgilarini yashirin ishora bilan berish', 'javobni ochiq aytish', 'uzoq yozish', 'qofiyasiz yozish'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Chiston (mumtoz)', 'Xalq topishmog‘i'],
+      items: [
+        { text: '«Ul na gumbazdur…»', cat: 0 }, { text: '«Qirq hujrada qirq qizlar»', cat: 1 },
+        { text: '«Ul nadurkim, poyi yo‘q…»', cat: 0 }, { text: '«Kichkina dekcha, ichi to‘la mixcha»', cat: 1 },
+        { text: 'muallifi ma’lum — Uvaysiy', cat: 0 }, { text: 'muallifi — xalq', cat: 1 },
+        { text: 'vaznli, qofiyali bayt', cat: 0 }, { text: 'qisqa, sodda gap', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Uvaysiy chiston yaratishda nega mohir bo‘lgan?', a: 'U muammo — fikrni yashirin ifodalash san’atini mukammal egallagan.' },
+      { q: 'Gumbaz chistonida qaysi belgilar javobga yordam beradi?', a: 'Eshiksiz gumbaz, ichida qizil libosli qizlar, yuzlarida parda.' },
+      { q: 'Chistonlar qanday maqsadda yaratilgan?', a: 'Zehnni charxlash, kuzatuvchanlikni o‘stirish va so‘z san’atidan zavq berish uchun.' },
+      { q: 'Chiston yozish rejasini ayting.', a: 'Narsani tanlash, 3 belgisini topish, ularni o‘xshatish bilan yashirish, savol bilan tugatish.' },
+      { q: 'Chiston va g‘azalning umumiyligi?', a: 'Ikkalasi ham vaznli, qofiyali she’riy shakl.' },
+    ],
+    odd: [
+      { items: ['chiston', 'topishmoq', 'muammo', 'masal'], answer: 3, why: 'Qolganlari yashirin javobli shakllar.' },
+      { items: ['poy', 'so‘ngok', 'kasir', 'darmon'], answer: 3, why: 'Darmon «Sog‘indim» g‘azalidan.' },
+      { items: ['anor', 'qalam', 'barg', 'Umarxon'], answer: 3, why: 'Qolganlari chiston javoblari.' },
+    ],
+    debate: [
+      { claim: 'Chiston — bolalar o‘yini.', pro: 'Topishmoq bolalikda aytiladi.', con: 'Mumtoz chiston nozik san’at, kattalar ham zavqlanadi.' },
+      { claim: 'Qiyin chiston yaxshi chiston.', pro: 'Ko‘proq o‘ylashga majbur qiladi.', con: 'Hech kim topolmasa, zavq yo‘qoladi.' },
+    ],
+    creative: [
+      { task: 'Sinfdagi bir buyum uchun ikki misrali chiston yozing.', time: 180 },
+      { task: 'Anor uchun o‘z o‘xshatishingizni yozing.', time: 60 },
+      { task: 'Bitta xalq topishmog‘ini eslab, uni chiston uslubida qayta yozing.', time: 120 },
+    ],
+  },
+
+  /* ===================== 39. Qodiriy — muallif ===================== */
+  {
+    id: 'ad7-qodiriy-muallif',
+    source: 'III chorak • 39-dars • 136–138-betlar',
+    title: 'Abdulla Qodiriy. «Mehrobdan chayon» romanidan boblar: Muallif hayoti va ijodi. «Asarni o‘qishga tayyorlanamiz»',
+    short: 'Birinchi o‘zbek romani muallifi; jadidlar; Qo‘qon xonligi va Xudoyorxon davri; Anvar va Ra’no qissasi; asar nomi sirlari',
+    theme: { emoji: '🦂', grad: 'from-stone-900 via-amber-800 to-red-400', border: 'border-amber-200', tag: 'Abdulla Qodiriy (1894–1938)' },
+    lesson: [
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '✍️',
+        facts: [
+          { n: '1894–1938', l: 'yashagan yillari' },
+          { n: 'Julqunboy', l: 'taxallusi' },
+          { n: '1-', l: 'o‘zbek romani muallifi' },
+        ],
+        list: [
+          'Toshkentda bog‘bon oilasida tug‘ilgan; musulmon va rus-tuzem maktablarida, madrasada, Moskvadagi Adabiyot institutida o‘qigan.',
+          'Rus, arab va fors tillarini yaxshi bilgan.',
+          'Jadidlar qatorida millat erki uchun kurashgan; otasidan eshitgan xotiralar asarlariga asos bo‘lgan.',
+          '«O‘tkan kunlar», «Mehrobdan chayon» romanlari ko‘plab tillarga tarjima qilingan.',
+          'Sho‘ro hukumati uni «xalq dushmani» deb qamagan va 1938-yilda otib o‘ldirgan.',
+        ],
+      },
+      {
+        title: 'Tarixiy fon',
+        emoji: '🏰',
+        text: 'Roman voqealari XIX asr o‘rtalarida Qo‘qon xonligida, so‘nggi hukmdorlardan biri Xudoyorxon davrida kechadi. Bu paytda Toshkent kabi hududlar Rossiya tomonidan egallangan edi; 1870-yillarda xonlik butunlay tugatilgan.',
+        reveal: [
+          { q: 'Mehrob nima?', a: 'Masjidda qibla tomonga qaratib qurilgan, imom namoz o‘qiydigan joy.' },
+          { q: 'Asar nega «Mehrobdan chayon» deb nomlangan bo‘lishi mumkin?', a: 'Muqaddas joyda — ulamolar orasida chayondek zaharli, hiylakor kimsalar bor; ular dindor qiyofasida yovuzlik qiladi.' },
+        ],
+      },
+      {
+        title: 'Asarning boshlanishi',
+        emoji: '📖',
+        steps: [
+          { e: '👦', t: 'Anvar', d: 'Kambag‘al bo‘yoqchi o‘g‘li: 3 yoshida otasidan, 7 yoshida onasidan ayrilib, opasi qo‘lida qoladi.' },
+          { e: '🏫', t: 'Solih maxdum', d: 'Uning maktabida o‘qiydi, 12 yoshida maxdum xonadoniga farzandlikka beriladi.' },
+          { e: '🖋️', t: 'Mirzaboshi', d: 'O‘tkir zehni bilan xon saroyida mirzaboshi lavozimiga ko‘tariladi.' },
+          { e: '💞', t: 'Ra’no', d: 'Ustozining qizi Ra’noni sevadi.' },
+          { e: '🦂', t: 'Fitna', d: 'Hasadgo‘y mulla Abdurahmon kabi kimsalar Ra’no ta’rifini xonga yetkazadi; xon qizga uylanmoqchi bo‘ladi.' },
+          { e: '🏃', t: 'Qochish', d: 'Anvar va Ra’no qochadi; xon do‘sti Sultonalini ayblab, o‘limga hukm qiladi.' },
+        ],
+        mission: { t: 'Juftlikda', d: 'Anvar hayotidagi qiyinchiliklar va yutuqlarni ikki ustunga yozing. Qaysi xislatlar uni yuksaltirgan?', sec: 360 },
+      },
+    ],
+    pairs: [
+      ['Abdulla Qodiriy', '«Mehrobdan chayon»'],
+      ['Julqunboy', 'Qodiriy taxallusi'],
+      ['jadidlar', 'millat erki uchun kurashgan ziyolilar'],
+      ['mehrob', 'imom namoz o‘qiydigan joy'],
+      ['Xudoyorxon', 'roman davridagi Qo‘qon xoni'],
+      ['Anvar', 'mirzaboshi'],
+      ['Ra’no', 'Solih maxdumning qizi'],
+      ['Sultonali', 'Anvarning do‘sti'],
+    ],
+    quiz: [
+      { q: 'Abdulla Qodiriy qayerda tug‘ilgan?', options: ['Toshkentda', 'Qo‘qonda', 'Andijonda', 'Buxoroda'], answer: 0 },
+      { q: 'Qodiriy taxallusi?', options: ['Julqunboy', 'Vaysiy', 'Navoiy', 'Cho‘lpon'], answer: 0 },
+      { q: 'Birinchi o‘zbek romani muallifi?', options: ['Abdulla Qodiriy', 'Hamza', 'Muhammad Ali', 'Nabi Jaloliddin'], answer: 0 },
+      { q: '«Mehrobdan chayon» voqealari qaysi xonlikda?', options: ['Qo‘qon', 'Buxoro', 'Xiva', 'Qozon'], answer: 0 },
+      { q: 'Anvar saroyda qanday lavozimga ko‘tariladi?', options: ['mirzaboshi', 'vazir', 'qozi', 'mufti'], answer: 0 },
+      { q: 'Anvar kimning qizini sevadi?', options: ['Solih maxdumning', 'xonning', 'Sultonalining', 'muftining'], answer: 0 },
+      { q: 'Qodiriy nega qatag‘on qilindi?', options: ['mustamlakachilikka qarshi asarlari uchun', 'o‘g‘irlik uchun', 'savdo uchun', 'kasalligi uchun'], answer: 0 },
+      { q: 'Nega Anvarni hasadgo‘ylar ko‘ra olmadi?', options: ['madrasada o‘qimay, kambag‘al bo‘lib yuqori lavozimga chiqqani uchun', 'u boy edi', 'u xonning o‘g‘li edi', 'u qo‘pol edi'], answer: 0 },
+      { q: '«Mehrobdan chayon» nomi nimaga ishora?', options: ['muqaddas joydagi hiylakor, yovuz kimsalarga', 'masjiddagi hasharotga', 'cho‘l hayvonlariga', 'xon saroyiga'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Qodiriy hayoti', 'Roman voqeasi'],
+      items: [
+        { text: 'bog‘bon oilasi', cat: 0 }, { text: 'bo‘yoqchi o‘g‘li Anvar', cat: 1 },
+        { text: 'Moskvadagi Adabiyot instituti', cat: 0 }, { text: 'Solih maxdum maktabi', cat: 1 },
+        { text: '«O‘tkan kunlar»', cat: 0 }, { text: 'mirzaboshilik', cat: 1 },
+        { text: '1938-yil', cat: 0 }, { text: 'Anvar va Ra’noning qochishi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Jadidlar kimlar?', a: 'XX asr boshida yangi g‘oyalar orqali millatni mustamlakadan ozod etishga bel bog‘lagan o‘zbek ziyolilari.' },
+      { q: 'Qodiriy asarlariga nima asos bo‘lgan?', a: 'Otasidan eshitgan xotiralar, otasi guvoh bo‘lgan voqealar.' },
+      { q: 'Anvarni kim tarbiyaladi?', a: 'Avval opasi, keyin ustozi Solih maxdum.' },
+      { q: 'Xon nega Sultonalini aybladi?', a: 'Anvarning qochishida do‘sti sifatida unga yordam bergan deb gumon qildi.' },
+      { q: 'Roman davrida Qo‘qon xonligining ahvoli qanday edi?', a: 'Hududlarining bir qismi, jumladan Toshkent, Rossiya tomonidan egallangan; xonlik zaiflashgan edi.' },
+    ],
+    odd: [
+      { items: ['Anvar', 'Ra’no', 'Sultonali', 'Santyago'], answer: 3, why: 'Santyago — «Chol va dengiz»dan.' },
+      { items: ['«O‘tkan kunlar»', '«Mehrobdan chayon»', '«Obid ketmon»', '«Ota»'], answer: 3, why: '«Ota» — Nabi Jaloliddin hikoyasi.' },
+      { items: ['rus', 'arab', 'fors', 'ispan'], answer: 3, why: 'Qodiriy bilgan tillar ro‘yxatida ispan tili yo‘q.' },
+    ],
+    debate: [
+      { claim: 'Iste’dod kelib chiqishdan muhimroq.', pro: 'Anvar kambag‘al bo‘lsa ham yuksaldi.', con: 'Atrofidagilar uni kelib chiqishi uchun ko‘ra olmadi.' },
+      { claim: 'Anvar va Ra’noning qochishi to‘g‘ri qaror.', pro: 'Muhabbatini himoya qilishning boshqa yo‘li yo‘q edi.', con: 'Do‘sti Sultonali og‘ir ahvolga tushdi.' },
+    ],
+    creative: [
+      { task: 'Asar nomiga o‘z talqiningizni bir gapda yozing.', time: 60 },
+      { task: 'Anvarga uning ustozi tilidan bir gaplik nasihat yozing.', time: 90 },
+      { task: 'Qodiriy haqida bitta savol yozing — sinfdoshingiz javob bersin.', time: 60 },
+    ],
+  },
+
+  /* ===================== 40. «Chayonning namoyishi» ===================== */
+  {
+    id: 'ad7-chayon-namoyishi',
+    source: 'III chorak • 40-dars • 138–143-betlar',
+    title: '«Chayonning namoyishi» bobi tahlili',
+    short: 'Masjid hujrasidagi suhbat: Shahodat mufti, Kalonshoh va mulla Abdurahmon; Sultonali haqidagi bahs va imzosiz ariza fitnasi',
+    theme: { emoji: '🕯️', grad: 'from-zinc-950 via-amber-900 to-orange-500', border: 'border-orange-200', tag: '«Mehrobdan chayon» • 53-bob' },
+    lesson: [
+      {
+        title: 'Hujra va uning egalari',
+        emoji: '📚',
+        text: 'Kech kirgan, masjid hujrasida sham yonmoqda. Tancha atrofida ikki mufti — Shahodat mufti va Kalonshoh mirzo qo‘llarini isitib o‘tiribdi. Tokchada «Sharhi mullo Jomiy», «Hikmatul-ayn», «Al-viqoya» kabi qalin kitoblar terilgan, qoziqda ulkan salla osig‘liq. Xuftandan so‘ng hujra egasi — mulla Abdurahmon kiradi.',
+        reveal: [{ q: 'Muallif tokchadagi kitoblarni nega sanab o‘tadi?', a: 'Bu odamlar ilmli, dindor ko‘rinadi — lekin keyingi suhbat ularning ichki qiyofasi boshqacha ekanini ochadi: tashqi va ichki zidlik.' }],
+      },
+      {
+        title: 'Suhbat',
+        emoji: '🗣️',
+        steps: [
+          { e: '😤', t: 'Muftining noroziligi', d: 'Anvar o‘rniga Sultonali mirzaboshi bo‘ldi — muftilar undan ham norozi.' },
+          { e: '📰', t: '«Havodis»', d: 'Mufti voqeani aytadi: Anvar qiz bilan Sultonalinikiga kelgan, ertalab Sultonali xonga xabar bergan, oshiq-ma’shuq esa g‘oyib — joyida Sultonaliga atalgan haqoratli xat.' },
+          { e: '🦂', t: 'Abdurahmonning gumoni', d: 'Hammasi Sultonali bilan Anvarning o‘yini: «qarg‘a qarg‘aning ko‘zini cho‘qirmi?»' },
+          { e: '⚔️', t: 'Bahs', d: 'Kalonshoh qarshi chiqadi: Sultonali mansab uchun do‘stiga xiyonat qilgan; dalil va guvohsiz ayblab bo‘lmaydi.' },
+          { e: '📝', t: 'Fitna', d: 'Mufti: haqiqat muhim emas, Sultonalini o‘rindan tushirish kerak — xonga imzosiz ariza yozamiz.' },
+        ],
+        quote: { text: 'Rahmat, o‘g‘lim, rahmat. Seni tuqqan onangg‘a va o‘qutg‘an ustozingga rahmat.', by: 'Shahodat mufti' },
+      },
+      {
+        title: 'Obrazlar',
+        emoji: '🎭',
+        table: {
+          head: ['Obraz', 'Xususiyatlari'],
+          rows: [
+            ['mulla Abdurahmon', 'ayyor, hiylakor, iljayib turuvchi; «bir o‘q bilan bir necha qushni urish»ni ko‘zlaydi'],
+            ['Shahodat mufti', 'tadbirkor fitnachi: haqiqatni emas, foydani o‘ylaydi'],
+            ['Kalonshoh', 'har gapga qarshi chiquvchi, ehtiyotkor; lekin oxiri fitnaga ko‘nadi'],
+          ],
+        },
+        reveal: [
+          { q: 'Uch obrazning umumiy jihati?', a: 'Ilmli ko‘rinishi ortida hasad va mansab ilinji; begunoh odamga tuhmat qilishga tayyor.' },
+          { q: 'Ariza qanday mazmunda bo‘lishi mumkin?', a: 'Sultonali Anvar bilan til biriktirib, xonni aldagan, degan tuhmat (o‘quvchi taxmini).' },
+        ],
+        note: 'Roman asosida «O‘zbekfilm» 1975-yilda «Zulmatni tark etib» filmini suratga olgan; Abdurahmon rolida Shuhrat Ergashev.',
+        mission: { t: 'Guruhlarda', d: 'Har guruh bir obrazni oladi: uning 3 ta gapi yoki harakatini topib, xarakterini isbotlaydi.', sec: 480 },
+      },
+    ],
+    pairs: [
+      ['Shahodat mufti', 'fitnaning tadbirkori'],
+      ['Kalonshoh', 'har gapga qarshi chiquvchi'],
+      ['mulla Abdurahmon', 'hujra egasi, ayyor'],
+      ['havodis', 'hodisalar'],
+      ['tancha', 'sandal'],
+      ['sabnoma', 'so‘kib yozilgan xat'],
+      ['sarmunshiy', 'mirzaboshi'],
+      ['mu’tamad', 'ishonchli'],
+    ],
+    quiz: [
+      { q: 'Bob voqeasi qayerda kechadi?', options: ['masjid hujrasida', 'xon saroyida', 'bozorda', 'Sultonalining uyida'], answer: 0 },
+      { q: 'Hujra egasi kim?', options: ['mulla Abdurahmon', 'Shahodat mufti', 'Kalonshoh', 'Anvar'], answer: 0 },
+      { q: 'Anvar o‘rniga kim mirzaboshi bo‘ldi?', options: ['Sultonali', 'Abdurahmon', 'Kalonshoh', 'Solih maxdum'], answer: 0 },
+      { q: '«Tancha» so‘zining ma’nosi?', options: ['sandal', 'sham', 'tokcha', 'salla'], answer: 0 },
+      { q: 'Muftilar xonga qanday ariza yozmoqchi?', options: ['imzosiz ariza', 'imzoli ariza', 'she’riy maktub', 'tabrik'], answer: 0 },
+      { q: 'Oshiq-ma’shuq joyida nima qoldirilgan?', options: ['Sultonaliga atalgan haqoratli xat', 'pul', 'kitob', 'uzuk'], answer: 0 },
+      { q: '«Qarg‘a qarg‘aning ko‘zini cho‘qirmi?» bilan Abdurahmon nima demoqchi?', options: ['do‘stlar bir-biriga xiyonat qilmaydi — bu o‘yin', 'qarg‘alar yomon', 'Sultonali sodiq emas', 'Anvar aybdor'], answer: 0 },
+      { q: 'Shahodat mufti uchun nima muhim?', options: ['Sultonalini o‘rindan tushirish', 'haqiqatni topish', 'Anvarni qutqarish', 'xonni maqtash'], answer: 0 },
+      { q: 'Tokchadagi kitoblar tasviri nimani ochadi?', options: ['tashqi ilmli qiyofa va ichki yovuzlik zidligini', 'kutubxona boyligini', 'muftilar o‘qishini', 'hech narsani'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Abdurahmon', 'Kalonshoh'],
+      items: [
+        { text: 'yer ostidan qarab iljayadi', cat: 0 }, { text: 'har gapga qarshi chiqadi', cat: 1 },
+        { text: '«bu Anvar va Sultonalining o‘yini»', cat: 0 }, { text: '«shar’an guvoh kerak»', cat: 1 },
+        { text: 'hujra egasi', cat: 0 }, { text: 'imzosiz arizaga shubha qiladi', cat: 1 },
+        { text: '«bir o‘q bilan necha qushni urganlar»', cat: 0 }, { text: 'mufti bilan ko‘p yil birga yurgan', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Muftilar nega Sultonalidan norozi?', a: 'U ularning ilinjiga to‘g‘ri kelmaydi; mansabga ular istamagan odam o‘tirdi.' },
+      { q: 'Abdurahmonning dalili nima?', a: 'Sultonali va Anvar qalin do‘st edi — do‘st do‘stiga xiyonat qilmaydi, demak hammasi o‘yin.' },
+      { q: 'Kalonshoh nega qarshi chiqdi?', a: 'Gumon dalil emas, ayblash uchun guvoh kerak; Sultonali mansab uchun do‘stiga xiyonat qilgan deb o‘ylaydi.' },
+      { q: 'Nega ariza imzosiz bo‘lishi kerak?', a: 'Xon ishonmasa, yozganlar jazolanmasin, deb.' },
+      { q: 'Bob nima uchun «Chayonning namoyishi» deb nomlangan?', a: 'Unda «mehrobdagi chayonlar» — fitnachi ulamolarning asl qiyofasi ochiladi.' },
+    ],
+    odd: [
+      { items: ['Shahodat mufti', 'Kalonshoh', 'Abdurahmon', 'Ra’no'], answer: 3, why: 'Qolganlari hujradagi suhbat ishtirokchilari.' },
+      { items: ['tancha', 'sham', 'salla', 'garpun'], answer: 3, why: 'Garpun hujrada yo‘q.' },
+      { items: ['tuhmat', 'hasad', 'fitna', 'sadoqat'], answer: 3, why: 'Sadoqat — fazilat, qolganlari illat.' },
+    ],
+    debate: [
+      { claim: 'Abdurahmon — eng xavfli obraz.', pro: 'U eng ayyori va g‘oyani o‘zi beradi.', con: 'Shahodat mufti fitnani amalga oshiradi.' },
+      { claim: 'Gumon asosida ayblash mumkin.', pro: 'Ba’zan gumon to‘g‘ri chiqadi.', con: 'Kalonshoh ham aytganidek, dalilsiz ayblash adolatsizlik.' },
+    ],
+    creative: [
+      { task: 'Muftilar yozgan arizaning birinchi gapini taxmin qilib yozing.', time: 90 },
+      { task: 'Mulla Abdurahmonning portretini 2 gapda chizing.', time: 90 },
+      { task: 'Bobga boshqa sarlavha o‘ylab toping.', time: 60 },
+    ],
+  },
+];
+
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
+  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3, ...ADABIYOT_7_P4], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
@@ -34320,7 +35347,7 @@ function questionBank(topic) {
   // 1) Ustoz/darslik test savollari — asosiy manba
   (topic.quiz || []).forEach((x, i) => {
     if (!x || !x.q || !Array.isArray(x.options) || x.options.filter(Boolean).length < 2) return;
-    push({ key: `quiz:${i}`, q: qClip(x.q), options: x.options, answer: x.answer ?? 0, src: 'quiz' });
+    push({ key: `quiz:${i}`, q: qClip(x.q), options: x.options, answer: x.answer ?? 0, src: 'quiz', fact: `q:${i}` });
   });
 
   // 2) Juftliklar — ikki yo‘nalishda
@@ -34328,8 +35355,8 @@ function questionBank(topic) {
   if (pairs.length >= 3) {
     pairs.forEach(([a, b], i) => {
       const others = pairs.filter((_, j) => j !== i);
-      if (qFits(a, 70) && qFits(b, 120)) push(qMake(`pa:${i}`, `${qQuote(a)} — unga qaysi javob mos keladi?`, b, qDistractors(b, others.map((p) => p[1])), 'pairs'));
-      if (qFits(a, 60) && qFits(b, 120)) push(qMake(`pb:${i}`, `Qaysi biri bunga mos keladi: ${qQuote(b)}?`, a, qDistractors(a, others.map((p) => p[0])), 'pairs'));
+      if (qFits(a, 70) && qFits(b, 120)) push(qMake(`pa:${i}`, `${qQuote(a)} — unga qaysi javob mos keladi?`, b, qDistractors(b, others.map((p) => p[1])), 'pairs', 3, { fact: `p:${i}` }));
+      if (qFits(a, 60) && qFits(b, 120)) push(qMake(`pb:${i}`, `Qaysi biri bunga mos keladi: ${qQuote(b)}?`, a, qDistractors(a, others.map((p) => p[0])), 'pairs', 3, { fact: `p:${i}` }));
     });
   }
 
@@ -34340,12 +35367,12 @@ function questionBank(topic) {
       const inCat = sort.items.filter((x) => x.cat === ci).map((x) => x.text);
       const outCat = sort.items.filter((x) => x.cat !== ci).map((x) => x.text);
       if (outCat.length < 2) return;
-      inCat.forEach((t, k) => push(qMake(`so:${ci}:${k}`, `Qaysi biri ${qQuote(cat)} guruhiga kiradi?`, t, qDistractors(t, outCat), 'sort')));
+      inCat.forEach((t, k) => push(qMake(`so:${ci}:${k}`, `Qaysi biri ${qQuote(cat)} guruhiga kiradi?`, t, qDistractors(t, outCat), 'sort', 3, { fact: `s:${qClip(t).toLowerCase()}` })));
     });
     sort.items.forEach((it, k) => {
       const cat = sort.categories[it.cat];
       if (!cat || !qFits(it.text, 80)) return;
-      push(qMake(`sg:${k}`, `${qQuote(it.text)} qaysi guruhga kiradi?`, cat, qDistractors(cat, sort.categories), 'sort', 2));
+      push(qMake(`sg:${k}`, `${qQuote(it.text)} qaysi guruhga kiradi?`, cat, qDistractors(cat, sort.categories), 'sort', 2, { fact: `s:${qClip(it.text).toLowerCase()}` }));
     });
   }
 
@@ -34394,16 +35421,17 @@ function questionBank(topic) {
 }
 
 /** Qaysi savol necha marta chiqqani (mavzu bo‘yicha). Sahifa yangilansa ham sessiya davomida saqlanadi. */
-const Q_USED_KEY = 'darsplay_q_used_v1';
+const Q_USED_KEY = 'darsplay_q_used_v2';
 let Q_USED = null;
 function qUsedStore() {
   if (Q_USED) return Q_USED;
   Q_USED = {};
-  try { Q_USED = JSON.parse(sessionStorage.getItem(Q_USED_KEY) || '{}') || {}; } catch { Q_USED = {}; }
+  // localStorage: keyingi darsda (brauzer yopilib ochilganda) ham oldingi savollar oxiriga suriladi
+  try { Q_USED = JSON.parse(localStorage.getItem(Q_USED_KEY) || '{}') || {}; } catch { Q_USED = {}; }
   return Q_USED;
 }
 function qUsedSave() {
-  try { sessionStorage.setItem(Q_USED_KEY, JSON.stringify(Q_USED || {})); } catch { /* sessionStorage yopiq bo‘lishi mumkin */ }
+  try { localStorage.setItem(Q_USED_KEY, JSON.stringify(Q_USED || {})); } catch { /* localStorage yopiq bo‘lishi mumkin */ }
 }
 
 /**
@@ -34428,16 +35456,31 @@ function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
   const srcN = {};
   // Savol-javobdan yasalgan testlarda variantlar osonroq topiladi — bitta o‘yinda ko‘pi bilan 2 tasi
   const SRC_CAP = { qa: 2, odd: 2, lesson: 3 };
+  // Bitta fakt (juftlik ikki yo‘nalishda, guruhlashdagi bitta so‘z) bir o‘yinda bir marta so‘raladi;
+  // oldingi savol javobi keyingi savol matnida bo‘lsa (yoki aksincha) — bu ham takror/ishora, olinmaydi
+  const facts = new Set();
+  const overlaps = (x) => {
+    const t = x.q.toLowerCase();
+    const a = qClip(x.options[x.answer]).toLowerCase();
+    return ranked.some((y) => {
+      const ya = qClip(y.options[y.answer]).toLowerCase();
+      return (ya.length >= 4 && t.includes(ya)) || (a.length >= 4 && y.q.toLowerCase().includes(a));
+    });
+  };
   order.forEach((x) => {
     if (ranked.length >= n) return;
     const a = qClip(x.options[x.answer]).toLowerCase();
     const t = x.q.toLowerCase();
     if (answers.has(a) || (texts[t] || 0) >= 2 || (srcN[x.src] || 0) >= (SRC_CAP[x.src] ?? n)) return;
+    if ((x.fact && facts.has(x.fact)) || overlaps(x)) return;
+    if (x.fact) facts.add(x.fact);
     answers.add(a);
     texts[t] = (texts[t] || 0) + 1;
     srcN[x.src] = (srcN[x.src] || 0) + 1;
     ranked.push(x);
   });
+  // Yetmasa: avval faktlari takrorlanmaydiganlar, keyin qolganlari
+  if (ranked.length < n) order.forEach((x) => { if (ranked.length < n && !ranked.includes(x) && !(x.fact && facts.has(x.fact))) { if (x.fact) facts.add(x.fact); ranked.push(x); } });
   if (ranked.length < n) order.forEach((x) => { if (ranked.length < n && !ranked.includes(x)) ranked.push(x); });
   ranked.forEach((x) => { used[x.key] = (used[x.key] || 0) + 1; });
   qUsedSave();
@@ -34447,9 +35490,11 @@ function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
 /** «Rostmi?» o‘yini uchun to‘g‘ri/noto‘g‘ri tasdiqlar. */
 function tfCards(topic) {
   const out = [];
-  const pairs = topic.pairs || [];
-  pairs.forEach((p, i) => {
-    const others = pairs.filter((_, j) => j !== i);
+  const allPairs = topic.pairs || [];
+  // Har safar juftliklarning bir qismi — kartalar bir xil bo‘lib qolmasin
+  const pairs = shuffle(allPairs).slice(0, 6);
+  pairs.forEach((p) => {
+    const others = allPairs.filter((x) => x !== p);
     if (others.length && Math.random() < 0.5) {
       const o = others[Math.floor(Math.random() * others.length)];
       out.push({ a: p[0], b: o[1], ok: false, right: p[1] });
@@ -34457,7 +35502,7 @@ function tfCards(topic) {
       out.push({ a: p[0], b: p[1], ok: true, right: p[1] });
     }
   });
-  drawQuestions(topic, 8, { filter: (q) => q.src !== 'odd' && q.src !== 'seq' }).forEach((q) => {
+  drawQuestions(topic, 8, { filter: (q) => q.src !== 'odd' && q.src !== 'seq' && q.src !== 'pairs' }).forEach((q) => {
     const right = q.options[q.answer];
     if (Math.random() < 0.5) out.push({ q: q.q, b: right, ok: true, right });
     else {
