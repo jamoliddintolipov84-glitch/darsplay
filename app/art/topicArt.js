@@ -27,6 +27,12 @@ export const TOPIC_ART = {
   'ot7-25': 'afisha',
   'ot7-28': 'kasb',
   'ot7-30': 'robot',
+  'ot7-32': 'kasb',
+  'ot7-35': 'tabiat',
+  'ot7-38': 'infografika',
+  'ot7-42': 'oila',
+  'ot7-45': 'kitob',
+  'ot7-49': 'rasadxona',
 
   /* ---------- Ona tili, 8-sinf ---------- */
   dalillash: 'qishloq',
