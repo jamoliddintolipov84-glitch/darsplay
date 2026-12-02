@@ -33,6 +33,7 @@ import { FIZIKA_9_P2 } from './fizika/fizika9b';
 import { Scene } from './art/scenes';
 import { artOf } from './art/topicArt';
 import { AD9_MEDIA } from './adabiyot/ad9-media';
+import { AD8_MEDIA } from './adabiyot/ad8-media';
 
 /* ============================================================
    1. MOCK MA’LUMOTLAR
@@ -460,6 +461,7 @@ const ADABIYOT_8 = [
       },
       {
         title: 'Baxshi va do‘mbira',
+        video: AD8_MEDIA.baxshi,
         text: 'Baxshilar dostonni yoddan, do‘mbira jo‘rligida kuylaydi. Do‘mbira — xalq dostonlarini kuylashda ishlatiladigan cholg‘u asbobi. «Alla», «Yor-yor», «Omonyor» kabi qo‘shiqlar kabi dostonlar ham xalq og‘zaki ijodi namunasidir.',
         table: {
           head: ['«Ravshan» dostoni', 'Ma’lumot'],
@@ -2290,6 +2292,7 @@ const ADABIYOT_8_P2 = [
     lesson: [
       {
         title: '«Ayoqingg‘a tushar...» g‘azali',
+        video: AD8_MEDIA.lutfiy,
         poem: {
           lines: [
             'Ayoqingg‘a tushar har lahza gisu,',
@@ -4444,6 +4447,7 @@ const ADABIYOT_8_P4 = [
       },
       {
         title: 'Tarixiy fon',
+        video: AD8_MEDIA.jaloliddin,
         text: 'Fojia 1217–1224-yillarda mo‘g‘ul istilosiga qarshi kurashgan Jaloliddin Manguberdi haqida. Chingizxon qo‘shinlari Xorazmshohlar davlatiga 1219-yildan bostirib kira boshlagan.',
         list: [
           'Sulton Alovuddin Muhammad harbiy xatosi tufayli jang maydonini tark etgan.',
@@ -6418,6 +6422,7 @@ const ADABIYOT_8_P5 = [
     lesson: [
       {
         title: 'Tabiat lirikasi',
+        video: AD8_MEDIA.iltijo,
         text: 'Tabiat tasviri ifodalangan she’rlarda shoir tabiat manzarasi orqali o‘z ruhiy holatini, hayot haqidagi o‘ylarini ifodalaydi.',
         rule: '«Iltijo» she’rida bahor — hayot, yoshlik, umid va go‘zallik timsoli. Har band «Bahor, ketma mening bog‘imdan» naqaroti bilan tugaydi.',
         ruleLabel: 'Asosiy obraz',
@@ -6650,6 +6655,7 @@ const ADABIYOT_8_P5 = [
     lesson: [
       {
         title: '«Sevgi bu...» — g‘oya',
+        video: AD8_MEDIA.myusuf,
         text: 'She’r matnini darslikning 222-betidan ifodali o‘qing. Lirik qahramon sevgining mohiyati haqida falsafiy o‘ylaydi.',
         rule: 'Shoirning ikki ta’rifi: sevmoq — kechirmoq; sevmoq — o‘zingni anglamoq. Kimnidir sevishdan oldin inson o‘zini sevishi, anglashi kerak.',
         ruleLabel: 'Asosiy fikr',
@@ -7937,6 +7943,7 @@ const ADABIYOT_9 = [
     lesson: [
       {
         title: 'Boboxon tog‘idagi nomardlik',
+        video: AD9_MEDIA.alpomishFilm,
         emoji: '⛓️',
         steps: [
           { e: '⛓️', t: 'Qalmoqlar hiylasi', d: 'Ko‘kaldosh boshliq alplar Qorajonni tog‘da bog‘lab, Boychibor tuyog‘iga qulmix qoqadi.' },
@@ -9784,6 +9791,7 @@ const ADABIYOT_9_P2 = [
     lesson: [
       {
         title: 'Uch turda ham usta',
+        video: AD9_MEDIA.oybekMuzey,
         emoji: '🏆',
         facts: [
           { n: '1905', l: '10-yanvar, Toshkent, Gavkush mahallasi — bo‘zchi oilasi' },
@@ -11065,6 +11073,7 @@ const ADABIYOT_9_P3 = [
       },
       {
         title: 'Maxtumquli Firog‘iy (1733–1783)',
+        video: AD9_MEDIA.maxtumquliFilm,
         emoji: '📜',
         cards: [
           { e: '🏫', t: 'Ta’lim', d: 'Xivadagi Sherg‘ozi va Buxorodagi Ko‘kaldosh madrasalarida o‘qigan.' },
@@ -12253,6 +12262,7 @@ const ADABIYOT_9_P4 = [
       },
       {
         title: 'Hayot yo‘li',
+        video: AD9_MEDIA.boburDoc,
         emoji: '🗺️',
         cards: [
           { e: '🏔️', t: 'Andijon', d: 'Otasidan keyin hokim bo‘ldi.' },
@@ -13120,6 +13130,7 @@ const ADABIYOT_9_P5 = [
     lesson: [
       {
         title: 'Tong yulduzi',
+        video: AD9_MEDIA.cholponFilm,
         emoji: '🌅',
         facts: [
           { n: '1897', l: 'Andijon, Qatorterak mahallasi' },
@@ -32267,7 +32278,75 @@ function XAudio({ a }) {
   );
 }
 
+const cfThumb = (id, t = 20) => `https://videodelivery.net/${id}/thumbnails/thumbnail.jpg?time=${t}s&height=540`;
+
+function fmtDur(sec) {
+  if (!sec) return '';
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = Math.floor(sec % 60);
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(s2).padStart(2, '0')}` : `${m}:${String(s2).padStart(2, '0')}`;
+}
+
+/** Sayt ichida ochiladigan video (Cloudflare Stream pleyeri). Fayl nusxalanmaydi — RTM oqimidan ijro. */
+function XVideoEmbed({ v }) {
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef(null);
+  const full = () => {
+    const el = boxRef.current;
+    if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  };
+  return (
+    <div className="dp-sticker relative mt-6 overflow-hidden rounded-[2rem] bg-ink p-4 text-white md:p-5">
+      <div className="dp-girih pointer-events-none absolute inset-0 opacity-30" />
+      <div className="relative">
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-1">
+          <span className="text-sm md:text-base font-extrabold uppercase tracking-wide text-amber-300">{v.label || 'Darslik videosi'}{v.page ? ` • ${v.page}-bet` : ''}{v.dur ? ` • ${fmtDur(v.dur)}` : ''}</span>
+          {v.title && <span className="w-full text-xl md:text-2xl font-black leading-snug">{v.title}</span>}
+        </div>
+        <div ref={boxRef} className="relative aspect-video w-full overflow-hidden rounded-3xl bg-black ring-1 ring-white/10">
+          {open ? (
+            <iframe
+              src={`https://iframe.videodelivery.net/${v.cf}?autoplay=true&preload=auto&poster=${encodeURIComponent(cfThumb(v.cf, v.thumb ?? 20))}`}
+              title={v.title || 'Video'}
+              className="absolute inset-0 h-full w-full border-0"
+              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+          ) : (
+            <button type="button" onClick={() => setOpen(true)} className="group absolute inset-0 block h-full w-full" aria-label="Videoni ko‘rish">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cfThumb(v.cf, v.thumb ?? 20)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+              <span className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-anor-500 text-white shadow-[0_18px_40px_-12px_rgba(226,70,63,.95)] transition group-hover:scale-110">
+                <Play size={46} fill="currentColor" className="ml-1.5" />
+              </span>
+              <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-5 py-2 text-lg font-extrabold">Videoni ko‘rish</span>
+            </button>
+          )}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3 px-1">
+          {open && (
+            <button type="button" onClick={full} className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-base font-extrabold ring-1 ring-white/15 hover:bg-white/20">
+              <Maximize size={20} /> To‘liq ekran
+            </button>
+          )}
+          {open && (
+            <button type="button" onClick={() => setOpen(false)} className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-base font-extrabold ring-1 ring-white/15 hover:bg-white/20">
+              <X size={20} /> Yopish
+            </button>
+          )}
+          {v.href && (
+            <a href={v.href} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-blue-200 underline-offset-4 hover:text-white hover:underline">
+              Ochilmasa: RTM sahifasida <ExternalLink size={15} />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function XVideoLink({ v }) {
+  if (v.cf) return <XVideoEmbed v={v} />;
   return (
     <a
       href={v.href}
