@@ -3,8 +3,11 @@ export const A9 = {
   "ot9-6": {
     "video": {
       "href": "https://qr.rtmuzedu.uz/9/ona_t/ozbek?card=1",
+      "cf": "38ec8587976965338ea0a68cd5b64309",
+      "dur": 81,
+      "thumb": 30,
       "page": 19,
-      "title": "Darslikdagi videoni ochish"
+      "title": "Darslikdagi video (Respublika tashxis markazi)"
     }
   },
   "ot9-13": {
@@ -65,8 +68,11 @@ export const A9 = {
   "ot9-71": {
     "video": {
       "href": "https://qr.rtmuzedu.uz/9/ona_t/ozbek?card=7",
+      "cf": "92063545f0e22d1fa1fc055fb6c27389",
+      "dur": 272,
+      "thumb": 60,
       "page": 196,
-      "title": "Darslikdagi videoni ochish"
+      "title": "Darslikdagi video (O‘zbekiston yoshlar ittifoqi)"
     }
   }
 };
