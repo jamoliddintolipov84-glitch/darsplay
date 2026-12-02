@@ -8,6 +8,8 @@ import { OT7_EXTRA } from './ot7-extra';
 import { OT7_T3 } from './ot7-mavzular-3';
 import { OT7_T4 } from './ot7-mavzular-4';
 import { OT7_T5 } from './ot7-mavzular-5';
+import { OT7_T6 } from './ot7-mavzular-6';
+import { OT7_T7 } from './ot7-mavzular-7';
 
 const G1 = 'Ijtimoiy tarmoqlar';
 const G2 = 'Zamonamiz qahramonlari';
@@ -1355,7 +1357,7 @@ function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
 function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 /* 21–30-mavzular ixcham shaklda yozilgan (ot7-mavzular-3.js) */
-const T3 = [...OT7_T3, ...OT7_T4, ...OT7_T5].map((t) => ({ ...t, quiz: t.quiz.map(xQuiz), letters: t.letters.map(xLetter), spell: t.spell.map(xSpell) }));
+const T3 = [...OT7_T3, ...OT7_T4, ...OT7_T5, ...OT7_T6, ...OT7_T7].map((t) => ({ ...t, quiz: t.quiz.map(xQuiz), letters: t.letters.map(xLetter), spell: t.spell.map(xSpell) }));
 
 export const ONA_TILI_7_ALL = [...BASE, ...T3].map((t) => {
   const x = OT7_EXTRA[t.id];
