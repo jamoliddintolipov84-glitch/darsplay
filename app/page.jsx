@@ -29382,9 +29382,791 @@ const ADABIYOT_7_P5 = [
 ];
 
 
+const ADABIYOT_7_P6 = [
+  /* ===================== 61. Zunnunova va Iqbol Mirzo lirikasini solishtirish ===================== */
+  {
+    id: 'ad7-giyoh-qiyos',
+    source: 'IV chorak • 61-dars • 204–207-betlar',
+    title: 'Saida Zunnunova va Iqbol Mirzo lirikasini solishtirish',
+    short: 'Mustaqil tahlil: «Hayotdan nolisa birov…», «Qog‘oz gul», «Go‘yo», «Horg‘in rohat» — g‘oya, obraz, tasvir vositalari',
+    theme: { emoji: '🌸', grad: 'from-rose-900 via-pink-600 to-lime-200', border: 'border-pink-200', tag: 'Mustaqil mutolaa va tahlil' },
+    lesson: [
+      {
+        title: 'Saida Zunnunova she’rlari',
+        emoji: '🌷',
+        cards: [
+          { e: '💪', t: '«Hayotdan nolisa birov…»', d: 'Lirik qahramon qo‘l-oyog‘i sog‘ bo‘la turib hayotdan nolishni yoqtirmaydi. Mehnatsiz kelgan shodlikni o‘g‘irlik deb biladi; g‘amini o‘zgalarga yuklamay, baxtini do‘stlarga ulashishni istaydi; umrining bir lahzasi ham izsiz o‘tmasin, deydi.' },
+          { e: '🌺', t: '«Qog‘oz gul»', d: 'Uydagi qog‘oz gul chiroyli, lekin uni hech kim hidlamaydi: unga ari, kapalak, shabnam, bulbul begona. Derazadan esa qor ostidan quyoshga intilib chiqqan nimjon novda ko‘rinadi. Shoira xulosasi: o‘zi uchun avaylanib yashagan zaif «baxt»dan qish-u yozni ko‘rib, bir bahor yashnagan umr yaxshi.' },
+        ],
+        reveal: [{ q: '«Qog‘oz gul» va qor ostidagi novda nimani zidlaydi?', a: 'Tashqi chiroyli, ammo jonsiz, hayotdan qochgan umr va qiyinchilikka qaramay intilgan, chinakam hayot.' }],
+      },
+      {
+        title: 'Iqbol Mirzo she’rlari',
+        emoji: '🍂',
+        cards: [
+          { e: '🌳', t: '«Go‘yo»', d: 'Lirik qahramon mag‘rur daraxt, o‘jar irmoq, go‘zal dilbar va dunyo yiqqan bir kimsani ko‘radi; har birining yonida o‘zini ojiz, horg‘in sezadi. Har bandi «…maydiganday» bilan tugaydi — hamma narsa go‘yo abadiyday ko‘rinadi.' },
+          { e: '🍼', t: '«Horg‘in rohat»', d: 'Lirik qahramon go‘yo tuproq ostida yotibdi-yu, undan quvvat olib atrofda beshiklar — yangi avlod o‘smoqda. U shundan taskin topadi.' },
+        ],
+        quote: { text: 'Go‘yo bu zot aslo o‘lmaydiganday', by: 'Iqbol Mirzo, «Go‘yo»' },
+        reveal: [{ q: '«Go‘yo» so‘zi she’rga qanday ma’no beradi?', a: 'Kinoya: dunyo yig‘ayotgan kimsa o‘zini abadiy deb biladi, aslida hamma narsa o‘tkinchi.' }],
+      },
+      {
+        title: 'Qiyoslaymiz',
+        emoji: '⚖️',
+        table: {
+          head: ['Belgi', 'Zunnunova', 'Iqbol Mirzo'],
+          rows: [
+            ['Asosiy g‘oya', 'faol, mehnatli, izli hayot', 'umr o‘tkinchiligi, avlodlar davomiyligi'],
+            ['Asosiy obraz', 'qog‘oz gul va jonli novda', 'daraxt, irmoq, beshiklar'],
+            ['Vosita', 'zidlantirish', 'takror (radifga yaqin), kinoya'],
+            ['Kayfiyat', 'qat’iy, hayotsevar', 'mulohazali, ma’yus, taskinli'],
+          ],
+        },
+        mission: { t: 'Guruhlarda (darslik)', d: 'Har guruh bitta she’rni tahlil qiladi: g‘oya, 2 obraz, 1 tasvir vositasi. Qaysi she’rdan ko‘proq ta’sirlandingiz va nega? 1 daqiqalik taqdimot.', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['«Qog‘oz gul»', 'Saida Zunnunova'],
+      ['«Go‘yo»', 'Iqbol Mirzo'],
+      ['«Horg‘in rohat»', 'beshiklar o‘sishi'],
+      ['qog‘oz gul', 'jonsiz, hayotdan qochgan umr'],
+      ['nimjon novda', 'intilgan chinakam hayot'],
+      ['hazar', 'jirkanish, chetlanish'],
+      ['chilla', 'qishning eng sovuq davri'],
+      ['kinoya', 'yashirin kulgi bilan aytish'],
+    ],
+    quiz: [
+      { q: '«Qog‘oz gul» she’ri muallifi?', options: ['Saida Zunnunova', 'Iqbol Mirzo', 'Zulfiya', 'Uvaysiy'], answer: 0 },
+      { q: '«Go‘yo» she’ri muallifi?', options: ['Iqbol Mirzo', 'Saida Zunnunova', 'Sirojiddin Sayyid', 'Hamza'], answer: 0 },
+      { q: 'Qog‘oz gulni nima hech qachon qilmaydi?', options: ['hech kim uni hidlamaydi', 'u qizil', 'u guldonda turadi', 'u chiroyli'], answer: 0 },
+      { q: 'Derazadan nima ko‘rinadi?', options: ['qor ostidan chiqqan nimjon novda', 'bog‘', 'qushlar', 'daryo'], answer: 0 },
+      { q: '«Horg‘in rohat»da lirik qahramon atrofida nima o‘smoqda?', options: ['beshiklar', 'daraxtlar', 'gullar', 'giyohlar'], answer: 0 },
+      { q: 'Zunnunova mehnatsiz shodlikni nimaga o‘xshatadi?', options: ['o‘g‘irlik molga', 'sovg‘aga', 'gulga', 'quyoshga'], answer: 0 },
+      { q: '«Qog‘oz gul»dagi asosiy tasvir vositasi?', options: ['zidlantirish', 'retrospektiva', 'dialog', 'remarka'], answer: 0 },
+      { q: '«Go‘yo»da bandlar oxiridagi takror qanday ta’sir beradi?', options: ['kinoyani va o‘tkinchilik g‘oyasini kuchaytiradi', 'hech qanday', 'kulgi uyg‘otadi', 'she’rni qisqartiradi'], answer: 0 },
+      { q: 'Ikki shoirni nima yaqinlashtiradi?', options: ['umr mazmuni haqidagi mulohaza', 'dengiz mavzusi', 'tarixiy voqea', 'hazil'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Zunnunova', 'Iqbol Mirzo'],
+      items: [
+        { text: '«Qog‘oz gul»', cat: 0 }, { text: '«Go‘yo»', cat: 1 },
+        { text: '«Hayotdan nolisa birov…»', cat: 0 }, { text: '«Horg‘in rohat»', cat: 1 },
+        { text: '«Asfaltni qoq yorib unibdi giyoh…»', cat: 0 }, { text: '«Daraxtlar»', cat: 1 },
+        { text: 'Andijonda tug‘ilgan', cat: 0 }, { text: 'Farg‘ona viloyatida tug‘ilgan', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: '«Hayotdan nolisa birov…»ning g‘oyasi?', a: 'Hayot kurash va mehnat bilan qadrli; umr izsiz o‘tmasligi kerak.' },
+      { q: 'Lirik qahramon baxtini nima qilmoqchi?', a: 'Do‘stlarga ulashmoqchi, lekin hech qachon yig‘ib olmaslikni istaydi.' },
+      { q: '«Go‘yo»da lirik qahramon nega o‘zini ojiz sezadi?', a: 'Atrofdagi narsalar go‘yo abadiy, u esa umr yarmida horib qolgan.' },
+      { q: '«Horg‘in rohat»da qanday taskin bor?', a: 'Inson ketsa ham, undan quvvat olib yangi avlod o‘sadi.' },
+      { q: 'Qaysi she’r sizga ta’sirliroq?', a: 'O‘quvchi fikri, matn bilan asoslanadi.' },
+    ],
+    odd: [
+      { items: ['ari', 'kapalak', 'shabnam', 'qog‘oz'], answer: 3, why: 'Qolganlari qog‘oz gulga begona tirik olam.' },
+      { items: ['daraxt', 'irmoq', 'dilbar', 'xameleon'], answer: 3, why: 'Xameleon «Go‘yo»da yo‘q.' },
+      { items: ['zidlantirish', 'kinoya', 'takror', 'remarka'], answer: 3, why: 'Remarka — drama atamasi.' },
+    ],
+    debate: [
+      { claim: 'Qog‘oz gul ham foydali — u qishda ham chiroyli.', pro: 'Uyga bezak beradi.', con: 'Shoira uchun u jonsiz, hayotdan qochgan umr ramzi.' },
+      { claim: 'Hayotdan nolish — ojizlik.', pro: 'Sog‘ odam kurashishi kerak.', con: 'Ba’zan dardni aytish ham kerak.' },
+    ],
+    creative: [
+      { task: 'Bitta jonsiz buyumni jonli narsaga zidlab, 2 misra yozing.', time: 120 },
+      { task: '«…maydiganday» bilan tugaydigan bitta misra yozing.', time: 90 },
+      { task: 'Umrning izli o‘tishi haqida bitta hikmat yozing.', time: 60 },
+    ],
+  },
+
+  /* ===================== 62. Xameleon — muallif ===================== */
+  {
+    id: 'ad7-xameleon-muallif',
+    source: 'IV chorak • 62-dars • 208-bet',
+    title: 'Anton Chexov: «Xameleon» hikoyasi: Muallif hayoti va ijodi. «Asarni o‘qishga tayyorlanamiz»',
+    short: 'Chexov: shifokor va yozuvchi, «kam so‘z — katta ma’no»; buqalamun haqidagi ilmiy ma’lumot; hikoya nomi haqida taxmin',
+    theme: { emoji: '🦎', grad: 'from-lime-900 via-emerald-600 to-yellow-300', border: 'border-lime-200', tag: 'Anton Chexov (1860–1904)' },
+    lesson: [
+      {
+        title: 'Muallif bilan tanishamiz',
+        emoji: '✍️',
+        facts: [
+          { n: '1860–1904', l: 'yashagan yillari' },
+          { n: 'Taganrog', l: 'tug‘ilgan shahri' },
+          { n: 'tibbiyot', l: 'Moskva universitetida o‘qigan' },
+        ],
+        list: [
+          'Rus yozuvchisi va dramaturgi, jahon adabiyotining mashhur vakili.',
+          'Gimnaziyada teatrga qatnagan, spektakllarda o‘ynagan, adabiy jurnallar tashkil qilgan.',
+          'Talabalik yillarida hikoyalari matbuotda chiqa boshlagan.',
+          'Gazetalar hajmni cheklagani uchun matnni qisqartirishga o‘rgangan — hikoyalari kam so‘z bilan katta ma’no beradi.',
+        ],
+      },
+      {
+        title: 'Xameleon kim?',
+        emoji: '🦎',
+        text: 'Ensiklopediyaga ko‘ra, xameleonlar (buqalamunlar) — kaltakesaklar oilasi, 90 ga yaqin turi bor; Afrika, Madagaskar, Janubiy Yevropa, G‘arbiy va Janubiy Osiyoda tarqalgan. Xavf sezganda ko‘p havo yutib, qo‘rqinchli tus oladi; rangi yorug‘lik va atrof-muhitga qarab tez o‘zgaradi.',
+        reveal: [
+          { q: 'Hikoya nega «Xameleon» deb atalgan bo‘lishi mumkin?', a: 'Unda vaziyatga qarab fikri va munosabatini tez o‘zgartiradigan odam haqida gap boradi (taxmin; matnda tekshiramiz).' },
+          { q: 'Xameleonning qaysi xususiyati odamlarga ko‘chma ma’noda nisbat beriladi?', a: 'Rangini o‘zgartirishi — ya’ni manfaatga qarab qarashini o‘zgartirish.' },
+        ],
+      },
+      {
+        title: 'O‘qishga tayyorlanamiz',
+        emoji: '👮',
+        text: 'Hikoya XIX asr ikkinchi yarmida Rossiyadagi kichik shaharchada bo‘lib o‘tadi. Bosh qahramon — politsiya nazoratchisi Ochumelov. Hikoyani O‘zbekiston xalq artisti Amin Turdiyev o‘qigan audiovarianti bor; tarjimasi — Abdulla Qahhorniki.',
+        mission: { t: 'Juftlikda', d: 'Atrofingizda «xameleon»ga o‘xshagan xulq qanday ko‘rinishi mumkin? 2 ta vaziyat o‘ylab toping (ism aytmasdan).', sec: 300 },
+      },
+    ],
+    pairs: [
+      ['Anton Chexov', '«Xameleon»'],
+      ['Taganrog', 'Chexov tug‘ilgan shahar'],
+      ['xameleon', 'buqalamun'],
+      ['Ochumelov', 'politsiya nazoratchisi'],
+      ['Abdulla Qahhor', 'hikoya tarjimoni'],
+      ['Amin Turdiyev', 'audiovariantni o‘qigan'],
+      ['tibbiyot fakulteti', 'Chexov o‘qigan joy'],
+      ['«Latta»', 'mustaqil o‘qish uchun hikoya'],
+    ],
+    quiz: [
+      { q: '«Xameleon» muallifi?', options: ['Anton Chexov', 'Lermontov', 'Krilov', 'Yesenin'], answer: 0 },
+      { q: 'Chexov qayerda tug‘ilgan?', options: ['Taganrogda', 'Moskvada', 'Ryazanda', 'Peterburgda'], answer: 0 },
+      { q: 'Chexov universitetda qaysi fakultetda o‘qigan?', options: ['tibbiyot', 'huquq', 'filologiya', 'tarix'], answer: 0 },
+      { q: 'Hikoyani o‘zbekchaga kim tarjima qilgan?', options: ['Abdulla Qahhor', 'Erkin Vohidov', 'Mirtemir', 'Hamid G‘ulom'], answer: 0 },
+      { q: 'Xameleonning o‘zbekcha nomi?', options: ['buqalamun', 'kaltakesak', 'toshbaqa', 'ilon'], answer: 0 },
+      { q: 'Bosh qahramon Ochumelov kim?', options: ['politsiya nazoratchisi', 'zargar', 'general', 'oshpaz'], answer: 0 },
+      { q: 'Xameleonning rangi nimaga qarab o‘zgaradi?', options: ['yorug‘lik va atrof-muhitga', 'yoshiga', 'ovqatiga', 'o‘zgarmaydi'], answer: 0 },
+      { q: 'Chexov hikoyalari nega qisqa va lo‘nda?', options: ['gazetalar hajmni cheklagani uchun so‘zni tejashga o‘rgangan', 'yozishni yoqtirmagan', 'vaqti yo‘q edi', 'tasodifan'], answer: 0 },
+      { q: 'Hikoya nomi qanday odamga ishora qilishi mumkin?', options: ['manfaatga qarab qarashini o‘zgartiradigan', 'hayvonlarni sevadigan', 'sayohatchi', 'jasur'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Chexov hayoti', 'Xameleon haqida fakt'],
+      items: [
+        { text: 'Taganrogda tug‘ilgan', cat: 0 }, { text: 'kaltakesaklar oilasi', cat: 1 },
+        { text: 'gimnaziyada teatr', cat: 0 }, { text: '90 ga yaqin turi', cat: 1 },
+        { text: 'tibbiyot fakulteti', cat: 0 }, { text: 'rangi tez o‘zgaradi', cat: 1 },
+        { text: 'qisqa hikoyalar', cat: 0 }, { text: 'Madagaskarda yashaydi', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Chexov kim bo‘lgan?', a: 'Rus yozuvchisi, dramaturg va shifokor.' },
+      { q: 'Chexov uslubining asosiy xususiyati?', a: 'Kam so‘z bilan katta ma’no ifodalash.' },
+      { q: 'Xameleon xavf sezganda nima qiladi?', a: 'Ko‘p havo yutib, tana shaklini o‘zgartiradi va qo‘rqinchli tus oladi.' },
+      { q: 'Hikoya qaysi davr va joyda?', a: 'XIX asr ikkinchi yarmi, Rossiyadagi kichik shaharcha.' },
+      { q: 'Mustaqil o‘qish uchun qaysi Chexov hikoyasi tavsiya qilingan?', a: '«Latta».' },
+    ],
+    odd: [
+      { items: ['Chexov', 'Lermontov', 'Yesenin', 'Heminguey'], answer: 3, why: 'Qolganlari rus adiblari.' },
+      { items: ['yozuvchi', 'dramaturg', 'shifokor', 'general'], answer: 3, why: 'Chexov general bo‘lmagan.' },
+      { items: ['buqalamun', 'kaltakesak', 'xameleon', 'marlin'], answer: 3, why: 'Marlin — baliq.' },
+    ],
+    debate: [
+      { claim: 'Qisqa yozish uzun yozishdan qiyinroq.', pro: 'Har so‘zni tanlash kerak.', con: 'Uzun asarda ham mahorat kerak.' },
+      { claim: 'Vaziyatga qarab fikrni o‘zgartirish — aqllilik.', pro: 'Moslashuvchanlik kerak.', con: 'Manfaat uchun o‘zgarish — xameleonlik.' },
+    ],
+    creative: [
+      { task: 'Bir hayvon xususiyatini insonga ko‘chma ma’noda nisbat beruvchi gap yozing.', time: 60 },
+      { task: 'Chexov uslubida (qisqa) bitta voqeani 2 gapda yozing.', time: 120 },
+      { task: '«Xameleon» nomidan kelib chiqib, hikoya voqeasini taxmin qiling.', time: 60 },
+    ],
+  },
+
+  /* ===================== 63. Xameleon — matn ===================== */
+  {
+    id: 'ad7-xameleon-matn',
+    source: 'IV chorak • 63-dars • 209–212-betlar',
+    title: 'Anton Chexov: «Xameleon» hikoyasi: Asar matni bilan ishlash',
+    short: 'Bozor maydoni, it va zargar Xryukin; «kimning iti?» savoli; Ochumelovning besh marta o‘zgargan qarori va shinel',
+    theme: { emoji: '🐕', grad: 'from-amber-900 via-orange-600 to-sky-300', border: 'border-orange-200', tag: '«Xameleon» • matn bilan ishlash' },
+    lesson: [
+      {
+        title: 'Bozor maydoni',
+        emoji: '🏪',
+        text: 'Yangi shinel kiygan Ochumelov qo‘lida tuguncha bilan bozordan o‘tmoqda; orqasidan gorodovoy Yeldirin musodara qilingan krijovnik to‘la g‘alvirni ko‘tarib kelyapti. Bozor jimjit, do‘konlar eshigi och yirtqich og‘zidek ochiq. Birdan qichqiriq: zargar Xryukin ola tozi kuchukchani ushlab oldi — it barmog‘ini tishlagan emish. Bir zumda olomon yig‘iladi.',
+        reveal: [{ q: 'Jimjit bozorda nega birdan xaloyiq yig‘ildi?', a: 'Zerikkan olomon tomosha izlaydi — har qanday janjal ular uchun ermak.' }],
+      },
+      {
+        title: 'Ochumelovning o‘zgarishlari',
+        emoji: '🦎',
+        table: {
+          head: ['Kim aytdi?', 'It kimniki?', 'Ochumelov qarori'],
+          rows: [
+            ['—', 'noma’lum', 'egasiga jarima, itni yo‘qotish kerak'],
+            ['olomondan kimdir', 'general Jigalovniki', 'Xryukin o‘zi barmog‘ini teshgandir'],
+            ['gorodovoy', 'generalniki emas', 'rasvo it, Xryukinni himoya qilish kerak'],
+            ['gorodovoy, olomon', 'ehtimol generalniki', 'itni generalga eltish, ayb Xryukinda'],
+            ['oshpaz Proxor', 'generalniki emas', 'sayoq it — o‘ldirish kerak'],
+            ['oshpaz Proxor', 'general ukasiniki', 'itga mehr, Xryukinga do‘q'],
+          ],
+        },
+        reveal: [{ q: 'Ochumelov qarorini nimaga qarab o‘zgartiradi?', a: 'Haqiqatga emas — itning egasi kim ekaniga, ya’ni amalga.' }],
+      },
+      {
+        title: 'Shinel detali',
+        emoji: '🧥',
+        text: 'It generalniki deyilganda Ochumelov «kun isib ketdi» deb shinelini yechtiradi; yana generalniki bo‘lishi mumkin deyilganda «shamol turdi» deb qayta kiyadi. Shinel — uning ichki hayajoni, qo‘rquvi va «rang o‘zgartirishi» belgisi.',
+        quote: { text: 'Yeldirin, qani paltomni yechib ol: juda ham kun isib ketdi!', by: 'Ochumelov (A. Qahhor tarjimasi)' },
+        mission: { t: 'Guruhlarda (darslik)', d: 'Bitta lavhani Ochumelov, Xryukin yoki Yeldirin nomidan qayta hikoya qiling. Voqea bayonida nima o‘zgardi?', sec: 600 },
+      },
+    ],
+    pairs: [
+      ['Ochumelov', 'politsiya nazoratchisi'],
+      ['Xryukin', 'zargar'],
+      ['Yeldirin', 'gorodovoy'],
+      ['Proxor', 'generalning oshpazi'],
+      ['general Jigalov', 'it egasi deb gumon qilingan'],
+      ['Vladimir Ivanovich', 'generalning ukasi'],
+      ['krijovnik', 'musodara qilingan rezavor meva'],
+      ['jandarma', 'harbiy politsiya'],
+    ],
+    quiz: [
+      { q: 'Itni kim ushlab oldi?', options: ['zargar Xryukin', 'Ochumelov', 'Yeldirin', 'Proxor'], answer: 0 },
+      { q: 'Gorodovoyning ismi?', options: ['Yeldirin', 'Proxor', 'Xryukin', 'Pichugin'], answer: 0 },
+      { q: 'Yeldirin qo‘lida nima ko‘tarib yuradi?', options: ['musodara qilingan krijovnik', 'it', 'qilich', 'kitob'], answer: 0 },
+      { q: 'Oxirida it kimniki bo‘lib chiqadi?', options: ['generalning ukasiniki', 'Xryukinniki', 'sayoq', 'oshpazniki'], answer: 0 },
+      { q: 'Xryukin kimni tilga oladi?', options: ['jandarmada ishlaydigan birodarini', 'generalni', 'otasini', 'sudyani'], answer: 0 },
+      { q: 'Itni olib ketgan kim?', options: ['oshpaz Proxor', 'Ochumelov', 'Xryukin', 'olomon'], answer: 0 },
+      { q: 'Ochumelov shinelini nega yechtiradi?', options: ['it generalniki deb eshitib, hayajonlandi', 'kun haqiqatan issiq edi', 'shinel eski edi', 'yomg‘ir yog‘di'], answer: 0 },
+      { q: 'Olomon oxirida nima qiladi?', options: ['Xryukinni masxara qiladi', 'Ochumelovni olqishlaydi', 'itni quvadi', 'tarqab ketadi va jim'], answer: 0 },
+      { q: 'Ochumelov qarorlarining asosiy sababi?', options: ['itning egasi kim ekani (amal)', 'adolat', 'qonun', 'itning kattaligi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['It generalniki deyilganda', 'It sayoq deyilganda'],
+      items: [
+        { text: 'shinelni yechtiradi', cat: 0 }, { text: 'jarima solmoqchi', cat: 1 },
+        { text: 'Xryukinni ayblaydi', cat: 0 }, { text: '«rasvo bir narsa»', cat: 1 },
+        { text: '«nozik maxluq»', cat: 0 }, { text: 'o‘ldirish kerak', cat: 1 },
+        { text: 'itni generalga eltish', cat: 0 }, { text: 'Xryukinni himoya qiladi', cat: 1 },
+      ],
+    },
+    sequences: [
+      { title: 'Voqealar', items: ['Ochumelov bozordan o‘tmoqda', 'Xryukin itni ushlab oladi', 'Olomon yig‘iladi', 'Ochumelov itni yo‘qotishni buyuradi', 'It generalniki deyiladi', 'Gorodovoy shubha bildiradi', 'Oshpaz Proxor keladi', 'It general ukasiniki bo‘lib chiqadi'] },
+    ],
+    qa: [
+      { q: 'Bozor tasviri qanday taassurot qoldiradi?', a: 'Jimjit, huvillagan — «och yirtqich og‘zi» o‘xshatishi xavotirli, yoqimsiz muhitni beradi.' },
+      { q: 'It qanday tasvirlangan?', a: 'Kichkina ola tozi, titrab turibdi, ko‘zlari yoshli — ayanchli.' },
+      { q: 'Ochumelov avval itning kichikligini sezganmi?', a: 'Sezgan bo‘lsa ham, faqat foydasi uchun eslaydi — kinoya.' },
+      { q: 'Xryukin rostdan zahmatkashmi?', a: 'Shubhali: u itning tumshug‘iga papiros tutgan, tovon undirmoqchi — ayyor.' },
+      { q: 'Nega Xryukin birodarini esladi?', a: 'O‘zining ham «tanishi» borligini ko‘rsatib, Ochumelovga bosim o‘tkazish uchun.' },
+    ],
+    odd: [
+      { items: ['Ochumelov', 'Xryukin', 'Yeldirin', 'Sarsonboy'], answer: 3, why: 'Sarsonboy — «Qiyomat qarz»dan.' },
+      { items: ['shinel', 'tuguncha', 'krijovnik', 'garpun'], answer: 3, why: 'Garpun bu hikoyada yo‘q.' },
+      { items: ['general', 'oshpaz', 'gorodovoy', 'xon'], answer: 3, why: 'Xon bu hikoyada yo‘q.' },
+    ],
+    debate: [
+      { claim: 'Xryukin jabrlanuvchi.', pro: 'Barmog‘i haqiqatan tishlangan.', con: 'O‘zi itni papiros bilan jig‘iga tekkizgan.' },
+      { claim: 'Olomon ham aybdor.', pro: 'Ular adolatni emas, tomoshani istaydi.', con: 'Qaror chiqaruvchi — Ochumelov.' },
+    ],
+    creative: [
+      { task: 'Itning tilidan voqeani bir gapda aytib bering.', time: 60 },
+      { task: 'Ochumelov shinelini yana nima bahona bilan kiyishi mumkin edi? Bir gap yozing.', time: 60 },
+      { task: 'Hikoyaga boshqa yakun yozing — 2 gap.', time: 120 },
+    ],
+  },
+
+  /* ===================== 64. Xameleon — muhokama ===================== */
+  {
+    id: 'ad7-xameleon-muhokama',
+    source: 'IV chorak • 64-dars • 212-bet',
+    title: 'Anton Chexov: «Xameleon» hikoyasi: «Muhokama qilamiz»',
+    short: 'Ochumelov munosabati necha marta o‘zgardi; Xryukin va olomon roli; hayotdagi «xameleonlar»; sahnalashtirish',
+    theme: { emoji: '🎭', grad: 'from-emerald-950 via-teal-700 to-amber-300', border: 'border-teal-200', tag: '«Xameleon» • muhokama' },
+    lesson: [
+      {
+        title: 'Muhokama qilamiz',
+        emoji: '🗣️',
+        reveal: [
+          { q: 'Ochumelovning munosabati necha marta o‘zgardi?', a: 'Besh marta (boshlang‘ich qarordan keyin): har safar itning egasi haqida yangi gap chiqqanda.' },
+          { q: 'Muallif o‘zgarishlarni qanday vositalar bilan ko‘rsatadi?', a: 'Shinel detali, «Himm…» undovi, nutq ohangi («ablah» dan «nozik maxluq» gacha), takror.' },
+          { q: 'Olomon qanday rol o‘ynaydi?', a: 'Tomoshabin va «hakam»: har xil gap tarqatadi, oxirida zaifni — Xryukinni masxara qiladi.' },
+        ],
+      },
+      {
+        title: 'Nega «Xameleon»?',
+        emoji: '🦎',
+        text: 'Xameleon — Ochumelov: u rangini emas, fikrini va so‘zini amal egasiga qarab o‘zgartiradi. Lekin Xryukin (tovon ilinjida), gorodovoy (ehtiyotkor ikkilanish) va olomon ham ma’lum darajada «rang» o‘zgartiradi.',
+        reveal: [{ q: 'Hayotda «xameleon»larga qanday duch kelish mumkin?', a: 'Kuchliga yaltoqlanib, zaifga do‘q qiladigan odamlar (o‘quvchi misollari, ism aytmasdan).' }],
+      },
+      {
+        title: 'Sahnalashtiramiz',
+        emoji: '🎬',
+        steps: [
+          { e: '🎭', t: 'Rollar', d: 'Ochumelov, Xryukin, Yeldirin, Proxor, olomon, muallif-hikoyachi.' },
+          { e: '🗣️', t: 'Ohang', d: 'Ochumelov: buyruqli → qo‘rqoq → yaltoq; Xryukin: arzgo‘y → yolvoruvchi.' },
+          { e: '🧥', t: 'Rekvizit', d: 'Shinel (kurtka), g‘alvir, o‘yinchoq it.' },
+          { e: '👏', t: 'Baholash', d: 'Sinf: qaysi aktyor xarakterni yaxshiroq ochdi?' },
+        ],
+        mission: { t: 'Ijodiy ish (darslik)', d: 'Asarni sahnalashtiring: qahramon xarakterini ovoz ohangi va harakat bilan ochib bering.', sec: 900 },
+      },
+    ],
+    pairs: [
+      ['Ochumelov', 'amalga qarab fikr o‘zgartiruvchi'],
+      ['Xryukin', 'tovon ilinjidagi zargar'],
+      ['olomon', 'tomoshabin va masxarachi'],
+      ['«Himm…»', 'Ochumelovning ikkilanish undovi'],
+      ['sahnalashtirish', 'asarni rollarga bo‘lib ijro etish'],
+      ['rekvizit', 'sahnada ishlatiladigan buyum'],
+      ['yaltoqlanish', 'kuchliga xushomad'],
+      ['do‘q', 'zaifga qo‘pol tahdid'],
+    ],
+    quiz: [
+      { q: 'Ochumelov kimga do‘q qilib ketadi?', options: ['Xryukinga', 'Proxorga', 'Yeldiringa', 'olomonga'], answer: 0 },
+      { q: 'Olomon oxirida kimni masxara qiladi?', options: ['Xryukinni', 'Ochumelovni', 'Proxorni', 'itni'], answer: 0 },
+      { q: 'Ochumelov ikkilanganda qanday undov ishlatadi?', options: ['«Himm…»', '«Voy!»', '«Ura!»', '«Eh!»'], answer: 0 },
+      { q: 'Ochumelov munosabati necha marta o‘zgaradi (boshlang‘ich qarordan keyin)?', options: ['besh', 'bir', 'o‘n', 'ikki'], answer: 0 },
+      { q: 'Sahnalashtirishda Ochumelov ohangi qanday o‘zgarishi kerak?', options: ['buyruqli → qo‘rqoq → yaltoq', 'doim bir xil', 'doim kulgili', 'pichirlash'], answer: 0 },
+      { q: 'Xryukin nega «hech kimga tegmaydigan» odam ekaniga ishonib bo‘lmaydi?', options: ['itning tumshug‘iga papiros tutgan, tovon istaydi', 'u zargar', 'u kambag‘al', 'u jim'], answer: 0 },
+      { q: 'Olomon qanday rol o‘ynaydi?', options: ['tomosha izlovchi va zaifni masxara qiluvchi', 'adolatli hakam', 'itning egasi', 'politsiya'], answer: 0 },
+      { q: '«Xameleon» deyilganda faqat Ochumelov nazarda tutilganmi?', options: ['yo‘q, boshqalar ham qisman «rang» o‘zgartiradi', 'ha, faqat u', 'faqat it', 'faqat general'], answer: 0 },
+      { q: 'Hikoyaning asosiy g‘oyasi?', options: ['amalga qarab o‘zgaradigan, kuchliga yaltoq va zaifga zolim odamlarni fosh etish', 'itlarni sevish', 'bozor tartibi', 'ob-havo'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Kuchliga munosabat', 'Zaifga munosabat'],
+      items: [
+        { text: 'shinelni yechtirish', cat: 0 }, { text: 'Xryukinga do‘q', cat: 1 },
+        { text: '«nozik maxluq»', cat: 0 }, { text: '«ablah»', cat: 1 },
+        { text: '«general janoblari»', cat: 0 }, { text: '«qiyshiq»', cat: 1 },
+        { text: 'iyib, og‘zi qulog‘iga yetadi', cat: 0 }, { text: 'jarima solish', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Muallif Ochumelovga qanday munosabatda?', a: 'Kinoya bilan, keskin tanqidiy: uni kulgili va jirkanch qilib ko‘rsatadi.' },
+      { q: 'Xryukin qanday odam?', a: 'Ayyor, mayda manfaat izlovchi, shirakayf.' },
+      { q: 'Gorodovoy Yeldirin nega ikkilanadi?', a: 'U ham xavfdan qo‘rqadi, xato qilib, boshlig‘ining g‘azabiga uchramaslikni o‘ylaydi.' },
+      { q: 'Hikoya qaysi asarlarimizdagi illatlarga yaqin?', a: '«Qoplon»dagi Qurbonboy kabi amalparastlik, «Mehrobdan chayon»dagi fitna (o‘quvchi fikri).' },
+      { q: 'Sahnalashtirish asarni tushunishga qanday yordam beradi?', a: 'Ohang va harakat orqali xarakter o‘zgarishlari yaqqol ko‘rinadi.' },
+    ],
+    odd: [
+      { items: ['yaltoqlik', 'ikkiyuzlamachilik', 'amalparastlik', 'mardlik'], answer: 3, why: 'Mardlik — Ochumelovga xos emas.' },
+      { items: ['rollar', 'ohang', 'rekvizit', 'radif'], answer: 3, why: 'Radif sahna atamasi emas.' },
+      { items: ['Ochumelov', 'Xryukin', 'olomon', 'Bobur'], answer: 3, why: 'Bobur — «Yulduzli tunlar»dan.' },
+    ],
+    debate: [
+      { claim: 'Ochumelov qo‘rquvdan shunday qiladi, uni ayash kerak.', pro: 'Boshliqlardan qo‘rqish tizimi uni shunday qilgan.', con: 'Qo‘rquv adolatsizlikni oqlamaydi.' },
+      { claim: '«Xameleon»lar bugun ham bor.', pro: 'Yaltoqlik hamma zamonda uchraydi.', con: 'Bugun qonun va jamoatchilik nazorati kuchli.' },
+    ],
+    creative: [
+      { task: 'Ochumelovning birinchi va oxirgi gapini solishtirib, bir gapda xulosa yozing.', time: 60 },
+      { task: 'Olomondan bir kishi tilidan voqeaga munosabat yozing.', time: 60 },
+      { task: 'Hikoyaga zamonaviy sarlavha qo‘ying.', time: 60 },
+    ],
+  },
+
+  /* ===================== 65. Satira va yumor. Detal ===================== */
+  {
+    id: 'ad7-xameleon-satira',
+    source: 'IV chorak • 65-dars • 213-bet',
+    title: 'Anton Chexov: «Xameleon» hikoyasi: Satira va yumor. Detal',
+    short: 'Yumor — yengil kulgi bilan tuzatish, satira — illatni keskin fosh etish; detal: shinel, krijovnik, tuguncha, qonli barmoq',
+    theme: { emoji: '🔍', grad: 'from-violet-950 via-fuchsia-700 to-amber-300', border: 'border-fuchsia-200', tag: 'Adabiy tushunchalar' },
+    lesson: [
+      {
+        title: 'Yumor va satira',
+        emoji: '😄',
+        vs: {
+          q: 'Kulgining ikki yo‘li',
+          a: { t: 'Yumor', pts: ['hazil-mutoyiba, yengil kulgi', 'ayrim kishilardagi nuqsonlar', 'tuzatishga da’vat'] },
+          b: { t: 'Satira', pts: ['achchiq, keskin kulgi', 'jamiyatdagi xavfli illatlar', 'butunlay yo‘qotishga chorlov'] },
+        },
+        reveal: [{ q: '«Xameleon» satiramis yoki yumormi?', a: 'Asosan satira: amalparastlik, yaltoqlik va adolatsizlik — jamiyat illati keskin fosh etiladi; kulgi achchiq.' }],
+      },
+      {
+        title: 'Detal',
+        emoji: '🔎',
+        rule: 'Detal — badiiy obrazning muallif tomonidan ajratib ko‘rsatilgan muhim elementi. U qahramon va voqeani yorqin tasavvur qilishga, asar g‘oyasini tushunishga yordam beradi: buyum, tashqi ko‘rinish, nutq yoki xatti-harakatdagi o‘ziga xoslik.',
+        ruleLabel: 'Ta’rif',
+        text: 'Misol: gorodovoy qo‘lidagi musodara qilingan krijovnik to‘la g‘alvir. Kimdir ro‘zg‘origa foydasi tegsin deb meva sotgan, jinoyatchiga qarshi kurashishi kerak bo‘lgan mansabdorlar esa uni tortib olgan. Ochumelov qo‘lidagi tuguncha ham, balki, kimdandir olingandir.',
+      },
+      {
+        title: 'Detallar jadvali',
+        emoji: '📊',
+        table: {
+          head: ['Obraz', 'Detal', 'Maqsadi'],
+          rows: [
+            ['Ochumelov', 'yangi shinel, tuguncha, «Himm…»', 'amal kiyimidagi o‘zgaruvchan, ta’magir odam'],
+            ['Xryukin', 'qonli barmoq — «g‘alaba tug‘i», yechiq nimcha', 'arzgo‘y, tovon ilinjidagi ayyor'],
+            ['Yeldirin', 'krijovnikli g‘alvir, «aft-angori sap-sariq»', 'musodaraning ijrochisi, ehtiyotkor'],
+            ['it', 'titrash, yoshli ko‘zlar', 'bechora, haqiqiy jabrlanuvchi'],
+          ],
+        },
+        mission: { t: 'Juftlikda (darslik)', d: 'Jadvalni daftaringizda to‘ldiring: yana bitta detal topib, maqsadini izohlang.', sec: 480 },
+      },
+    ],
+    pairs: [
+      ['yumor', 'yengil kulgi bilan tuzatish'],
+      ['satira', 'illatni keskin fosh etish'],
+      ['detal', 'obrazning ajratilgan muhim elementi'],
+      ['shinel', 'Ochumelovning «rang o‘zgartirish» detali'],
+      ['krijovnik', 'musodara qilingan meva'],
+      ['qonli barmoq', 'Xryukinning «g‘alaba tug‘i»'],
+      ['musodara', 'tortib olish'],
+      ['kinoya', 'yashirin istehzo'],
+    ],
+    quiz: [
+      { q: 'Jamiyatdagi xavfli illatlarni keskin fosh etuvchi kulgi?', options: ['satira', 'yumor', 'lirika', 'peyzaj'], answer: 0 },
+      { q: 'Yengil kulgi bilan nuqsonni tuzatishga chorlovchi yondashuv?', options: ['yumor', 'satira', 'drama', 'retrospektiva'], answer: 0 },
+      { q: 'Gorodovoy qo‘lida qanday detal bor?', options: ['krijovnik to‘la g‘alvir', 'qilich', 'kitob', 'it'], answer: 0 },
+      { q: 'Detal nima?', options: ['obrazning ajratib ko‘rsatilgan muhim elementi', 'asarning nomi', 'qofiya turi', 'syujet qismi'], answer: 0 },
+      { q: 'Xryukin barmog‘i nimaga o‘xshatiladi?', options: ['g‘alaba tug‘iga', 'qalamga', 'mixga', 'shamga'], answer: 0 },
+      { q: '«Musodara» so‘zining ma’nosi?', options: ['tortib olish', 'sotib olish', 'sovg‘a', 'qarz'], answer: 0 },
+      { q: 'Krijovnik detali mansabdorlar haqida nimani ko‘rsatadi?', options: ['ular oddiy odamlarni talaydi', 'ular mevani yaxshi ko‘radi', 'ular saxiy', 'ular dehqon'], answer: 0 },
+      { q: '«Xameleon» nega asosan satira?', options: ['amalparastlik kabi jamiyat illati achchiq fosh etiladi', 'unda hazil ko‘p', 'qofiyali', 'baxtli tugaydi'], answer: 0 },
+      { q: 'Shinel detali nimaga xizmat qiladi?', options: ['Ochumelovning ichki hayajoni va o‘zgaruvchanligini ko‘rsatish', 'ob-havoni tasvirlash', 'kiyim reklamasi', 'kulgi uchun xolos'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Yumor', 'Satira'],
+      items: [
+        { text: 'yengil kulgi', cat: 0 }, { text: 'achchiq kulgi', cat: 1 },
+        { text: 'ayrim kishi nuqsoni', cat: 0 }, { text: 'jamiyat illati', cat: 1 },
+        { text: 'tuzatishga da’vat', cat: 0 }, { text: 'yo‘qotishga chorlov', cat: 1 },
+        { text: 'hazil-mutoyiba', cat: 0 }, { text: '«Xameleon»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Yumor va satiraning asosiy farqi?', a: 'Yumor yengil kulib tuzatishga chaqiradi; satira xavfli illatni keskin fosh etib, yo‘qotishga chorlaydi.' },
+      { q: 'Detal qanday bo‘lishi mumkin?', a: 'Buyum, tashqi ko‘rinish, nutq yoki xatti-harakatdagi o‘ziga xoslik.' },
+      { q: 'Ochumelov qo‘lidagi tuguncha nimaga ishora?', a: 'Balki u ham bozorda kimdandir tortib olingan — ta’magirlik.' },
+      { q: 'It tasviri satirada qanday o‘rin tutadi?', a: 'Haqiqiy jabrlanuvchi bechora jonivor; adolatsizlik fonini kuchaytiradi.' },
+      { q: 'Chexov uslubida detal nega muhim?', a: 'Kam so‘z bilan katta ma’no berish uchun — detal ko‘p narsani aytadi.' },
+    ],
+    odd: [
+      { items: ['shinel', 'krijovnik', 'tuguncha', 'tasbeh'], answer: 3, why: 'Tasbeh — «Ota» hikoyasidan.' },
+      { items: ['yumor', 'satira', 'kinoya', 'radif'], answer: 3, why: 'Radif — she’riy atama.' },
+      { items: ['buyum', 'tashqi ko‘rinish', 'nutq', 'bayt'], answer: 3, why: 'Bayt detal turi emas.' },
+    ],
+    debate: [
+      { claim: 'Satira yumordan foydaliroq.', pro: 'Jiddiy illatlarga qarshi keskin kurash kerak.', con: 'Yumor odamni ranjitmay tuzatadi.' },
+      { claim: 'Bitta detal butun xarakterni ochib bera oladi.', pro: 'Shinel Ochumelovni to‘liq ko‘rsatadi.', con: 'Xarakter faqat voqealar yig‘indisida ochiladi.' },
+    ],
+    creative: [
+      { task: 'Sinfdoshingizning ijobiy xislatini bitta detal bilan tasvirlang (ism aytmasdan).', time: 90 },
+      { task: 'Biror kichik nuqsonni yumor bilan 2 gapda tasvirlang.', time: 120 },
+      { task: 'Ochumelov uchun yana bitta detal o‘ylab toping.', time: 60 },
+    ],
+  },
+
+  /* ===================== 66. Adabiyot va tasviriy san’at ===================== */
+  {
+    id: 'ad7-tasviriy',
+    source: 'IV chorak • 66-dars • 214–215-betlar',
+    title: 'Fanlararo aloqa: Adabiyot va tasviriy san’at',
+    short: 'Adabiyot va rassomlikdagi portret; Oybek tasvirlagan Navoiy va rassomlar chizgan portretlar; rasmni so‘z bilan tasvirlash',
+    theme: { emoji: '🖼️', grad: 'from-sky-950 via-indigo-700 to-rose-300', border: 'border-indigo-200', tag: 'Fanlararo aloqa' },
+    lesson: [
+      {
+        title: 'Ikki xil portret',
+        emoji: '🎨',
+        vs: {
+          q: 'Portret',
+          a: { t: 'Adabiyotda', pts: ['so‘z bilan chiziladi', 'tashqi ko‘rinish + ichki dunyo', 'harakat va vaqtda o‘zgarishi mumkin'] },
+          b: { t: 'Tasviriy san’atda', pts: ['rang, chiziq, yorug‘lik', 'bir lahzadagi holat', 'ichki dunyo nigoh va qiyofada'] },
+        },
+        reveal: [{ q: 'Badiiy adabiyotda portret nima?', a: 'Qahramonning tashqi qiyofasi (yuz, qomat, kiyim, harakat) tasviri; u ichki dunyosini ham ochadi.' }],
+      },
+      {
+        title: 'Oybek tasvirlagan Navoiy',
+        emoji: '📖',
+        text: 'Oybekning «Navoiy» romanida shoir shunday tasvirlanadi: boshida ko‘k taqyaga o‘ralgan salla, egnida odmi shohi to‘n va qo‘ng‘ir chakmon; o‘ttizga yetmay yoshi ulug‘ ko‘rinadi; qomati baland, ingichka, lekin pishiq; barmoqlari uzun va nafis; qisqa qora soqol; keng yuzida doimiy tafakkur, ma’naviy qudrat va yengil horg‘inlik; qiyg‘och ko‘zlarida iroda kuchi.',
+        reveal: [{ q: 'Muallif tashqi va ichki qiyofani qanday birlashtiradi?', a: 'Kiyim va qomatdan yuz ifodasiga o‘tadi: «tafakkur», «ma’naviy qudrat», «iroda» so‘zlari ichki dunyoni ochadi.' }],
+      },
+      {
+        title: 'Rassomlar chizgan Navoiy',
+        emoji: '🖌️',
+        cards: [
+          { e: '🖼️', t: 'Vladimir Kaydalov', d: 'Darslikdagi portretlardan biri.' },
+          { e: '🖼️', t: 'Alisher Aliqulov', d: 'Darslikdagi portretlardan biri.' },
+          { e: '🖼️', t: 'Georgiy Nikitin', d: 'Darslikdagi portretlardan biri.' },
+        ],
+        reveal: [{ q: 'Qaysi portret Oybek tasviriga yaqinroq?', a: 'O‘quvchi darslikdagi suratlarni Oybek tasviridagi belgilar (salla, soqol, nigoh, horg‘inlik) bilan solishtirib aniqlaydi.' }],
+        note: 'Portretlarni darslikdan (214–215-betlar) ko‘rsating.',
+      },
+      {
+        title: 'Rasmni so‘z bilan tasvirlaymiz',
+        emoji: '✍️',
+        steps: [
+          { e: '1️⃣', t: 'Tanlang', d: '«Mehnatkash portreti» (P. Benkov, 1940), «Opa-singillar» (R. Ahmedov, 1958) yoki «Sholizorda» (N. Pak, 1978).' },
+          { e: '2️⃣', t: 'Tashqi qiyofa', d: 'Yuz, qomat, kiyim, rang, fon.' },
+          { e: '3️⃣', t: 'Ichki dunyo', d: 'Nigoh, holat, kayfiyat — u nimani o‘ylayotgan bo‘lishi mumkin?' },
+          { e: '4️⃣', t: 'O‘qing', d: 'Guruh tasvirini o‘qiydi, sinf qaysi rasm ekanini topadi.' },
+        ],
+        mission: { t: 'Guruhlarda (darslik)', d: 'Bitta rasmni tanlab, 5–6 gapli so‘z-portret yarating: tashqi qiyofa va ichki kechinmalar.', sec: 900 },
+      },
+    ],
+    pairs: [
+      ['portret', 'qahramon qiyofasi tasviri'],
+      ['Oybek', '«Navoiy» romani'],
+      ['taqya', 'salla ostidagi kichik do‘ppi'],
+      ['chakmon', 'ustki kiyim'],
+      ['Pavel Benkov', '«Mehnatkash portreti»'],
+      ['Rahim Ahmedov', '«Opa-singillar»'],
+      ['Nikolay Pak', '«Sholizorda»'],
+      ['tafakkur', 'chuqur o‘y-fikr'],
+    ],
+    quiz: [
+      { q: '«Navoiy» romani muallifi?', options: ['Oybek', 'Abdulla Qodiriy', 'Pirimqul Qodirov', 'Chexov'], answer: 0 },
+      { q: '«Opa-singillar» rasmini kim chizgan?', options: ['Rahim Ahmedov', 'Pavel Benkov', 'Nikolay Pak', 'O‘rol Tansiqboyev'], answer: 0 },
+      { q: '«Mehnatkash portreti» qachon chizilgan?', options: ['1940-yil', '1958-yil', '1978-yil', '1933-yil'], answer: 0 },
+      { q: 'Oybek tasvirida Navoiy yuzida nima jilvalanadi?', options: ['tafakkur va ma’naviy qudrat', 'g‘azab', 'qo‘rquv', 'befarqlik'], answer: 0 },
+      { q: 'Navoiy barmoqlari qanday tasvirlangan?', options: ['uzun va nafis', 'qisqa va yo‘g‘on', 'tasvirlanmagan', 'yaralangan'], answer: 0 },
+      { q: 'Tasviriy san’atda portret nima orqali yaratiladi?', options: ['rang, chiziq, yorug‘lik', 'so‘z', 'ovoz', 'harakat'], answer: 0 },
+      { q: 'Adabiy portretning afzalligi?', options: ['ichki dunyoni so‘z bilan bevosita ochish mumkin', 'rangli bo‘ladi', 'tez chiziladi', 'farqi yo‘q'], answer: 0 },
+      { q: 'Rasmni so‘z bilan tasvirlashda nimaga e’tibor beriladi?', options: ['tashqi qiyofa va ichki kechinmaga', 'faqat rangga', 'faqat ramkaga', 'narxiga'], answer: 0 },
+      { q: 'Nega turli rassomlarning Navoiy portretlari farq qiladi?', options: ['har rassom o‘z talqinini beradi, Navoiyning fotosurati yo‘q', 'Navoiy ko‘p o‘zgargan', 'rassomlar xato qilgan', 'farq qilmaydi'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Adabiy portret', 'Tasviriy portret'],
+      items: [
+        { text: 'so‘z bilan tasvir', cat: 0 }, { text: 'rang va chiziq', cat: 1 },
+        { text: 'Oybek «Navoiy»', cat: 0 }, { text: 'V. Kaydalov surati', cat: 1 },
+        { text: 'qahramon fikri ham beriladi', cat: 0 }, { text: 'bir lahzadagi holat', cat: 1 },
+        { text: '«baliqxo‘r kishi» tasviri', cat: 0 }, { text: '«Sholizorda»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Adabiy va tasviriy portretning o‘xshashligi?', a: 'Ikkalasi ham tashqi qiyofa orqali ichki dunyoni ko‘rsatishga intiladi.' },
+      { q: 'Oybek Navoiyni qanday ko‘rsatgan?', a: 'Kamtar kiyimli, nozik, lekin pishiq; yuzida tafakkur, ko‘zlarida iroda.' },
+      { q: 'O‘rganilgan asarlardan yorqin portretga misol?', a: '«Chol va dengiz»dagi chol, «Baliq ovi»dagi «baliqxo‘r kishi», Mulla Abdurahmon.' },
+      { q: 'So‘z-portret yozish rejasi?', a: 'Tanlash, tashqi qiyofa, ichki dunyo, o‘qib tekshirish.' },
+      { q: 'Nega fanlararo darslar kerak?', a: 'Bir mavzuni turli san’at ko‘zi bilan ko‘rib, chuqurroq anglash uchun.' },
+    ],
+    odd: [
+      { items: ['Kaydalov', 'Aliqulov', 'Nikitin', 'Chexov'], answer: 3, why: 'Chexov — yozuvchi, qolganlari rassom.' },
+      { items: ['rang', 'chiziq', 'yorug‘lik', 'qofiya'], answer: 3, why: 'Qofiya tasviriy san’at vositasi emas.' },
+      { items: ['salla', 'to‘n', 'chakmon', 'shinel'], answer: 3, why: 'Shinel Navoiy tasvirida yo‘q.' },
+    ],
+    debate: [
+      { claim: 'Rasm so‘zdan ko‘proq aytadi.', pro: 'Bir qarashda butun qiyofa ko‘rinadi.', con: 'So‘z ichki o‘ylarni ham ochadi.' },
+      { claim: 'Tarixiy shaxs portretini chizishda tasavvurga erk berish mumkin.', pro: 'Fotosurat yo‘q, rassom talqin qiladi.', con: 'Tarixiy manbalarga tayanish kerak.' },
+    ],
+    creative: [
+      { task: 'Ustozingiz yoki ota-onangizning bitta yuz ifodasini bir gapda tasvirlang.', time: 60 },
+      { task: 'Navoiy portreti uchun bitta yangi detal o‘ylab toping.', time: 60 },
+      { task: 'O‘zingizning kichik so‘z-portretingizni 2 gapda yozing.', time: 120 },
+    ],
+  },
+
+  /* ===================== 67. 4-CHSB ===================== */
+  {
+    id: 'ad7-chsb-4',
+    source: 'IV chorak • 67-dars • 4-CHSB (40 ball)',
+    title: '4-CHSB (40 ball)',
+    short: 'IV chorak va yil yakuni: hikoya tahlili, detal, satira va yumor, lirik she’r g‘oyasi; «Qoplon» takrorlash matni',
+    theme: { emoji: '🏆', grad: 'from-slate-900 via-rose-800 to-amber-500', border: 'border-rose-200', tag: 'Chorak summativ baholash' },
+    lesson: [
+      {
+        title: 'Chorak yakuni — 40 ball',
+        emoji: '🏁',
+        facts: [
+          { n: '40', l: 'ball — maksimal' },
+          { n: '6', l: 'muallif' },
+          { n: '4', l: 'adabiy tushuncha' },
+        ],
+      },
+      {
+        title: 'Namunaviy mashq: «Qoplon»',
+        emoji: '🐕',
+        text: 'Darslikdagi takrorlash matni: korxona direktori Tillayevga garajda ishlaydigan Qurbonboy ko‘chishda yordam beradi, Qoplon ismli it olib keladi, it uchun uycha quradi, «sizdan hech narsa so‘ramayman» deb ishonchini qozonadi. Tillayev uni lavozimga ko‘taradi. Tillayev kasal bo‘lib pensiyaga chiqqach, Qurbonboy itni olib ketadi — va yangi direktorning hovlisida paydo bo‘ladi.',
+        reveal: [
+          { q: 'Hikoyaning asosiy g‘oyasi?', a: 'Amalparast, xushomadgo‘y odam amalga xizmat qiladi, insonga emas.' },
+          { q: 'Qurbonboyni tushunishga yordam beradigan detal?', a: 'It — Qoplon: u «amal ramzi» kabi kimning kursisi bo‘lsa, o‘sha hovliga o‘tadi; yangi direktorning to‘nini tuflab artishi.' },
+          { q: '«Bu itni taniyman» gapini qanday talqin qilish mumkin?', a: 'Ikki ma’noli: Tillayev ham itni, ham uni olib kelgan odamning asl qiyofasini taniydi.' },
+          { q: 'Satira yoki yumor?', a: 'Satira: xushomadgo‘ylik — jamiyat illati.' },
+        ],
+      },
+      {
+        title: 'Ish tuzilmasi (taxminiy)',
+        emoji: '🧩',
+        table: {
+          head: ['Qism', 'Topshiriq', 'Ball'],
+          rows: [
+            ['1', 'Test va moslashtirish', '20'],
+            ['2', 'Hikoya parchasi: g‘oya, detal, satira yoki yumor', '10'],
+            ['3', 'Qisqa yozma javob', '10'],
+            ['', 'Jami', '40'],
+          ],
+        },
+        note: 'Tuzilma taxminiy — ustoz o‘zgartirishi mumkin.',
+      },
+      {
+        title: 'Muvaffaqiyat sirlari',
+        emoji: '🔑',
+        cards: [
+          { e: '🔎', t: 'Detalni toping', d: 'Buyum, kiyim, harakat — u xarakter haqida nima aytadi?' },
+          { e: '😏', t: 'Kulgini aniqlang', d: 'Yengil va tuzatuvchi — yumor; achchiq va fosh etuvchi — satira.' },
+          { e: '📝', t: 'Dalil keltiring', d: 'Javobni matndan lavha bilan isbotlang.' },
+        ],
+        mission: { t: '4-CHSB', d: 'Topshiriqlarni bajaring.', sec: 1800 },
+      },
+    ],
+    pairs: [
+      ['«Qiyomat qarz»', 'O‘lmas Umarbekov'],
+      ['«Baliq ovi»', 'Qamchibek Kenja'],
+      ['«Xameleon»', 'Anton Chexov'],
+      ['«Daraxtlar»', 'Iqbol Mirzo'],
+      ['«Qog‘oz gul»', 'Saida Zunnunova'],
+      ['Qurbonboy', '«Qoplon»dagi xushomadgo‘y'],
+      ['satira', 'illatni keskin fosh etish'],
+      ['detal', 'obrazning muhim elementi'],
+    ],
+    quiz: [
+      { q: '«Xameleon» muallifi?', options: ['Anton Chexov', 'O‘lmas Umarbekov', 'Qamchibek Kenja', 'Lermontov'], answer: 0 },
+      { q: 'Sarsonboy ota qo‘ylarni kim uchun boqadi?', options: ['Haydarali uchun', 'kolxoz uchun', 'o‘g‘li uchun', 'o‘zi uchun'], answer: 0 },
+      { q: '«Baliq ovi»da Komil nima sababdan kasal bo‘ladi?', options: ['muzdek suvga sho‘ng‘igani uchun', 'ilon chaqdi', 'yiqildi', 'och qoldi'], answer: 0 },
+      { q: 'Ochumelov oxirida kimga do‘q qiladi?', options: ['Xryukinga', 'Proxorga', 'generalga', 'itga'], answer: 0 },
+      { q: 'Detal nima?', options: ['obrazning ajratib ko‘rsatilgan muhim elementi', 'asar nomi', 'qofiya', 'janr'], answer: 0 },
+      { q: '«Qoplon»da Qurbonboy itni oxirida kimga olib boradi?', options: ['yangi direktorga', 'Tillayevga', 'bozorga', 'qishloqqa'], answer: 0 },
+      { q: 'Jamiyat illatini achchiq kulgi bilan fosh etish qanday ataladi?', options: ['satira', 'yumor', 'lirika', 'peyzaj'], answer: 0 },
+      { q: 'Asfaltdan chiqqan giyoh nimaning ramzi?', options: ['intilish va hayot qudratining', 'ifloslikning', 'yo‘lning', 'qishning'], answer: 0 },
+      { q: 'Ochumelov va Qurbonboyni nima birlashtiradi?', options: ['amalga qarab o‘zgaradigan xushomadgo‘ylik', 'mardlik', 'mehnatsevarlik', 'saxiylik'], answer: 0 },
+      { q: '«Baliq ovi»dagi fojianing asosiy sababchisi?', options: ['manfaat uchun bolani qurbon qilgan xushomad muhiti', 'ob-havo', 'baliqlar', 'shifokor'], answer: 0 },
+    ],
+    sort: {
+      categories: ['Hikoya', 'She’r'],
+      items: [
+        { text: '«Qiyomat qarz»', cat: 0 }, { text: '«Daraxtlar»', cat: 1 },
+        { text: '«Baliq ovi»', cat: 0 }, { text: '«Qog‘oz gul»', cat: 1 },
+        { text: '«Xameleon»', cat: 0 }, { text: '«Go‘yo»', cat: 1 },
+        { text: '«Qoplon»', cat: 0 }, { text: '«Asfaltni qoq yorib unibdi giyoh…»', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'IV chorak fasli nomi va ma’nosi?', a: '«Turfa qiyofalar» — har xil inson xarakterlari: diyonatli, fidoyi, xushomadgo‘y, amalparast.' },
+      { q: 'Yumor va satiraning farqi?', a: 'Yumor yengil kulib tuzatadi; satira illatni keskin fosh etadi.' },
+      { q: 'Sarsonboy otada qanday milliy fazilatlar bor?', a: 'Diyonat, omonatga sadoqat, sabr, mehnatsevarlik.' },
+      { q: 'Shinel detali nimani ko‘rsatadi?', a: 'Ochumelovning hayajoni va «rang o‘zgartirishi»ni.' },
+      { q: 'Yil davomida qaysi adabiy turlar o‘rganildi?', a: 'Epik (hikoya, qissa, roman, doston), lirik (she’r, g‘azal, qit’a, fard), dramatik tur haqida tushuncha.' },
+    ],
+    odd: [
+      { items: ['Ochumelov', 'Qurbonboy', 'Xryukin', 'Sarsonboy ota'], answer: 3, why: 'Sarsonboy ota — diyonatli, qolganlari manfaatparast.' },
+      { items: ['detal', 'satira', 'yumor', 'barmoq'], answer: 3, why: 'Barmoq II chorakda o‘rganilgan vazn.' },
+      { items: ['Umarbekov', 'Kenja', 'Chexov', 'Navoiy'], answer: 3, why: 'Navoiy III chorakda o‘rganilgan.' },
+    ],
+    debate: [
+      { claim: 'Yilning eng ta’sirli asari — «Baliq ovi».', pro: 'Fojiasi yurakni larzaga soladi.', con: '«Qiyomat qarz» yoki «Ota» ham shunchalik kuchli.' },
+      { claim: 'Satirik asarlar o‘quvchini yaxshi odam qiladi.', pro: 'Illatni ko‘rib, undan saqlanamiz.', con: 'Ijobiy namuna ko‘proq tarbiyalaydi.' },
+    ],
+    creative: [
+      { task: 'IV chorakdan bitta qahramonni bir gapda tavsiflang.', time: 60 },
+      { task: 'Ochumelov va Qurbonboyni bir gapda solishtiring.', time: 90 },
+      { task: 'Yil davomida o‘qigan eng yoqqan asaringizni bir gapda tavsiya qiling.', time: 60 },
+    ],
+  },
+
+  /* ===================== 68. 4-CHSB tahlili ===================== */
+  {
+    id: 'ad7-chsb-4-tahlil',
+    source: 'IV chorak • 68-dars • CHSB tahlili',
+    title: 'CHSB tahlili',
+    short: '4-CHSB natijalari, ko‘p uchragan xatolar; yil yakuni: 7-sinf adabiyot xaritasi va yozgi mutolaa',
+    theme: { emoji: '🎓', grad: 'from-indigo-900 via-violet-600 to-amber-300', border: 'border-violet-200', tag: 'Xatolar ustida ishlash • yil yakuni' },
+    lesson: [
+      {
+        title: 'Natijalar xaritasi',
+        emoji: '🗺️',
+        table: {
+          head: ['Ball', 'Daraja', 'Keyingi qadam'],
+          rows: [
+            ['34–40', 'a’lo', 'yozgi mutolaa ro‘yxatidan 3 ta asar'],
+            ['26–33', 'yaxshi', 'detal va satirani misollar bilan takrorlash'],
+            ['18–25', 'qoniqarli', 'asar va mualliflarni moslashtirish'],
+            ['0–17', 'yordam kerak', 'ustoz bilan qayta ishlash'],
+          ],
+        },
+        note: 'Chegaralar taxminiy.',
+      },
+      {
+        title: 'Ko‘p uchraydigan xatolar',
+        emoji: '⚠️',
+        cards: [
+          { e: '😏', t: 'Satira va yumor', d: 'Kulgi achchiq va illatga qarshi bo‘lsa — satira.' },
+          { e: '🔎', t: 'Detal', d: 'Detalni topish yetarli emas — uning maqsadini ham izohlang.' },
+          { e: '👤', t: 'Qahramonlar', d: 'Komil — aka, Komron — hikoya qiluvchi uka; Xryukin — zargar, Yeldirin — gorodovoy.' },
+          { e: '🔁', t: 'Ketma-ketlik', d: 'Retrospektivali hikoyada voqealarni xronologik tartibga keltiring.' },
+        ],
+        mission: { t: 'Xatolar ustida ishlash', d: 'O‘z ishingizdagi 2 ta xatoni topib, sababini yozing va to‘g‘ri javobni dalil bilan bering.', sec: 600 },
+      },
+      {
+        title: '7-sinf adabiyot xaritasi',
+        emoji: '📚',
+        table: {
+          head: ['Chorak', 'Asosiy asarlar', 'Tushunchalar'],
+          rows: [
+            ['I', '«Oqbo‘yin», «Lobo», «Chol va dengiz»', 'syujet, retrospektiva, peyzaj, ramz'],
+            ['II', '«Gumbazdagi nur», «Ota», Vatan lirikasi', 'doston, barmoq tizimi'],
+            ['III', 'Navoiy, Uvaysiy, «Mehrobdan chayon», «Yulduzli tunlar»', 'qit’a, fard, g‘azal, chiston, epik tur, konflikt'],
+            ['IV', '«Qiyomat qarz», «Baliq ovi», «Xameleon»', 'detal, yumor va satira'],
+          ],
+        },
+      },
+      {
+        title: 'Yozgi mutolaa',
+        emoji: '☀️',
+        list: [
+          'Darslikda mustaqil o‘qishga tavsiya qilingan asarlar: Qodiriy «Uloqda», P. Qodirov «Ilinj», O‘. Umarbekov «Sovg‘a», Q. Kenja «Lafz», Chexov «Latta».',
+          '«Mehrobdan chayon» va «Yulduzli tunlar»ning to‘liq matni.',
+          'O‘zingiz tanlagan bitta jahon adabiyoti asari.',
+        ],
+        note: 'Yozgi mutolaa — faqat ixtiyoriy tavsiya.',
+      },
+    ],
+    pairs: [
+      ['satira', 'achchiq, fosh etuvchi kulgi'],
+      ['yumor', 'yengil, tuzatuvchi kulgi'],
+      ['detal', 'maqsadi izohlanishi kerak'],
+      ['Komron', '«Baliq ovi»da hikoya qiluvchi'],
+      ['Yeldirin', 'gorodovoy'],
+      ['«Uloqda»', 'Qodiriy hikoyasi'],
+      ['«Latta»', 'Chexov hikoyasi'],
+      ['«Lafz»', 'Qamchibek Kenja hikoyasi'],
+    ],
+    quiz: [
+      { q: '«Baliq ovi»da voqeani kim hikoya qiladi?', options: ['Komron', 'Komil', 'ota', 'ona'], answer: 0 },
+      { q: '«Xameleon»dagi gorodovoy?', options: ['Yeldirin', 'Xryukin', 'Proxor', 'Ochumelov'], answer: 0 },
+      { q: 'I chorakda qaysi tushuncha o‘rganilgan?', options: ['peyzaj', 'satira', 'fard', 'barmoq'], answer: 0 },
+      { q: 'II chorakda qaysi janr o‘rganilgan?', options: ['doston', 'qit’a', 'roman', 'masal'], answer: 0 },
+      { q: '«Lafz» hikoyasi muallifi?', options: ['Qamchibek Kenja', 'Chexov', 'Qodiriy', 'Umarbekov'], answer: 0 },
+      { q: 'Detal bo‘yicha javobda nima bo‘lishi shart?', options: ['detal va uning maqsadi', 'faqat detal nomi', 'faqat sahifa', 'rasm'], answer: 0 },
+      { q: 'Retrospektivali hikoyada voqealarni tartiblashda nima muhim?', options: ['xronologik ketma-ketlikni tiklash', 'matn tartibini saqlash', 'oxiridan boshlash', 'tasodifiy tartib'], answer: 0 },
+      { q: 'Yozgi mutolaa nima?', options: ['ixtiyoriy tavsiya', 'majburiy uy vazifasi', 'imtihon', 'jarima'], answer: 0 },
+      { q: 'Yil davomidagi asarlarni nima birlashtiradi?', options: ['inson xarakteri va qadriyatlar sinovi', 'faqat tarix', 'faqat tabiat', 'faqat hazil'], answer: 0 },
+    ],
+    sort: {
+      categories: ['I–II chorak', 'III–IV chorak'],
+      items: [
+        { text: '«Lobo»', cat: 0 }, { text: '«Yulduzli tunlar»', cat: 1 },
+        { text: '«Ota»', cat: 0 }, { text: '«Xameleon»', cat: 1 },
+        { text: 'barmoq tizimi', cat: 0 }, { text: 'konflikt', cat: 1 },
+        { text: 'ramz', cat: 0 }, { text: 'detal', cat: 1 },
+      ],
+    },
+    qa: [
+      { q: 'Yil davomida eng ko‘p uchragan mavzu?', a: 'Sadoqat, vijdon, Vatan va inson xarakteri.' },
+      { q: 'Qaysi adabiy tushunchalarni yaxshi bilasiz?', a: 'O‘quvchi o‘zini baholaydi.' },
+      { q: 'Detal va ramzning farqi?', a: 'Detal — muhim tafsilot; ramz — ko‘chma ma’noli obraz. Ba’zan detal ramzga aylanadi.' },
+      { q: 'Satiraga misollar?', a: '«Xameleon», «Qoplon».' },
+      { q: '8-sinfda nimani davom ettirmoqchisiz?', a: 'O‘quvchi fikri.' },
+    ],
+    odd: [
+      { items: ['«Uloqda»', '«Ilinj»', '«Sovg‘a»', '«Lobo»'], answer: 3, why: '«Lobo» darsda o‘rganilgan, qolganlari mustaqil o‘qish uchun.' },
+      { items: ['topish', 'sababini aniqlash', 'tuzatish', 'yashirish'], answer: 3, why: 'Yashirish xato ustida ishlash emas.' },
+      { items: ['syujet', 'detal', 'satira', 'tanga'], answer: 3, why: 'Tanga adabiy tushuncha emas.' },
+    ],
+    debate: [
+      { claim: 'Yozda kitob o‘qish shart.', pro: 'Bilim va nutq yo‘qolmaydi.', con: 'Dam olish ham kerak — o‘qish ixtiyoriy bo‘lsin.' },
+      { claim: 'Adabiyot hayotga eng yaxshi tayyorlaydi.', pro: 'Turli xarakter va vaziyatlarni ko‘rsatadi.', con: 'Hayot tajribasini kitob to‘liq almashtirmaydi.' },
+    ],
+    creative: [
+      { task: 'Yil davomidagi eng yoqqan qahramoningizga bir gaplik xat yozing.', time: 90 },
+      { task: '7-sinf adabiyotidan olgan eng muhim saboqni bir gapda yozing.', time: 60 },
+      { task: 'Yozda o‘qimoqchi bo‘lgan bitta kitobni nomlab, nega tanlaganingizni ayting.', time: 60 },
+    ],
+  },
+];
+
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3, ...ADABIYOT_7_P4, ...ADABIYOT_7_P5], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
+  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3, ...ADABIYOT_7_P4, ...ADABIYOT_7_P5, ...ADABIYOT_7_P6], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 

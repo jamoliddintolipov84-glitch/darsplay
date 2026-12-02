@@ -417,6 +417,12 @@ export const TOPIC_ART = {
   'ad7-baliq-muallif': 'tabiat',
   'ad7-baliq-matn': 'qor',
   'ad7-giyoh-daraxtlar': 'chinor',
+  'ad7-giyoh-qiyos': 'gul',
+  'ad7-xameleon-muallif': 'kitob',
+  'ad7-xameleon-matn': 'shahar',
+  'ad7-xameleon-muhokama': 'teatr',
+  'ad7-xameleon-satira': 'kitob',
+  'ad7-tasviriy': 'alloma',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */
