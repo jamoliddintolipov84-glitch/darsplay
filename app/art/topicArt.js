@@ -401,6 +401,22 @@ export const TOPIC_ART = {
   'ad7-uvaysiy-chiston': 'bahor',
   'ad7-qodiriy-muallif': 'madrasa',
   'ad7-chayon-namoyishi': 'tun',
+  'ad7-chayon-sadoqat': 'maktub',
+  'ad7-chayon-jasorat': 'jang',
+  'ad7-chayon-muhokama': 'kitob',
+  'ad7-yulduzli-muallif': 'tun',
+  'ad7-yulduzli-matn': 'registon',
+  'ad7-yulduzli-muhokama': 'alloma',
+  'ad7-yulduzli-loyiha': 'teatr',
+  'ad7-konflikt': 'shaxmat',
+  'ad7-tarix': 'karvon',
+  'ad7-qiyomat-muallif': 'qishloq',
+  'ad7-qiyomat-matn': 'kuz',
+  'ad7-qiyomat-muhokama': 'qishloq',
+  'ad7-qiyomat-loyiha': 'oila',
+  'ad7-baliq-muallif': 'tabiat',
+  'ad7-baliq-matn': 'qor',
+  'ad7-giyoh-daraxtlar': 'chinor',
 };
 
 /** Mavzuning rasmi (yoki null). Mavzu obyektida `art` maydoni bo‘lsa, u ustun. */
