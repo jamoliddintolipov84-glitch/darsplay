@@ -22,6 +22,11 @@ export const TOPIC_ART = {
   'ot7-18': 'immunitet',
   'ot7-19': 'immunitet',
   'ot7-20': 'bog',
+  'ot7-22': 'sport',
+  'ot7-23': 'sport',
+  'ot7-25': 'afisha',
+  'ot7-28': 'kasb',
+  'ot7-30': 'robot',
 
   /* ---------- Ona tili, 8-sinf ---------- */
   dalillash: 'qishloq',

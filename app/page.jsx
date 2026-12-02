@@ -35420,18 +35420,60 @@ function questionBank(topic) {
   return out;
 }
 
-/** Qaysi savol necha marta chiqqani (mavzu bo‘yicha). Sahifa yangilansa ham sessiya davomida saqlanadi. */
+/** Qaysi savol necha marta chiqqani (mavzu bo‘yicha).
+ *  2026-12-02: sessionStorage o‘rniga localStorage — ertangi darsda ham hisob davom etadi
+ *  (ustozlar: «savollar takrorlanyapti»). Har mavzuda `_a` — to‘g‘ri javoblar hisobi: bitta faktning
+ *  boshqa shakldagi savoli (test, juftlik, saralash) ham yaqinda chiqqan bo‘lsa, keyinga suriladi. */
 const Q_USED_KEY = 'darsplay_q_used_v2';
+const Q_USED_OLD_KEY = 'darsplay_q_used_v1';
 let Q_USED = null;
 function qUsedStore() {
   if (Q_USED) return Q_USED;
   Q_USED = {};
-  // localStorage: keyingi darsda (brauzer yopilib ochilganda) ham oldingi savollar oxiriga suriladi
   try { Q_USED = JSON.parse(localStorage.getItem(Q_USED_KEY) || '{}') || {}; } catch { Q_USED = {}; }
+  try {
+    const old = JSON.parse(sessionStorage.getItem(Q_USED_OLD_KEY) || 'null');
+    if (old && typeof old === 'object') {
+      Object.entries(old).forEach(([id, m]) => { if (!Q_USED[id]) Q_USED[id] = m; });
+      sessionStorage.removeItem(Q_USED_OLD_KEY);
+    }
+  } catch { /* yopiq bo‘lishi mumkin */ }
   return Q_USED;
 }
 function qUsedSave() {
-  try { localStorage.setItem(Q_USED_KEY, JSON.stringify(Q_USED || {})); } catch { /* localStorage yopiq bo‘lishi mumkin */ }
+  try {
+    const ids = Object.keys(Q_USED || {});
+    // Juda ko‘p mavzu yig‘ilsa, eng eskilarini tashlaymiz (localStorage to‘lib qolmasin)
+    if (ids.length > 600) ids.sort((a, b) => (Q_USED[a]._t || 0) - (Q_USED[b]._t || 0)).slice(0, ids.length - 600).forEach((k) => { delete Q_USED[k]; });
+    localStorage.setItem(Q_USED_KEY, JSON.stringify(Q_USED || {}));
+  } catch { /* localStorage yopiq bo‘lishi mumkin */ }
+}
+/** Mavzu bo‘yicha hisob obyekti (savol kalitlari, `_a` javoblar, `_i` boshqa o‘yin bandlari, `_t` vaqt). */
+function qUsedTopic(topic) {
+  const store = qUsedStore();
+  const id = String(topic?.id || topic?.title || 'mavzu');
+  const used = store[id] || (store[id] = {});
+  used._t = Date.now();
+  return used;
+}
+
+/**
+ * Oddiy ro‘yxatdan (harf, imlo, ortiqchasi) n ta band oladi: avval kam chiqqanlari.
+ * Natija aralashtirilgan; hisob localStorage'da.
+ */
+function drawItems(topic, kind, list, n, keyOf = (x) => JSON.stringify(x)) {
+  const arr = Array.isArray(list) ? list : [];
+  if (!arr.length) return [];
+  const used = qUsedTopic(topic);
+  const m = used._i || (used._i = {});
+  const picked = arr
+    .map((x) => ({ x, k: `${kind}:${keyOf(x)}` }))
+    .map((o) => ({ ...o, s: (m[o.k] || 0) + Math.random() * 0.9 }))
+    .sort((a, b) => a.s - b.s)
+    .slice(0, n);
+  picked.forEach((o) => { m[o.k] = (m[o.k] || 0) + 1; });
+  qUsedSave();
+  return shuffle(picked.map((o) => o.x));
 }
 
 /**
@@ -35442,11 +35484,11 @@ function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
   let bank = questionBank(topic);
   if (filter) bank = bank.filter(filter);
   if (!bank.length) return [];
-  const store = qUsedStore();
-  const id = String(topic.id || topic.title || 'mavzu');
-  const used = store[id] || (store[id] = {});
+  const used = qUsedTopic(topic);
+  const ans = used._a || (used._a = {});
+  const ansKey = (x) => qClip(x.options[x.answer]).toLowerCase();
   const order = bank
-    .map((x) => ({ x, s: (used[x.key] || 0) * 10 + (prefer.includes(x.src) ? 0 : 1) + Math.random() * 1.5 }))
+    .map((x) => ({ x, s: (used[x.key] || 0) * 10 + (ans[ansKey(x)] || 0) * 4 + (prefer.includes(x.src) ? 0 : 1) + Math.random() * 1.5 }))
     .sort((a, b) => a.s - b.s)
     .map((o) => o.x);
   // Bir o‘yinda bitta faktni ikki xil so‘rash bo‘lmasin: to‘g‘ri javoblari bir xil savollar birga tushmaydi
@@ -35482,7 +35524,7 @@ function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
   // Yetmasa: avval faktlari takrorlanmaydiganlar, keyin qolganlari
   if (ranked.length < n) order.forEach((x) => { if (ranked.length < n && !ranked.includes(x) && !(x.fact && facts.has(x.fact))) { if (x.fact) facts.add(x.fact); ranked.push(x); } });
   if (ranked.length < n) order.forEach((x) => { if (ranked.length < n && !ranked.includes(x)) ranked.push(x); });
-  ranked.forEach((x) => { used[x.key] = (used[x.key] || 0) + 1; });
+  ranked.forEach((x) => { used[x.key] = (used[x.key] || 0) + 1; const a = ansKey(x); ans[a] = (ans[a] || 0) + 1; });
   qUsedSave();
   return shuffle(ranked);
 }
@@ -36199,7 +36241,7 @@ function SequenceRound({ seq, idx, total, award, onNext, teamName, last }) {
 /* 13) Ortiqchasini top — mantiqiy guruhlash */
 function OddGame({ topic, award, nextTurn, onFinish, teamName }) {
   const cards = useMemo(
-    () => shuffle(topic.odd || []).map((c) => ({ ...c, opts: shuffle(c.items.map((text, i) => ({ text, odd: i === c.answer }))) })),
+    () => drawItems(topic, 'odd', topic.odd, 8, (c) => (c.items || []).join('|')).map((c) => ({ ...c, opts: shuffle(c.items.map((text, i) => ({ text, odd: i === c.answer }))) })),
     [topic],
   );
   const LIMIT = 25;
@@ -36266,7 +36308,7 @@ function fillWord(w, a) {
   return w.replace('…', v);
 }
 function LetterGame({ topic, award, nextTurn, onFinish, teamName }) {
-  const cards = useMemo(() => shuffle(topic.letters || []).slice(0, 10).map((c) => ({ ...c, opts: shuffle(c.opts) })), [topic]);
+  const cards = useMemo(() => drawItems(topic, 'letters', topic.letters, 8, (c) => c.w).map((c) => ({ ...c, opts: shuffle(c.opts) })), [topic]);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState(null); // variant | 'time'
   const card = cards[idx];
@@ -36333,7 +36375,7 @@ function LetterGame({ topic, award, nextTurn, onFinish, teamName }) {
 const SPELL_LIMIT = 10;
 function SpellGame({ topic, award, nextTurn, onFinish, teamName }) {
   const cards = useMemo(
-    () => shuffle(topic.spell || []).slice(0, 10).map((c) => {
+    () => drawItems(topic, 'spell', topic.spell, 8, (c) => (c.opts || []).join('|')).map((c) => {
       const right = c.opts[c.a];
       return { right, opts: shuffle(c.opts) };
     }),

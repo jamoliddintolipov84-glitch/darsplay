@@ -4,12 +4,14 @@ import { OT7_D1 } from './ot7-darslar-1';
 import { OT7_D2 } from './ot7-darslar-2';
 import { OT7_D3 } from './ot7-darslar-3';
 import { OT7_D4 } from './ot7-darslar-4';
+import { OT7_EXTRA } from './ot7-extra';
+import { OT7_T3 } from './ot7-mavzular-3';
 
 const G1 = 'Ijtimoiy tarmoqlar';
 const G2 = 'Zamonamiz qahramonlari';
 const G3 = 'Turon yo‘lbarsi';
 
-export const ONA_TILI_7_ALL = [
+const BASE = [
   {
     id: 'ot7-1',
     source: `${G1} • 1-dars • 5–7-betlar`,
@@ -1345,3 +1347,21 @@ export const ONA_TILI_7_ALL = [
     lesson: OT7_D4['ot7-20'],
   },
 ];
+
+/* Qo‘shimcha savollar (ot7-extra.js) mavzuga qo‘shiladi: test, «Qaysi harf?», «Imlo bellashuvi». */
+function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
+function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
+function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
+/* 21–30-mavzular ixcham shaklda yozilgan (ot7-mavzular-3.js) */
+const T3 = OT7_T3.map((t) => ({ ...t, quiz: t.quiz.map(xQuiz), letters: t.letters.map(xLetter), spell: t.spell.map(xSpell) }));
+
+export const ONA_TILI_7_ALL = [...BASE, ...T3].map((t) => {
+  const x = OT7_EXTRA[t.id];
+  if (!x) return t;
+  return {
+    ...t,
+    quiz: [...t.quiz, ...(x.quiz || []).map(xQuiz)],
+    letters: [...(t.letters || []), ...(x.letters || []).map(xLetter)],
+    spell: [...(t.spell || []), ...(x.spell || []).map(xSpell)],
+  };
+});
