@@ -41,6 +41,10 @@ export const TOPIC_ART = {
   'ot7-72': 'shahar',
   'ot7-82': 'dombra',
   'ot7-85': 'registon',
+  'ot7-92': 'qalam',
+  'ot7-94': 'rassom',
+  'ot7-96': 'kitob',
+  'ot7-99': 'vaqt',
 
   /* ---------- Ona tili, 8-sinf ---------- */
   dalillash: 'qishloq',
