@@ -34,6 +34,7 @@ import { Scene } from './art/scenes';
 import { artOf } from './art/topicArt';
 import { AD9_MEDIA } from './adabiyot/ad9-media';
 import { AD8_MEDIA } from './adabiyot/ad8-media';
+import { AD7_EXTRA } from './adabiyot/ad7-extra';
 
 /* ============================================================
    1. MOCK MA’LUMOTLAR
@@ -30164,9 +30165,16 @@ const ADABIYOT_7_P6 = [
 ];
 
 
+/** 7-sinf Adabiyot: qo‘shimcha test savollarini mavzu quiz’iga qo‘shadi (har mavzuda 30+). */
+const withAd7Extra = (arr) => arr.map((t) => {
+  const x = AD7_EXTRA[t.id];
+  if (!x) return t;
+  return { ...t, quiz: [...(t.quiz || []), ...x.map(([q, a, ...w]) => ({ q, options: [a, ...w], answer: 0 }))] };
+});
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 7: [...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3, ...ADABIYOT_7_P4, ...ADABIYOT_7_P5, ...ADABIYOT_7_P6], 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
+  adabiyot: { 7: withAd7Extra([...ADABIYOT_7, ...ADABIYOT_7_P2, ...ADABIYOT_7_P3, ...ADABIYOT_7_P4, ...ADABIYOT_7_P5, ...ADABIYOT_7_P6]), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
@@ -37505,7 +37513,10 @@ function MemoryGame({ topic, award, nextTurn, onFinish }) {
 /* 3) Test */
 function QuizGame({ topic, award, nextTurn, onFinish }) {
   const questions = useMemo(
-    () => prepQuiz(topic, 10, { prefer: ['quiz', 'pairs', 'sort'] }),
+    // Mavzuda 30+ tayyor test bo‘lsa — faqat ulardan: 3 o‘yin ketma-ket takrorsiz
+    () => ((topic.quiz || []).length >= 30
+      ? prepQuiz(topic, 10, { filter: (q) => q.src === 'quiz' })
+      : prepQuiz(topic, 10, { prefer: ['quiz', 'pairs', 'sort'] })),
     [topic]
   );
   const [idx, setIdx] = useState(0);
@@ -38211,7 +38222,7 @@ function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
   const ans = used._a || (used._a = {});
   const ansKey = (x) => qClip(x.options[x.answer]).toLowerCase();
   const order = bank
-    .map((x) => ({ x, s: (used[x.key] || 0) * 10 + (ans[ansKey(x)] || 0) * 4 + (prefer.includes(x.src) ? 0 : 1) + Math.random() * 1.5 }))
+    .map((x) => ({ x, s: (used[x.key] || 0) * 100 + (ans[ansKey(x)] || 0) * 4 + (prefer.includes(x.src) ? 0 : 1) + Math.random() * 1.5 }))
     .sort((a, b) => a.s - b.s)
     .map((o) => o.x);
   // Bir o‘yinda bitta faktni ikki xil so‘rash bo‘lmasin: to‘g‘ri javoblari bir xil savollar birga tushmaydi
@@ -38232,18 +38243,25 @@ function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
       return (ya.length >= 4 && t.includes(ya)) || (a.length >= 4 && y.q.toLowerCase().includes(a));
     });
   };
-  order.forEach((x) => {
-    if (ranked.length >= n) return;
+  const take = (x, strict) => {
+    if (ranked.length >= n || ranked.includes(x)) return;
     const a = qClip(x.options[x.answer]).toLowerCase();
     const t = x.q.toLowerCase();
-    if (answers.has(a) || (texts[t] || 0) >= 2 || (srcN[x.src] || 0) >= (SRC_CAP[x.src] ?? n)) return;
-    if ((x.fact && facts.has(x.fact)) || overlaps(x)) return;
+    if (strict && (answers.has(a) || (srcN[x.src] || 0) >= (SRC_CAP[x.src] ?? n))) return;
+    if ((texts[t] || 0) >= 1 || (x.fact && facts.has(x.fact)) || (strict !== 0 && overlaps(x))) return;
     if (x.fact) facts.add(x.fact);
     answers.add(a);
     texts[t] = (texts[t] || 0) + 1;
     srcN[x.src] = (srcN[x.src] || 0) + 1;
     ranked.push(x);
-  });
+  };
+  // Avval hali eng kam so‘ralgan savollar (takrorsiz), faqat ular tugasa — oldin chiqqanlari
+  const minUse = Math.min(...order.map((x) => used[x.key] || 0));
+  const fresh = order.filter((x) => (used[x.key] || 0) === minUse);
+  fresh.forEach((x) => take(x, true));
+  fresh.forEach((x) => take(x, false));
+  fresh.forEach((x) => take(x, 0)); // takrordan ko‘ra kichik ishora afzal
+  order.forEach((x) => take(x, true));
   // Yetmasa: avval faktlari takrorlanmaydiganlar, keyin qolganlari
   if (ranked.length < n) order.forEach((x) => { if (ranked.length < n && !ranked.includes(x) && !(x.fact && facts.has(x.fact))) { if (x.fact) facts.add(x.fact); ranked.push(x); } });
   if (ranked.length < n) order.forEach((x) => { if (ranked.length < n && !ranked.includes(x)) ranked.push(x); });
