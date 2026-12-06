@@ -13,6 +13,11 @@ import { OT7_T7 } from './ot7-mavzular-7';
 import { OT7_T8 } from './ot7-mavzular-8';
 import { OT7_T9 } from './ot7-mavzular-9';
 import { OT7_T10 } from './ot7-mavzular-10';
+import { OT7_CH1 } from './ot7-chuqur-1';
+import { OT7_CH2 } from './ot7-chuqur-2';
+
+/* Batafsil tushuntirish slaydlari (ot7-chuqur-N.js) — dars oxiriga qo‘shiladi. */
+const CHUQUR = { ...OT7_CH1, ...OT7_CH2 };
 
 const G1 = 'Ijtimoiy tarmoqlar';
 const G2 = 'Zamonamiz qahramonlari';
@@ -1362,7 +1367,8 @@ function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 /* 21–30-mavzular ixcham shaklda yozilgan (ot7-mavzular-3.js) */
 const T3 = [...OT7_T3, ...OT7_T4, ...OT7_T5, ...OT7_T6, ...OT7_T7, ...OT7_T8, ...OT7_T9, ...OT7_T10].map((t) => ({ ...t, quiz: t.quiz.map(xQuiz), letters: t.letters.map(xLetter), spell: t.spell.map(xSpell) }));
 
-export const ONA_TILI_7_ALL = [...BASE, ...T3].map((t) => {
+export const ONA_TILI_7_ALL = [...BASE, ...T3].map((t0) => {
+  const t = CHUQUR[t0.id] && t0.lesson ? { ...t0, lesson: [...t0.lesson, ...CHUQUR[t0.id]] } : t0;
   const x = OT7_EXTRA[t.id];
   if (!x) return t;
   return {
