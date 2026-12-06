@@ -15,9 +15,13 @@ import { OT7_T9 } from './ot7-mavzular-9';
 import { OT7_T10 } from './ot7-mavzular-10';
 import { OT7_CH1 } from './ot7-chuqur-1';
 import { OT7_CH2 } from './ot7-chuqur-2';
+import { OT7_CH3 } from './ot7-chuqur-3';
+import { OT7_CH4 } from './ot7-chuqur-4';
 
 /* Batafsil tushuntirish slaydlari (ot7-chuqur-N.js) — dars oxiriga qo‘shiladi. */
-const CHUQUR = { ...OT7_CH1, ...OT7_CH2 };
+const CHUQUR = { ...OT7_CH1, ...OT7_CH2, ...OT7_CH3, ...OT7_CH4 };
+/* Olib tashlangan slaydlar (uyga vazifa ko‘rinishidagilar). */
+const OLIB_TASHLA = { 'ot7-102': ['Ta’til topshirig‘i'] };
 
 const G1 = 'Ijtimoiy tarmoqlar';
 const G2 = 'Zamonamiz qahramonlari';
@@ -1368,7 +1372,8 @@ function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 const T3 = [...OT7_T3, ...OT7_T4, ...OT7_T5, ...OT7_T6, ...OT7_T7, ...OT7_T8, ...OT7_T9, ...OT7_T10].map((t) => ({ ...t, quiz: t.quiz.map(xQuiz), letters: t.letters.map(xLetter), spell: t.spell.map(xSpell) }));
 
 export const ONA_TILI_7_ALL = [...BASE, ...T3].map((t0) => {
-  const t = CHUQUR[t0.id] && t0.lesson ? { ...t0, lesson: [...t0.lesson, ...CHUQUR[t0.id]] } : t0;
+  const base = (t0.lesson || []).filter((s) => !(OLIB_TASHLA[t0.id] || []).includes(s.title));
+  const t = t0.lesson ? { ...t0, lesson: [...base, ...(CHUQUR[t0.id] || [])] } : t0;
   const x = OT7_EXTRA[t.id];
   if (!x) return t;
   return {
