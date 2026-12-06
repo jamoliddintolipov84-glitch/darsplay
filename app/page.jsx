@@ -28,6 +28,7 @@ import { ONA_TILI_8_ALL } from './ona-tili/ot8';
 import { ONA_TILI_9_ALL } from './ona-tili/ot9';
 import { ONA_TILI_10_ALL } from './ona-tili/ot10';
 import { ONA_TILI_7_ALL } from './ona-tili/ot7';
+import { ONA_TILI_6_ALL } from './ona-tili/ot6';
 import { FIZIKA_9 } from './fizika/fizika9';
 import { FIZIKA_9_P2 } from './fizika/fizika9b';
 import { Scene } from './art/scenes';
@@ -23343,7 +23344,7 @@ const withAd7Extra = (arr) => arr.map((t) => {
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
   adabiyot: { 7: withAd7Extra(ADABIYOT_7_ALL), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
-  'ona-tili': { 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
+  'ona-tili': { 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
 /* --- Har bir fan uchun umumiy takrorlash savollari (to‘g‘ri javob — 0-variant, o‘yinda aralashtiriladi) --- */
