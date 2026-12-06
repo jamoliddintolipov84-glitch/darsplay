@@ -1,0 +1,13 @@
+/* 6-sinf Adabiyot: darslikdagi QR kodlar havolalari (RTM QR'da 6-sinf sahifasi yo‘q — kodlar tashqi saytlarga olib boradi).
+   Fayllar nusxalanmaydi: tugma manba sahifani yangi oynada ochadi. */
+const ln = (href, page, title, label) => ({ href, page, title, label });
+
+export const AD6_MEDIA = {
+  ogriAudio: ln('https://n.ziyouz.com/kutubxona/category/47-hikoyalar?download=12078:abdulla-qahhor-o-g-ri-nabi-rahimov-o-qigan', 12, '«O‘g‘ri» — Nabi Rahimov ijrosida (ziyouz.com)', 'Audio'),
+  bemor: ln('https://ziyouz.uz/ozbek-nasri/abdulla-qahhor/abdulla-qahhor-bemor-hikoya/', 17, '«Bemor» hikoyasini o‘qish (ziyouz.uz)', 'Mustaqil o‘qish'),
+  shumBolaAudio: ln('https://kitob.uz/audiobook/1164', 20, '«Shum bola» audiokitobi (kitob.uz)', 'Audio'),
+  shumBolaFilm: ln('https://www.youtube.com/watch?v=IN_YECwjY6g', 28, '«Shum bola» filmidan lavha (YouTube)', 'Film'),
+  ogriginaBolam: ln('https://n.ziyouz.com/portal-haqida/xarita/uzbek-nasri/g-afur-g-ulom-1903-1966/g-afur-g-ulom-mening-o-g-rigina-bolam-hikoya', 31, '«Mening o‘g‘rigina bolam» hikoyasini o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
+  yaxshilikRadio: ln('https://n.ziyouz.com/kutubxona/category/226-radiodramalar?download=12600:odil-yoqubov-yaxshilik', 34, '«Yaxshilik» radiodramasi (ziyouz.com)', 'Radiodrama'),
+  muzqaymoq: ln('https://n.ziyouz.com/portal-haqida/xarita/uzbek-nasri/odil-yoqubov-1926-2009/odil-yoqubov-muzqaymoq-hikoya', 45, '«Muzqaymoq» hikoyasini o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
+};

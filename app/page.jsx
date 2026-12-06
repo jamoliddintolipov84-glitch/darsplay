@@ -37,6 +37,7 @@ import { AD9_MEDIA } from './adabiyot/ad9-media';
 import { AD8_MEDIA } from './adabiyot/ad8-media';
 import { AD7_EXTRA } from './adabiyot/ad7-extra';
 import { ADABIYOT_7_ALL } from './adabiyot/ad7';
+import { ADABIYOT_6_ALL } from './adabiyot/ad6';
 
 /* ============================================================
    1. MOCK MA’LUMOTLAR
@@ -23343,7 +23344,7 @@ const withAd7Extra = (arr) => arr.map((t) => {
 
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 7: withAd7Extra(ADABIYOT_7_ALL), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
+  adabiyot: { 6: ADABIYOT_6_ALL, 7: withAd7Extra(ADABIYOT_7_ALL), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
   'ona-tili': { 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
