@@ -29,6 +29,8 @@ import { ONA_TILI_9_ALL } from './ona-tili/ot9';
 import { ONA_TILI_10_ALL } from './ona-tili/ot10';
 import { ONA_TILI_7_ALL } from './ona-tili/ot7';
 import { ONA_TILI_6_ALL } from './ona-tili/ot6';
+import { TWIN_BANK, TWIN_LESSONS, TWIN_KINDS } from './ona-tili/egizak';
+import { TwinPic } from './art/twinIcons';
 import { FIZIKA_9 } from './fizika/fizika9';
 import { FIZIKA_9_P2 } from './fizika/fizika9b';
 import { Scene } from './art/scenes';
@@ -23348,6 +23350,13 @@ const CONTENT = {
   'ona-tili': { 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
+/* «Egizak so‘zlar»: darslikdagi leksikologiya darslariga sinf bankidan so‘zlar ulanadi */
+Object.entries(TWIN_LESSONS).forEach(([sid, byGrade]) => Object.entries(byGrade).forEach(([g, map]) => {
+  const arr = CONTENT[sid]?.[g];
+  if (!arr) return;
+  CONTENT[sid][g] = arr.map((t) => (map[t.id] ? { ...t, twins: (TWIN_BANK[g] || []).filter((x) => map[t.id].includes(x.k)) } : t));
+}));
+
 /* --- Har bir fan uchun umumiy takrorlash savollari (to‘g‘ri javob — 0-variant, o‘yinda aralashtiriladi) --- */
 const Q = (q, options) => ({ q, options, answer: 0 });
 const GENERAL_BANK = {
@@ -23519,6 +23528,45 @@ function makeGeneralTopic(subject) {
   };
 }
 
+/** Har bir sinf uchun «Egizak so‘zlar» mavzusi: omonim, ko‘p ma’noli, sinonim, antonim (TWIN_BANK). */
+function makeTwinTopic(subject, grade) {
+  const twins = TWIN_BANK[grade];
+  if (!twins || !subject) return null;
+  const of = (k) => twins.filter((x) => x.k === k);
+  const om = of('om'), kp = of('kp'), sn = of('sn'), an = of('an');
+  const ex = (arr, n) => arr.slice(0, n).map((x) => (x.a ? `${x.w}: ${x.a} — ${x.b}` : `${x.w} — ${x.x}`));
+  const dual = [...om, ...kp];
+  const quiz = dual.slice(0, 16).map((x, i) => {
+    const side = i % 2 ? 'b' : 'a';
+    const wrong = dual.filter((y) => y !== x).map((y) => y[side === 'a' ? 'b' : 'a']);
+    return Q(`«${x[`s${side}`].replace(/\[|\]/g, '')}» — «${x.w}» qaysi ma’noda?`, [x[side], ...shuffle(wrong).slice(0, 3)]);
+  });
+  return {
+    id: 'egizak',
+    extra: true,
+    title: 'Egizak so‘zlar: omonim, sinonim, antonim',
+    short: `${grade}-sinf: ${om.length} ta omonim, ${kp.length} ta ko‘p ma’noli so‘z, ${sn.length} ta sinonim va ${an.length} ta antonim juftligi — 6 xil o‘yin`,
+    art: 'til',
+    theme: { emoji: '👯', grad: 'from-blue-700 via-indigo-600 to-anor-500', border: 'border-anor-400', tag: 'So‘z o‘yinlari' },
+    games: ['twins', 'match', 'quiz', 'sort', 'memory'],
+    twins,
+    lesson: [
+      { title: 'Bir so‘z — ikki dunyo', emoji: '👯', text: 'Tilimizda so‘zlar bir-biri bilan «qarindosh»: ba’zilarining shakli bir xil, ba’zilarining ma’nosi yaqin yoki qarama-qarshi. Bugun ularni rasmlar orqali farqlaymiz.',
+        cards: ['om', 'kp', 'sn', 'an'].map((k, i) => ({ e: ['🎭', '🌳', '🤝', '☯️'][i], t: TWIN_KINDS[k].long, d: TWIN_KINDS[k].hint })) },
+      { title: 'Omonimlar (shakldosh so‘zlar)', emoji: '🎭', rule: TWIN_KINDS.om.hint, examples: ex(om, 4),
+        reveal: om.slice(4, 7).map((x) => ({ q: x.sa.replace(/\[|\]/g, '') + ' — ' + x.sb.replace(/\[|\]/g, ''), a: `${x.w}: 1) ${x.a}; 2) ${x.b}` })) },
+      { title: 'Ko‘p ma’noli so‘zlar', emoji: '🌳', rule: TWIN_KINDS.kp.hint, examples: ex(kp, 4),
+        note: 'Farqlash usuli: ikki ma’no o‘rtasida «ko‘prik» bormi? Choynakning burni yuzdagi burunga o‘xshaydi — demak, ko‘p ma’noli. Bog‘liqlik yo‘q bo‘lsa — omonim.' },
+      { title: 'Sinonim va antonimlar', emoji: '🤝', examples: [...ex(sn, 3).map((t) => `≈ ${t}`), ...ex(an, 3).map((t) => `↔ ${t}`)],
+        mission: { t: 'Jamoaviy topshiriq', d: 'Har bir jamoa 1 daqiqada bitta omonim topib, uning ikki ma’nosi bilan ikkita gap tuzadi.', sec: 60 } },
+    ],
+    pairs: [...sn, ...an].slice(0, 10).map((x) => [x.w, x.x]),
+    quiz,
+    sort: { categories: ['Omonim', 'Ko‘p ma’noli'], items: [...om.slice(0, 5), ...kp.slice(0, 5)].map((x) => ({ text: `${x.w} (${x.a} / ${x.b})`, cat: x.k === 'om' ? 0 : 1 })) },
+    qa: om.slice(0, 6).map((x) => ({ q: `«${x.w}» so‘zining ikki ma’nosini ayting va gap tuzing.`, a: `1) ${x.a}; 2) ${x.b}.` })),
+  };
+}
+
 /** O‘yin uchun mavzuda yetarli ma’lumot bormi? */
 function gameAvailable(gameId, topic) {
   if (!topic) return false;
@@ -23538,6 +23586,7 @@ function gameAvailable(gameId, topic) {
   if (gameId === 'letters') return (topic.letters || []).length >= 3;
   if (gameId === 'spell') return (topic.spell || []).length >= 3;
   if (gameId === 'units') return (topic.units || []).length >= 3;
+  if (gameId === 'twins') return (topic.twins || []).length >= 4;
   if (gameId === 'stations') return stationsReady(topic);
   return false;
 }
@@ -23560,6 +23609,7 @@ const GAMES = [
   { id: 'debate', name: 'Bahs maydoni', desc: 'Ikki tomon dalil keltiradi, o‘qituvchi baholaydi', icon: Scale, color: 'bg-amber-600', fresh: true },
   { id: 'letters', name: 'Qaysi harf?', desc: 'x yoki h? q yoki k? Tushgan harfni toping', icon: Type, color: 'bg-violet-700', fresh: true },
   { id: 'spell', name: 'Imlo bellashuvi', desc: 'Ikki yozilishdan to‘g‘risini 10 soniyada tanlang', icon: SpellCheck2, color: 'bg-emerald-700', fresh: true },
+  { id: 'twins', name: 'Egizak so‘zlar', desc: 'Omonim, ko‘p ma’noli, sinonim, antonim — rasmli 6 xil o‘yin', icon: Copy, color: 'bg-anor-500', fresh: true },
   { id: 'units', name: 'Birlik o‘tkazish', desc: 'km/soat → m/s, °C → K: tez va to‘g‘ri o‘tkazing', icon: Repeat, color: 'bg-cyan-700', fresh: true },
   { id: 'creative', name: 'Ijodiy topshiriq', desc: 'Yopiq karta, taymer va yulduzli baho', icon: Palette, color: 'bg-fuchsia-700', fresh: true },
 ];
@@ -23569,6 +23619,7 @@ const FEATURED_COUNT = 5;
 /** O‘yin turlari: har darsda 2 ta bilim, 2 ta so‘z va 1 ta jamoaviy o‘yin chiqadi. */
 const GAME_GROUPS = [
   { ids: ['stations'], take: 1 },
+  { ids: ['twins'], take: 1 },
   { ids: ['quiz', 'truefalse', 'millioner', 'qa'], take: 2 },
   { ids: ['match', 'anagram', 'memory', 'hangman', 'sort'], take: 2 },
   { ids: ['boom', 'race'], take: 1 },
@@ -26720,6 +26771,7 @@ const GUIDE_STEPS = [
 ];
 
 const GUIDE_FAQ = [
+  ['«Egizak so‘zlar» o‘yini qayerda?', 'Mavzular ro‘yxatining tepasidagi «Egizak so‘zlar» kartasida (har bir sinfda). Omonim, sinonim, antonim va ko‘p ma’noli so‘zlar darslarida ham «O‘yinlar» ichida chiqadi. 6 rejim bor: Sirli so‘z, Yozib top, Egizagini top, Qaysi ma’no?, To‘rt tugun, Juftini top.'],
   ['Parolimni unutdim', `Telegram'da @${TELEGRAM_USER} ga yozing — yangi parol yuboriladi.`],
   ['Sinf ro‘yxatini o‘zgartirmoqchiman', 'O‘yin oldidagi «Jamoalar va o‘quvchilar» sahifasida ro‘yxatni tahrirlab, saqlang. O‘zgarish maktabingizdagi barcha o‘qituvchilarda ko‘rinadi.'],
   ['Kamera ishlamayapti', 'Saytni Chrome yoki Edge’da oching. Manzil satridagi qulf belgisini bosib, kameraga ruxsat bering va sahifani yangilang. Kamera Zoom yoki Telegram’da ochiq bo‘lsa, o‘sha dasturni yoping.'],
@@ -28268,6 +28320,7 @@ function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, clas
   const groups = useMemo(() => {
     const list = [];
     topics.forEach((t, i) => {
+      if (t.extra) return;
       const name = t.custom ? 'Mening savollarim' : t.source ? t.source.split(' • ')[0] : 'Takrorlash';
       let g = list.find((x) => x.name === name);
       if (!g) { g = { name, items: [], custom: !!t.custom }; list.push(g); }
@@ -28304,7 +28357,8 @@ function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, clas
   const shownGroups = q
     ? groups.map((g) => ({ ...g, items: g.items.filter(({ t }) => `${t.title} ${t.short || ''}`.toLowerCase().includes(q)) })).filter((g) => g.items.length)
     : groups;
-  const regularCount = topics.filter((t) => !t.custom && !t.general).length;
+  const regularCount = topics.filter((t) => !t.custom && !t.general && !t.extra).length;
+  const twinTopic = topics.find((t) => t.extra && t.twins);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
@@ -28342,6 +28396,38 @@ function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, clas
         )}
       </div>
       {guestNote}
+
+      {twinTopic && !q && (() => {
+        const lockedTw = !!freeIds && !freeIds.includes(twinTopic.id);
+        const go = (mode) => (lockedTw ? onLocked?.(twinTopic) : onPick(twinTopic.id, mode));
+        const sample = twinTopic.twins.find((x) => x.k === 'om');
+        return (
+          <div className="dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-ink via-blue-900 to-blue-700 p-5 md:p-6 text-white">
+            <div className="dp-girih-ink pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
+            <div className="relative flex flex-wrap items-center gap-5">
+              {sample && (
+                <div className="flex items-center">
+                  <div className="h-20 w-20 -rotate-6 overflow-hidden rounded-2xl border-2 border-white/60 bg-white"><TwinPic pic={sample.pa} label={sample.a} /></div>
+                  <div className="z-10 -mx-3 flex h-12 min-w-12 items-center justify-center rounded-full border-2 border-white bg-amber-400 px-3 text-xl font-black text-ink">{sample.w}</div>
+                  <div className="h-20 w-20 rotate-6 overflow-hidden rounded-2xl border-2 border-white/60 bg-white"><TwinPic pic={sample.pb} label={sample.b} tone="b" /></div>
+                </div>
+              )}
+              <div className="min-w-[14rem] flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-2xl md:text-3xl font-black">Egizak so‘zlar</h3>
+                  <span className="rounded-full bg-amber-400 px-3 py-0.5 text-sm font-black text-ink">Yangi • 6 xil o‘yin</span>
+                  {lockedTw && <Lock size={20} className="text-amber-300" />}
+                </div>
+                <p className="mt-1 text-lg text-blue-100">{twinTopic.short}</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <button onClick={() => go('lesson')} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-lg font-black text-white hover:bg-white/25"><Lightbulb size={22} /> Qisqa dars</button>
+                <button onClick={() => go('game')} className="dp-btn dp-aura inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-6 py-3 text-lg font-black text-ink hover:bg-amber-300"><Play size={22} /> O‘ynash</button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {regularCount === 0 && !topics.some((t) => t.custom) && (
         <div className="mb-5 flex items-start gap-3 rounded-2xl bg-blue-50 p-4 text-lg text-blue-900">
@@ -33240,6 +33326,480 @@ function StJonli({ item, award, onNext, last, ...p }) {
   );
 }
 
+/* 19) Egizak so‘zlar — omonim, ko‘p ma’noli, sinonim va antonim so‘zlar: 6 xil rejim */
+const TWIN_MODES = [
+  { id: 'sirli', name: 'Sirli so‘z', desc: 'Ikki rasm va ikki ma’no — ularni birlashtiruvchi bitta so‘zni toping', color: 'from-blue-600 to-indigo-700', need: 'dual' },
+  { id: 'yoz', name: 'Yozib top', desc: 'Variant yo‘q: so‘zni harflardan yig‘ing. «Harf och» yordam beradi', color: 'from-anor-500 to-rose-700', need: 'dual' },
+  { id: 'juft', name: 'Egizagini top', desc: '12 ta rasm aralashgan. Bir-biriga tegishli ikkitasini juftlang', color: 'from-firuza-500 to-firuza-700', need: 'any' },
+  { id: 'qaysi', name: 'Qaysi ma’no?', desc: 'Gapda so‘z qaysi ma’noda kelgan? To‘g‘ri rasmni tanlang', color: 'from-amber-500 to-orange-600', need: 'dual' },
+  { id: 'tugun', name: 'To‘rt tugun', desc: 'Markazda so‘z. To‘rt tugundan uning ikki ma’nosini belgilang', color: 'from-violet-600 to-fuchsia-700', need: 'dual' },
+  { id: 'zid', name: 'Juftini top', desc: 'Sinonim yoki antonimini to‘rt variantdan tanlang', color: 'from-emerald-600 to-teal-700', need: 'pair' },
+];
+const TWIN_ROUNDS = { sirli: 10, yoz: 8, qaysi: 10, tugun: 8, zid: 10 };
+const twinIsDual = (x) => x.k === 'om' || x.k === 'kp';
+/** «U [tom] ma’nodagi…» — qavs ichidagi qism ajratib ko‘rsatiladi. */
+function TwinSentence({ s, className = '' }) {
+  const parts = String(s || '').split(/\[(.+?)\]/);
+  return (
+    <span className={className}>
+      {parts.map((p, i) => (i % 2 ? <mark key={i} className="rounded-lg bg-anor-500 px-2 font-black text-white">{p}</mark> : <span key={i}>{p}</span>))}
+    </span>
+  );
+}
+/** O‘zbek so‘zini harflarga ajratadi: o‘ va g‘ bitta harf. */
+function twinLetters(w) {
+  const out = [];
+  const s = String(w);
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if ((c === 'o' || c === 'g') && s[i + 1] === '‘') { out.push(c + '‘'); i++; } else out.push(c);
+  }
+  return out;
+}
+const TWIN_EXTRA_LETTERS = ['a', 'o', 'i', 'u', 'e', 'r', 'l', 'm', 'n', 's', 't', 'k', 'q', 'b', 'd', 'y', 'z', 'o‘', 'g‘', 'x', 'h', 'p'];
+
+function TwinCard({ pic, label, tone = 'a', sub, className = '' }) {
+  return (
+    <div className={`flex flex-col items-center gap-3 rounded-3xl border-2 p-3 text-center ${tone === 'b' ? 'border-anor-400 bg-anor-100/60' : 'border-blue-200 bg-blue-50'} ${className}`}>
+      <div className="aspect-square w-full max-w-[220px] overflow-hidden rounded-2xl border border-line bg-white"><TwinPic pic={pic} label={label} tone={tone} /></div>
+      <div className="text-xl md:text-2xl font-extrabold leading-snug text-ink">{label}</div>
+      {sub && <div className="text-base font-bold text-slate-500">{sub}</div>}
+    </div>
+  );
+}
+
+function TwinExplain({ x }) {
+  if (!x) return null;
+  if (!twinIsDual(x)) return <span><b>{x.w}</b> {x.k === 'sn' ? '≈' : '↔'} <b>{x.x}</b> — {TWIN_KINDS[x.k].name.toLowerCase()}</span>;
+  return (
+    <span className="block space-y-1">
+      <span className="block"><b className="text-anor-600">{x.w}</b> — {TWIN_KINDS[x.k].name.toLowerCase()}:</span>
+      <span className="block">1) «{x.a}»: <TwinSentence s={x.sa} /></span>
+      <span className="block">2) «{x.b}»: <TwinSentence s={x.sb} /></span>
+    </span>
+  );
+}
+
+function TwinGame({ topic, award, nextTurn, onFinish, teamName }) {
+  const all = topic.twins || [];
+  const dual = useMemo(() => all.filter(twinIsDual), [all]);
+  const pairs = useMemo(() => all.filter((x) => !twinIsDual(x)), [all]);
+  const ok = (m) => (m.need === 'dual' ? dual.length >= 4 : m.need === 'pair' ? pairs.length >= 4 : all.length >= 6);
+  const [mode, setMode] = useState(null);
+  const hero = useMemo(() => {
+    const weak = ['breath', 'calm', 'star', 'check', 'speech', 'circle'];
+    const good = (x) => x.pa && x.pb && !weak.includes(x.pa) && !weak.includes(x.pb);
+    return dual.find(good) || all.find(good) || all[0];
+  }, [dual, all]);
+  const counts = ['om', 'kp', 'sn', 'an'].map((k) => [k, all.filter((x) => x.k === k).length]).filter(([, n]) => n);
+
+  if (!mode) {
+    return (
+      <div data-noconv="1" className="mx-auto max-w-6xl">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-ink via-blue-900 to-blue-700 p-6 md:p-8 text-white">
+          <div className="dp-girih-ink pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
+          <div className="relative flex flex-wrap items-center gap-6">
+            <div className="flex items-center gap-2">
+              <div className="h-24 w-24 -rotate-6 overflow-hidden rounded-2xl border-2 border-white/60 bg-white"><TwinPic pic={hero?.pa} label={hero?.a || hero?.w} /></div>
+              <div className="z-10 -mx-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-amber-400 text-3xl font-black text-ink">?</div>
+              <div className="h-24 w-24 rotate-6 overflow-hidden rounded-2xl border-2 border-white/60 bg-white"><TwinPic pic={hero?.pb} label={hero?.b || hero?.x} tone="b" /></div>
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="dp-kicker text-amber-300">Bir so‘z — ikki dunyo</div>
+              <h2 className="mt-1 text-3xl md:text-4xl font-black">Egizak so‘zlar</h2>
+              <p className="mt-2 text-lg text-blue-100">Rejimni tanlang. Navbat jamoalar o‘rtasida almashadi: hozir <b className="text-amber-300">{teamName}</b>.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {counts.map(([k, n]) => <span key={k} className="rounded-full bg-white/15 px-3 py-1 text-base font-bold">{TWIN_KINDS[k].name}: {n}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TWIN_MODES.map((m, i) => {
+            const can = ok(m);
+            return (
+              <button key={m.id} disabled={!can} onClick={() => { playSound('flip'); setMode(m.id); }}
+                className={`group relative min-h-[150px] overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-left text-white shadow-[0_14px_30px_-18px_rgba(27,36,64,.7)] ring-1 ring-black/10 transition hover:-translate-y-0.5 hover:saturate-125 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 ${m.color}`}>
+                <span className="rounded-full bg-black/25 px-3 py-1 text-sm font-black">{i + 1}-rejim</span>
+                <div className="mt-2 text-2xl md:text-3xl font-black">{m.name}</div>
+                <p className="mt-1 text-base md:text-lg leading-snug text-white/90">{can ? m.desc : m.need === 'pair' ? 'Bu mavzuda sinonim/antonim juftliklari yo‘q' : 'Bu mavzuda omonim yoki ko‘p ma’noli so‘zlar yetarli emas'}</p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+  const props = { topic, award, nextTurn, onFinish, teamName, dual, pairs, all, back: () => setMode(null) };
+  return (
+    <div data-noconv="1">
+      {mode === 'sirli' && <TwinGuess {...props} />}
+      {mode === 'yoz' && <TwinType {...props} />}
+      {mode === 'juft' && <TwinMemory {...props} />}
+      {mode === 'qaysi' && <TwinMeaning {...props} />}
+      {mode === 'tugun' && <TwinNodes {...props} />}
+      {mode === 'zid' && <TwinPairs {...props} />}
+    </div>
+  );
+}
+
+function TwinHead({ idx, total, teamName, title, back }) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <button onClick={back} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-lg font-bold text-slate-700 hover:bg-slate-200"><ArrowLeft size={20} /> Rejimlar</button>
+      <span className="text-xl font-bold text-blue-600">{title} • {idx + 1} / {total} • Javob beradi: {teamName}</span>
+    </div>
+  );
+}
+function TwinNext({ ok, text, onNext, last, detail }) {
+  return (
+    <div className="dp-pop mt-6 rounded-3xl bg-slate-50 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <FeedbackBadge ok={ok} text={text} />
+        <PrimaryButton onClick={onNext} icon={ArrowRight}>{last ? 'Natijalar' : 'Keyingi'}</PrimaryButton>
+      </div>
+      {detail && <div className="mt-4 text-lg md:text-xl leading-relaxed text-slate-700">{detail}</div>}
+    </div>
+  );
+}
+function useTwinRounds(topic, kind, list, n) {
+  return useMemo(() => drawItems(topic, `twins-${kind}`, list, n, (x) => `${x.k}:${x.w}:${x.a || x.x}`), [topic, kind, list, n]);
+}
+function twinNext(idx, setIdx, total, nextTurn, onFinish, reset) {
+  nextTurn();
+  if (idx + 1 >= total) onFinish();
+  else { setIdx(idx + 1); reset(); }
+}
+
+/* 1-rejim: Sirli so‘z */
+function TwinGuess({ topic, award, nextTurn, onFinish, teamName, dual, all, back }) {
+  const rounds = useTwinRounds(topic, 'sirli', dual, TWIN_ROUNDS.sirli);
+  const words = useMemo(() => [...new Set(all.filter(twinIsDual).map((x) => x.w))], [all]);
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const x = rounds[idx];
+  const opts = useMemo(() => (x ? shuffle([x.w, ...shuffle(words.filter((w) => w !== x.w)).slice(0, 3)]) : []), [x, words]);
+  if (!x) return null;
+  const choose = (w) => { if (picked) return; setPicked(w); if (w === x.w) award(10); };
+  const right = picked === x.w;
+  return (
+    <div className="mx-auto max-w-5xl">
+      <TwinHead idx={idx} total={rounds.length} teamName={teamName} title="Sirli so‘z" back={back} />
+      <p className="text-center text-2xl md:text-3xl font-black text-ink">Ikki ma’noni qaysi bitta so‘z birlashtiradi?</p>
+      <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 md:gap-5">
+        <TwinCard pic={x.pa} label={x.a} />
+        <div className={`flex min-w-[96px] md:min-w-[160px] items-center justify-center rounded-3xl border-4 border-dashed px-2 text-center text-3xl md:text-5xl font-black transition ${picked ? (right ? 'border-emerald-500 bg-emerald-100 text-emerald-700' : 'border-rose-400 bg-rose-50 text-rose-600') : 'border-amber-400 bg-amber-50 text-amber-500'}`}>{picked ? x.w : '?'}</div>
+        <TwinCard pic={x.pb} label={x.b} tone="b" />
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {opts.map((w) => {
+          let cls = 'border-blue-200 bg-white text-ink hover:border-blue-500 hover:bg-blue-50';
+          if (picked) cls = w === x.w ? 'border-emerald-400 bg-emerald-50 text-emerald-700' : w === picked ? 'border-rose-400 bg-rose-50 text-rose-600 line-through' : 'border-slate-200 bg-white text-slate-300';
+          return <button key={w} disabled={!!picked} onClick={() => choose(w)} className={`min-h-[90px] rounded-3xl border-4 p-3 text-3xl md:text-4xl font-black transition active:scale-95 ${cls}`}>{w}</button>;
+        })}
+      </div>
+      {picked && <TwinNext ok={right} text={right ? 'To‘g‘ri! +10' : `To‘g‘risi: ${x.w}`} last={idx + 1 >= rounds.length} detail={<TwinExplain x={x} />}
+        onNext={() => twinNext(idx, setIdx, rounds.length, nextTurn, onFinish, () => setPicked(null))} />}
+    </div>
+  );
+}
+
+/* 2-rejim: Yozib top — harflardan so‘z yig‘ish (klaviatura ham ishlaydi) */
+function TwinType({ topic, award, nextTurn, onFinish, teamName, dual, back }) {
+  const rounds = useTwinRounds(topic, 'yoz', dual, TWIN_ROUNDS.yoz);
+  const [idx, setIdx] = useState(0);
+  const x = rounds[idx];
+  const letters = useMemo(() => (x ? twinLetters(x.w) : []), [x]);
+  const tiles = useMemo(() => {
+    if (!x) return [];
+    const extra = shuffle(TWIN_EXTRA_LETTERS.filter((l) => !letters.includes(l))).slice(0, Math.max(3, 8 - letters.length));
+    return shuffle([...letters, ...extra].map((l, i) => ({ id: i, l })));
+  }, [x, letters]);
+  const [filled, setFilled] = useState([]); // tile id lar
+  const [hints, setHints] = useState(0);
+  const [done, setDone] = useState(null); // null | 'ok' | 'bad'
+  const reset = () => { setFilled([]); setHints(0); setDone(null); };
+  const check = (ids, h) => {
+    const word = ids.map((id) => tiles.find((t) => t.id === id).l).join('');
+    if (word === letters.join('')) { setDone('ok'); award(h ? 5 : 10); } else { setDone('bad'); playSound('wrong'); }
+  };
+  const put = (t) => {
+    if (done || filled.includes(t.id) || filled.length >= letters.length) return;
+    playSound('flip');
+    const n = [...filled, t.id];
+    setFilled(n);
+    if (n.length === letters.length) check(n, hints);
+  };
+  const removeAt = (i) => { if (done || i < hints) return; setFilled(filled.slice(0, i)); };
+  const hint = () => {
+    if (done || hints >= letters.length - 1) return;
+    // to‘g‘ri harflarni boshidan qo‘yamiz
+    const used = [];
+    const ids = letters.slice(0, hints + 1).map((l) => { const t = tiles.find((tt) => tt.l === l && !used.includes(tt.id)); used.push(t.id); return t.id; });
+    setHints(hints + 1);
+    setFilled(ids);
+    playSound('flip');
+  };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (done) return;
+      if (e.key === 'Backspace') { setFilled((f) => (f.length > hints ? f.slice(0, -1) : f)); return; }
+      const k = e.key.toLowerCase();
+      const want = k === '‘' || k === '\'' || k === '`' ? '‘' : k;
+      // o‘ / g‘ : avval o yoki g bosiladi, keyin apostrof
+      const free = tiles.filter((t) => !filled.includes(t.id));
+      if (want === '‘') {
+        const last = filled[filled.length - 1];
+        const lt = tiles.find((t) => t.id === last);
+        if (lt && (lt.l === 'o' || lt.l === 'g')) {
+          const alt = free.find((t) => t.l === `${lt.l}‘`);
+          if (alt) { const n = [...filled.slice(0, -1), alt.id]; setFilled(n); if (n.length === letters.length) check(n, hints); }
+        }
+        return;
+      }
+      const t = free.find((tt) => tt.l === want) || free.find((tt) => tt.l === `${want}‘`);
+      if (t) put(t);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  if (!x) return null;
+  return (
+    <div className="mx-auto max-w-5xl">
+      <TwinHead idx={idx} total={rounds.length} teamName={teamName} title="Yozib top" back={back} />
+      <div className="grid grid-cols-2 gap-3 md:gap-5">
+        <TwinCard pic={x.pa} label={x.a} />
+        <TwinCard pic={x.pb} label={x.b} tone="b" />
+      </div>
+      <p className="mt-5 text-center text-xl font-bold text-slate-600">So‘z {letters.length} ta harfdan iborat (o‘ va g‘ — bitta harf). Harflarni bosing yoki klaviaturada yozing.</p>
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        {letters.map((l, i) => {
+          const t = tiles.find((tt) => tt.id === filled[i]);
+          const show = done === 'bad' ? l : t?.l;
+          return (
+            <button key={i} onClick={() => removeAt(i)} className={`flex h-16 w-14 md:h-20 md:w-16 items-center justify-center rounded-2xl border-4 text-3xl md:text-4xl font-black transition ${done === 'ok' ? 'border-emerald-500 bg-emerald-100 text-emerald-700' : done === 'bad' ? 'border-rose-400 bg-rose-50 text-rose-600' : i < hints ? 'border-amber-400 bg-amber-100 text-amber-700' : t ? 'border-blue-500 bg-white text-ink' : 'border-dashed border-slate-300 bg-white'}`}>{show || ''}</button>
+          );
+        })}
+      </div>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        {tiles.map((t) => (
+          <button key={t.id} disabled={!!done || filled.includes(t.id)} onClick={() => put(t)}
+            className="dp-btn h-16 min-w-16 md:h-20 md:min-w-20 rounded-2xl bg-blue-600 px-3 text-3xl md:text-4xl font-black text-white transition hover:bg-blue-700 active:scale-95 disabled:opacity-20">{t.l}</button>
+        ))}
+      </div>
+      {!done && (
+        <div className="mt-5 flex justify-center gap-3">
+          <button onClick={hint} className="inline-flex items-center gap-2 rounded-2xl bg-amber-100 px-5 py-3 text-lg font-extrabold text-amber-800 hover:bg-amber-200"><Lightbulb size={22} /> Harf och (−5 ball)</button>
+          <button onClick={() => setFilled(filled.slice(0, hints))} className="rounded-2xl bg-slate-100 px-5 py-3 text-lg font-bold text-slate-700 hover:bg-slate-200">Tozalash</button>
+        </div>
+      )}
+      {done && <TwinNext ok={done === 'ok'} text={done === 'ok' ? `To‘g‘ri! +${hints ? 5 : 10}` : `To‘g‘risi: ${x.w}`} last={idx + 1 >= rounds.length} detail={<TwinExplain x={x} />}
+        onNext={() => twinNext(idx, setIdx, rounds.length, nextTurn, onFinish, reset)} />}
+    </div>
+  );
+}
+
+/* 3-rejim: Egizagini top — 6 juftlik, 3 tur */
+function TwinMemory({ topic, award, nextTurn, onFinish, teamName, all, back }) {
+  const sets = useMemo(() => {
+    const pool = drawItems(topic, 'twins-juft', all, 18, (x) => `${x.k}:${x.w}:${x.a || x.x}`);
+    const out = [];
+    for (let i = 0; i + 6 <= pool.length && out.length < 3; i += 6) out.push(pool.slice(i, i + 6));
+    if (!out.length) out.push(pool);
+    return out.map((s) => shuffle(s.flatMap((x, j) => [
+      { key: `${j}a`, j, pic: x.pa, label: twinIsDual(x) ? x.a : x.w, x, tone: 'a' },
+      { key: `${j}b`, j, pic: x.pb, label: twinIsDual(x) ? x.b : x.x, x, tone: 'b' },
+    ])));
+  }, [topic, all]);
+  const [round, setRound] = useState(0);
+  const [sel, setSel] = useState(null);
+  const [found, setFound] = useState([]);
+  const [bad, setBad] = useState([]);
+  const [last, setLast] = useState(null);
+  const tiles = sets[round] || [];
+  const total = tiles.length / 2;
+  const tap = (t) => {
+    if (bad.length || found.includes(t.j)) return;
+    if (!sel) { setSel(t); playSound('flip'); return; }
+    if (sel.key === t.key) { setSel(null); return; }
+    if (sel.j === t.j) {
+      const f = [...found, t.j];
+      setFound(f); setSel(null); setLast(t.x); award(5);
+      if (f.length === total) {
+        setTimeout(() => {
+          if (round + 1 >= sets.length) onFinish();
+          else { setRound(round + 1); setFound([]); setLast(null); }
+        }, 1400);
+      }
+    } else {
+      setBad([sel.key, t.key]); setSel(null); playSound('wrong');
+      setTimeout(() => { setBad([]); nextTurn(); }, 900);
+    }
+  };
+  return (
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <button onClick={back} className="inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-2 text-lg font-bold text-slate-700 hover:bg-slate-200"><ArrowLeft size={20} /> Rejimlar</button>
+        <span className="text-xl font-bold text-blue-600">Egizagini top • {round + 1}-tur / {sets.length} • Juftlar: {found.length}/{total} • Navbat: {teamName}</span>
+      </div>
+      <p className="mb-4 text-center text-lg md:text-xl font-bold text-slate-600">Bitta so‘zga tegishli ikki ma’noni yoki sinonim/antonim juftini ketma-ket bosing. Xato bo‘lsa, navbat keyingi jamoaga o‘tadi.</p>
+      <div className="grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-6">
+        {tiles.map((t) => {
+          const isF = found.includes(t.j);
+          const isS = sel?.key === t.key;
+          const isB = bad.includes(t.key);
+          return (
+            <button key={t.key} onClick={() => tap(t)} disabled={isF}
+              className={`flex flex-col items-center gap-2 rounded-2xl border-4 p-2 text-center transition active:scale-95 ${isF ? 'border-emerald-400 bg-emerald-50 opacity-70' : isB ? 'border-rose-400 bg-rose-50' : isS ? 'scale-[1.04] border-amber-400 bg-amber-50' : 'border-line bg-white hover:border-blue-400'}`}>
+              <div className="aspect-square w-full overflow-hidden rounded-xl border border-line bg-white"><TwinPic pic={t.pic} label={t.label} tone={t.tone} /></div>
+              <div className="text-base md:text-lg font-extrabold leading-tight text-ink">{t.label}</div>
+              {isF && <div className="rounded-full bg-emerald-600 px-3 py-0.5 text-base font-black text-white">{twinIsDual(t.x) ? t.x.w : TWIN_KINDS[t.x.k].name}</div>}
+            </button>
+          );
+        })}
+      </div>
+      {last && <div className="dp-pop mt-5 rounded-3xl bg-emerald-50 p-4 text-lg md:text-xl text-emerald-900"><TwinExplain x={last} /></div>}
+    </div>
+  );
+}
+
+/* 4-rejim: Qaysi ma’no? */
+function TwinMeaning({ topic, award, nextTurn, onFinish, teamName, dual, back }) {
+  const rounds = useMemo(() => {
+    const base = drawItems(topic, 'twins-qaysi', dual, TWIN_ROUNDS.qaysi, (x) => `${x.k}:${x.w}:${x.a}`);
+    return base.map((x) => ({ x, side: Math.random() < 0.5 ? 'a' : 'b', order: shuffle(['a', 'b']) }));
+  }, [topic, dual]);
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const r = rounds[idx];
+  if (!r) return null;
+  const { x, side, order } = r;
+  const choose = (k) => { if (picked) return; setPicked(k); if (k === side) award(10); };
+  return (
+    <div className="mx-auto max-w-5xl">
+      <TwinHead idx={idx} total={rounds.length} teamName={teamName} title="Qaysi ma’no?" back={back} />
+      <div className="rounded-[2rem] bg-gradient-to-br from-amber-50 to-orange-50 p-6 text-center ring-2 ring-amber-200">
+        <div className="text-lg font-bold text-amber-700">Ajratilgan so‘z bu gapda qaysi ma’noda kelgan?</div>
+        <TwinSentence s={x[`s${side}`]} className="mt-3 block text-3xl md:text-4xl font-black leading-snug text-ink" />
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-4">
+        {order.map((k) => (
+          <button key={k} disabled={!!picked} onClick={() => choose(k)}
+            className={`rounded-3xl border-4 transition active:scale-[.98] ${picked ? (k === side ? 'border-emerald-500' : k === picked ? 'border-rose-400 opacity-80' : 'border-transparent opacity-50') : 'border-transparent hover:border-blue-400'}`}>
+            <TwinCard pic={x[`p${k}`]} label={x[k]} tone={k} className="border-0" />
+          </button>
+        ))}
+      </div>
+      {picked && <TwinNext ok={picked === side} text={picked === side ? 'To‘g‘ri! +10' : 'Boshqa ma’nosi edi'} last={idx + 1 >= rounds.length}
+        detail={<span>Bu gapda <b>{x.w}</b> — «{x[side]}» ma’nosida. {x.k === 'kp' ? (side === 'b' ? 'Bu — ko‘chma ma’no.' : 'Bu — so‘zning o‘z ma’nosi.') : 'Ikki ma’no o‘zaro bog‘liq emas — omonim.'}</span>}
+        onNext={() => twinNext(idx, setIdx, rounds.length, nextTurn, onFinish, () => setPicked(null))} />}
+    </div>
+  );
+}
+
+/* 5-rejim: To‘rt tugun */
+function TwinNodes({ topic, award, nextTurn, onFinish, teamName, dual, back }) {
+  const rounds = useMemo(() => {
+    const base = drawItems(topic, 'twins-tugun', dual, TWIN_ROUNDS.tugun, (x) => `${x.k}:${x.w}:${x.a}`);
+    return base.map((x) => {
+      const other = shuffle(dual.filter((y) => y.w !== x.w)).slice(0, 2);
+      const nodes = shuffle([
+        { t: x.a, p: x.pa, yes: true }, { t: x.b, p: x.pb, yes: true },
+        { t: other[0].a, p: other[0].pa, yes: false }, { t: other[1].b, p: other[1].pb, yes: false },
+      ]);
+      return { x, nodes };
+    });
+  }, [topic, dual]);
+  const [idx, setIdx] = useState(0);
+  const [sel, setSel] = useState([]);
+  const [done, setDone] = useState(null);
+  const [warn, setWarn] = useState(false);
+  const r = rounds[idx];
+  if (!r) return null;
+  const toggle = (i) => { if (done) return; playSound('flip'); setWarn(false); setSel(sel.includes(i) ? sel.filter((k) => k !== i) : [...sel, i]); };
+  const check = () => {
+    if (sel.length !== 2) { setWarn(true); return; }
+    const good = sel.every((i) => r.nodes[i].yes);
+    setDone(good ? 'ok' : 'bad');
+    if (good) award(10);
+  };
+  const pos = ['md:col-start-1 md:row-start-1', 'md:col-start-3 md:row-start-1', 'md:col-start-1 md:row-start-3', 'md:col-start-3 md:row-start-3'];
+  return (
+    <div className="mx-auto max-w-5xl">
+      <TwinHead idx={idx} total={rounds.length} teamName={teamName} title="To‘rt tugun" back={back} />
+      <p className="text-center text-2xl md:text-3xl font-black text-ink">«{r.x.w}» so‘zining ikki ma’nosini belgilang</p>
+      <div className="relative mt-5 grid grid-cols-2 gap-4 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_auto_auto]">
+        <svg className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M25 25 L50 50 L75 25 M25 75 L50 50 L75 75" stroke="#DCAE4A" strokeWidth="0.8" strokeDasharray="2 2" fill="none" />
+        </svg>
+        {r.nodes.map((n, i) => {
+          const s = sel.includes(i);
+          let cls = s ? 'border-amber-400 bg-amber-50 scale-[1.02]' : 'border-line bg-white hover:border-violet-400';
+          if (done) cls = n.yes ? (s ? 'border-emerald-500 bg-emerald-50' : 'border-dashed border-emerald-500 bg-white') : s ? 'border-rose-400 bg-rose-50' : 'border-line bg-white opacity-50';
+          return (
+            <button key={i} onClick={() => toggle(i)} className={`relative z-10 flex items-center gap-3 rounded-3xl border-4 p-3 text-left transition ${cls} ${pos[i]}`}>
+              <div className="h-20 w-20 md:h-24 md:w-24 shrink-0 overflow-hidden rounded-2xl border border-line bg-white"><TwinPic pic={n.p} label={n.t} tone={i % 2 ? 'b' : 'a'} /></div>
+              <span className="text-lg md:text-xl font-extrabold leading-snug text-ink">{n.t}</span>
+            </button>
+          );
+        })}
+        <div className="relative z-10 col-span-2 flex items-center justify-center md:col-span-1 md:col-start-2 md:row-start-2">
+          <div className="dp-arch dp-arch-line flex min-h-[110px] min-w-[180px] items-center justify-center bg-gradient-to-br from-violet-600 to-fuchsia-700 px-6 py-4 text-4xl md:text-5xl font-black text-white">{r.x.w}</div>
+        </div>
+      </div>
+      {!done && (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <PrimaryButton onClick={check} icon={CheckCircle2}>Tekshirish</PrimaryButton>
+          {warn && <span className="text-lg font-bold text-rose-600">Aynan 2 ta tugunni tanlang</span>}
+        </div>
+      )}
+      {done && <TwinNext ok={done === 'ok'} text={done === 'ok' ? 'Ikkalasi ham to‘g‘ri! +10' : 'Yashil chiziqli tugunlar to‘g‘ri edi'} last={idx + 1 >= rounds.length} detail={<TwinExplain x={r.x} />}
+        onNext={() => twinNext(idx, setIdx, rounds.length, nextTurn, onFinish, () => { setSel([]); setDone(null); setWarn(false); })} />}
+    </div>
+  );
+}
+
+/* 6-rejim: Juftini top — sinonim / antonim */
+function TwinPairs({ topic, award, nextTurn, onFinish, teamName, pairs, back }) {
+  const rounds = useMemo(() => {
+    const base = drawItems(topic, 'twins-zid', pairs, TWIN_ROUNDS.zid, (x) => `${x.k}:${x.w}:${x.x}`);
+    return base.map((x) => {
+      const flip = Math.random() < 0.35;
+      const ask = flip ? x.x : x.w;
+      const ans = flip ? x.w : x.x;
+      const words = [...new Set(pairs.filter((y) => y !== x).flatMap((y) => [y.w, y.x]))].filter((w) => w !== ask && w !== ans);
+      return { x, ask, ans, askPic: flip ? x.pb : x.pa, opts: shuffle([ans, ...shuffle(words).slice(0, 3)]) };
+    });
+  }, [topic, pairs]);
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const r = rounds[idx];
+  if (!r) return null;
+  const sn = r.x.k === 'sn';
+  const choose = (w) => { if (picked) return; setPicked(w); if (w === r.ans) award(10); };
+  return (
+    <div className="mx-auto max-w-5xl">
+      <TwinHead idx={idx} total={rounds.length} teamName={teamName} title="Juftini top" back={back} />
+      <div className={`flex flex-wrap items-center justify-center gap-6 rounded-[2rem] p-6 text-white ${sn ? 'bg-gradient-to-br from-emerald-600 to-teal-700' : 'bg-gradient-to-br from-anor-500 to-rose-700'}`}>
+        <div className="h-28 w-28 overflow-hidden rounded-2xl border-2 border-white/70 bg-white"><TwinPic pic={r.askPic} label={r.ask} tone={sn ? 'c' : 'b'} /></div>
+        <div className="text-center">
+          <div className="text-xl font-bold text-white/85">{sn ? 'Sinonimini (ma’nodoshini) toping' : 'Antonimini (zid ma’nolisini) toping'}</div>
+          <div className="mt-1 text-4xl md:text-6xl font-black">{r.ask}</div>
+        </div>
+      </div>
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {r.opts.map((w) => {
+          let cls = 'border-emerald-200 bg-white text-ink hover:border-emerald-500 hover:bg-emerald-50';
+          if (picked) cls = w === r.ans ? 'border-emerald-400 bg-emerald-50 text-emerald-700' : w === picked ? 'border-rose-400 bg-rose-50 text-rose-600 line-through' : 'border-slate-200 bg-white text-slate-300';
+          return <button key={w} disabled={!!picked} onClick={() => choose(w)} className={`min-h-[96px] rounded-3xl border-4 p-4 text-2xl md:text-4xl font-black transition active:scale-95 ${cls}`}>{w}</button>;
+        })}
+      </div>
+      {picked && <TwinNext ok={picked === r.ans} text={picked === r.ans ? 'To‘g‘ri! +10' : `To‘g‘risi: ${r.ans}`} last={idx + 1 >= rounds.length} detail={<TwinExplain x={r.x} />}
+        onNext={() => twinNext(idx, setIdx, rounds.length, nextTurn, onFinish, () => setPicked(null))} />}
+    </div>
+  );
+}
+
 function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey, onFinish, onBack, onOpenPicker, pickedStudent, updateTeams }) {
   const props = { topic, award, nextTurn, onFinish };
   const GameIcon = game.icon;
@@ -33292,6 +33852,7 @@ function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey
         {game.id === 'spell' && <SpellGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {game.id === 'creative' && <CreativeGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {game.id === 'units' && <UnitsGame key={gameKey} {...props} />}
+        {game.id === 'twins' && <TwinGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {game.id === 'stations' && <StationsGame key={gameKey} {...props} teams={teams} turn={turn} updateTeams={updateTeams} />}
       </div>
     </div>
@@ -33478,7 +34039,7 @@ export default function DarsPlayApp() {
   const topics = useMemo(() => {
     if (!subject || !grade) return [];
     if (teacher && !(teacherAccess(teacher)[subject.id] || []).includes(Number(grade))) return []; // ruxsat berilmagan sinf yoki obuna tugagan
-    return [...customTopics, ...(CONTENT[subject.id]?.[grade] || []), makeGeneralTopic(subject)];
+    return [...customTopics, ...(CONTENT[subject.id]?.[grade] || []), makeGeneralTopic(subject), CONTENT[subject.id]?.[grade] ? makeTwinTopic(subject, grade) : null].filter(Boolean);
   }, [subject, grade, customTopics, teacher]);
   const guestFree = useMemo(() => (isGuest && subject && grade ? guestFreeTopicIds(subject.id, grade) : null), [isGuest, subject, grade]);
   const topicAll = topics.find((t) => t.id === topicId);
