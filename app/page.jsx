@@ -20,7 +20,7 @@ import {
   Volume2, VolumeX, History, Medal, CalendarDays, Star, ListPlus, NotebookPen, CircleHelp,
   ListOrdered, Shapes, Scale, Palette, Type, SpellCheck2, Projector, PhoneOff, Presentation, MousePointerClick, MousePointer2, Orbit, GalleryHorizontalEnd, Triangle, StickyNote, Stamp, ImagePlus, Clock, Hourglass, PaintBucket, Move, Ear, MicOff, ChevronsRight, Cloud, CloudOff,
   Highlighter, Wand2, MoveUpRight, Square, Circle, Eraser, Undo2, Redo2, FilePlus2, Download,
-  Quote, Mail, Pause, Headphones, ExternalLink, Video,
+  Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost,
 } from 'lucide-react';
 import { FizCalc, FizSim, FizLab, FizExperiment } from './fizika/lab';
 import { GrammarBlocks } from './ona-tili/grammar';
@@ -23538,10 +23538,12 @@ function gameAvailable(gameId, topic) {
   if (gameId === 'letters') return (topic.letters || []).length >= 3;
   if (gameId === 'spell') return (topic.spell || []).length >= 3;
   if (gameId === 'units') return (topic.units || []).length >= 3;
+  if (gameId === 'stations') return stationsReady(topic);
   return false;
 }
 
 const GAMES = [
+  { id: 'stations', name: 'O‘yin bekatlari', desc: '4–8 xil bekat, baraban, blits — savollar takrorlanmaydi', icon: Signpost, color: 'bg-amber-600', hot: true },
   { id: 'match', name: 'Moslashtirish', desc: 'Atama va ta’rifni juftlang', icon: Shuffle, color: 'bg-blue-600' },
   { id: 'memory', name: 'Xotira', desc: 'Yashirin kartalardan juftlik toping', icon: Brain, color: 'bg-indigo-600' },
   { id: 'quiz', name: 'Test', desc: '4 variantli savollar', icon: ListChecks, color: 'bg-sky-600' },
@@ -23566,6 +23568,7 @@ const GAMES = [
 const FEATURED_COUNT = 5;
 /** O‘yin turlari: har darsda 2 ta bilim, 2 ta so‘z va 1 ta jamoaviy o‘yin chiqadi. */
 const GAME_GROUPS = [
+  { ids: ['stations'], take: 1 },
   { ids: ['quiz', 'truefalse', 'millioner', 'qa'], take: 2 },
   { ids: ['match', 'anagram', 'memory', 'hangman', 'sort'], take: 2 },
   { ids: ['boom', 'race'], take: 1 },
@@ -26659,7 +26662,7 @@ const GUIDE_STEPS = [
     text: 'Har bir darsga 5 ta o‘yin taklif qilinadi va ular darsdan darsga almashib turadi. Qolganlari «Boshqa o‘yinlar»da.',
     tips: [
       '«Tasodifiy o‘yin» tugmasi o‘yinni o‘zi tanlab beradi.',
-      'Jami 17 ta o‘yin: Test, Rostmi?, Millioner, Savol-javob, Moslashtirish, Harflar, Xotira, Yashirin so‘z, Joyda, Portlash, Poyga hamda fikrlash o‘yinlari — Voqealar zanjiri, Ortiqchasini top, Bahs maydoni, Ijodiy topshiriq (adabiyot darslarida), imlo o‘yinlari — Qaysi harf?, Imlo bellashuvi (9-sinf ona tili).',
+      'Jami 17 ta o‘yin: Test, Rostmi?, Millioner, Savol-javob, Moslashtirish, Harflar, Xotira, Yashirin so‘z, Joyda, Portlash, Poyga hamda fikrlash o‘yinlari — Voqealar zanjiri, Ortiqchasini top, Bahs maydoni, Ijodiy topshiriq (adabiyot darslarida), «O‘yin bekatlari» (adabiyot: 4–8 xil bekat, baraban va blits, bitta o‘yinda savol takrorlanmaydi), imlo o‘yinlari — Qaysi harf?, Imlo bellashuvi (9-sinf ona tili).',
     ],
   },
   {
@@ -32560,6 +32563,683 @@ function CreativeGame({ topic, award, nextTurn, onFinish, teamName }) {
   );
 }
 
+/* ============================================================
+   16) O‘YIN BEKATLARI — Adabiyot (6–10-sinflar) uchun jamoaviy «bekatlar» o‘yini.
+   Bir o‘yinda 4–8 xil bekat: Test, Blits (kim tezroq), Topqirlar (javobni yozish),
+   Og‘zaki savol, Voqealar zanjiri, Saralash, Ortiqchasini top, Jonli topshiriq.
+   Asosiy qoida (ustoz talabi, 2026-12-07): bitta o‘yinda hech bir savol (va bitta fakt) ikki marta chiqmaydi;
+   keyingi o‘yinlarda avval hali chiqmagan savollar olinadi (hisob `qUsedTopic`da, boshqa o‘yinlar bilan umumiy).
+   ============================================================ */
+let ADAB_TOPIC_SET = null;
+const STATIONS_READY = new WeakMap();
+/** Adabiyot darsi va kamida 3 ta bekatga material bormi (natija keshlanadi). */
+function stationsReady(topic) {
+  if (!isAdabTopic(topic)) return false;
+  if (!STATIONS_READY.has(topic)) STATIONS_READY.set(topic, stationsPlan(topic, 2).length >= 3);
+  return STATIONS_READY.get(topic);
+}
+function isAdabTopic(topic) {
+  if (!ADAB_TOPIC_SET) ADAB_TOPIC_SET = new Set(Object.values(CONTENT.adabiyot || {}).flat());
+  return ADAB_TOPIC_SET.has(topic);
+}
+
+const stNorm = (s) => qClip(s).toLowerCase().replace(/[‘’ʻʼ`'´]/g, '\'').replace(/[«»"“”.,!?:;()]/g, '').replace(/\s+/g, ' ').trim();
+
+const ST_STOP = new Set(['qaysi', 'javob', 'keladi', 'unga', 'bunga', 'biri', 'nima', 'nega', 'necha', 'qanday', 'qayerda', 'qachon', 'haqida', 'bilan', 'uchun', 'emas', 'asar', 'asarda', 'asarning', 'nomi', 'kimning', 'toping', 'ayting', 'qilgan', 'bolgan', 'degan', 'deyiladi', 'ataladi', 'nimani', 'qaysisi', 'shunday', 'mumkin']);
+/** Savol/javobdagi mazmunli so‘z o‘zaklari (5 harfgacha) — bitta faktni boshqa shaklda so‘rashni aniqlash uchun. */
+function stStems(t) {
+  return new Set(stNorm(t).replace(/['-]/g, '').split(/[^\p{L}\d]+/u).filter((w) => w.length >= 4 && !ST_STOP.has(w)).map((w) => w.slice(0, 5)));
+}
+/** a ning javobi b ning savol+javobida to‘liq bor bo‘lsa (yoki aksincha) — bu bitta faktning takrori. */
+function stSameFact(a, b) {
+  const sub = (x, y) => x.size > 0 && [...x].every((w) => y.has(w));
+  return sub(a.ansS, b.allS) || sub(b.ansS, a.allS);
+}
+
+/** Kalit bo‘yicha kam chiqqanlarini oldin beradi (hisobni o‘zgartirmaydi). */
+function stRank(topic, kind, list, keyOf) {
+  const used = qUsedTopic(topic);
+  const m = used._i || {};
+  return (Array.isArray(list) ? list : [])
+    .map((x) => ({ x, k: `${kind}:${keyOf(x)}` }))
+    .map((o) => ({ ...o, s: (m[o.k] || 0) + Math.random() * 0.9 }))
+    .sort((a, b) => a.s - b.s);
+}
+
+/** Bekatda ko‘rsatilgan bandni «chiqdi» deb belgilaydi — keyingi o‘yinlarda orqaga suriladi. */
+function stMark(topic, entry) {
+  if (!entry) return;
+  const used = qUsedTopic(topic);
+  if (entry.bank) {
+    const x = entry.bank;
+    used[x.key] = (used[x.key] || 0) + 1;
+    const ans = used._a || (used._a = {});
+    const a = qClip(x.options[x.answer]).toLowerCase();
+    ans[a] = (ans[a] || 0) + 1;
+  } else if (entry.k) {
+    const m = used._i || (used._i = {});
+    m[entry.k] = (m[entry.k] || 0) + 1;
+  }
+  qUsedSave();
+}
+
+const STATION_TYPES = {
+  test: { name: 'Test bekati', desc: '4 variantdan to‘g‘risini tanlang', icon: ListChecks, grad: 'from-sky-500 to-blue-700', pts: 10 },
+  blits: { name: 'Blits: kim tezroq?', desc: 'Birinchi bosgan jamoa javob beradi: rostmi yoki yolg‘on? Xato — minus!', icon: Zap, grad: 'from-amber-400 to-orange-600', pts: 15 },
+  topqir: { name: 'Topqirlar', desc: 'Variant yo‘q — javobni o‘zingiz yozasiz', icon: PenLine, grad: 'from-fuchsia-500 to-violet-700', pts: 20 },
+  oral: { name: 'Og‘zaki savol', desc: 'Jamoa og‘zaki javob beradi, ustoz baholaydi', icon: MessageCircleQuestion, grad: 'from-firuza-500 to-teal-700', pts: 15 },
+  zanjir: { name: 'Voqealar zanjiri', desc: 'Voqealarni to‘g‘ri tartibda tering', icon: ListOrdered, grad: 'from-cyan-500 to-blue-800', pts: 20 },
+  saralash: { name: 'Saralash', desc: 'Har bir bandni o‘z guruhiga joylang', icon: Target, grad: 'from-emerald-500 to-teal-700', pts: 10 },
+  ortiqcha: { name: 'Ortiqchasini top', desc: 'To‘rttadan bittasi guruhga kirmaydi', icon: Shapes, grad: 'from-teal-500 to-cyan-700', pts: 15 },
+  jonli: { name: 'Jonli topshiriq', desc: 'Ijodiy vazifa, taymer va ustoz bahosi', icon: Palette, grad: 'from-rose-500 to-fuchsia-700', pts: 10 },
+};
+
+/** O‘yin rejasi: har bekatga o‘z savollari, hech biri takrorlanmaydi. */
+function stationsPlan(topic, teamN) {
+  const T = Math.max(1, teamN || 1);
+  const per = T === 1 ? 4 : Math.min(8, T * 2); // bitta bekatda nechta navbat
+  const minN = Math.max(2, Math.min(T, 3));
+  const seen = new Set(); // savol matnlari va to‘g‘ri javoblar (normallashgan)
+  const facts = new Set();
+  const out = {};
+  const clash = (...texts) => texts.some((t) => { const v = stNorm(t); return v && seen.has(v); });
+  const keep = (...texts) => texts.forEach((t) => { const v = stNorm(t); if (v) seen.add(v); });
+
+  // 1) Bank tashqarisidagi bekatlar — avval ular o‘z bandlarini band qiladi
+  const seqs = stRank(topic, 'st-seq', (topic.sequences || []).filter((s) => (s.items || []).length >= 3 && s.items.length <= 8), (s) => `${s.title}|${s.items.join('|')}`)
+    .filter((o) => !clash(o.x.title + o.x.items.join('|')))
+    .slice(0, Math.min(T, 4));
+  if (seqs.length) {
+    out.zanjir = seqs.map((o) => ({ k: o.k, seq: o.x }));
+    seqs.forEach((o) => keep(...o.x.items));
+  }
+
+  const sort = topic.sort;
+  if (sort && Array.isArray(sort.categories) && sort.categories.length >= 2 && (sort.items || []).length >= 3) {
+    const items = stRank(topic, 'st-sort', sort.items.filter((it) => qClip(it.text) && sort.categories[it.cat]), (it) => it.text)
+      .filter((o) => !clash(o.x.text)).slice(0, per);
+    if (items.length >= minN) {
+      out.saralash = items.map((o) => ({ k: o.k, text: o.x.text, cat: o.x.cat, cats: sort.categories }));
+      items.forEach((o) => keep(o.x.text));
+    }
+  }
+
+  const odds = stRank(topic, 'st-odd', (topic.odd || []).filter((o) => (o.items || []).length >= 3 && o.items[o.answer]), (o) => o.items.join('|'))
+    .slice(0, per);
+  if (odds.length >= Math.min(minN, 2)) {
+    out.ortiqcha = odds.map((o) => ({ k: o.k, odd: o.x }));
+  }
+
+  const taken = []; // {ansS, allS} — mazmun bo‘yicha takrorni tekshirish uchun
+  const fact = (q, a) => ({ ansS: stStems(a), allS: new Set([...stStems(q), ...stStems(a)]) });
+  const qa = stRank(topic, 'st-qa', (topic.qa || []).filter((x) => qClip(x.q) && qClip(x.a)), (x) => x.q)
+    .filter((o) => !clash(o.x.q));
+  const oralN = Math.min(per, Math.max(minN, Math.floor(qa.length / 2)));
+  if (qa.length >= minN) {
+    const pick = [];
+    const pickF = [];
+    qa.forEach((o) => {
+      if (pick.length >= oralN || clash(o.x.q, o.x.a)) return;
+      const f = fact(o.x.q, o.x.a);
+      if (pickF.some((y) => stSameFact(f, y))) return;
+      pick.push(o); pickF.push(f);
+    });
+    if (pick.length >= minN) {
+      out.oral = pick.map((o) => ({ k: o.k, q: o.x.q, a: o.x.a }));
+      pick.forEach((o) => keep(o.x.q, o.x.a));
+      taken.push(...pickF);
+    }
+  }
+
+  const live = [
+    ...(topic.creative || []).filter((c) => qClip(c.task)).map((c) => ({ task: c.task, time: c.time || 60 })),
+    ...(topic.debate || []).filter((d) => qClip(d.claim)).map((d) => ({ task: `Fikrni dalillang yoki rad eting: ${qQuote(d.claim)}`, time: 60 })),
+    ...(topic.lesson || []).filter((s) => s && s.mission && qClip(s.mission.t) && (s.mission.sec || 0) <= 300).map((s) => ({ task: qClip(s.mission.d) ? `${qClip(s.mission.t)}. ${qClip(s.mission.d)}` : qClip(s.mission.t), time: Math.max(45, Math.min(180, s.mission.sec || 90)) })),
+  ];
+  const lv = stRank(topic, 'st-live', live, (x) => x.task).filter((o) => !clash(o.x.task)).slice(0, Math.min(T, 4));
+  if (lv.length) {
+    out.jonli = lv.map((o) => ({ k: o.k, task: o.x.task, time: o.x.time }));
+    lv.forEach((o) => keep(o.x.task));
+  }
+
+  // 2) Savollar banki — Test, Blits va Topqirlar uchun bitta takrorsiz hovuz
+  const used = qUsedTopic(topic);
+  const ans = used._a || {};
+  const skipSrc = new Set([out.zanjir && 'seq', out.saralash && 'sort', out.ortiqcha && 'odd', out.oral && 'qa'].filter(Boolean));
+  const ranked = questionBank(topic)
+    .filter((x) => !skipSrc.has(x.src) && x.options.filter((o) => qClip(o)).length >= 2)
+    .map((x) => ({ x, s: (used[x.key] || 0) * 100 + (ans[qClip(x.options[x.answer]).toLowerCase()] || 0) * 4 + Math.random() * 1.5 }))
+    .sort((a, b) => a.s - b.s)
+    .map((o) => o.x);
+  const pool = [];
+  ranked.forEach((x) => {
+    const right = x.options[x.answer];
+    if (clash(x.q, right) || (x.fact && facts.has(x.fact))) return;
+    // Oldingi savol javobi bu savol matnida bo‘lsa (yoki aksincha) — bu ham ishora/takror
+    const t = stNorm(x.q);
+    const a = stNorm(right);
+    if (pool.some((y) => { const ya = stNorm(y.options[y.answer]); return (ya.length >= 4 && t.includes(ya)) || (a.length >= 4 && stNorm(y.q).includes(a)); })) return;
+    // Bitta faktni boshqa shaklda so‘rash ham takror: «Zulxumorning otasi kim?» va «Avazxonning qizi — kim?»
+    const f = fact(x.q, right);
+    if (taken.some((y) => stSameFact(f, y))) return;
+    taken.push(f);
+    pool.push(x);
+    keep(x.q, right);
+    if (x.fact) facts.add(x.fact);
+  });
+
+  const short = (x) => {
+    const a = qClip(x.options[x.answer]);
+    return x.src !== 'odd' && x.src !== 'sort' && a.length >= 3 && a.length <= 28 && a.split(' ').length <= 3 && !/[«»"“”]/.test(a) && !/^[-–]/.test(a);
+  };
+  const buckets = { topqir: [], test: [], blits: [] };
+  pool.forEach((x) => {
+    if (short(x) && buckets.topqir.length < per && buckets.topqir.length <= buckets.test.length) { buckets.topqir.push(x); return; }
+    const canBlits = x.src !== 'odd' && qClip(x.options[x.answer]).length <= 90;
+    const target = canBlits && buckets.blits.length < buckets.test.length ? 'blits' : 'test';
+    if (buckets[target].length < per) buckets[target].push(x);
+    else if (canBlits && buckets.blits.length < per) buckets.blits.push(x);
+    else if (short(x) && buckets.topqir.length < per) buckets.topqir.push(x);
+  });
+  if (buckets.test.length >= minN) {
+    out.test = buckets.test.map((x) => ({ bank: x, opts: shuffle(x.options.map((o, i) => ({ text: o, correct: i === x.answer })).filter((o) => qClip(o.text))) }));
+  }
+  if (buckets.blits.length >= minN) {
+    out.blits = buckets.blits.map((x) => {
+      const right = x.options[x.answer];
+      const wrong = x.options.filter((o, i) => i !== x.answer && qClip(o));
+      const truth = !wrong.length || Math.random() < 0.5;
+      return { bank: x, q: x.q, shown: truth ? right : wrong[Math.floor(Math.random() * wrong.length)], ok: truth, right };
+    });
+  }
+  if (buckets.topqir.length >= minN) {
+    out.topqir = buckets.topqir.map((x) => ({ bank: x, q: x.q, a: x.options[x.answer] }));
+  }
+
+  const order = ['test', 'blits', 'topqir', 'oral', 'zanjir', 'saralash', 'ortiqcha', 'jonli'];
+  return order.filter((id) => out[id] && out[id].length).map((id) => ({ id, ...STATION_TYPES[id], rounds: out[id] }));
+}
+
+
+function StationsGame({ topic, award, nextTurn, onFinish, teams, turn, updateTeams }) {
+  const teamN = teams.length;
+  const plan = useMemo(() => stationsPlan(topic, teamN), [topic, teamN]);
+  const [done, setDone] = useState({});
+  const [active, setActive] = useState(null);
+  const [hot, setHot] = useState(null);
+  const [spinning, setSpinning] = useState(false);
+  const left = plan.filter((s) => !done[s.id]);
+
+  const start = (id) => { playSound('flip'); setHot(null); setActive(id); };
+  const spin = () => {
+    if (spinning || !left.length) return;
+    setSpinning(true);
+    const ids = left.map((s) => s.id);
+    const stop = 10 + Math.floor(Math.random() * ids.length) + ids.length;
+    let k = 0;
+    const tick = () => {
+      const id = ids[k % ids.length];
+      setHot(id);
+      playSound('tick');
+      k += 1;
+      if (k <= stop) setTimeout(tick, 60 + k * 12);
+      else setTimeout(() => { setSpinning(false); start(id); }, 650);
+    };
+    tick();
+  };
+
+  if (!plan.length) return <p className="text-xl text-slate-500">Bu darsda bekatlar uchun material yetarli emas.</p>;
+
+  if (active) {
+    const st = plan.find((s) => s.id === active);
+    return (
+      <StationRun
+        key={active}
+        topic={topic}
+        station={st}
+        teams={teams}
+        turn={turn}
+        award={award}
+        nextTurn={nextTurn}
+        updateTeams={updateTeams}
+        onExit={() => setActive(null)}
+        onDone={() => { setDone((d) => ({ ...d, [active]: true })); setActive(null); playSound('win'); }}
+      />
+    );
+  }
+
+  const total = plan.reduce((a, s) => a + s.rounds.length, 0);
+  return (
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="dp-kicker text-amber-700">{plan.length} bekat • {total} ta topshiriq • savollar takrorlanmaydi</div>
+          <h2 className="text-2xl md:text-3xl font-black text-ink">
+            {left.length ? <>Bekatni tanlang <span className="text-lg font-bold text-slate-500">• navbat: <b className={TEAM_STYLES[turn]?.text}>{teams[turn]?.name}</b></span></> : 'Barcha bekatlar o‘ynaldi!'}
+          </h2>
+        </div>
+        {left.length > 0 && (
+          <button onClick={spin} disabled={spinning} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-amber-950 hover:bg-amber-300 disabled:opacity-60">
+            <Disc3 size={24} className={spinning ? 'animate-spin' : ''} /> Barabanni aylantir
+          </button>
+        )}
+        <button onClick={onFinish} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black ${left.length ? 'border-2 border-line bg-white text-ink hover:bg-paper' : 'bg-blue-700 text-white hover:bg-blue-800'}`}>
+          <Trophy size={24} /> {left.length ? 'Yakunlash' : 'Natijalar'}
+        </button>
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {plan.map((s, i) => {
+          const Icon = s.icon;
+          const isDone = !!done[s.id];
+          return (
+            <button
+              key={s.id}
+              onClick={() => !isDone && !spinning && start(s.id)}
+              disabled={isDone || spinning}
+              className={`relative flex min-h-[200px] flex-col overflow-hidden rounded-3xl text-left text-white shadow-lg transition active:scale-95 ${isDone ? 'bg-slate-300 text-slate-500 shadow-none' : `bg-gradient-to-br ${s.grad} hover:-translate-y-1`} ${hot === s.id ? 'scale-105 ring-8 ring-amber-300' : ''}`}
+            >
+              <span className="absolute right-4 top-4 rounded-full bg-white/25 px-3 py-1 text-base font-black">{i + 1}-bekat</span>
+              <div className="flex flex-1 flex-col gap-2 p-5">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20">{isDone ? <Check size={34} /> : <Icon size={32} />}</div>
+                <div className="text-2xl font-black leading-tight">{s.name}</div>
+                <div className="text-base font-semibold opacity-90">{s.desc}</div>
+                <div className="mt-auto text-base font-black opacity-90">{isDone ? 'O‘ynaldi' : `${s.rounds.length} ta topshiriq`}</div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function StationRun({ topic, station, teams, turn, award, nextTurn, updateTeams, onExit, onDone }) {
+  const [idx, setIdx] = useState(0);
+  const item = station.rounds[idx];
+  useEffect(() => { stMark(topic, item); }, [topic, item]);
+  const last = idx + 1 >= station.rounds.length;
+  const next = (rotate = true) => {
+    if (rotate) nextTurn();
+    if (last) onDone();
+    else setIdx(idx + 1);
+  };
+  const Icon = station.icon;
+  const teamName = teams[turn]?.name;
+  const teamStyle = TEAM_STYLES[turn] || TEAM_STYLES[0];
+  const props = { item, award, onNext: next, last, teamName, teamStyle, teams, updateTeams, solo: teams.length === 1 };
+  return (
+    <div className="mx-auto max-w-5xl">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <button onClick={onExit} className="inline-flex items-center gap-2 rounded-2xl border-2 border-line bg-white px-4 py-2 text-lg font-bold text-ink hover:bg-paper">
+          <ArrowLeft size={22} /> Bekatlar
+        </button>
+        <div className={`inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r ${station.grad} px-4 py-2 text-lg font-black text-white`}>
+          <Icon size={22} /> {station.name}
+        </div>
+        <span className="text-lg font-bold text-slate-500">{idx + 1} / {station.rounds.length}</span>
+      </div>
+      <div className="mb-5 h-2.5 overflow-hidden rounded-full bg-slate-100">
+        <div className={`h-full rounded-full bg-gradient-to-r ${station.grad} transition-all`} style={{ width: `${(idx / station.rounds.length) * 100}%` }} />
+      </div>
+      <div key={idx} className="dp-pop">
+        {station.id === 'test' && <StTest {...props} />}
+        {station.id === 'blits' && <StBlits {...props} />}
+        {station.id === 'topqir' && <StTopqir {...props} />}
+        {station.id === 'oral' && <StOral {...props} />}
+        {station.id === 'zanjir' && <StZanjir {...props} />}
+        {station.id === 'saralash' && <StSaralash {...props} />}
+        {station.id === 'ortiqcha' && <StOrtiqcha {...props} />}
+        {station.id === 'jonli' && <StJonli {...props} />}
+      </div>
+    </div>
+  );
+}
+
+function StWho({ teamName, teamStyle, solo, extra }) {
+  if (solo) return null;
+  return (
+    <div className={`mb-4 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xl font-black text-white ${teamStyle.bg}`}>
+      <Users size={22} /> Navbat: {teamName}{extra ? <span className="font-bold opacity-90"> • {extra}</span> : null}
+    </div>
+  );
+}
+
+function StNext({ ok, text, onNext, last, children }) {
+  return (
+    <div className="dp-pop mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-slate-50 p-5">
+      <div className="min-w-0 flex-1">
+        {ok !== null && ok !== undefined && <FeedbackBadge ok={ok} text={text} />}
+        {children}
+      </div>
+      <PrimaryButton onClick={() => onNext()} icon={ArrowRight}>{last ? 'Bekatni yakunlash' : 'Davom'}</PrimaryButton>
+    </div>
+  );
+}
+
+function StQuestion({ children, small }) {
+  return (
+    <div className="rounded-[2rem] bg-gradient-to-br from-blue-700 to-indigo-800 p-6 md:p-10 text-center text-white shadow-xl">
+      {small && <div className="mb-2 text-lg font-bold text-blue-200">{small}</div>}
+      <h2 className="text-2xl md:text-4xl font-extrabold leading-snug">{children}</h2>
+    </div>
+  );
+}
+
+/* Test: 30 soniya, 4 variant */
+function StTest({ item, award, onNext, last, ...p }) {
+  const LIMIT = 30;
+  const [picked, setPicked] = useState(null);
+  const time = useCountdown(LIMIT, picked === null, 0, () => setPicked('time'));
+  const choose = (k) => {
+    if (picked !== null) return;
+    setPicked(k);
+    if (item.opts[k].correct) award(STATION_TYPES.test.pts + (time >= 20 ? 5 : 0));
+  };
+  const ok = picked !== null && picked !== 'time' && item.opts[picked].correct;
+  const right = item.opts.find((o) => o.correct)?.text;
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><StWho {...p} /><TimerPill time={time} limit={LIMIT} /></div>
+      <StQuestion>{item.bank.q}</StQuestion>
+      <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+        {item.opts.map((o, k) => {
+          let cls = 'border-blue-200 bg-white text-blue-950 hover:border-blue-500 hover:bg-blue-50';
+          if (picked !== null) {
+            if (o.correct) cls = 'border-emerald-400 bg-emerald-50 text-emerald-800';
+            else if (k === picked) cls = 'border-rose-400 bg-rose-50 text-rose-700';
+            else cls = 'border-slate-200 bg-white text-slate-400';
+          }
+          return (
+            <button key={k} onClick={() => choose(k)} disabled={picked !== null} className={`flex min-h-[84px] items-center gap-3 rounded-3xl border-4 p-4 text-left text-xl md:text-2xl font-extrabold transition active:scale-95 ${cls}`}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-lg text-slate-600">{'ABCD'[k] || k + 1}</span>{o.text}
+            </button>
+          );
+        })}
+      </div>
+      {picked !== null && (
+        <StNext ok={ok} text={picked === 'time' ? 'Vaqt tugadi!' : ok ? 'To‘g‘ri!' : 'Noto‘g‘ri'} onNext={onNext} last={last}>
+          {!ok && <div className="mt-2 text-xl font-bold text-slate-700">To‘g‘ri javob: <span className="text-emerald-700">{right}</span></div>}
+        </StNext>
+      )}
+    </div>
+  );
+}
+
+/* Blits: barcha jamoalar birga — birinchi bosgan javob beradi. To‘g‘ri +15, xato −5. */
+function StBlits({ item, onNext, last, teams, updateTeams, solo, award }) {
+  const [who, setWho] = useState(solo ? 0 : null);
+  const [res, setRes] = useState(null); // true | false | 'skip'
+  const answer = (v) => {
+    if (res !== null || who === null) return;
+    const ok = v === item.ok;
+    setRes(ok);
+    if (solo) { if (ok) award(STATION_TYPES.blits.pts); return; }
+    updateTeams((ts) => ts.map((t, i) => (i === who ? { ...t, score: Math.max(0, t.score + (ok ? STATION_TYPES.blits.pts : -5)) } : t)));
+  };
+  return (
+    <div>
+      <div className="rounded-[2rem] bg-gradient-to-br from-amber-500 to-orange-700 p-6 md:p-10 text-center text-white shadow-xl">
+        <div className="text-lg font-bold text-amber-100">{solo ? 'Rostmi yoki yolg‘on?' : 'Jamoa tugmasini birinchi bo‘lib bosing! To‘g‘ri +15, xato −5'}</div>
+        <h2 className="mt-3 text-2xl md:text-4xl font-extrabold leading-snug">{item.q}</h2>
+        <div className="mt-5 inline-block rounded-3xl bg-white/20 px-8 py-4 text-2xl md:text-4xl font-extrabold">Javob: {item.shown}</div>
+      </div>
+      {who === null && (
+        <div className="mt-5 grid gap-3" style={{ gridTemplateColumns: `repeat(${teams.length}, minmax(0, 1fr))` }}>
+          {teams.map((t, j) => (
+            <button key={j} onClick={() => { playSound('flip'); setWho(j); }} className={`rounded-3xl py-8 text-2xl md:text-3xl font-black text-white shadow-lg transition active:scale-95 ${TEAM_STYLES[j].bg}`}>
+              <Zap size={32} className="mx-auto mb-1" />{t.name}
+            </button>
+          ))}
+        </div>
+      )}
+      {who !== null && res === null && (
+        <div className="mt-5">
+          {!solo && <div className={`mb-3 inline-flex rounded-full px-5 py-2 text-xl font-black text-white ${TEAM_STYLES[who].bg}`}>Javob beradi: {teams[who].name}</div>}
+          <div className="grid grid-cols-2 gap-4">
+            <button onClick={() => answer(true)} className="flex items-center justify-center gap-3 rounded-3xl bg-emerald-500 py-8 text-3xl font-extrabold text-white shadow-lg transition active:scale-95 hover:bg-emerald-600"><ThumbsUp size={40} /> ROST</button>
+            <button onClick={() => answer(false)} className="flex items-center justify-center gap-3 rounded-3xl bg-rose-500 py-8 text-3xl font-extrabold text-white shadow-lg transition active:scale-95 hover:bg-rose-600"><ThumbsDown size={40} /> YOLG‘ON</button>
+          </div>
+        </div>
+      )}
+      {who === null && res === null && (
+        <div className="mt-4 text-right">
+          <button onClick={() => setRes('skip')} className="rounded-2xl border-2 border-line px-4 py-2 text-lg font-bold text-slate-500 hover:bg-paper">Hech kim bilmadi</button>
+        </div>
+      )}
+      {res !== null && (
+        <StNext ok={res === 'skip' ? null : res} text={res ? `To‘g‘ri! ${solo ? '' : `${teams[who].name}: +15`}` : `Noto‘g‘ri. ${solo ? '' : `${teams[who].name}: −5`}`} onNext={() => onNext(false)} last={last}>
+          <div className="mt-2 text-xl font-bold text-slate-700">Bu fikr — <b>{item.ok ? 'rost' : 'yolg‘on'}</b>.{!item.ok && <> To‘g‘ri javob: <span className="text-emerald-700">{item.right}</span></>}</div>
+        </StNext>
+      )}
+    </div>
+  );
+}
+
+/* Topqirlar: javobni klaviaturada yozish; imlo farqi bo‘lsa ustoz qabul qila oladi */
+function StTopqir({ item, award, onNext, last, ...p }) {
+  const [val, setVal] = useState('');
+  const [res, setRes] = useState(null); // true | false
+  const [hint, setHint] = useState(false);
+  const inputRef = useRef(null);
+  useEffect(() => { inputRef.current?.focus(); }, []);
+  const pts = STATION_TYPES.topqir.pts - (hint ? 10 : 0);
+  const check = () => {
+    if (res !== null || !val.trim()) return;
+    const ok = stNorm(val) === stNorm(item.a) || stNorm(val).replace(/\s/g, '') === stNorm(item.a).replace(/\s/g, '');
+    setRes(ok);
+    if (ok) award(pts);
+  };
+  const accept = () => { setRes(true); award(pts); };
+  const first = splitLetters(qClip(item.a))[0] || '';
+  return (
+    <div>
+      <StWho {...p} />
+      <StQuestion small="Javobni o‘zingiz yozing">{item.q}</StQuestion>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <input
+          ref={inputRef}
+          value={val}
+          onChange={(e) => setVal(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') check(); }}
+          disabled={res !== null}
+          autoComplete="off" spellCheck={false} aria-label="Javob"
+          className="min-w-0 flex-1 rounded-2xl border-4 border-fuchsia-200 bg-white px-5 py-4 text-2xl md:text-3xl font-extrabold text-ink focus:border-fuchsia-500"
+          placeholder="Javob..."
+        />
+        <PrimaryButton onClick={check} disabled={res !== null || !val.trim()} icon={Check}>Tekshirish</PrimaryButton>
+        {res === null && !hint && (
+          <button onClick={() => setHint(true)} className="rounded-2xl border-2 border-line px-4 py-3 text-lg font-bold text-slate-600 hover:bg-paper"><Lightbulb size={20} className="mr-1 inline" />Yordam (−10)</button>
+        )}
+      </div>
+      {hint && res === null && <div className="mt-3 text-xl font-bold text-fuchsia-700">Birinchi harf: «{first.toUpperCase()}», harflar soni: {splitLetters(qClip(item.a)).filter(isLetterTok).length}</div>}
+      {res !== null && (
+        <StNext ok={res} text={res ? `To‘g‘ri! +${pts}` : 'Noto‘g‘ri'} onNext={onNext} last={last}>
+          <div className="mt-2 text-xl font-bold text-slate-700">Javob: <span className="text-emerald-700">{item.a}</span></div>
+          {res === false && (
+            <button onClick={accept} className="mt-3 rounded-2xl border-2 border-emerald-300 bg-white px-4 py-2 text-lg font-bold text-emerald-700 hover:bg-emerald-50">Imlo farqi — ustoz qabul qiladi</button>
+          )}
+        </StNext>
+      )}
+    </div>
+  );
+}
+
+/* Og‘zaki savol: 45 soniya o‘ylash, javobni ustoz ochadi va baholaydi */
+function StOral({ item, award, onNext, last, ...p }) {
+  const LIMIT = 45;
+  const [shown, setShown] = useState(false);
+  const [res, setRes] = useState(null);
+  const time = useCountdown(LIMIT, !shown, 0, () => setShown(true));
+  const rate = (ok) => { setRes(ok); if (ok === true) award(STATION_TYPES.oral.pts); if (ok === 'half') award(Math.round(STATION_TYPES.oral.pts / 2)); };
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><StWho {...p} />{!shown && <TimerPill time={time} limit={LIMIT} />}</div>
+      <div className="rounded-[2rem] bg-gradient-to-br from-firuza-500 to-teal-700 p-6 md:p-10 text-center text-white shadow-xl">
+        <div className="mb-2 text-lg font-bold text-teal-50">Jamoa maslahatlashib, og‘zaki javob beradi</div>
+        <h2 className="text-2xl md:text-4xl font-extrabold leading-snug">{item.q}</h2>
+      </div>
+      {!shown ? (
+        <div className="mt-5 text-right"><PrimaryButton onClick={() => setShown(true)} icon={Eye}>Javobni ko‘rsatish</PrimaryButton></div>
+      ) : (
+        <div className="dp-pop mt-5 rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-5 text-xl md:text-2xl font-bold text-emerald-900">
+          <span className="text-emerald-600">Namuna javob:</span> {item.a}
+        </div>
+      )}
+      {shown && res === null && (
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button onClick={() => rate(true)} className="rounded-2xl bg-emerald-500 px-6 py-4 text-xl font-black text-white hover:bg-emerald-600">To‘liq to‘g‘ri +{STATION_TYPES.oral.pts}</button>
+          <button onClick={() => rate('half')} className="rounded-2xl bg-amber-400 px-6 py-4 text-xl font-black text-amber-950 hover:bg-amber-300">Qisman +{Math.round(STATION_TYPES.oral.pts / 2)}</button>
+          <button onClick={() => rate(false)} className="rounded-2xl border-2 border-line bg-white px-6 py-4 text-xl font-black text-slate-600 hover:bg-paper">Javob berilmadi</button>
+        </div>
+      )}
+      {res !== null && <StNext onNext={onNext} last={last} />}
+    </div>
+  );
+}
+
+/* Voqealar zanjiri: xatosiz 20, har xato −5 */
+function StZanjir({ item, award, onNext, last, ...p }) {
+  const items = item.seq.items;
+  const cards = useMemo(() => {
+    let s = shuffle(items.map((text, order) => ({ text, order })));
+    if (s.length > 1 && s.every((c, i) => c.order === i)) s = [...s.slice(1), s[0]];
+    return s;
+  }, [items]);
+  const [placed, setPlaced] = useState(0);
+  const [err, setErr] = useState(0);
+  const [bad, setBad] = useState(null);
+  const done = placed === items.length;
+  const pts = Math.max(0, STATION_TYPES.zanjir.pts - err * 5);
+  const pick = (c) => {
+    if (done) return;
+    if (c.order === placed) {
+      const np = placed + 1;
+      setPlaced(np);
+      playSound('flip');
+      if (np === items.length && pts > 0) award(pts);
+    } else {
+      setErr((e) => e + 1);
+      setBad(c.order);
+      playSound('wrong');
+      setTimeout(() => setBad(null), 500);
+    }
+  };
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><StWho {...p} /><span className="rounded-2xl bg-rose-50 px-4 py-2 text-lg font-bold text-rose-600">Xato: {err}</span></div>
+      <h2 className="text-2xl md:text-3xl font-extrabold text-blue-950">{item.seq.title || 'Voqealarni tartib bilan joylang'}</h2>
+      <p className="mt-1 text-lg text-slate-500">Birinchisidan boshlab tartib bilan bosing. Xatosiz — {STATION_TYPES.zanjir.pts} ball, har xato −5.</p>
+      <ol className="mt-4 space-y-2">
+        {items.map((t, i) => (
+          <li key={i} className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-lg md:text-2xl font-bold ${i < placed ? 'dp-pop border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-dashed border-slate-200 bg-slate-50 text-slate-300'}`}>
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-extrabold ${i < placed ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-400'}`}>{i + 1}</span>
+            {i < placed ? t : '...'}
+          </li>
+        ))}
+      </ol>
+      {!done ? (
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {cards.filter((c) => c.order >= placed).map((c) => (
+            <button key={c.order} onClick={() => pick(c)} className={`rounded-2xl border-2 p-4 text-left text-lg md:text-2xl font-bold transition active:scale-95 ${bad === c.order ? 'dp-shake border-rose-400 bg-rose-50 text-rose-700' : 'border-blue-200 bg-white text-blue-950 hover:border-blue-500 hover:bg-blue-50'}`}>{c.text}</button>
+          ))}
+        </div>
+      ) : (
+        <StNext ok={pts > 0} text={`Zanjir tiklandi! +${pts}`} onNext={onNext} last={last} />
+      )}
+    </div>
+  );
+}
+
+/* Saralash: bitta band — guruhni tanlang */
+function StSaralash({ item, award, onNext, last, ...p }) {
+  const LIMIT = 20;
+  const [picked, setPicked] = useState(null);
+  const time = useCountdown(LIMIT, picked === null, 0, () => setPicked('time'));
+  const choose = (k) => { if (picked !== null) return; setPicked(k); if (k === item.cat) award(STATION_TYPES.saralash.pts); };
+  const ok = picked === item.cat;
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><StWho {...p} /><TimerPill time={time} limit={LIMIT} /></div>
+      <StQuestion small="Bu qaysi guruhga kiradi?">{item.text}</StQuestion>
+      <div className={`mt-5 grid gap-3 ${item.cats.length > 2 ? 'sm:grid-cols-3' : 'grid-cols-2'}`}>
+        {item.cats.map((c, k) => {
+          let cls = 'border-emerald-200 bg-white text-blue-950 hover:border-emerald-500 hover:bg-emerald-50';
+          if (picked !== null) cls = k === item.cat ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : k === picked ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-white text-slate-400';
+          return <button key={k} onClick={() => choose(k)} disabled={picked !== null} className={`min-h-[90px] rounded-3xl border-4 p-4 text-xl md:text-2xl font-extrabold transition active:scale-95 ${cls}`}>{c}</button>;
+        })}
+      </div>
+      {picked !== null && <StNext ok={ok} text={picked === 'time' ? 'Vaqt tugadi!' : ok ? 'To‘g‘ri!' : `Noto‘g‘ri — «${item.cats[item.cat]}»`} onNext={onNext} last={last} />}
+    </div>
+  );
+}
+
+/* Ortiqchasini top */
+function StOrtiqcha({ item, award, onNext, last, ...p }) {
+  const LIMIT = 25;
+  const opts = useMemo(() => shuffle(item.odd.items.map((text, i) => ({ text, odd: i === item.odd.answer }))), [item]);
+  const [picked, setPicked] = useState(null);
+  const time = useCountdown(LIMIT, picked === null, 0, () => setPicked('time'));
+  const choose = (k) => { if (picked !== null) return; setPicked(k); if (opts[k].odd) award(STATION_TYPES.ortiqcha.pts); };
+  const ok = picked !== null && picked !== 'time' && opts[picked].odd;
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><StWho {...p} /><TimerPill time={time} limit={LIMIT} /></div>
+      <StQuestion small="Uchtasini nima birlashtiradi?">Qaysi biri ortiqcha?</StQuestion>
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {opts.map((o, k) => {
+          let cls = 'border-teal-200 bg-white text-blue-950 hover:border-teal-500 hover:bg-teal-50';
+          if (picked !== null) cls = o.odd ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : k === picked ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-white text-slate-400';
+          return <button key={k} onClick={() => choose(k)} disabled={picked !== null} className={`min-h-[90px] rounded-3xl border-4 p-4 text-xl md:text-2xl font-extrabold transition active:scale-95 ${cls}`}>{o.text}</button>;
+        })}
+      </div>
+      {picked !== null && (
+        <StNext ok={ok} text={picked === 'time' ? 'Vaqt tugadi!' : ok ? 'To‘g‘ri!' : 'Noto‘g‘ri'} onNext={onNext} last={last}>
+          {item.odd.why && <div className="mt-2 text-lg font-bold text-slate-600">{item.odd.why}</div>}
+        </StNext>
+      )}
+    </div>
+  );
+}
+
+/* Jonli topshiriq: taymer, ustoz 0–3 yulduz qo‘yadi */
+function StJonli({ item, award, onNext, last, ...p }) {
+  const limit = item.time || 60;
+  const [run, setRun] = useState(false);
+  const [over, setOver] = useState(false);
+  const time = useCountdown(limit, run && !over, 0, () => { setOver(true); playSound('flip'); });
+  const rate = (s) => { if (s > 0) award(s * STATION_TYPES.jonli.pts); onNext(); };
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><StWho {...p} />{run && <TimerPill time={time} limit={limit} />}</div>
+      <div className="rounded-[2rem] bg-gradient-to-br from-rose-500 to-fuchsia-700 p-6 md:p-10 text-center text-white shadow-xl">
+        <div className="flex items-center justify-center gap-2 text-lg font-bold uppercase tracking-wide text-rose-100"><Sparkles size={22} /> Jonli topshiriq • {limit} soniya</div>
+        <h2 className="mt-3 text-2xl md:text-4xl font-extrabold leading-snug">{item.task}</h2>
+      </div>
+      <div className="mt-5 rounded-3xl bg-slate-50 p-5">
+        {!run ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xl text-slate-700">Jamoa tayyor bo‘lsa, vaqtni boshlang.</p>
+            <PrimaryButton onClick={() => setRun(true)} icon={Timer}>Vaqtni boshlash</PrimaryButton>
+          </div>
+        ) : (
+          <div>
+            <p className="mb-3 text-xl font-bold text-slate-700">{over ? 'Vaqt tugadi! Ustoz bahosi:' : 'Jamoa ishlamoqda... Ustoz bahosi:'}</p>
+            <div className="flex flex-wrap gap-3">
+              {[1, 2, 3].map((s) => (
+                <button key={s} onClick={() => rate(s)} className="inline-flex items-center gap-1 rounded-2xl bg-amber-400 px-5 py-4 text-2xl font-extrabold text-amber-950 shadow hover:bg-amber-300 active:scale-95">
+                  {Array.from({ length: s }).map((_, i) => <Star key={i} size={24} fill="currentColor" />)}<span className="ml-2 text-lg">+{s * STATION_TYPES.jonli.pts}</span>
+                </button>
+              ))}
+              <button onClick={() => rate(0)} className="rounded-2xl border-2 border-line bg-white px-5 py-4 text-lg font-bold text-slate-500 hover:bg-paper">Bajarilmadi</button>
+            </div>
+            {last && <p className="mt-3 text-base text-slate-500">Baho qo‘yilgach, bekat yakunlanadi.</p>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey, onFinish, onBack, onOpenPicker, pickedStudent, updateTeams }) {
   const props = { topic, award, nextTurn, onFinish };
   const GameIcon = game.icon;
@@ -32612,6 +33292,7 @@ function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey
         {game.id === 'spell' && <SpellGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {game.id === 'creative' && <CreativeGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {game.id === 'units' && <UnitsGame key={gameKey} {...props} />}
+        {game.id === 'stations' && <StationsGame key={gameKey} {...props} teams={teams} turn={turn} updateTeams={updateTeams} />}
       </div>
     </div>
   );
