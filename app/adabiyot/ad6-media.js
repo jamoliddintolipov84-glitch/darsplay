@@ -10,4 +10,8 @@ export const AD6_MEDIA = {
   ogriginaBolam: ln('https://n.ziyouz.com/portal-haqida/xarita/uzbek-nasri/g-afur-g-ulom-1903-1966/g-afur-g-ulom-mening-o-g-rigina-bolam-hikoya', 31, '«Mening o‘g‘rigina bolam» hikoyasini o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
   yaxshilikRadio: ln('https://n.ziyouz.com/kutubxona/category/226-radiodramalar?download=12600:odil-yoqubov-yaxshilik', 34, '«Yaxshilik» radiodramasi (ziyouz.com)', 'Radiodrama'),
   muzqaymoq: ln('https://n.ziyouz.com/portal-haqida/xarita/uzbek-nasri/odil-yoqubov-1926-2009/odil-yoqubov-muzqaymoq-hikoya', 45, '«Muzqaymoq» hikoyasini o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
+  dunyoningIshlariAudio: ln('https://kitob.uz/audiobook/1157', 48, '«Dunyoning ishlari» audiokitobi (kitob.uz)', 'Audio'),
+  urushningSonggi: ln('https://n.ziyouz.com/portal-haqida/xarita/uzbek-nasri/o-tkir-hoshimov-1941-2013/o-tkir-hoshimov-urushning-so-nggi-qurboni-hikoya', 53, '«Urushning so‘nggi qurboni» hikoyasini o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
+  jintepaAudio: ln('https://kitob.uz/audiobook/296', 59, '«Jintepa» hikoyasini tinglash (kitob.uz)', 'Audio'),
+  tangalikBolalar: ln('https://www.youtube.com/watch?v=3IK6BCpMAuQ', 62, '«Tangalik bolalar» filmidan lavha (YouTube)', 'Film'),
 };

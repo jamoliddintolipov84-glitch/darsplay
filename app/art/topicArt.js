@@ -412,6 +412,7 @@ export const TOPIC_ART = {
   'ad6-shumbola-matn': 'bog',
   'ad6-shumbola-muhokama': 'teatr',
   'ad6-yaxshilik-matn': 'maktub',
+  'ad6-yaxshilik-muhokama': 'tong', 'ad6-yaxshilik-loyiha': 'vatan', 'ad6-adabiyot-tarix': 'rasadxona', 'ad6-chsb-tahlil': 'kitob', 'ad6-qoshiq-loyiha': 'dombra',
   'ad7-kirish': 'chinor',
   'ad7-oqboyin-muallif': 'qishloq',
   'ad7-oqboyin-matn': 'tun',
