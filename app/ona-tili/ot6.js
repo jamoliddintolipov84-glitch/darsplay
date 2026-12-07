@@ -1,12 +1,13 @@
 /* 6-sinf Ona tili (darslik «Ona tili 6», RTM, 2022; taqvim-mavzu reja 2026–2027, 136 soat).
    Slaydlar ot6-darslar-N.js, o‘yin ma’lumotlari ot6-mavzular-N.js fayllarida (ixcham shakl). */
 import { OT6_T1 } from './ot6-mavzular-1';
+import { OT6_T2 } from './ot6-mavzular-2';
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
 function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 
-export const ONA_TILI_6_ALL = [...OT6_T1].map((t) => ({
+export const ONA_TILI_6_ALL = [...OT6_T1, ...OT6_T2].map((t) => ({
   ...t,
   quiz: t.quiz.map(xQuiz),
   letters: t.letters.map(xLetter),
