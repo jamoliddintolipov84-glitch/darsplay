@@ -3,12 +3,13 @@
 import { OT6_T1 } from './ot6-mavzular-1';
 import { OT6_T2 } from './ot6-mavzular-2';
 import { OT6_T3 } from './ot6-mavzular-3';
+import { OT6_T4 } from './ot6-mavzular-4';
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
 function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 
-export const ONA_TILI_6_ALL = [...OT6_T1, ...OT6_T2, ...OT6_T3].map((t) => ({
+export const ONA_TILI_6_ALL = [...OT6_T1, ...OT6_T2, ...OT6_T3, ...OT6_T4].map((t) => ({
   ...t,
   quiz: t.quiz.map(xQuiz),
   letters: t.letters.map(xLetter),
