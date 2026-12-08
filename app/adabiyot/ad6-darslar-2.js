@@ -298,6 +298,7 @@ export const AD6_D2 = {
       rule: 'Badiiy matn (hikoya, qissa, ertak, she’r) boshqa matnlardan farq qiladi: unda muallifning tasvirlanayotgan kishi, narsa yoki voqeaga munosabati aks etadi.',
       ruleLabel: 'Asosiy qoida',
       compare: {
+        plain: true,
         labels: ['O‘yin qoidasi matni', '«Eng og‘ir gunoh»dagi tasvir'],
         rows: [
           { bad: 'O‘yinchilar ikki qatorga tiziladi', good: 'Qo‘llar xinadek sarg‘ayadi, soqqa zoldirdek sip-silliq', why: 'O‘xshatish va jonli tasvir' },

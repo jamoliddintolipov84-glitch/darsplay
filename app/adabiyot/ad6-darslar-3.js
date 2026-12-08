@@ -98,6 +98,7 @@ export const AD6_D3 = {
       title: 'Mazmunini bugungi tilda aytamiz',
       emoji: '💬',
       compare: {
+        plain: true,
         labels: ['Navoiy misrasi', 'Hozirgi tilda'],
         rows: [
           { bad: 'Har kimki suchuk so‘z elga izhor aylar', good: 'Kim odamlarga shirin so‘z aytsa,' },
