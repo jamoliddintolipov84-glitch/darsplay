@@ -16,4 +16,6 @@ export const AD6_MEDIA = {
   tangalikBolalar: ln('https://www.youtube.com/watch?v=3IK6BCpMAuQ', 62, '«Tangalik bolalar» filmidan lavha (YouTube)', 'Film'),
   olimjon: ln('https://kitob.uz/book/3035', 107, 'O. Quvvatov, «Olimjonning sarguzashtlari» qissasi (kitob.uz)', 'Mustaqil o‘qish'),
   azimov: ln('https://n.ziyouz.com/portal-haqida/xarita/jahon-nasri-onlayn-antologiyasi/ayzek-azimov-1920-1992-belorussiya-aqsh/ayzek-azimov-o-qituvchi-odam-bo-lgan-ekan-hikoya', 117, 'A. Azimov, «O‘qituvchi odam bo‘lgan ekan» hikoyasi (ziyouz.com)', 'Mustaqil o‘qish'),
+  vernRoman: ln('https://n.ziyouz.com/books/bolalar_kutubxonasi/Jyul%20Vern.%20O%27n%20besh%20yoshli%20kapitan%20(roman).pdf', 141, '«O‘n besh yoshli kapitan» romanini to‘liq o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
+  holmsRadio: ln('https://n.ziyouz.com/kutubxona/category/226-radiodramalar?download=12579:artur-konan-doyl-sherlok-holms', 144, '«Sherlok Xolms» radiodramasi (ziyouz.com)', 'Radiodrama'),
 };
