@@ -57,6 +57,7 @@ export const TOPIC_ART = {
   'ot6-71': 'robot', 'ot6-72': 'kitob', 'ot6-73': 'kitob', 'ot6-74': 'kitob', 'ot6-75': 'shahar', 'ot6-76': 'oila', 'ot6-77': 'qalam', 'ot6-78': 'qalam', 'ot6-79': 'telefon', 'ot6-80': 'madrasa',
   'ot6-81': 'madrasa', 'ot6-82': 'alloma', 'ot6-83': 'kitob', 'ot6-84': 'karvon', 'ot6-85': 'qalam', 'ot6-86': 'registon', 'ot6-87': 'shahar', 'ot6-88': 'rasadxona', 'ot6-89': 'afisha', 'ot6-90': 'afisha',
   'ot6-91': 'afisha', 'ot6-92': 'qalam', 'ot6-93': 'afisha', 'ot6-94': 'qalam', 'ot6-95': 'kitob', 'ot6-96': 'registon', 'ot6-97': 'registon', 'ot6-98': 'teatr', 'ot6-99': 'karvon', 'ot6-100': 'sahro',
+  'ot6-101': 'karvon', 'ot6-102': 'qalam', 'ot6-103': 'qalam', 'ot6-104': 'qalam', 'ot6-105': 'rassom', 'ot6-106': 'kitob', 'ot6-107': 'kitob', 'ot6-108': 'kitob', 'ot6-109': 'rassom', 'ot6-110': 'registon',
   'ot7-1': 'telefon',
   'ot7-2': 'telefon',
   'ot7-3': 'robot',
