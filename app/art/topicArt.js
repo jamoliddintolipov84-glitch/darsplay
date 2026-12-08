@@ -53,6 +53,7 @@ export const TOPIC_ART = {
   'ot6-49': 'kasb',
   'ot6-51': 'infografika', 'ot6-52': 'infografika', 'ot6-53': 'karvon', 'ot6-54': 'qalam', 'ot6-55': 'infografika', 'ot6-56': 'afisha',
   'ot6-57': 'shahar', 'ot6-58': 'vatan', 'ot6-59': 'telefon', 'ot6-60': 'karvon',
+  'ot6-61': 'shahar', 'ot6-62': 'kitob', 'ot6-63': 'qalam', 'ot6-64': 'qalam', 'ot6-65': 'telefon', 'ot6-66': 'robot', 'ot6-67': 'kitob', 'ot6-68': 'telefon', 'ot6-69': 'telefon', 'ot6-70': 'rasadxona',
   'ot7-1': 'telefon',
   'ot7-2': 'telefon',
   'ot7-3': 'robot',
