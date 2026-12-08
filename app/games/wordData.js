@@ -78,12 +78,54 @@ export function wgCards(topic) {
     else if (words(a) >= 2) add(b, `Juftini toping: ${clip(a)}`, 'pairs', 3);
     else { add(a, `Juftligi: ${clip(b)}`, 'pairs', 3); add(b, `Juftligi: ${clip(a)}`, 'pairs', 4); }
   });
+  (Array.isArray(topic.lesson) ? topic.lesson : []).forEach((sl) => {
+    (Array.isArray(sl?.reveal) ? sl.reveal : []).forEach((r) => add(r?.a, r?.q, 'lesson', 1));
+    (Array.isArray(sl?.cards) ? sl.cards : []).forEach((c) => add(c?.t, c?.d, 'lesson', 2));
+    (Array.isArray(sl?.steps) ? sl.steps : []).forEach((c) => add(c?.t, c?.d, 'lesson', 3));
+    (Array.isArray(sl?.facts) ? sl.facts : []).forEach((f) => { if (f && !/\d/.test(String(f.l))) add(f.n, f.l, 'lesson', 3); });
+  });
   (topic.twins || []).forEach((x) => { if (x.a) add(x.w, x.a, 'twins', 2); else if (x.x) add(x.w, `Juftligi: ${x.x}`, 'twins', 3); });
   if (topic.sort?.items) {
     topic.sort.items.forEach((it) => add(it.text, `«${topic.sort.categories?.[it.cat] ?? ''}» guruhiga kiradi`, 'sort', 5));
   }
   (topic.odd || []).forEach((o) => (o.items || []).forEach((it) => { if (it !== o.answer && o.why) add(it, `Guruh: ${clip(o.why).slice(0, 90)}`, 'odd', 6); }));
   return out.sort((a, b) => a.rank - b.rank);
+}
+
+/* ---------------- Takrorlanmaslik: qaysi so‘z necha marta chiqqani ----------------
+   localStorage `darsplay_wg_used_v1` = { so‘z: son }. Har o‘yin avval kam chiqqan so‘zlarni oladi. */
+const WG_USED_KEY = 'darsplay_wg_used_v1';
+let WG_USED = null;
+function usedStore() {
+  if (WG_USED) return WG_USED;
+  WG_USED = {};
+  try { WG_USED = JSON.parse(localStorage.getItem(WG_USED_KEY) || '{}') || {}; } catch { WG_USED = {}; }
+  return WG_USED;
+}
+export const wordUse = (w) => usedStore()[w] || 0;
+export function markWords(words) {
+  const st = usedStore();
+  words.forEach((w) => { st[w] = (st[w] || 0) + 1; });
+  try {
+    const keys = Object.keys(st);
+    if (keys.length > 6000) keys.sort((a, b) => st[a] - st[b]).slice(0, keys.length - 6000).forEach((k) => delete st[k]);
+    localStorage.setItem(WG_USED_KEY, JSON.stringify(st));
+  } catch { /* localStorage yopiq bo‘lishi mumkin */ }
+}
+/** Kam chiqqanlari oldin (bir xil sonlilar orasida tasodifiy). */
+export function byUse(cards, rnd = Math.random) {
+  return shuffleArr(cards, rnd).map((c, i) => ({ c, s: wordUse(c.word) * 10 + i / cards.length })).sort((a, b) => a.s - b.s).map((o) => o.c);
+}
+/** Shu darsdan `ownN` ta, oldingi darslardan `revN` ta (takrorlash) — kam chiqqanlari oldin. */
+export function mixPool(data, ownN, revN, filter = () => true) {
+  const own = byUse(wgPool({ ...data, near: [] }, ownN).filter(filter));
+  const rev = byUse(data.near.filter((c) => c.rank <= 4 && filter(c)));
+  // Dars so‘zlari ko‘p chiqib bo‘lgan bo‘lsa, ularning o‘rnini kamroq chiqqan takrorlash so‘zlari oladi
+  const revMin = rev.length ? wordUse(rev[0].word) : Infinity;
+  const a = own.filter((c) => wordUse(c.word) <= revMin).slice(0, ownN);
+  const b = rev.slice(0, revN + Math.max(0, ownN - a.length));
+  const rest = [...own.filter((c) => !a.includes(c)), ...rev.slice(b.length)];
+  return { picked: [...a, ...b], rest };
 }
 
 /* ---------------- Krossvord ---------------- */
@@ -374,7 +416,11 @@ export function wgData(topic, ctx = {}) {
   const neighbours = (ctx.neighbours || []).filter((t) => t && t !== topic);
   const near = [];
   const seen = new Set(own.map((c) => c.word));
-  neighbours.slice(0, 4).forEach((nb) => wgCards(nb).forEach((c) => { if (!seen.has(c.word)) { seen.add(c.word); near.push(c); } }));
+  // ctx.neighbours: avval oldingi darslar (eng yaqini birinchi), keyin — faqat zaxira sifatida — keyingilari
+  const prevN = ctx.prevCount ?? neighbours.length;
+  neighbours.slice(0, Math.max(6, Math.min(prevN, 10))).forEach((nb, k) => wgCards(nb).forEach((c) => {
+    if (!seen.has(c.word)) { seen.add(c.word); near.push({ ...c, rev: nb.title, ahead: k >= prevN }); }
+  }));
   const lexicon = [];
   const ls = new Set();
   [topic, ...(ctx.gradeTopics || [])].forEach((t) => wgCards(t).forEach((c) => { if (!ls.has(c.word)) { ls.add(c.word); lexicon.push(c); } }));
@@ -391,17 +437,29 @@ export function wgPool(data, min) {
 
 /** Krossvord: dars so‘zlari kesishmasa, yaqin darslardan so‘z qo‘shib qayta uriniladi. */
 export function makeCrossword(data, opts = {}) {
-  const base = wgPool(data, 6);
-  const nearGood = data.near.filter((c) => c.rank <= 4);
-  const pools = [base, [...base, ...nearGood.slice(0, 6)], [...base, ...nearGood.slice(0, 14)], [...base, ...data.own, ...data.near]];
-  for (const p of pools) {
-    const cw = buildCrossword([...new Map(p.map((c) => [c.word, c])).values()], { max: 10, ...opts });
+  const prevOnly = (c) => !c.ahead;
+  const tries = [
+    mixPool(data, 8, 3, prevOnly),
+    mixPool(data, 8, 8, prevOnly),
+    mixPool(data, 12, 14),
+  ];
+  for (const { picked, rest } of tries) {
+    const pool = [...new Map([...picked, ...rest.slice(0, 6)].map((c) => [c.word, c])).values()];
+    // max+4 so‘z — kam chiqqanlar boshida; buildCrossword ichida aralashtiriladi
+    const cw = buildCrossword(pool.slice(0, 14), { max: 10, ...opts });
     if (cw && cw.words.length >= 5) return cw;
   }
   return null;
 }
 
-export const wordleCards = (data) => wgPool(data, 3).filter((c) => c.tokens.length >= 4 && c.tokens.length <= 7);
+const wordleOk = (c) => c.tokens.length >= 4 && c.tokens.length <= 7;
+export const wordleCards = (data) => [...wgPool(data, 3), ...data.near.filter((c) => c.rank <= 4 && !c.ahead)].filter(wordleOk);
+/** So‘ztop: 2 ta shu darsdan + 1 ta takrorlash (kam chiqqanlari). */
+export function wordleRound(data) {
+  const { picked, rest } = mixPool(data, 2, 1, (c) => wordleOk(c) && !c.ahead);
+  const all = [...picked, ...rest];
+  return all.length >= 3 ? all.slice(0, 3) : byUse(wordleCards(data)).slice(0, 3);
+}
 
 export function wgAvailable(id, data) {
   if (!data) return false;

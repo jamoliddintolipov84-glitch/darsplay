@@ -23370,10 +23370,11 @@ function wordGameData(topic) {
   if (!topic) return null;
   if (WG_DATA_CACHE.has(topic)) return WG_DATA_CACHE.get(topic);
   const place = WG_PLACE.get(topic);
-  const neighbours = place
-    ? place.arr.map((t, j) => [t, Math.abs(j - place.i) + (j < place.i ? 0.5 : 0)]).filter(([, d]) => d > 0).sort((a, b) => a[1] - b[1]).map(([t]) => t)
-    : [];
-  const d = wgData(topic, { neighbours, gradeTopics: place ? place.arr : [] });
+  // Takrorlash: avval oldingi darslar (eng yaqini birinchi); keyingi (hali o‘tilmagan) darslar faqat
+  // birinchi darslarda, so‘z yetmay qolganda zaxira bo‘ladi.
+  const prev = place ? place.arr.slice(0, place.i).reverse() : [];
+  const ahead = place ? place.arr.slice(place.i + 1) : [];
+  const d = wgData(topic, { neighbours: [...prev, ...ahead], prevCount: prev.length, gradeTopics: place ? place.arr : [] });
   WG_DATA_CACHE.set(topic, d);
   return d;
 }
@@ -30800,6 +30801,16 @@ function MemoryGame({ topic, award, nextTurn, onFinish }) {
 }
 
 /* 3) Test */
+/** Takrorlash savoli belgisi (oldingi mavzudan). */
+function RevTag({ q, dark = false }) {
+  if (!q?.rev) return null;
+  return (
+    <div className={`mx-auto mb-3 flex w-fit max-w-full items-center gap-2 rounded-full px-4 py-1.5 text-base md:text-lg font-bold ${dark ? 'bg-white/15 text-amber-200' : 'bg-amber-100 text-amber-800'}`}>
+      <History size={20} /> <span className="truncate">Takrorlash: {q.rev}</span>
+    </div>
+  );
+}
+
 function QuizGame({ topic, award, nextTurn, onFinish }) {
   const questions = useMemo(
     // Mavzuda 30+ tayyor test bo‘lsa — faqat ulardan: 3 o‘yin ketma-ket takrorsiz
@@ -30828,6 +30839,7 @@ function QuizGame({ topic, award, nextTurn, onFinish }) {
   return (
     <div>
       <div className="mb-3 text-center text-xl font-bold text-blue-600">Savol {idx + 1} / {questions.length}</div>
+      <RevTag q={q} />
       <h2 key={idx} className="dp-pop dp-girih-ink mb-6 rounded-3xl border border-dashed border-line/40 bg-paper p-6 text-center text-3xl md:text-4xl font-black text-ink">{q.q}</h2>
       <div className="grid gap-4 md:grid-cols-2">
         {q.opts.map((o, i) => {
@@ -30994,7 +31006,7 @@ const BOOM_SPECIALS = {
 
 function buildBoomTiles(topic) {
   const questions = shuffle([
-    ...drawQuestions(topic, 11, { prefer: ['sort', 'seq', 'odd', 'lesson'] }).map((x) => ({ q: x.q, options: x.options, answer: x.answer })),
+    ...drawQuestions(topic, 11, { prefer: ['sort', 'seq', 'odd', 'lesson'] }).map((x) => ({ q: x.q, options: x.options, answer: x.answer, rev: x.rev })),
     ...shuffle(topic.qa || []).slice(0, 4).map((x) => ({ q: x.q, a: x.a })),
   ]);
   // Bir xil savol takrorlanmasin (umumiy mavzuda quiz va qa bir xil savollardan iborat)
@@ -31503,8 +31515,62 @@ function drawItems(topic, kind, list, n, keyOf = (x) => JSON.stringify(x)) {
  * Bankdan n ta savol oladi: avval hali chiqmaganlari, keyin kamroq chiqqanlari.
  * prefer — shu manbalar biroz oldinroq keladi (masalan Millioner uchun ['quiz', 'qa']).
  */
-function drawQuestions(topic, n, { filter, prefer = [] } = {}) {
+/**
+ * TAKRORLASH (2026-12-08): oldingi mavzular.
+ * Shu sinf/fandagi oldingi darslar, eng yaqini birinchi (hali o‘tilmagan keyingi darslar olinmaydi).
+ */
+function prevTopics(topic, max = 8) {
+  const place = WG_PLACE.get(topic);
+  if (!place) return [];
+  const out = [];
+  for (let j = place.i - 1; j >= 0 && out.length < max; j--) {
+    const t = place.arr[j];
+    if (t && questionBank(t).length) out.push(t);
+  }
+  return out;
+}
+
+/**
+ * Savollar: shu mavzudan + oldingi mavzulardan takrorlash.
+ * Odatda o‘yinning ~30% i takrorlash; shu mavzuning hali chiqmagan savollari kamaysa, ulushi oshadi
+ * (lekin kamida yarmi doim shu mavzudan). Har bir takrorlash savoli o‘z mavzusining hisobiga yoziladi —
+ * u yerda ham takrorlanmaydi. Takrorlash savolida `rev` (mavzu nomi) bor — o‘yinda belgi chiqadi.
+ */
+function drawQuestions(topic, n, opts = {}) {
+  const prev = opts.noRev ? [] : prevTopics(topic);
+  if (!prev.length || n < 3) return drawOwnQuestions(topic, n, opts);
+  let own = questionBank(topic);
+  if (opts.filter) own = own.filter(opts.filter);
+  const used = qUsedTopic(topic);
+  const unused = own.filter((x) => !(used[x.key] || 0)).length;
+  let rev = Math.round(n * 0.3);
+  const ownMin = Math.ceil(n / 2);
+  if (unused < n - rev) rev = n - Math.max(ownMin, Math.min(unused, n - rev));
+  rev = Math.max(0, Math.min(rev, n - Math.min(ownMin, own.length)));
+  const mine = drawOwnQuestions(topic, n - rev, opts);
+  const answers = new Set(mine.map((x) => qClip(x.options[x.answer]).toLowerCase()));
+  const texts = new Set(mine.map((x) => x.q.toLowerCase()));
+  const extra = [];
+  // Yaqin darslar ko‘proq, lekin uzoqroqlari ham goh-goh chiqadi
+  const order = shuffle(prev.map((t, k) => ({ t, w: Math.random() * (1 + k * 0.6) }))).sort((a, b) => a.w - b.w).map((o) => o.t);
+  for (let round = 0; extra.length < rev && round < 3; round++) {
+    for (const t of order) {
+      if (extra.length >= rev) break;
+      const got = drawOwnQuestions(t, 1, { ...opts, noRev: true, skip: (x) => answers.has(qClip(x.options[x.answer]).toLowerCase()) || texts.has(x.q.toLowerCase()) })[0];
+      if (!got) continue;
+      answers.add(qClip(got.options[got.answer]).toLowerCase());
+      texts.add(got.q.toLowerCase());
+      extra.push({ ...got, rev: t.title, key: `rev:${t.id}:${got.key}` });
+    }
+  }
+  // Takrorlash yetmasa — shu mavzudan to‘ldiramiz
+  const more = extra.length < rev ? drawOwnQuestions(topic, rev - extra.length, { ...opts, skip: (x) => mine.includes(x) }) : [];
+  return shuffle([...mine, ...more.filter((x) => !mine.includes(x)), ...extra]);
+}
+
+function drawOwnQuestions(topic, n, { filter, prefer = [], skip } = {}) {
   let bank = questionBank(topic);
+  if (skip) bank = bank.filter((x) => !skip(x));
   if (filter) bank = bank.filter(filter);
   if (!bank.length) return [];
   const used = qUsedTopic(topic);
@@ -31961,6 +32027,7 @@ function MillionerGame({ topic, award, nextTurn, onFinish, teamName }) {
           </div>
         </div>
         <div key={idx} className="dp-pop rounded-[2rem] bg-gradient-to-br from-indigo-900 to-blue-800 p-8 text-center text-white shadow-xl">
+          <RevTag q={q} dark />
           <div className="text-lg font-bold text-amber-300">{value(idx)} ballik savol</div>
           <h2 className="mt-2 text-2xl md:text-4xl font-extrabold leading-tight">{q.q}</h2>
         </div>

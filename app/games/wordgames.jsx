@@ -6,7 +6,7 @@
    ============================================================ */
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { ArrowRight, Delete, CornerDownLeft, Shuffle, Lightbulb, Eye, Check, X, RotateCcw, Flag } from 'lucide-react';
-import { makeCrossword, buildStrands, buildBee, buildGroups, wordleCards, wgTokens, shuffleArr } from './wordData';
+import { makeCrossword, buildStrands, buildBee, buildGroups, wordleRound, wgTokens, shuffleArr, byUse, markWords } from './wordData';
 
 const KEY_ROWS = [
   ['q', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', 'o‘', 'g‘'],
@@ -117,6 +117,7 @@ const sameWord = (a, b) => wgTokens(a).join('') === wgTokens(b).join('');
 export function CrosswordGame({ data, award, nextTurn, onFinish, teamName, kit }) {
   const { PrimaryButton, FeedbackBadge } = kit;
   const cw = useMemo(() => makeCrossword(data) || makeCrossword(data, { tries: 80 }), [data]);
+  useEffect(() => { if (cw) markWords(cw.words.map((w) => w.word)); }, [cw]);
   const [solved, setSolved] = useState({}); // id → 'team' | 'shown'
   const [sel, setSel] = useState(null);
   const [text, setText] = useState('');
@@ -160,7 +161,7 @@ export function CrosswordGame({ data, award, nextTurn, onFinish, teamName, kit }
       }`}
     >
       <span className="mt-0.5 flex h-8 min-w-8 items-center justify-center rounded-lg bg-blue-600 px-1 text-base font-black text-white">{w.num}</span>
-      <span className={`flex-1 ${solved[w.id] ? 'line-through' : ''}`}>{w.hint} <span className="whitespace-nowrap text-slate-400">({w.tokens.length})</span></span>
+      <span className={`flex-1 ${solved[w.id] ? 'line-through' : ''}`}>{w.hint} <span className="whitespace-nowrap text-slate-400">({w.tokens.length})</span>{w.rev && <span title={`Takrorlash: ${w.rev}`} className="ml-2 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-800">takrorlash</span>}</span>
       {solved[w.id] === 'team' && <Check className="text-emerald-600" size={24} />}
     </button>
   );
@@ -232,7 +233,8 @@ function scoreGuess(guess, target) {
 }
 
 export function WordleGame({ data, award, nextTurn, onFinish, teamName, kit }) {
-  const cards = useMemo(() => shuffleArr(wordleCards(data)).slice(0, 3), [data]);
+  const cards = useMemo(() => shuffleArr(wordleRound(data)), [data]);
+  useEffect(() => { markWords(cards.map((c) => c.word)); }, [cards]);
   const [idx, setIdx] = useState(0);
   const next = () => (idx + 1 >= cards.length ? onFinish() : setIdx(idx + 1));
   if (!cards.length) return null;
@@ -309,6 +311,7 @@ function WordleRound({ card, idx, total, award, nextTurn, onNext, teamName, kit 
         teamName={done ? null : teamName}
         right={!hint && !done && <Btn onClick={() => setHint(true)}><Lightbulb size={22} /> Izoh (−5)</Btn>}
       />
+      {card.rev && <div className="mb-3 text-center text-lg font-bold text-amber-700">Takrorlash: {card.rev}</div>}
       {hint && (
         <div className="dp-pop mb-4 rounded-3xl bg-amber-50 p-4 text-center">
           <div className="text-base font-bold text-amber-700">Izoh</div>
@@ -561,7 +564,11 @@ const STRAND_COLORS = ['bg-firuza-500', 'bg-amber-500', 'bg-blue-600', 'bg-anor-
 
 export function StrandsGame({ data, award, nextTurn, onFinish, teamName, kit }) {
   const { PrimaryButton, FeedbackBadge, playSound } = kit;
-  const puzzle = useMemo(() => buildStrands([...data.good, ...data.own], { maxWords: 6 }), [data]);
+  const puzzle = useMemo(() => {
+    const pool = byUse([...new Map([...data.good, ...data.own].map((c) => [c.word, c])).values()]);
+    return buildStrands(pool.slice(0, 9), { maxWords: 6 }) || buildStrands(pool, { maxWords: 6 });
+  }, [data]);
+  useEffect(() => { if (puzzle) markWords(puzzle.words.map((w) => w.word)); }, [puzzle]);
   const [path, setPath] = useState([]); // ['r,c', ...]
   const [found, setFound] = useState({}); // wordId → 'team' | 'shown'
   const [hintCells, setHintCells] = useState([]);
