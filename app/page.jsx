@@ -98,20 +98,22 @@ const telegramLink = (text) => (text ? `${TELEGRAM_URL}?text=${encodeURIComponen
 
 /* ---------- Tariflar ----------
  * Narx — 1 fan uchun, 1 yilga (12 oy). Ona tili va Adabiyot — alohida fanlar, narxlari qo‘shiladi.
- * 4 va undan ko‘p sinf — «Barcha sinflar» narxi.
+ * 3 dan ortiq har bir qo‘shimcha sinf — +EXTRA_GRADE_PRICE.
  */
 const PRICE_TIERS = [
   { n: 1, label: '1 sinf', price: 50000 },
   { n: 2, label: '2 sinf', price: 90000 },
   { n: 3, label: '3 sinf', price: 130000 },
-  { n: 4, label: 'Barcha sinflar', price: 160000, all: true },
 ];
+const EXTRA_GRADE_PRICE = 40000;
 const SUBSCRIPTION_MONTHS = 12;
 const EXPIRY_WARN_DAYS = 14;
 const formatSum = (n) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} so‘m`;
 function subjectPrice(count) {
   if (!count) return 0;
-  return PRICE_TIERS[Math.min(count, PRICE_TIERS.length) - 1].price;
+  const last = PRICE_TIERS[PRICE_TIERS.length - 1];
+  if (count <= last.n) return PRICE_TIERS[count - 1].price;
+  return last.price + (count - last.n) * EXTRA_GRADE_PRICE;
 }
 function accessPrice(access) {
   return Object.values(access || {}).reduce((sum, g) => sum + subjectPrice((g || []).length), 0);
@@ -23921,7 +23923,7 @@ function AlphabetSwitch({ className = '', size = 'md' }) {
   const mode = useAlphabet();
   const btn = size === 'sm' ? 'px-2.5 text-sm' : 'px-3 text-[15px]';
   return (
-    <div data-noconv="1" role="group" aria-label="Alifbo" className={`inline-flex h-11 items-center gap-0.5 rounded-xl border border-line bg-white p-1 ${className}`}>
+    <div data-noconv="1" role="group" aria-label="Alifbo" className={`${/(^|\s)hidden(\s|$)/.test(className) ? '' : 'inline-flex '}h-11 items-center gap-0.5 rounded-xl border border-line bg-white p-1 ${className}`}>
       {[['old', 'O‘zbek', 'Amaldagi lotin alifbosi'], ['new', 'Özbek', 'Yangi alifbo (Ö, Ğ, Ş, Ç)']].map(([v, label, tip]) => (
         <button key={v} type="button" onClick={() => setAlphabet(v)} aria-pressed={mode === v} title={tip}
           className={`h-full rounded-lg ${btn} font-extrabold transition ${mode === v ? 'bg-ink text-white' : 'text-slate-600 hover:bg-amber-50 hover:text-ink'}`}>
@@ -24183,7 +24185,7 @@ function PageTitle({ title, subtitle, onBack, right }) {
   return (
     <div className="mb-8 flex flex-wrap items-center gap-4">
       {onBack && <BackButton onClick={onBack} />}
-      <div className="flex-1 min-w-0">
+      <div className="min-w-0 flex-1 basis-72">
         <h1 className="text-3xl md:text-4xl font-black text-ink"><span className="dp-squiggle">{title}</span></h1>
         {subtitle && <p className="mt-5 text-lg md:text-xl font-semibold text-slate-600">{subtitle}</p>}
       </div>
@@ -25119,13 +25121,13 @@ function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onB
           <HeaderClock className="hidden xl:inline-flex" />
           {onBoard && (
             <button onClick={onBoard} aria-label="Doska" data-tip="Doska"
-              className="dp-btn inline-flex h-11 items-center gap-2 rounded-xl bg-firuza-500 px-3 text-base font-black text-white hover:bg-firuza-600 md:px-4">
+              className={`dp-btn ${guest ? 'hidden sm:inline-flex' : 'inline-flex'} h-11 items-center gap-2 rounded-xl bg-firuza-500 px-3 text-base font-black text-white hover:bg-firuza-600 md:px-4`}>
               <PenLine size={20} /> <span className="hidden md:inline">Doska</span>
             </button>
           )}
 
           <AlphabetSwitch className="hidden lg:inline-flex" />
-          <div className="hidden h-11 items-center gap-0.5 rounded-xl border border-line bg-white px-0.5 sm:flex">
+          <div className={`hidden h-11 items-center gap-0.5 rounded-xl border border-line bg-white px-0.5 ${guest ? 'lg:flex' : 'sm:flex'}`}>
             {onHelp && (
               <button onClick={onHelp} aria-label="Qo‘llanma" data-tip="Qo‘llanma" className={iconBtn}><CircleHelp size={21} /></button>
             )}
@@ -25149,9 +25151,9 @@ function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onB
           {guest ? (
             <>
               <AlphabetSwitch size="sm" className="lg:hidden" />
-              <span className="hidden h-11 items-center rounded-xl border border-amber-300 bg-amber-50 px-3 text-sm font-extrabold text-amber-800 md:inline-flex">Mehmon rejimi</span>
-              <button onClick={onLogout} className="dp-btn inline-flex h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 text-base font-black text-white hover:bg-blue-700">
-                <LogIn size={20} /> Kirish
+              <span className="hidden h-11 items-center rounded-xl border border-amber-300 bg-amber-50 px-3 text-sm font-extrabold text-amber-800 xl:inline-flex">Mehmon rejimi</span>
+              <button onClick={onLogout} aria-label="Kirish" className="dp-btn inline-flex h-11 items-center gap-2 rounded-xl bg-blue-600 px-3 text-base font-black text-white hover:bg-blue-700 sm:px-4">
+                <LogIn size={20} /> <span className="hidden sm:inline">Kirish</span>
               </button>
             </>
           ) : teacher && teacher.name && (
@@ -25546,7 +25548,7 @@ function readyText() {
 const LANDING_FAQ = [
   ['O‘quvchilarga telefon kerakmi?', 'Yo‘q. Hamma narsa o‘qituvchi kompyuteri va proyektor (yoki interaktiv doska) orqali ishlaydi. O‘quvchilar jamoa bo‘lib doskaga chiqib javob beradi.'],
   ['Qaysi fan va sinflar tayyor?', `Hozir tayyor: ${readyText()}. Darslar darslik va taqvim-mavzu reja asosida tuzilgan. Boshqa sinflar va fanlar bosqichma-bosqich qo‘shiladi. O‘qituvchi o‘z savollarini ham qo‘sha oladi.`],
-  ['Narxi qancha?', `1 fan, 1 sinf — ${formatSum(PRICE_TIERS[0].price)} / yil. 2 sinf — ${formatSum(PRICE_TIERS[1].price)}, 3 sinf — ${formatSum(PRICE_TIERS[2].price)}, barcha sinflar — ${formatSum(PRICE_TIERS[3].price)}. Ona tili va Adabiyot alohida fanlar: ikkalasi 1 sinf uchun — ${formatSum(PRICE_TIERS[0].price * 2)}.`],
+  ['Narxi qancha?', `1 fan, 1 sinf — ${formatSum(PRICE_TIERS[0].price)} / yil. 2 sinf — ${formatSum(PRICE_TIERS[1].price)}, 3 sinf — ${formatSum(PRICE_TIERS[2].price)}, keyingi har bir sinf — yana ${formatSum(EXTRA_GRADE_PRICE)}. Ona tili va Adabiyot alohida fanlar: ikkalasi 1 sinf uchun — ${formatSum(PRICE_TIERS[0].price * 2)}.`],
   ['Login va parolni qayerdan olaman?', `Telegram'da @${TELEGRAM_USER} ga yozing: fan va sinflarni tanlaysiz, to‘lovdan keyin login va parol yuboriladi. Ommaviy ro‘yxatdan o‘tish yopiq — bu o‘quvchilar ma’lumotlarini himoya qiladi.`],
   ['Obuna muddati tugasa nima bo‘ladi?', `Obuna ${SUBSCRIPTION_MONTHS} oyga beriladi. Tugashiga ${EXPIRY_WARN_DAYS} kun qolganda eslatma chiqadi. Muddat tugagach darslar yopiladi, lekin sinflaringiz va natijalaringiz saqlanib qoladi — uzaytirsangiz, hammasi joyida.`],
   ['Internet bo‘lmasa ishlaydimi?', 'Sahifa bir marta ochilgach, darslar va o‘yinlar brauzerda ishlaydi. Natijalar, reyting, maskot yulduzlari va doska bulutda saqlanadi — internet uzilsa, yulduzlar navbatda turib, keyin yuboriladi.'],
@@ -25581,7 +25583,7 @@ function GuestBanner({ onLogin }) {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4">
       <Gift size={24} className="shrink-0 text-amber-700" />
-      <span className="flex-1 text-lg font-bold text-amber-900">Mehmon rejimi: mundarija to‘liq ochiq, har sinfda {GUEST_FREE_LESSONS}-dars va {GUEST_FREE_GAMES} ta o‘yin bepul. Qolganlari obuna bilan.</span>
+      <span className="min-w-[15rem] flex-1 text-lg font-bold text-amber-900">Mehmon rejimi: mundarija to‘liq ochiq, har sinfda {GUEST_FREE_LESSONS}-dars va {GUEST_FREE_GAMES} ta o‘yin bepul. Qolganlari obuna bilan.</span>
       <a href={telegramLink('Assalomu alaykum! Dars play obunasini olmoqchiman.')} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-amber-400 px-4 py-2 text-base font-black text-ink hover:bg-amber-300">Obuna olish</a>
       <button type="button" onClick={onLogin} className="rounded-xl bg-white px-4 py-2 text-base font-black text-blue-800 hover:bg-blue-50">Kirish</button>
     </div>
@@ -25605,9 +25607,9 @@ function PricingSection() {
     <section id="tariflar" className="scroll-mt-20 border-t border-line px-4 py-20 md:px-8 md:py-28">
       <SectionHead kicker="Tariflar" title="Faqat kerakli sinflaringiz uchun to‘lang" sub={`Narx — 1 fan uchun, 1 yilga (${SUBSCRIPTION_MONTHS} oy). Ona tili va Adabiyot — alohida fanlar.`} />
 
-      <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {PRICE_TIERS.map((t, i) => (
-          <div key={t.n} className={`dp-arch dp-arch-line dp-sticker relative flex flex-col items-center overflow-hidden px-3 pb-6 pt-12 text-center sm:px-6 sm:pb-7 sm:pt-14 ${t.all ? 'bg-blue-700 text-white' : 'bg-white text-ink'}`}>
+          <div key={t.n} className={`${i === PRICE_TIERS.length - 1 ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] lg:col-span-1 lg:mx-0 lg:w-auto' : ''} dp-arch dp-arch-line dp-sticker relative flex flex-col items-center overflow-hidden px-3 pb-6 pt-12 text-center sm:px-6 sm:pb-7 sm:pt-14 ${t.all ? 'bg-blue-700 text-white' : 'bg-white text-ink'}`}>
             {t.all && <span className="dp-girih pointer-events-none absolute inset-0 opacity-70" />}
             {t.all && <span className="relative mb-2 rounded-full bg-amber-300 px-3 py-0.5 text-sm font-black text-amber-950">Eng foydali</span>}
             <span className={`relative text-2xl font-black ${t.all ? 'text-white' : 'text-ink'}`}>{t.label}</span>
@@ -25621,7 +25623,7 @@ function PricingSection() {
         ))}
       </div>
       <p className="dp-reveal mx-auto mt-6 max-w-3xl text-center text-lg font-semibold text-slate-600">
-        Ikkala fan kerak bo‘lsa, narxlar qo‘shiladi: masalan, 1 sinf Ona tili + Adabiyot — <b className="text-ink">{formatSum(PRICE_TIERS[0].price * 2)}</b> / yil.
+        3 tadan ko‘p sinf kerak bo‘lsa, har bir qo‘shimcha sinf — yana <b className="text-ink">{formatSum(EXTRA_GRADE_PRICE)}</b>. Ikkala fan kerak bo‘lsa, narxlar qo‘shiladi: masalan, 1 sinf Ona tili + Adabiyot — <b className="text-ink">{formatSum(PRICE_TIERS[0].price * 2)}</b> / yil.
       </p>
 
       {/* Kalkulyator */}
@@ -25852,7 +25854,7 @@ function LoginScreen({ onLogin, onGuest }) {
     { icon: Disc3, title: `${PICKERS.length} xil o‘quvchi tanlash`, text: 'Baraban, Sehrli kartalar, Orbita, Ro‘yxat va Kamera — to‘liq ekranli sahnada. Bir bosishda guruhlarga bo‘lish.', color: 'from-amber-400 to-orange-500' },
     { icon: Trophy, title: 'Reyting', text: 'Sinf, maktab va umumiy reyting — o‘quvchilar o‘sishini ko‘rasiz.', color: 'from-firuza-500 to-firuza-700' },
     { icon: ListPlus, title: 'O‘z savollaringiz', text: 'O‘z to‘plamingizni yarating — barcha o‘yinlarda ishlaydi.', color: 'from-sky-500 to-cyan-600' },
-    { icon: PenLine, title: 'Elektron doska', text: 'Qalam, shakllar, yopishqoq qog‘oz, rag‘bat muhrlari, rasm qo‘yish, husnixat va koordinata fonlari. Bulutda saqlanadi — uyda tayyorlab, maktabda oching.', color: 'from-firuza-500 to-teal-700', wide: true },
+    { icon: PenLine, title: 'Elektron doska', text: 'Qalam, shakllar, yopishqoq qog‘oz, rag‘bat muhrlari, rasm qo‘yish, husnixat va koordinata fonlari. Bulutda saqlanadi — uyda tayyorlab, maktabda oching.', color: 'from-firuza-500 to-teal-700' },
     { icon: History, title: 'Natijalar tarixi', text: 'Har o‘yin natijasi sinf bo‘yicha saqlanadi: kim qachon qancha ball oldi.', color: 'from-fuchsia-500 to-purple-700' },
   ];
   const steps = [
@@ -28131,13 +28133,14 @@ function StepBar({ items, current, onJump }) {
    5. TANLOV BOSQICHLARI: FAN → SINF → MAVZU → DARS
    ============================================================ */
 
-function SubjectScreen({ onPick, onBack, onQuick, allowed = [] }) {
+function SubjectScreen({ onPick, onBack, onQuick, allowed = [], guestNote = null }) {
   const mine = SUBJECTS.filter((s) => allowed.includes(s.id));
   const ready = mine.filter((s) => CONTENT[s.id]);
   const rest = mine.filter((s) => !CONTENT[s.id]);
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       <PageTitle title="Fanni tanlang" subtitle="Tayyor darsliklar yuqorida — sinf raqamini bossangiz, to‘g‘ri o‘tasiz" onBack={onBack} />
+      {guestNote}
       <div className="grid gap-4 md:grid-cols-2">
         {ready.map((s) => {
           const grades = Object.entries(CONTENT[s.id]);
@@ -34516,7 +34519,7 @@ export default function DarsPlayApp() {
         )}
 
         {safeStep === 'subject' && (
-          <SubjectScreen allowed={allowed} onBack={back} onPick={(id) => { if (allowed.includes(id)) { setSubjectId(id); go('grade'); } }} onQuick={quickOpen} />
+          <SubjectScreen allowed={allowed} guestNote={isGuest ? <GuestBanner onLogin={guestToLogin} /> : null} onBack={back} onPick={(id) => { if (allowed.includes(id)) { setSubjectId(id); go('grade'); } }} onQuick={quickOpen} />
         )}
 
         {safeStep === 'grade' && (
