@@ -9,12 +9,13 @@ import { OT6_T6 } from './ot6-mavzular-6';
 import { OT6_T7 } from './ot6-mavzular-7';
 import { OT6_T8 } from './ot6-mavzular-8';
 import { OT6_T9 } from './ot6-mavzular-9';
+import { OT6_T10 } from './ot6-mavzular-10';
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
 function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 
-export const ONA_TILI_6_ALL = [...OT6_T1, ...OT6_T2, ...OT6_T3, ...OT6_T4, ...OT6_T5, ...OT6_T6, ...OT6_T7, ...OT6_T8, ...OT6_T9].map((t) => ({
+export const ONA_TILI_6_ALL = [...OT6_T1, ...OT6_T2, ...OT6_T3, ...OT6_T4, ...OT6_T5, ...OT6_T6, ...OT6_T7, ...OT6_T8, ...OT6_T9, ...OT6_T10].map((t) => ({
   ...t,
   quiz: t.quiz.map(xQuiz),
   letters: t.letters.map(xLetter),
