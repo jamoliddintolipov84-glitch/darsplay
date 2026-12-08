@@ -20,4 +20,5 @@ export const AD6_MEDIA = {
   holmsRadio: ln('https://n.ziyouz.com/kutubxona/category/226-radiodramalar?download=12579:artur-konan-doyl-sherlok-holms', 144, '«Sherlok Xolms» radiodramasi (ziyouz.com)', 'Radiodrama'),
   hazratiRadio: ln('https://n.ziyouz.com/kutubxona/category/226-radiodramalar?download=12602:rahmat-fayziy-hazrati-inson', 176, '«Hazrati inson» radiospektakli (ziyouz.com)', 'Radiodrama'),
   baxtliAudio: ln('https://kitob.uz/audiobook/1322', 198, '«Baxtli shahzoda» ertagining audio varianti (kitob.uz)', 'Audio'),
+  yulduzBola: ln('https://kitob.uz/audiobook/1323', 207, 'O. Uayld, «Yulduz-bola» ertagi (kitob.uz audio)', 'Mustaqil o‘qish'),
 };

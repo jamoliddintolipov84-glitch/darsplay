@@ -445,6 +445,7 @@ export const TOPIC_ART = {
   'ad6-chsb-2': 'qalam', 'ad6-chsb-2-tahlil': 'kitob', 'ad6-shayxov-matn': 'kosmos', 'ad6-shayxov-muhokama': 'robot', 'ad6-shayxov-loyiha': 'teatr', 'ad6-bredberi-matn': 'kuz', 'ad6-sifatlash-loyiha': 'rassom',
   'ad6-vern-dik': 'dengiz', 'ad6-vern-nima-qilish': 'tabiat', 'ad6-bsb-3': 'maktub', 'ad6-doyl-matn-1': 'shahar', 'ad6-doyl-matn-2': 'tun',
   'ad6-chsb-3': 'qalam', 'ad6-chsb-3-tahlil': 'kitob', 'ad6-fayziy-matn': 'oila', 'ad6-nasr-nazm': 'qalam', 'ad6-metafora': 'registon',
+  'ad6-uayld-matn': 'qushlar', 'ad6-bsb-4': 'qalam', 'ad6-suyun-matjon-lirika': 'tong', 'ad6-adabiyot-sanat': 'rassom', 'ad6-chsb-4': 'kitob',
   'ad7-kirish': 'chinor',
   'ad7-oqboyin-muallif': 'qishloq',
   'ad7-oqboyin-matn': 'tun',
