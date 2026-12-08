@@ -14,4 +14,6 @@ export const AD6_MEDIA = {
   urushningSonggi: ln('https://n.ziyouz.com/portal-haqida/xarita/uzbek-nasri/o-tkir-hoshimov-1941-2013/o-tkir-hoshimov-urushning-so-nggi-qurboni-hikoya', 53, '«Urushning so‘nggi qurboni» hikoyasini o‘qish (ziyouz.com)', 'Mustaqil o‘qish'),
   jintepaAudio: ln('https://kitob.uz/audiobook/296', 59, '«Jintepa» hikoyasini tinglash (kitob.uz)', 'Audio'),
   tangalikBolalar: ln('https://www.youtube.com/watch?v=3IK6BCpMAuQ', 62, '«Tangalik bolalar» filmidan lavha (YouTube)', 'Film'),
+  olimjon: ln('https://kitob.uz/book/3035', 107, 'O. Quvvatov, «Olimjonning sarguzashtlari» qissasi (kitob.uz)', 'Mustaqil o‘qish'),
+  azimov: ln('https://n.ziyouz.com/portal-haqida/xarita/jahon-nasri-onlayn-antologiyasi/ayzek-azimov-1920-1992-belorussiya-aqsh/ayzek-azimov-o-qituvchi-odam-bo-lgan-ekan-hikoya', 117, 'A. Azimov, «O‘qituvchi odam bo‘lgan ekan» hikoyasi (ziyouz.com)', 'Mustaqil o‘qish'),
 };
