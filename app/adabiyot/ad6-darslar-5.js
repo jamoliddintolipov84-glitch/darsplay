@@ -64,6 +64,7 @@ export const AD6_D5 = {
   'ad6-vern-dik': [
     {
       title: '«Piligrim» kemasida',
+      video: M.vernYt,
       emoji: '⛵',
       text: '«Piligrim» — kit ovlaydigan kichik kema. Kapitan Gul, beshta tajribali matros, yosh matros Dik Send va oshpaz Negoro. Yo‘lovchilar: missis Ueldon, uning besh yashar o‘g‘li Jek, Nan kampir va hasharot ishqibozi Benedikt tog‘a.',
       memo: { e: '📖', d: 'kayuta — kemadagi xona; matros — kema jamoasining oddiy a’zosi; kok — kema oshpazi; kambuz — kema oshxonasi.' },
@@ -317,6 +318,7 @@ export const AD6_D5 = {
     },
     {
       title: 'Radiodrama bilan tanishamiz',
+      audio: M.holmsRadioZ,
       emoji: '📻',
       video: M.holmsRadio,
       text: 'Biz Sherlok Xolms haqidagi turkumdan «Mallalar uyushmasi» hikoyasini o‘qiymiz. Avval detektivga xos belgilarni eslab olamiz: sir, izquvar, detallar, kutilmagan yechim.',
@@ -327,6 +329,7 @@ export const AD6_D5 = {
   'ad6-doyl-matn-1': [
     {
       title: 'G‘alati mijoz',
+      video: M.doylYt,
       emoji: '👨‍🦰',
       text: 'Kuz kunlarining birida Xolms huzuriga qizg‘ish-malla sochli, semiz, o‘rta yoshli mister Jebez Uilson keladi. Xolms doktor Uotsonni ham suhbatga taklif qiladi: bunday g‘aroyib voqeani umrida eshitmagan ekan.',
       memo: { e: '📖', d: 'Hikoya doktor Uotson tilidan bayon qilinadi.' },
@@ -499,6 +502,7 @@ export const AD6_D5 = {
   'ad6-adabiyot-texnologiya': [
     {
       title: 'Adabiyot texnikani oldindan ko‘radimi?',
+      video: M.texnologiyaYt,
       emoji: '🤖',
       text: 'Fantastik va sarguzasht asarlar mualliflari g‘oyalarni ilm-fan yangiliklaridan oladi va ko‘pincha kelajak ixtirolarini oldindan tasavvur qiladi.',
       compare: {

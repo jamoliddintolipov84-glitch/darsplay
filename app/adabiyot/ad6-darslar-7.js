@@ -148,6 +148,7 @@ export const AD6_D7 = {
     },
     {
       title: 'Azim Suyun: «Yomg‘ir yog‘ib o‘tdi…»',
+      video: M.suyunMatjonYt,
       emoji: '🌦️',
       text: 'Yomg‘irdan so‘ng binafsharang bulutlar osmondan etagini yig‘adi, oftob yana ko‘rinib, o‘z ertagini boshlaydi. Lirik qahramon yo‘lga chiqadi: nam qoyalar qizg‘ish nurda tovlanadi, soyalar chekinadi. Uning vafodor oti charchoqni bilmaydi, tog‘lar va yolg‘izoyoq yo‘l unga jilmayadi.',
       quote: { text: 'Tog‘lar atrofimda jilmayadi jim', by: 'Azim Suyun' },
@@ -295,6 +296,7 @@ export const AD6_D7 = {
   'ad6-adabiyot-sanat': [
     {
       title: 'Kechinmalar rasmda va so‘zda',
+      video: M.sanatYt,
       emoji: '🎨',
       text: 'Bironta fandan «ikki» olib, uydagilardan dakki eshitganmisiz? O‘shanda nimani his qilgansiz? Bugun shunday holat rassom va yozuvchi tomonidan qanday tasvirlanganini solishtiramiz.',
     },
@@ -442,6 +444,7 @@ export const AD6_D7 = {
     },
     {
       title: 'Adabiy tushunchalar lug‘ati',
+      video: M.lugatYt,
       emoji: '📚',
       table: {
         head: ['Tushuncha', 'Qisqa ta’rif'],

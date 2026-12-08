@@ -187,6 +187,7 @@ export const AD6_D4 = {
   'ad6-shayxov-matn': [
     {
       title: '«Kamalak» kemasi yo‘lga chiqadi',
+      video: M.shayxovYt,
       emoji: '🌈',
       text: '2279-yilning erta bahorida «Kamalak» kosmik kemasi Qora Kit burjiga yo‘l oldi. Ekipaj — o‘ttiz yoshli er-xotin fazogirlar. Yo‘l shu qadar uzoqki, ular safarda farzand ko‘rib, uni tarbiyalab, kemani boshqarishni topshirishlari kerak edi.',
       memo: { e: '📖', d: 'ekipaj — kemani boshqaruvchilar; fazogir — koinotni zabt etuvchi; ekspeditsiya — ilmiy maqsadda uyushtirilgan safar.' },
@@ -405,6 +406,7 @@ export const AD6_D4 = {
   'ad6-bredberi-matn': [
     {
       title: 'Yetti yillik yomg‘ir',
+      video: M.bredberiYt,
       emoji: '🌧️',
       text: 'Zuhro sayyorasida yetti yildan beri yomg‘ir tinmaydi. Bu yerga ishlash uchun kelgan oilalarning to‘qqiz yashar bolalari quyoshni eslay olmaydi. Olimlarning aytishicha, aynan bugun quyosh bir soatgina chiqishi kerak.',
       memo: { e: '🤔', d: '«So‘lg‘in», «rangpar», «ezib» so‘zlari qanday kayfiyat uyg‘otadi? Muallif boshidanoq g‘amgin muhit yaratadi.' },

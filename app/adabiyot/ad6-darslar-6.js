@@ -163,6 +163,7 @@ export const AD6_D6 = {
     },
     {
       title: 'Radiospektakl bilan tanishamiz',
+      audio: M.hazratiRadioZ,
       emoji: '📻',
       video: M.hazratiRadio,
       text: 'Roman asosida 1962-yilda «O‘zbekfilm» «Sen yetim emassan» filmini suratga olgan. Mahkam aka rolini Obid Jalilov ijro etgan. Darslikdagi QR orqali radiospektaklni ham tinglash mumkin.',
@@ -173,6 +174,7 @@ export const AD6_D6 = {
   'ad6-fayziy-matn': [
     {
       title: 'Bolalar uyi darvozasida',
+      video: M.fayziyYt,
       emoji: '🚪',
       text: 'Mahkam aka asrab olgan o‘g‘li Vitya bilan bolalar uyiga yaqinlashganda, Vitya to‘xtab yig‘lab yuboradi: uni qaytarib berishyapti deb o‘ylagan. Mahkam aka uni yupatib, yangi kelgan bolalar orasida o‘rtoqlari bo‘lishi mumkinligini aytadi.',
       memo: { e: '🤔', d: 'Vityaning kayfiyati nega birdan o‘zgardi? U nimadan qo‘rqdi?' },
@@ -358,6 +360,7 @@ export const AD6_D6 = {
     },
     {
       title: '«Qadrdon so‘qmoqlar»',
+      video: M.yusupovDavronYt,
       emoji: '🛤️',
       text: 'Epigraf — xalq maqoli: har kimning tug‘ilgan yeri unga Misr shahridek aziz. Lirik qahramon uzoq yo‘llardan so‘ng bolaligidagi tor so‘qmoqqa qaytadi va yana bola bo‘lib qolgandek his qiladi. Tol bilan qizil kendir shivirlashadi, chumchuqlar yosh shoirlardek chug‘urlaydi. Ammo eski joylar endi paxtazor, qo‘shni qiz ham uzoqda; cholu bola uni tanimaydi.',
       quote: { text: 'Qaytadan men bola bo‘lib ketaman.', by: 'Ibroyim Yusupov (Muhammad Ali tarjimasi)' },
@@ -541,8 +544,8 @@ export const AD6_D6 = {
     },
     {
       title: 'Ertakni tinglang',
+      video: M.baxtliYt,
       emoji: '🎧',
-      video: M.baxtliAudio,
       text: 'Keyingi darsda ertak matni bilan ishlaymiz. Darslikdagi QR orqali ertakning audio variantini tinglash mumkin.',
     },
   ],

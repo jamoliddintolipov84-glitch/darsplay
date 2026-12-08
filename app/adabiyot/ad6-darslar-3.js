@@ -2,6 +2,8 @@
    Navoiy ruboiy va hikmatlari, Avaz O‘tar she’rlari, xalq qo‘shiqlari asl holida (1929-yilgacha / xalq ijodi).
    Abay (Mirtemir tarjimasi), L. Hyuz (N. Ibrohimova tarjimasi), A. Oripov, S. Ayniy matnlari o‘z so‘zimiz bilan bayon qilingan. Uyga vazifa yo‘q. */
 
+import { AD6_MEDIA as M } from './ad6-media';
+
 export const AD6_D3 = {
   /* ───────────── 21-dars. Alisher Navoiy hayoti va ijodi ───────────── */
   'ad6-navoiy-hayot': [
@@ -129,6 +131,7 @@ export const AD6_D3 = {
     },
     {
       title: 'Ruboiylar va asosiy g‘oyalar',
+      audio: M.johilAudio,
       emoji: '🗂️',
       table: {
         head: ['Ruboiy boshlanishi', 'Asosiy g‘oya', 'Kalit so‘zlar'],
@@ -148,6 +151,7 @@ export const AD6_D3 = {
   'ad6-qofiya-radif': [
     {
       title: 'Oltin qafas va bulbul',
+      audio: M.gurbatAudio,
       emoji: '🐦',
       poem: {
         lines: ['G‘urbatda g‘arib shodmon bo‘lmas emish,', 'El anga shafiq-u mehribon bo‘lmas emish.', 'Oltun qafas ichra gar qizil gul bitsa,', 'Bulbulg‘a tikandek oshiyon bo‘lmas emish.'],
@@ -244,6 +248,7 @@ export const AD6_D3 = {
     },
     {
       title: 'Abay: «Yoshlikdan bilim izlab…»',
+      video: M.abayAvazYt,
       emoji: '⏳',
       quote: { text: 'Ulg‘ayganda qarasam, qo‘lim quruq…', by: 'Abay (Mirtemir tarjimasi)' },
       steps: [
@@ -256,6 +261,7 @@ export const AD6_D3 = {
     },
     {
       title: 'Avaz O‘tar: «Har tilni biluv emdi…»',
+      video: M.avazQoshiqYt,
       emoji: '🌍',
       poem: {
         lines: ['Har tilni biluv emdi bani odama jondur,', 'Til vositayi robitayi olamiyondur.', 'G‘ayri tilini sa’y qiling bilgani, yoshlar,', 'Kim ilm-u hunarlar bilonki ondin ayondur.', 'Lozim siza har tilni biluv ona tilidek,', 'Bilmakka oni g‘ayrat eting foida kondur.', 'Ilm-u fan uyig‘a yuboringlar bolangizni,', 'Onda o‘qug‘onlar bori yaktoyi zamondur.', 'Zor o‘lmasun onlar dog‘i til bilmay Avazdek,', 'Til bilmaganidan oni bag‘ri to‘la qondur.'],
@@ -451,6 +457,7 @@ export const AD6_D3 = {
   'ad6-hyuz-matn': [
     {
       title: 'Tungi ko‘chada',
+      video: M.hyuzYt,
       emoji: '🌃',
       text: 'Tungi soat o‘n birlarda katta sumkasini yelkasiga osgan to‘la bir ayol yolg‘iz ketayotgan edi. Bir bola yugurib kelib sumkani yulqib oldi, lekin sumka og‘irlik qilib, bola muvozanatini yo‘qotdi va yiqildi.',
       memo: { e: '🤔', d: 'Ayolning birinchi harakati sizda qanday taassurot qoldirdi? U bolaning yoqasidan olib, qo‘yib yubormadi.' },

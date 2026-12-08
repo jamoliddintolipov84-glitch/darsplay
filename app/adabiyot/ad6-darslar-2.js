@@ -200,8 +200,8 @@ export const AD6_D2 = {
   'ad6-dunyo-matn': [
     {
       title: 'Kuz va yong‘oq o‘yini',
+      video: M.dunyoYt,
       emoji: '🌰',
-      video: M.dunyoningIshlariAudio,
       text: 'Hikoya qishloq bolalarining kuzgi o‘yini tasviri bilan boshlanadi: xom yong‘oq po‘stini g‘ishtga ishqab tozalash qiyin, qo‘llar xinadek sarg‘ayib ketadi. Kichkina, silliq yong‘oq — eng zo‘r «soqqa». Yong‘oq ham o‘yin, ham qorinni to‘q tutadigan ovqat.',
       memo: { e: '❓', d: 'Nega yozuvchi hikoyani yong‘oq tozalash qiyinligidan boshladi? Bu tasvir keyingi voqealarga qanday bog‘lanadi?' },
     },
@@ -332,6 +332,7 @@ export const AD6_D2 = {
   'ad6-adabiyot-tarix': [
     {
       title: 'Tarixiy haqiqat va badiiy to‘qima',
+      video: M.tarixYt,
       emoji: '🔭',
       text: 'Ikki matnni solishtiramiz: biri «Bolalar ensiklopediyasi»dan olingan ilmiy matn, ikkinchisi — Tohir Malikning «Falak» qissasidan parcha. Ikkalasi ham Mirzo Ulug‘bek va uning rasadxonasi haqida.',
       compare: {
@@ -400,8 +401,8 @@ export const AD6_D2 = {
   'ad6-chsb-1': [
     {
       title: '1-CHSB: «Jintepa» matni asosida',
+      video: M.jintepaYt,
       emoji: '⛰️',
-      video: M.jintepaAudio,
       text: 'Chorak yakunida O‘tkir Hoshimovning «Jintepa» hikoyasidan parcha asosida yozma ish bajaramiz. Matnni diqqat bilan o‘qing, so‘ng savollarga javob bering.',
       cards: [
         { e: '🧩', t: 'Test', d: 'To‘g‘ri javobni tanlash' },
@@ -526,10 +527,10 @@ export const AD6_D2 = {
   'ad6-xalq-qoshiqlari': [
     {
       title: 'Xalq og‘zaki ijodi',
+      video: M.tangalikYt,
       emoji: '🪕',
       rule: 'Xalq ertaklari, qo‘shiqlar, maqollar, topishmoqlar avval og‘zaki paydo bo‘lgan va avloddan avlodga o‘tib bizgacha yetib kelgan. Ularni bitta shoir emas, xalq yaratgan. Boshqacha nomi — folklor (inglizcha folk — «xalq», lore — «donolik»).',
       ruleLabel: 'Ta’rif',
-      video: M.tangalikBolalar,
       memo: { e: '🎬', d: '«Tangalik bolalar» filmidan lavhani tomosha qiling. Bunday qo‘shiqlar sizda qanday his-tuyg‘u uyg‘otadi?' },
     },
     {

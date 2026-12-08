@@ -29317,7 +29317,7 @@ function XAudio({ a }) {
       {state === 'error' && (
         <div className="mt-4 rounded-2xl bg-anor-500/20 p-4 text-lg font-semibold ring-1 ring-anor-500/30">
           Audio ochilmadi. Internetni tekshiring
-          {a.href && <> yoki <a href={a.href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">RTM sahifasida oching</a></>}.
+          {a.href && <> yoki <a href={a.href} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">{a.hrefText || 'RTM sahifasida oching'}</a></>}.
         </div>
       )}
       {a.credit && <div className="mt-3 text-sm font-semibold text-blue-200/80">Manba: {a.credit}</div>}
@@ -29327,6 +29327,8 @@ function XAudio({ a }) {
 }
 
 const cfThumb = (id, t = 20) => `https://videodelivery.net/${id}/thumbnails/thumbnail.jpg?time=${t}s&height=540`;
+const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const vThumb = (v) => (v.yt ? ytThumb(v.yt) : cfThumb(v.cf, v.thumb ?? 20));
 
 function fmtDur(sec) {
   if (!sec) return '';
@@ -29353,7 +29355,7 @@ function XVideoEmbed({ v }) {
         <div ref={boxRef} className="relative aspect-video w-full overflow-hidden rounded-3xl bg-black ring-1 ring-white/10">
           {open ? (
             <iframe
-              src={`https://iframe.videodelivery.net/${v.cf}?autoplay=true&preload=auto&poster=${encodeURIComponent(cfThumb(v.cf, v.thumb ?? 20))}`}
+              src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0${v.start ? `&start=${v.start}` : ''}` : `https://iframe.videodelivery.net/${v.cf}?autoplay=true&preload=auto&poster=${encodeURIComponent(cfThumb(v.cf, v.thumb ?? 20))}`}
               title={v.title || 'Video'}
               className="absolute inset-0 h-full w-full border-0"
               allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -29362,7 +29364,7 @@ function XVideoEmbed({ v }) {
           ) : (
             <button type="button" onClick={() => setOpen(true)} className="group absolute inset-0 block h-full w-full" aria-label="Videoni ko‘rish">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cfThumb(v.cf, v.thumb ?? 20)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100" />
+              <img src={vThumb(v)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100" />
               <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
               <span className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-anor-500 text-white shadow-[0_18px_40px_-12px_rgba(226,70,63,.95)] transition group-hover:scale-110">
                 <Play size={46} fill="currentColor" className="ml-1.5" />
@@ -29384,7 +29386,7 @@ function XVideoEmbed({ v }) {
           )}
           {v.href && (
             <a href={v.href} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-blue-200 underline-offset-4 hover:text-white hover:underline">
-              Ochilmasa: RTM sahifasida <ExternalLink size={15} />
+              {v.hrefText || 'Ochilmasa: RTM sahifasida'} <ExternalLink size={15} />
             </a>
           )}
         </div>
@@ -29394,7 +29396,7 @@ function XVideoEmbed({ v }) {
 }
 
 function XVideoLink({ v }) {
-  if (v.cf) return <XVideoEmbed v={v} />;
+  if (v.cf || v.yt) return <XVideoEmbed v={v} />;
   return (
     <a
       href={v.href}

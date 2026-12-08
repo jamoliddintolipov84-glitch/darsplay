@@ -145,6 +145,7 @@ export const AD6_D1 = {
     },
     {
       title: 'Voqea boshlanishi',
+      audio: M.ogriAudioZ,
       video: M.ogriAudio,
       emoji: '🐂',
       text: 'Tong qorong‘isida kampir og‘ilxonada ho‘kiz yo‘qligini, devor ko‘cha tomondan teshilganini ko‘radi. Dehqon uchun ho‘kiz — eng katta boylik: uy kuysa ham qayta qurish mumkin, ho‘kiz topish uchun esa uzoq yillar och-nahor yashash kerak bo‘ladi.',
@@ -259,6 +260,7 @@ export const AD6_D1 = {
     },
     {
       title: 'Hikoyadagi maqol va iboralar',
+      audio: M.bemorAudio,
       video: M.bemor,
       emoji: '💬',
       cards: [
@@ -338,7 +340,7 @@ export const AD6_D1 = {
   'ad6-shumbola-matn': [
     {
       title: 'Daryo bo‘yida',
-      video: M.shumBolaAudio,
+      video: M.shumBolaYt,
       emoji: '🌊',
       text: 'Bayon: uydan ketgan bola qayerga borayotganini o‘zi ham bilmaydi, beqarorligidan afsuslanadi. Shom yaqinida oldidan katta daryo — Kalas chiqib qoladi. U yo‘lovchi kutib, qo‘shiq kuylaydi:',
       poem: {
@@ -447,6 +449,7 @@ export const AD6_D1 = {
     },
     {
       title: 'Bahs: to‘g‘ri qildimi?',
+      audio: M.ogriginaAudio,
       video: M.ogriginaBolam,
       emoji: '⚖️',
       compare: {
@@ -466,7 +469,7 @@ export const AD6_D1 = {
   'ad6-shumbola-film': [
     {
       title: '«Shum bola» filmi (1977)',
-      video: M.shumBolaFilm,
+      video: M.shumBolaFilmYt,
       emoji: '🎬',
       text: '«O‘zbekfilm» kinostudiyasi G‘afur G‘ulom qissasi asosida film suratga olgan. Asar sahnada ham qo‘yilgan.',
       table: {
@@ -619,7 +622,8 @@ export const AD6_D1 = {
     },
     {
       title: 'Hikoya mazmuni (bayon)',
-      video: M.yaxshilikRadio,
+      audio: M.yaxshilikRadioZ,
+      video: M.yaxshilikYt,
       emoji: '📖',
       steps: [
         { e: '💒', t: 'To‘y', d: 'Mansurning tog‘asi urushga ketishi arafasida Munavvarga uylanadi.' },
