@@ -20,7 +20,7 @@ import {
   Volume2, VolumeX, History, Medal, CalendarDays, Star, ListPlus, NotebookPen, CircleHelp,
   ListOrdered, Shapes, Scale, Palette, Type, SpellCheck2, Projector, PhoneOff, Presentation, MousePointerClick, MousePointer2, Orbit, GalleryHorizontalEnd, Triangle, StickyNote, Stamp, ImagePlus, Clock, Hourglass, PaintBucket, Move, Ear, MicOff, ChevronsRight, Cloud, CloudOff,
   Highlighter, Wand2, MoveUpRight, Square, Circle, Eraser, Undo2, Redo2, FilePlus2, Download,
-  Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost,
+  Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost, Grid3x3, Hexagon, Rows3, Waypoints,
 } from 'lucide-react';
 import { FizCalc, FizSim, FizLab, FizExperiment } from './fizika/lab';
 import { GrammarBlocks } from './ona-tili/grammar';
@@ -34,6 +34,8 @@ import { TwinPic } from './art/twinIcons';
 import { FIZIKA_9 } from './fizika/fizika9';
 import { FIZIKA_9_P2 } from './fizika/fizika9b';
 import { Scene } from './art/scenes';
+import { CrosswordGame, WordleGame, BeeGame, GroupsGame, StrandsGame } from './games/wordgames';
+import { WG_IDS, wgData, wgAvailable } from './games/wordData';
 import { artOf } from './art/topicArt';
 import { AD9_MEDIA } from './adabiyot/ad9-media';
 import { AD8_MEDIA } from './adabiyot/ad8-media';
@@ -23359,6 +23361,23 @@ Object.entries(TWIN_LESSONS).forEach(([sid, byGrade]) => Object.entries(byGrade)
   CONTENT[sid][g] = arr.map((t) => (map[t.id] ? { ...t, twins: (TWIN_BANK[g] || []).filter((x) => map[t.id].includes(x.k)) } : t));
 }));
 
+/* «So‘z o‘yinlari» (Krossvord, So‘ztop, Yettilik, Guruhlar, Tugunlar): har dars uchun so‘zlar shu darsdan,
+   yetmasa — o‘sha sinf/fanning eng yaqin darslaridan olinadi. */
+const WG_PLACE = new WeakMap();
+Object.values(CONTENT).forEach((byGrade) => Object.values(byGrade).forEach((arr) => arr.forEach((t, i) => WG_PLACE.set(t, { arr, i }))));
+const WG_DATA_CACHE = new WeakMap();
+function wordGameData(topic) {
+  if (!topic) return null;
+  if (WG_DATA_CACHE.has(topic)) return WG_DATA_CACHE.get(topic);
+  const place = WG_PLACE.get(topic);
+  const neighbours = place
+    ? place.arr.map((t, j) => [t, Math.abs(j - place.i) + (j < place.i ? 0.5 : 0)]).filter(([, d]) => d > 0).sort((a, b) => a[1] - b[1]).map(([t]) => t)
+    : [];
+  const d = wgData(topic, { neighbours, gradeTopics: place ? place.arr : [] });
+  WG_DATA_CACHE.set(topic, d);
+  return d;
+}
+
 /* --- Har bir fan uchun umumiy takrorlash savollari (to‘g‘ri javob — 0-variant, o‘yinda aralashtiriladi) --- */
 const Q = (q, options) => ({ q, options, answer: 0 });
 const GENERAL_BANK = {
@@ -23590,6 +23609,7 @@ function gameAvailable(gameId, topic) {
   if (gameId === 'units') return (topic.units || []).length >= 3;
   if (gameId === 'twins') return (topic.twins || []).length >= 4;
   if (gameId === 'stations') return stationsReady(topic);
+  if (WG_IDS.includes(gameId)) return wgAvailable(gameId, wordGameData(topic));
   return false;
 }
 
@@ -23613,6 +23633,11 @@ const GAMES = [
   { id: 'spell', name: 'Imlo bellashuvi', desc: 'Ikki yozilishdan to‘g‘risini 10 soniyada tanlang', icon: SpellCheck2, color: 'bg-emerald-700', fresh: true },
   { id: 'twins', name: 'Egizak so‘zlar', desc: 'Omonim, ko‘p ma’noli, sinonim, antonim — rasmli 6 xil o‘yin', icon: Copy, color: 'bg-anor-500', fresh: true },
   { id: 'units', name: 'Birlik o‘tkazish', desc: 'km/soat → m/s, °C → K: tez va to‘g‘ri o‘tkazing', icon: Repeat, color: 'bg-cyan-700', fresh: true },
+  { id: 'crossword', name: 'Krossvord', desc: 'Dars so‘zlaridan krossvord: izohni o‘qing, so‘zni yozing', icon: Grid3x3, color: 'bg-blue-700', fresh: true },
+  { id: 'wordle', name: 'So‘ztop', desc: 'Yashirin so‘zni 6 urinishda toping: yashil — joyida, sariq — bor', icon: LayoutGrid, color: 'bg-emerald-600', fresh: true },
+  { id: 'bee', name: 'Yettilik', desc: '7 harfdan imkon qadar ko‘p so‘z yasang, yashil harf shart', icon: Hexagon, color: 'bg-amber-500', fresh: true },
+  { id: 'groups', name: 'Guruhlar', desc: '16 ta so‘zni 4 ta guruhga ajrating — aldamchi o‘xshashliklar bor', icon: Rows3, color: 'bg-violet-600', fresh: true },
+  { id: 'strands', name: 'Tugunlar', desc: 'Harf to‘ridan mavzu so‘zlarini sudrab toping', icon: Waypoints, color: 'bg-firuza-600', fresh: true },
   { id: 'creative', name: 'Ijodiy topshiriq', desc: 'Yopiq karta, taymer va yulduzli baho', icon: Palette, color: 'bg-fuchsia-700', fresh: true },
 ];
 
@@ -23628,6 +23653,7 @@ const GAME_GROUPS = [
   { ids: ['sequence', 'odd', 'debate', 'creative'], take: 2 },
   { ids: ['letters', 'spell'], take: 2 },
   { ids: ['units'], take: 1 },
+  { ids: ['crossword', 'wordle', 'bee', 'groups', 'strands'], take: 1 },
 ];
 const THINK_GAMES = ['sequence', 'odd', 'debate', 'creative'];
 function featuredGames(topic, index) {
@@ -26715,7 +26741,7 @@ const GUIDE_STEPS = [
     text: 'Har bir darsga 5 ta o‘yin taklif qilinadi va ular darsdan darsga almashib turadi. Qolganlari «Boshqa o‘yinlar»da.',
     tips: [
       '«Tasodifiy o‘yin» tugmasi o‘yinni o‘zi tanlab beradi.',
-      'Jami 17 ta o‘yin: Test, Rostmi?, Millioner, Savol-javob, Moslashtirish, Harflar, Xotira, Yashirin so‘z, Joyda, Portlash, Poyga hamda fikrlash o‘yinlari — Voqealar zanjiri, Ortiqchasini top, Bahs maydoni, Ijodiy topshiriq (adabiyot darslarida), «O‘yin bekatlari» (adabiyot: 4–8 xil bekat, baraban va blits, bitta o‘yinda savol takrorlanmaydi), imlo o‘yinlari — Qaysi harf?, Imlo bellashuvi (9-sinf ona tili).',
+      'Jami 25 ta o‘yin: Test, Rostmi?, Millioner, Savol-javob, Moslashtirish, Harflar, Xotira, Yashirin so‘z, Joyda, Portlash, Poyga hamda fikrlash o‘yinlari — Voqealar zanjiri, Ortiqchasini top, Bahs maydoni, Ijodiy topshiriq (adabiyot darslarida), «O‘yin bekatlari» (adabiyot: 4–8 xil bekat, baraban va blits, bitta o‘yinda savol takrorlanmaydi), imlo o‘yinlari — Qaysi harf?, Imlo bellashuvi (9-sinf ona tili) va so‘z o‘yinlari — Krossvord, So‘ztop, Yettilik, Guruhlar, Tugunlar (barcha sinf va fanlarda, so‘zlar dars materialidan olinadi).',
     ],
   },
   {
@@ -26773,6 +26799,7 @@ const GUIDE_STEPS = [
 ];
 
 const GUIDE_FAQ = [
+  ['Krossvord, So‘ztop va boshqa so‘z o‘yinlari qayerda?', 'Har bir darsning «O‘yinlar» oynasida («Boshqa o‘yinlar» ichida ham). So‘zlar va izohlar shu darsning test, juftlik va guruhlash materialidan avtomatik olinadi; yetmasa, shu sinfning yaqin darslaridan qo‘shiladi. Yettilikda lug‘atda yo‘q so‘zni ustoz «Ha, qabul» tugmasi bilan qabul qiladi.'],
   ['«Egizak so‘zlar» o‘yini qayerda?', 'Mavzular ro‘yxatining tepasidagi «Egizak so‘zlar» kartasida (har bir sinfda). Omonim, sinonim, antonim va ko‘p ma’noli so‘zlar darslarida ham «O‘yinlar» ichida chiqadi. 6 rejim bor: Sirli so‘z, Yozib top, Egizagini top, Qaysi ma’no?, To‘rt tugun, Juftini top.'],
   ['Parolimni unutdim', `Telegram'da @${TELEGRAM_USER} ga yozing — yangi parol yuboriladi.`],
   ['Sinf ro‘yxatini o‘zgartirmoqchiman', 'O‘yin oldidagi «Jamoalar va o‘quvchilar» sahifasida ro‘yxatni tahrirlab, saqlang. O‘zgarish maktabingizdagi barcha o‘qituvchilarda ko‘rinadi.'],
@@ -33803,6 +33830,9 @@ function TwinPairs({ topic, award, nextTurn, onFinish, teamName, pairs, back }) 
   );
 }
 
+const WG_GAME_VIEWS = { crossword: CrosswordGame, wordle: WordleGame, bee: BeeGame, groups: GroupsGame, strands: StrandsGame };
+const WG_KIT = { PrimaryButton, FeedbackBadge, playSound };
+
 function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey, onFinish, onBack, onOpenPicker, pickedStudent, updateTeams }) {
   const props = { topic, award, nextTurn, onFinish };
   const GameIcon = game.icon;
@@ -33856,6 +33886,7 @@ function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey
         {game.id === 'creative' && <CreativeGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {game.id === 'units' && <UnitsGame key={gameKey} {...props} />}
         {game.id === 'twins' && <TwinGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
+        {WG_GAME_VIEWS[game.id] && (() => { const View = WG_GAME_VIEWS[game.id]; return <View key={gameKey} {...props} data={wordGameData(topic)} teamName={teams[turn]?.name} kit={WG_KIT} />; })()}
         {game.id === 'stations' && <StationsGame key={gameKey} {...props} teams={teams} turn={turn} updateTeams={updateTeams} />}
       </div>
     </div>
