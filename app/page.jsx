@@ -28,6 +28,7 @@ import { ONA_TILI_8_ALL } from './ona-tili/ot8';
 import { ONA_TILI_9_ALL } from './ona-tili/ot9';
 import { ONA_TILI_10_ALL } from './ona-tili/ot10';
 import { ONA_TILI_7_ALL } from './ona-tili/ot7';
+import { ONA_TILI_5_ALL } from './ona-tili/ot5';
 import { ONA_TILI_6_ALL } from './ona-tili/ot6';
 import { TWIN_BANK, TWIN_LESSONS, TWIN_KINDS } from './ona-tili/egizak';
 import { TwinPic } from './art/twinIcons';
@@ -23351,7 +23352,7 @@ const withAd7Extra = (arr) => arr.map((t) => {
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
   adabiyot: { 6: ADABIYOT_6_ALL, 7: withAd7Extra(ADABIYOT_7_ALL), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
-  'ona-tili': { 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
+  'ona-tili': { 5: ONA_TILI_5_ALL, 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
 };
 
 /* «Egizak so‘zlar»: darslikdagi leksikologiya darslariga sinf bankidan so‘zlar ulanadi */

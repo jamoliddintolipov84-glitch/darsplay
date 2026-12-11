@@ -6,6 +6,10 @@
  */
 export const TOPIC_ART = {
   /* ---------- Ona tili, 7-sinf ---------- */
+  'ot5-1': 'vatan',
+  'ot5-5': 'dombra',
+  'ot5-7': 'bog',
+  'ot5-9': 'qushlar',
   'ot6-1': 'til',
   'ot6-2': 'shahar',
   'ot6-3': 'sher',
