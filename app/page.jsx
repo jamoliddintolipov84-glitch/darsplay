@@ -25389,29 +25389,7 @@ function Field({ label, children, error }) {
 }
 
 /* ---------- Kirish ekrani ---------- */
-/* ---------- Bosh sahifa (kirishdan oldin) ---------- */
-const DEMO_TOPIC = {
-  id: 'demo',
-  title: 'Demo',
-  letters: [
-    { w: 'kutub…ona', opts: ['x', 'h'], a: 'x' },
-    { w: 'ta…qiqot', opts: ['d', 't'], a: 'd' },
-    { w: 'mu…im', opts: ['h', 'x'], a: 'h' },
-    { w: 'belboq…a', opts: ['q', 'g', 'k'], a: 'q' },
-    { w: 'bar…', opts: ['g', 'k'], a: 'g' },
-    { w: 'tari…', opts: ['x', 'h'], a: 'x' },
-  ],
-  spell: [
-    { opts: ['mutaxassis', 'mutaxasis'], a: 0 },
-    { opts: ['Tinch okean', 'Tinch okeani'], a: 0 },
-    { opts: ['ishlatiladi', 'ishlatilinadi'], a: 0 },
-    { opts: ['stress', 'stres'], a: 0 },
-    { opts: ['ko‘kka', 'ko‘kga'], a: 0 },
-    { opts: ['taassurot', 'tasurot'], a: 0 },
-  ],
-};
-const DEMO_NAMES = ['Aziza', 'Bekzod', 'Dilnoza', 'Jasur', 'Madina', 'Otabek', 'Sevara', 'Temur', 'Umida', 'Shohruh'];
-
+/* ---------- Bosh sahifa (kirishdan oldin) — «Butun dars — bitta ekranda» (2026-12) ---------- */
 function useCountUp(target, ms = 1400) {
   const [v, setV] = useState(0);
   useEffect(() => {
@@ -25432,59 +25410,6 @@ function scrollToId(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function StatBox({ value, suffix = '', label, icon: I, bg = 'bg-paper', tape = '' }) {
-  const v = useCountUp(value);
-  return (
-    <div className={`dp-tape ${tape} dp-arch-sm dp-sticker relative ${bg} p-5 pt-8 text-center text-ink`}>
-      <I size={28} className="mx-auto text-blue-700" />
-      <div className="mt-2 text-4xl md:text-5xl font-black tabular-nums">{v}{suffix}</div>
-      <div className="mt-1 text-lg font-bold leading-tight text-slate-600">{label}</div>
-    </div>
-  );
-}
-
-function HeroMockup() {
-  return (
-    <div className="relative mx-auto w-full max-w-xl">
-      <Rosette size={190} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow absolute -left-20 -top-20 hidden sm:block" opacity={0.9} />
-      <Doodle kind="spiral" size={80} color="#6BDDD3" className="absolute -bottom-14 -left-10 hidden sm:block" />
-      <div className="relative  rounded-[2rem] border border-line bg-ink p-3 shadow-[0_18px_40px_-18px_rgba(200,150,47,.55)]">
-        <div className="mb-2 flex items-center gap-1.5 px-2">
-          <span className="h-3 w-3 rounded-full bg-rose-400" /><span className="h-3 w-3 rounded-full bg-amber-400" /><span className="h-3 w-3 rounded-full bg-emerald-400" />
-          <span className="ml-3 text-xs font-semibold text-slate-400">Proyektor • 9-A sinf • Ona tili</span>
-        </div>
-        <div className="rounded-[1.4rem] bg-white p-4">
-          <div className="grid grid-cols-2 gap-2">
-            <div className="flex items-center justify-between rounded-xl border border-line bg-blue-50 px-3 py-2">
-              <span className="text-sm font-extrabold text-blue-700">1-jamoa</span><span className="text-xl font-black text-blue-900">45</span>
-            </div>
-            <div className="flex items-center justify-between rounded-xl border border-line bg-rose-50 px-3 py-2">
-              <span className="text-sm font-extrabold text-rose-600">2-jamoa</span><span className="text-xl font-black text-rose-700">40</span>
-            </div>
-          </div>
-          <div className="dp-girih relative mt-3 rounded-2xl border border-line bg-blue-700 p-5 text-center text-white">
-            <div className="text-xs font-bold text-violet-100">Nuqtalar o‘rniga qaysi harf?</div>
-            <div className="mt-2 text-4xl font-black tracking-wide">kutub<span className="mx-1 inline-block rounded-xl bg-amber-300 px-2 text-indigo-900">x</span>ona</div>
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="rounded-2xl border-4 border-emerald-400 bg-emerald-50 py-3 text-center text-3xl font-black text-emerald-700">x</div>
-            <div className="rounded-2xl border-4 border-slate-200 py-3 text-center text-3xl font-black text-slate-300">h</div>
-          </div>
-        </div>
-      </div>
-      <div className="dp-float absolute -top-6 left-10 hidden  rounded-xl border border-line bg-white px-4 py-2 shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)] sm:block">
-        <div className="flex items-center gap-2 text-base font-extrabold text-emerald-600"><CheckCircle2 size={22} /> +15 ball</div>
-      </div>
-      <div className="dp-float2 absolute -bottom-7 right-4 hidden  rounded-xl border border-line bg-firuza-100 px-4 py-2 shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)] sm:block">
-        <div className="flex items-center gap-2 text-base font-extrabold text-blue-900"><Disc3 size={22} className="text-amber-500" /> Baraban: Madina!</div>
-      </div>
-      <div className="dp-float2 absolute -top-5 right-8 hidden  rounded-xl border border-line bg-amber-400 px-4 py-2 shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)] sm:block">
-        <div className="flex items-center gap-2 text-sm font-black text-amber-950"><Trophy size={18} /> Sinf reytingi</div>
-      </div>
-    </div>
-  );
-}
-
 function SectionHead({ kicker, title, sub, light }) {
   return (
     <div className="dp-reveal mx-auto max-w-3xl text-center">
@@ -25496,64 +25421,420 @@ function SectionHead({ kicker, title, sub, light }) {
   );
 }
 
-function DemoArena() {
-  const [mode, setMode] = useState('letters');
-  const [scores, setScores] = useState([0, 0]);
-  const [turn, setTurn] = useState(0);
-  const [round, setRound] = useState(0);
-  const [done, setDone] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const reset = (m = mode) => { setMode(m); setScores([0, 0]); setTurn(0); setDone(false); setRound((r) => r + 1); };
-  const props = {
-    topic: DEMO_TOPIC,
-    award: (pts) => { playSound('correct'); setScores((s) => s.map((v, i) => (i === turn ? v + pts : v))); },
-    nextTurn: () => setTurn((t) => (t + 1) % 2),
-    onFinish: () => { playSound('win'); setDone(true); },
-    teamName: turn === 0 ? 'Lochinlar' : 'Burgutlar',
-  };
-  const tabs = [
-    ['letters', 'Qaysi harf?', Type],
-    ['spell', 'Imlo bellashuvi', SpellCheck2],
-    ['wheel', 'Baraban', Disc3],
-  ];
-  const win = scores[0] === scores[1] ? null : scores[0] > scores[1] ? 'Lochinlar' : 'Burgutlar';
+function HeroStat({ value, suffix = '', label }) {
+  const v = useCountUp(value);
   return (
-    <div data-noconv="1" className="dp-sticker relative rounded-[2rem] bg-white p-4 pt-8 md:p-8 md:pt-10">
-      <div className="dp-atlas absolute inset-x-0 top-0 rounded-t-[1.8rem]" aria-hidden="true" />
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {tabs.map(([id, name, I]) => (
-          <button key={id} onClick={() => reset(id)} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black ${mode === id ? 'bg-blue-600 text-white' : 'bg-white text-ink hover:bg-amber-50'}`}>
-            <I size={22} /> {name}
-          </button>
-        ))}
+    <div className="px-4 first:pl-0 sm:px-6">
+      <div className="text-3xl font-black tabular-nums leading-none text-ink sm:text-4xl">{v}{suffix}</div>
+      <div className="mt-1.5 text-sm font-bold leading-tight text-slate-500">{label}</div>
+    </div>
+  );
+}
+
+/* 45 daqiqalik dars bosqichlari — hero’dagi «dars lentasi» */
+const LESSON_PHASES = [
+  { id: 'explain', t: 'Tushuntirish', m: 15, icon: Presentation, color: '#233F84' },
+  { id: 'ask', t: 'Savol-javob', m: 8, icon: MessageCircleQuestion, color: '#2A9D8F' },
+  { id: 'pick', t: 'Tanlash', m: 4, icon: Disc3, color: '#C8962F' },
+  { id: 'practice', t: 'Mustahkamlash', m: 13, icon: Users, color: '#C4503F' },
+  { id: 'result', t: 'Natija', m: 5, icon: Trophy, color: '#775C9E' },
+];
+const REEL_MS = 4600;
+
+function ReelScreen({ id }) {
+  if (id === 'explain') {
+    return (
+      <div className="flex h-full">
+        <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-7">
+          <span className="dp-kicker text-amber-600">Ona tili • 8-sinf</span>
+          <div className="mt-1 text-2xl font-black leading-tight text-ink sm:text-4xl">Undalma</div>
+          <div className="dp-reel-up mt-2 rounded-xl border-l-4 border-amber-400 bg-amber-50 px-3 py-2 text-[11px] font-bold leading-snug text-amber-900 sm:mt-4 sm:text-base" style={{ animationDelay: '.15s' }}>
+            <b className="font-black">Qoida:</b> nutq qaratilgan shaxsni bildiruvchi so‘z — undalma. U vergul bilan ajratiladi.
+          </div>
+          <div className="mt-2 space-y-1 text-xs font-bold text-slate-700 sm:mt-4 sm:space-y-2 sm:text-lg">
+            <p className="dp-reel-up" style={{ animationDelay: '.55s' }}><span className="dp-reel-hl">Do‘stim</span>, kitobni o‘qib chiqdingmi?</p>
+            <p className="dp-reel-up" style={{ animationDelay: '.85s' }}>Vaqtni qadrla, <span className="dp-reel-hl" style={{ animationDelay: '1.5s' }}>o‘g‘lim</span>.</p>
+          </div>
+        </div>
+        <div className="hidden w-[40%] shrink-0 items-center p-4 pl-0 sm:flex"><Scene id="maktub" className="w-full" /></div>
       </div>
-      {mode !== 'wheel' && (
-        <div className="mx-auto mt-6 grid max-w-4xl grid-cols-2 gap-3">
-          {['Lochinlar', 'Burgutlar'].map((n, i) => (
-            <div key={n} className={`flex items-center justify-between rounded-2xl px-5 py-3 transition ${i === 0 ? 'bg-blue-50' : 'bg-rose-50'} ${turn === i && !done ? (i === 0 ? 'ring-4 ring-blue-500' : 'ring-4 ring-rose-400') : ''}`}>
-              <span className={`text-lg font-extrabold ${i === 0 ? 'text-blue-700' : 'text-rose-600'}`}>{n}</span>
-              <span className={`text-3xl font-black tabular-nums ${i === 0 ? 'text-blue-900' : 'text-rose-700'}`}>{scores[i]}</span>
+    );
+  }
+  if (id === 'ask') {
+    return (
+      <div className="flex h-full flex-col justify-center p-4 sm:p-7">
+        <span className="dp-kicker text-firuza-600">Sinf ovoz beradi</span>
+        <div className="mt-1 text-lg font-black leading-tight text-ink sm:text-3xl">Qaysi yozuv to‘g‘ri?</div>
+        <div className="mt-3 space-y-2 sm:mt-5 sm:space-y-3">
+          {[['A', 'Do‘stim, bu yoqqa kel!', 78, true], ['B', 'Do‘stim bu yoqqa kel!', 22, false]].map(([l, t, p, ok], n) => (
+            <div key={l} className={`relative overflow-hidden rounded-xl border bg-white ${ok ? 'border-firuza-300' : 'border-line'}`}>
+              <div className={`dp-reel-grow absolute inset-y-0 left-0 ${ok ? 'bg-firuza-100' : 'bg-slate-100'}`} style={{ width: `${p}%`, animationDelay: `${0.3 + n * 0.15}s` }} />
+              <div className="relative flex items-center gap-2 px-2.5 py-1.5 sm:gap-3 sm:px-4 sm:py-3">
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-black sm:h-8 sm:w-8 sm:text-base ${ok ? 'bg-firuza-500 text-white' : 'bg-slate-200 text-slate-600'}`}>{l}</span>
+                <span className="min-w-0 flex-1 truncate text-xs font-extrabold text-ink sm:text-lg">{t}</span>
+                <span className="text-xs font-black tabular-nums text-slate-600 sm:text-lg">{p}%</span>
+                {ok && <CheckCircle2 size={20} className="dp-reel-pop shrink-0 text-firuza-600" style={{ animationDelay: '1.3s' }} />}
+              </div>
             </div>
           ))}
         </div>
-      )}
-      <div className="mt-6">
-        {!mounted && <div className="flex h-64 items-center justify-center"><GirihLoader size={40} className="text-blue-500" /></div>}
-        {mounted && mode === 'wheel' && <div className="mx-auto max-w-xl"><WheelPicker key={round} students={DEMO_NAMES} /></div>}
-        {mounted && mode !== 'wheel' && !done && mode === 'letters' && <LetterGame key={round} {...props} />}
-        {mounted && mode !== 'wheel' && !done && mode === 'spell' && <SpellGame key={round} {...props} />}
-        {mode !== 'wheel' && done && (
-          <div className="dp-pop dp-sticker mx-auto max-w-xl rounded-3xl bg-amber-300 p-8 text-center">
-            <Trophy size={56} className="mx-auto text-amber-900" />
-            <div className="mt-3 text-3xl font-black text-amber-950">{win ? `${win} g‘alaba qozondi!` : 'Durang!'}</div>
-            <p className="mt-2 text-lg font-semibold text-amber-900">Darsda esa 2–4 jamoa, 17 xil o‘yin va 200 dan ortiq mavzu kutmoqda.</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <button onClick={() => reset()} className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-lg font-extrabold text-amber-900"><RotateCcw size={20} /> Qayta o‘ynash</button>
-              <button onClick={() => scrollToId('kirish')} className="inline-flex items-center gap-2 rounded-2xl bg-blue-700 px-6 py-3 text-lg font-extrabold text-white"><LogIn size={20} /> Tizimga kirish</button>
-            </div>
+        <div className="dp-reel-up mt-3 flex items-start gap-2 rounded-xl bg-ink px-3 py-2 text-[11px] font-bold leading-snug text-amber-200 sm:mt-4 sm:text-sm" style={{ animationDelay: '1.7s' }}>
+          <Lightbulb size={16} className="mt-0.5 shrink-0" /> Undalma gap boshida kelsa, undan keyin vergul qo‘yiladi.
+        </div>
+      </div>
+    );
+  }
+  if (id === 'pick') {
+    const cols = ['#233F84', '#DCAE4A', '#2A9D8F', '#C4503F', '#3D60B0', '#E8C673', '#1E6964', '#775C9E'];
+    const grad = `conic-gradient(${cols.map((c, n) => `${c} ${n * 45}deg ${(n + 1) * 45}deg`).join(',')})`;
+    return (
+      <div className="relative flex h-full items-center justify-center gap-5 overflow-hidden bg-ink p-4 sm:gap-10">
+        <div className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
+        <div className="pointer-events-none absolute left-1/4 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-amber-400/20 blur-3xl" />
+        <div className="relative shrink-0">
+          <div className="absolute -top-1.5 left-1/2 z-10 h-0 w-0 -translate-x-1/2 border-x-[9px] border-t-[16px] border-x-transparent border-t-amber-300" />
+          <div className="dp-reel-wheel relative h-28 w-28 rounded-full ring-4 ring-amber-300/80 sm:h-48 sm:w-48" style={{ background: grad }}>
+            <div className="absolute inset-0 m-auto h-8 w-8 rounded-full bg-paper ring-2 ring-amber-300 sm:h-12 sm:w-12" />
           </div>
+        </div>
+        <div className="relative text-white">
+          <div className="flex flex-wrap gap-1">
+            {PICKERS.map((pk, n) => (
+              <span key={pk.id} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black sm:text-xs ${n === 0 ? 'bg-amber-300 text-ink' : 'bg-white/10 text-blue-100'}`}><pk.icon size={12} /> {pk.name}</span>
+            ))}
+          </div>
+          <div className="mt-3 text-xs font-bold text-blue-200 sm:mt-5 sm:text-base">Javob beradi:</div>
+          <div className="dp-reel-pop text-3xl font-black text-amber-300 sm:text-5xl" style={{ animationDelay: '2.4s' }}>Madina!</div>
+          <div className="dp-reel-up mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-blue-100 sm:text-xs" style={{ animationDelay: '2.7s' }}><Check size={12} strokeWidth={3} /> Takrorlanmasin</div>
+        </div>
+      </div>
+    );
+  }
+  if (id === 'practice') {
+    return (
+      <div className="flex h-full flex-col p-3 sm:p-6">
+        <div className="grid grid-cols-2 gap-2">
+          <div className="flex items-center justify-between rounded-xl bg-blue-50 px-3 py-1.5 ring-2 ring-blue-500 sm:py-2.5">
+            <span className="text-xs font-extrabold text-blue-700 sm:text-base">Lochinlar</span><span className="text-lg font-black tabular-nums text-blue-900 sm:text-3xl">50</span>
+          </div>
+          <div className="flex items-center justify-between rounded-xl bg-rose-50 px-3 py-1.5 sm:py-2.5">
+            <span className="text-xs font-extrabold text-rose-600 sm:text-base">Burgutlar</span><span className="text-lg font-black tabular-nums text-rose-700 sm:text-3xl">35</span>
+          </div>
+        </div>
+        <div className="dp-girih relative mt-2 flex flex-1 flex-col items-center justify-center rounded-2xl bg-blue-700 p-3 text-center text-white sm:mt-3">
+          <div className="text-[11px] font-bold text-blue-100 sm:text-base">Gapdagi undalmani toping</div>
+          <div className="mt-2 flex flex-wrap justify-center gap-1.5 text-sm font-black sm:mt-4 sm:gap-2 sm:text-2xl">
+            {['Ustoz,', 'bugun', 'test', 'bo‘ladimi?'].map((w, n) => (
+              <span key={w} className={`rounded-lg px-2 py-1 sm:px-3 sm:py-1.5 ${n === 0 ? 'dp-reel-right' : 'bg-white/10'}`}>{w}</span>
+            ))}
+          </div>
+          <div className="dp-reel-pop mt-2 rounded-full bg-amber-300 px-3 py-0.5 text-xs font-black text-ink sm:mt-4 sm:text-base" style={{ animationDelay: '1.2s' }}>+10 ball • Lochinlar</div>
+        </div>
+      </div>
+    );
+  }
+  const podium = [['Burgutlar', 62, 'bg-blue-500', 2], ['Lochinlar', 88, 'bg-amber-400', 1], ['Laylaklar', 44, 'bg-firuza-500', 3]];
+  return (
+    <div className="relative flex h-full items-end justify-center gap-3 bg-gradient-to-b from-amber-50 to-paper px-4 pt-4 sm:gap-8">
+      <div className="mb-3 flex flex-col items-center self-center">
+        <MascotArt stage={3} color="kokbori" mood="happy" wear={mascotUnlocked(MASCOT_STAGES[3].at)} size={150} className="h-24 w-24 sm:h-40 sm:w-40" />
+        <span className="dp-reel-pop -mt-1 rounded-full bg-ink px-3 py-1 text-[10px] font-black text-amber-300 sm:text-sm" style={{ animationDelay: '.9s' }}>+3 ⭐ sinf yulduzi</span>
+      </div>
+      <div className="flex h-[78%] items-end gap-1.5 sm:gap-2.5">
+        {podium.map(([n, h, bg, place], i) => (
+          <div key={n} className="flex h-full w-14 flex-col items-center justify-end sm:w-24">
+            {place === 1 && <Crown size={22} className="dp-reel-pop mb-1 text-amber-500" style={{ animationDelay: '1s' }} />}
+            <span className="mb-1 truncate text-[10px] font-black text-ink sm:text-sm">{n}</span>
+            <div className={`dp-reel-grow-y flex w-full justify-center rounded-t-xl pt-1.5 text-lg font-black text-white sm:text-3xl ${bg}`} style={{ height: `${h}%`, animationDelay: `${0.15 + i * 0.12}s` }}>{place}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LessonReel() {
+  const [i, setI] = useState(0);
+  const [k, setK] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [seen, setSeen] = useState(true);
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([en]) => setSeen(en.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const go = (n) => { setI(n); setK((x) => x + 1); };
+  const next = () => go((i + 1) % LESSON_PHASES.length);
+  const ph = LESSON_PHASES[i];
+  const start = LESSON_PHASES.slice(0, i).reduce((a, p) => a + p.m, 0);
+  const paused = hover || !seen;
+  return (
+    <div ref={ref} className="relative" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className="relative rounded-[1.9rem] bg-ink p-2 shadow-[0_50px_90px_-40px_rgba(16,28,59,.7)] ring-1 ring-black/5 sm:p-2.5">
+        <div className="flex items-center gap-2 px-3 pb-2 pt-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-anor-400" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /><span className="h-2.5 w-2.5 rounded-full bg-firuza-500" />
+          <span className="ml-2 truncate text-[11px] font-bold text-slate-400 sm:text-xs">Proyektor • 8-A sinf • {ph.t}</span>
+          <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-black tabular-nums text-amber-300 sm:text-xs"><Clock size={12} /> {start}–{start + ph.m} daq</span>
+        </div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[1.35rem] bg-paper">
+          <div key={`${i}-${k}`} className="dp-reel-in absolute inset-0"><ReelScreen id={ph.id} /></div>
+        </div>
+      </div>
+      <div className="mt-5 flex gap-1.5 sm:gap-2" role="tablist" aria-label="Dars bosqichlari">
+        {LESSON_PHASES.map((p, n) => (
+          <button key={p.id} type="button" role="tab" aria-selected={n === i} onClick={() => go(n)} style={{ flexGrow: p.m + 4, flexBasis: 0 }} className="group min-w-0 text-left">
+            <div className="relative h-1.5 overflow-hidden rounded-full bg-ink/10 transition group-hover:bg-ink/20">
+              {n < i && <div className="absolute inset-0 rounded-full" style={{ background: p.color }} />}
+              {n === i && (
+                <div key={k} onAnimationEnd={next} className="dp-reel-bar absolute inset-0 rounded-full"
+                  style={{ background: p.color, animationDuration: `${REEL_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }} />
+              )}
+            </div>
+            <div className={`mt-2 flex items-center gap-1 text-[11px] font-extrabold sm:text-sm ${n === i ? 'text-ink' : 'text-slate-400 group-hover:text-slate-600'}`}>
+              <p.icon size={14} className="hidden shrink-0 sm:block" style={n === i ? { color: p.color } : undefined} /><span className="truncate">{p.t}</span>
+            </div>
+            <div className="hidden text-[11px] font-bold text-slate-400 sm:block">{p.m} daqiqa</div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* Darslikdagi haqiqiy mavzular — cheksiz lenta */
+function TopicMarquee() {
+  const rows = useMemo(() => {
+    const all = [];
+    SUBJECTS.forEach((sj) => Object.entries(CONTENT[sj.id] || {}).forEach(([g, arr]) => arr.forEach((t) => {
+      if (!t.title || /BSB|CHSB|summativ|Mustahkamlash|Takrorlash|tahlil|Nazorat/i.test(t.title) || t.title.length > 46) return;
+      all.push({ id: `${sj.id}-${t.id}`, g, s: sj.name, t: t.title, e: t.theme?.emoji || '📘' });
+    })));
+    const pick = (off) => all.filter((_, n) => n % 7 === off).slice(0, 24);
+    return [pick(2), pick(5)];
+  }, []);
+  return (
+    <div className="dp-marquee-wrap dp-fade-x space-y-3 overflow-hidden py-1">
+      {rows.map((row, r) => (
+        <div key={r} className={`dp-marquee ${r ? 'rev' : ''}`}>
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex shrink-0 gap-3 pr-3" aria-hidden={dup ? 'true' : undefined}>
+              {row.map((x) => (
+                <span key={x.id} className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 text-base font-bold text-ink shadow-[0_6px_16px_-12px_rgba(27,36,64,.4)]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ganch text-lg">{x.e}</span>
+                  <span className="whitespace-nowrap">{x.t}</span>
+                  <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-black ${x.s === 'Adabiyot' ? 'bg-anor-100 text-anor-600' : 'bg-blue-50 text-blue-700'}`}>{x.s} • {x.g}</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* Bento: «Slaydlar» kartasidagi namunalar */
+const SLIDE_KINDS = [
+  { id: 'rule', t: 'Qoida', icon: Lightbulb },
+  { id: 'table', t: 'Jadval', icon: Grid3x3 },
+  { id: 'audio', t: 'Audiomatn', icon: Headphones },
+  { id: 'task', t: 'Topshiriq', icon: Timer },
+];
+function SlideSample({ id }) {
+  if (id === 'rule') {
+    return (
+      <div className="p-5 sm:p-7">
+        <span className="dp-kicker text-amber-600">8-sinf • Gap bo‘laklari</span>
+        <div className="mt-1 text-2xl font-black text-ink sm:text-3xl">Kirish so‘zlar</div>
+        <div className="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50 px-4 py-3 text-base font-bold text-amber-900">So‘zlovchining fikrga munosabatini bildiradi va vergul bilan ajratiladi.</div>
+        <div className="mt-4 space-y-2 text-lg font-bold text-slate-700">
+          <p><span className="dp-marker">Albatta</span>, bu ishni birga bajaramiz.</p>
+          <p>Bugun, <span className="dp-marker">shubhasiz</span>, havo iliq bo‘ladi.</p>
+        </div>
+      </div>
+    );
+  }
+  if (id === 'table') {
+    return (
+      <div className="p-5 sm:p-7">
+        <span className="dp-kicker text-amber-600">Takrorlaymiz</span>
+        <div className="mt-1 text-2xl font-black text-ink sm:text-3xl">Gap bo‘laklari</div>
+        <div className="mt-4 overflow-hidden rounded-xl border border-line text-base">
+          <div className="grid grid-cols-2 bg-blue-700 font-black text-white"><span className="px-4 py-2">Bo‘lak</span><span className="px-4 py-2">So‘rog‘i</span></div>
+          {[['Ega', 'kim? nima?'], ['Kesim', 'nima qildi? qanday?'], ['To‘ldiruvchi', 'kimni? nimaga?'], ['Hol', 'qayerda? qachon?']].map(([a, b], n) => (
+            <div key={a} className={`grid grid-cols-2 font-bold ${n % 2 ? 'bg-paper' : 'bg-white'}`}><span className="px-4 py-2 text-ink">{a}</span><span className="px-4 py-2 text-slate-600">{b}</span></div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (id === 'audio') {
+    return (
+      <div className="p-5 sm:p-7">
+        <span className="dp-kicker text-amber-600">Tinglab tushunish</span>
+        <div className="mt-1 text-2xl font-black text-ink sm:text-3xl">Darslikdagi audiomatn</div>
+        <div className="dp-girih-ink mt-5 flex items-center gap-4 rounded-2xl bg-ink p-4 text-white">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-400 text-ink"><Pause size={26} /></span>
+          <div className="min-w-0 flex-1">
+            <div className="text-base font-black">Darslik, 44-bet • 3-audio</div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15"><div className="h-full w-2/5 rounded-full bg-amber-300" /></div>
+            <div className="mt-1.5 flex justify-between text-xs font-bold text-slate-300"><span>1:12</span><span>0.75× • 1× • 1.25×</span><span>2:58</span></div>
+          </div>
+          <span className="hidden h-7 items-end gap-1 sm:flex">{[0, 1, 2, 3].map((n) => <span key={n} className="dp-eq w-1.5 rounded-full bg-firuza-300" style={{ animationDelay: `${n * 0.15}s` }} />)}</span>
+        </div>
+        <p className="mt-4 text-base font-semibold text-slate-500">Audio darslikning rasmiy manbasidan ijro etiladi — qo‘shimcha dastur kerak emas.</p>
+      </div>
+    );
+  }
+  return (
+    <div className="p-5 sm:p-7">
+      <span className="dp-kicker text-amber-600">Jamoaviy topshiriq</span>
+      <div className="mt-1 text-2xl font-black text-ink sm:text-3xl">3 daqiqada bajaring</div>
+      <div className="mt-4 flex items-center gap-5">
+        <div className="relative h-24 w-24 shrink-0">
+          <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90"><circle cx="50" cy="50" r="42" fill="none" stroke="#E2D7C2" strokeWidth="9" /><circle cx="50" cy="50" r="42" fill="none" stroke="#C4503F" strokeWidth="9" strokeLinecap="round" strokeDasharray="264" strokeDashoffset="92" /></svg>
+          <span className="absolute inset-0 flex items-center justify-center text-xl font-black tabular-nums text-ink">1:57</span>
+        </div>
+        <p className="text-lg font-bold text-slate-700">Har jamoa kirish so‘z qatnashgan 3 ta gap tuzadi va doskaga yozadi.</p>
+      </div>
+    </div>
+  );
+}
+
+function SlidesTile() {
+  const [cur, setCur] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold) return undefined;
+    const t = setInterval(() => setCur((c) => (c + 1) % SLIDE_KINDS.length), 3600);
+    return () => clearInterval(t);
+  }, [hold]);
+  return (
+    <div className="flex h-full flex-col" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <div className="flex flex-wrap gap-2">
+        {SLIDE_KINDS.map((s, n) => (
+          <button key={s.id} type="button" onClick={() => setCur(n)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-black transition ${cur === n ? 'bg-ink text-amber-300' : 'bg-ganch text-slate-600 hover:bg-amber-100'}`}><s.icon size={15} /> {s.t}</button>
+        ))}
+      </div>
+      <div className="relative mt-5 mb-3 flex flex-1 flex-col">
+        <div className="absolute inset-x-6 -bottom-3 h-full rounded-[1.4rem] border border-line bg-paper/70" aria-hidden="true" />
+        <div className="absolute inset-x-3 -bottom-1.5 h-full rounded-[1.4rem] border border-line bg-paper" aria-hidden="true" />
+        <div className="relative min-h-[17rem] flex-1 overflow-hidden rounded-[1.4rem] border border-line bg-white">
+          <div className="dp-atlas-thin" aria-hidden="true" />
+          <div key={cur} className="dp-reel-in"><SlideSample id={SLIDE_KINDS[cur].id} /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BentoTile({ className = '', dark = false, icon: I, kicker, title, text, children }) {
+  return (
+    <div className={`dp-sticker dp-sticker-hover relative flex flex-col overflow-hidden rounded-[1.75rem] p-6 md:p-7 ${dark ? 'bg-ink text-white' : 'bg-white text-ink'} ${className}`}>
+      {dark && <div className="dp-girih pointer-events-none absolute inset-0 opacity-30" />}
+      <div className="relative flex items-center gap-3">
+        {I && <span className={`dp-bounce flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${dark ? 'bg-amber-400 text-ink' : 'bg-ganch text-blue-700'}`}><I size={22} /></span>}
+        {kicker && <span className={`dp-kicker ${dark ? 'text-amber-300' : 'text-amber-600'}`}>{kicker}</span>}
+      </div>
+      <h3 className="relative mt-4 text-2xl font-black leading-tight">{title}</h3>
+      {text && <p className={`relative mt-2 text-base font-semibold leading-relaxed ${dark ? 'text-blue-100' : 'text-slate-600'}`}>{text}</p>}
+      {children && <div className="relative mt-5 flex-1">{children}</div>}
+    </div>
+  );
+}
+
+/* Mundarija — darslik va taqvim-mavzu reja bo‘yicha haqiqiy darslar */
+const SYL_GRADES = [5, 6, 7, 8, 9, 10, 11];
+function SyllabusExplorer({ onGuest }) {
+  const count = (s, g) => (CONTENT[s]?.[g] || []).length;
+  const firstGrade = (s) => (count(s, 8) ? 8 : SYL_GRADES.find((g) => count(s, g)) || 8);
+  const [sid, setSid] = useState(SUBJECTS[0]?.id);
+  const [grade, setGrade] = useState(() => firstGrade(SUBJECTS[0]?.id));
+  const [part, setPart] = useState(0);
+  const list = CONTENT[sid]?.[grade] || [];
+  const groups = useMemo(() => {
+    const m = new Map();
+    list.forEach((t, n) => {
+      const key = (t.source || '').split(' • ')[0].trim() || 'Takrorlash';
+      if (!m.has(key)) m.set(key, []);
+      m.get(key).push({ ...t, n: n + 1 });
+    });
+    return [...m.entries()];
+  }, [list]);
+  const cur = groups[Math.min(part, Math.max(0, groups.length - 1))];
+  const subj = SUBJECTS.find((s) => s.id === sid) || SUBJECTS[0];
+  const pickSubject = (s) => { setSid(s); if (!count(s, grade)) setGrade(firstGrade(s)); setPart(0); };
+  const pickGrade = (g) => { setGrade(g); setPart(0); };
+  return (
+    <div className="dp-reveal mx-auto mt-14 grid max-w-6xl gap-6 lg:grid-cols-[0.9fr_1.4fr]">
+      <div className="dp-sticker flex flex-col rounded-[2rem] bg-white p-6 md:p-8">
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-ganch p-1">
+          {SUBJECTS.map((s) => (
+            <button key={s.id} type="button" onClick={() => pickSubject(s.id)} className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-lg font-black transition ${sid === s.id ? 'bg-white text-ink shadow-[0_6px_16px_-10px_rgba(27,36,64,.5)]' : 'text-slate-500 hover:text-ink'}`}><s.icon size={20} /> {s.name}</button>
+          ))}
+        </div>
+        <div className="mt-6 text-sm font-black uppercase tracking-wider text-slate-400">Sinfni tanlang</div>
+        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-4">
+          {SYL_GRADES.map((g) => {
+            const c = count(sid, g);
+            const on = g === grade;
+            return (
+              <button key={g} type="button" disabled={!c} onClick={() => pickGrade(g)}
+                className={`flex flex-col items-center rounded-2xl border py-2.5 transition ${on ? 'border-blue-700 bg-blue-700 text-white' : c ? 'border-line bg-white text-ink hover:border-amber-400 hover:bg-amber-50' : 'cursor-not-allowed border-dashed border-line bg-paper text-slate-300'}`}>
+                <span className="text-2xl font-black leading-none">{g}</span>
+                <span className={`mt-1 text-[11px] font-bold ${on ? 'text-blue-100' : c ? 'text-slate-500' : 'text-slate-400'}`}>{c ? `${c} dars` : 'tez orada'}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <div className="rounded-2xl bg-firuza-50 p-4"><div className="text-3xl font-black tabular-nums text-firuza-700">{list.length}</div><div className="text-sm font-bold text-firuza-700">tayyor dars</div></div>
+          <div className="rounded-2xl bg-amber-50 p-4"><div className="text-3xl font-black tabular-nums text-amber-700">{groups.length}</div><div className="text-sm font-bold text-amber-700">bo‘lim</div></div>
+        </div>
+        <p className="mt-5 text-base font-semibold text-slate-500">Mavzular tartibi — yillik taqvim-mavzu reja bo‘yicha, mazmuni — darslik asosida.</p>
+        {onGuest && (
+          <button type="button" onClick={onGuest} className="dp-btn mt-auto inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-5 py-4 text-lg font-black text-ink hover:bg-amber-300 lg:mt-6">
+            <BookOpen size={22} /> Kirmasdan ochib ko‘rish <ArrowRight size={20} />
+          </button>
         )}
+      </div>
+
+      <div className="dp-sticker relative flex min-h-[32rem] overflow-hidden rounded-[2rem] bg-white">
+        <div className="dp-girih relative w-4 shrink-0 bg-blue-700 sm:w-6" aria-hidden="true" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="border-b border-line px-5 pb-4 pt-5 sm:px-7">
+            <div className="flex items-center gap-3">
+              <span className={`flex h-11 w-11 items-center justify-center rounded-2xl text-white ${subj.color}`}><subj.icon size={22} /></span>
+              <div className="min-w-0">
+                <div className="text-xl font-black text-ink">{subj.name} • {grade}-sinf</div>
+                <div className="text-sm font-bold text-slate-500">Mundarija</div>
+              </div>
+            </div>
+            {groups.length > 1 && (
+              <div className="-mx-1 mt-4 flex gap-1.5 overflow-x-auto px-1 pb-1">
+                {groups.map(([name], n) => (
+                  <button key={name} type="button" onClick={() => setPart(n)} title={name}
+                    className={`max-w-[15rem] shrink-0 truncate rounded-full px-3.5 py-1.5 text-sm font-black transition ${n === part ? 'bg-ink text-amber-300' : 'bg-ganch text-slate-600 hover:bg-amber-100'}`}>{name}</button>
+                ))}
+              </div>
+            )}
+          </div>
+          <ol key={`${sid}-${grade}-${part}`} className="dp-reel-in max-h-[26rem] flex-1 divide-y divide-line/70 overflow-y-auto px-3 py-2 sm:px-5">
+            {(cur?.[1] || []).map((t) => (
+              <li key={t.id} className="flex items-center gap-3 rounded-xl px-2 py-2.5 hover:bg-paper">
+                <span className="w-8 shrink-0 text-right text-sm font-black tabular-nums text-slate-400">{t.n}</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ganch text-lg">{t.theme?.emoji || '📘'}</span>
+                <span className="min-w-0 flex-1 text-base font-bold leading-snug text-ink">{t.title}</span>
+                {t.n <= GUEST_FREE_LESSONS
+                  ? <span className="shrink-0 rounded-full bg-firuza-100 px-2.5 py-0.5 text-xs font-black text-firuza-700">Bepul</span>
+                  : <Lock size={15} className="shrink-0 text-slate-300" aria-label="Obuna bilan" />}
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );
@@ -25633,7 +25914,7 @@ function PricingSection() {
     : 'Assalomu alaykum! Dars play obunasi haqida bilmoqchiman.';
   const perGrade = (t) => (t.all ? null : Math.round(t.price / t.n));
   return (
-    <section id="tariflar" className="scroll-mt-20 border-t border-line px-4 py-20 md:px-8 md:py-28">
+    <section id="tariflar" className="scroll-mt-24 border-t border-line px-4 py-20 md:px-8 md:py-28">
       <SectionHead kicker="Tariflar" title="Faqat kerakli sinflaringiz uchun to‘lang" sub={`Narx — 1 fan uchun, 1 yilga (${SUBSCRIPTION_MONTHS} oy). Ona tili va Adabiyot — alohida fanlar.`} />
 
       <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
@@ -25687,7 +25968,7 @@ function PricingSection() {
         </div>
       </div>
       <p className="dp-reveal mx-auto mt-6 max-w-3xl text-center text-base font-semibold text-slate-500">
-        Hozir tayyor: {readyText()}. Boshqa sinflar tayyor bo‘lishi bilan obunangizda ochiladi. Avval yuqoridagi demoda bepul sinab ko‘ring.
+        Hozir tayyor: {readyText()}. Boshqa sinflar tayyor bo‘lishi bilan obunangizda ochiladi. Avval kirmasdan bepul ko‘rib chiqing — har sinfda 1 dars ochiq.
       </p>
     </section>
   );
@@ -25763,350 +26044,325 @@ function LoginCard({ onLogin }) {
   );
 }
 
-/* ---------- Landing: «Yangiliklar» bo‘limi ---------- */
-function LandingNews({ onGuest }) {
-  const [st, setSt] = useState(0);
-  const [mood, setMood] = useState('idle');
-  useEffect(() => {
-    const id = setInterval(() => setSt((x) => (x + 1) % MASCOT_STAGES.length), 1800);
-    return () => clearInterval(id);
-  }, []);
-  const wear = mascotUnlocked(MASCOT_STAGES[st].at);
-  const colors = ['kulrang', 'kokbori', 'qongir', 'tun', 'qor', 'kokbori', 'qongir', 'kokbori'];
-  const pet = () => { setMood('happy'); setTimeout(() => setMood('idle'), 1200); };
-  const tools = [
-    { icon: Shapes, t: 'Shakllar va strelkalar' }, { icon: StickyNote, t: 'Yopishqoq qog‘oz' }, { icon: Stamp, t: 'Rag‘bat muhrlari ⭐✅👏' },
-    { icon: ImagePlus, t: 'Rasm qo‘yish (Ctrl+V)' }, { icon: Hourglass, t: 'Taymer 1–15 daqiqa' }, { icon: Cloud, t: 'Bulutda saqlanadi' },
-  ];
-  return (
-    <section id="yangi" className="scroll-mt-20 relative overflow-hidden border-y border-line bg-ink px-4 py-20 text-white md:px-8 md:py-28">
-      <div className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
-      <div className="pointer-events-none absolute -left-40 top-10 h-[30rem] w-[30rem] rounded-full bg-firuza-500/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-amber-400/20 blur-3xl" />
-      <div className="relative">
-        <SectionHead light kicker="Yangiliklar" title="Hech qayerda yo‘q imkoniyatlar" sub="Sinf xonasi uchun o‘ylab topilgan: o‘quvchilarni ilhomlantiradi, o‘qituvchining ishini yengillatadi." />
-
-        {/* Bek */}
-        <div className="mx-auto mt-14 grid max-w-6xl items-center gap-10 rounded-[2.4rem] bg-white/5 p-6 ring-1 ring-white/10 md:p-10 lg:grid-cols-[1fr_1.1fr]">
-          <div className="flex flex-col items-center">
-            <button onClick={pet} aria-label="Bekni erkalash" className="relative">
-              <div className="absolute inset-6 rounded-full bg-amber-400/20 blur-2xl" />
-              <MascotArt stage={st} color={colors[st]} wear={wear} mood={mood} size={320} className="relative max-w-[70vw]" />
-            </button>
-            <div className="mt-2 rounded-full bg-amber-400 px-4 py-1.5 text-lg font-black text-ink">{st + 1}-daraja • {MASCOT_STAGES[st].n}</div>
-            <div className="mt-3 flex gap-1.5">
-              {MASCOT_STAGES.map((_, i) => <button key={i} aria-label={`${i + 1}-daraja`} onClick={() => setSt(i)} className={`h-2.5 rounded-full transition-all ${i === st ? 'w-8 bg-amber-300' : 'w-2.5 bg-white/30'}`} />)}
-            </div>
-          </div>
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-anor-500 px-3 py-1 text-sm font-black uppercase tracking-wide">🐺 Yangi • Sinf maskoti</span>
-            <h3 className="mt-4 text-4xl font-black leading-tight md:text-5xl">Har sinfning o‘z <span className="text-amber-300">«Bek»</span> bo‘risi</h3>
-            <p className="mt-4 text-xl text-blue-100">To‘g‘ri javoblar, sinf tinchligi va ustoz rag‘bati yulduz beradi. Bo‘ri bolasi 8 darajada Afsonaviy Ko‘kbo‘rigacha o‘sadi. O‘yin paytida Bek burchakda turib, to‘g‘ri javobga quvonadi, xatoda dalda beradi.</p>
-            <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
-              {MASCOT_ITEMS.filter((it) => it.id !== 'aura').map((it) => (
-                <div key={it.id} className="flex flex-col items-center rounded-2xl bg-white/10 p-2 text-center ring-1 ring-white/10">
-                  <MascotItemIcon id={it.id} size={40} />
-                  <span className="mt-1 text-xs font-black leading-tight">{it.n}</span>
-                </div>
-              ))}
-              <div className="flex flex-col items-center justify-center rounded-2xl bg-amber-400/20 p-2 text-center text-xs font-black text-amber-200 ring-1 ring-amber-300/30">🏆 Maskotlar poygasi</div>
-            </div>
-            <p className="mt-4 text-base font-semibold text-blue-200">Milliy kiyimlar yulduz yig‘ilgani sari ochiladi. Sinflar o‘rtasida sog‘lom raqobat — bolalar har darsni intiqib kutadi.</p>
-          </div>
-        </div>
-
-        {/* Uchta karta */}
-        <div className="mx-auto mt-8 grid max-w-6xl gap-6 lg:grid-cols-3">
-          <div className="rounded-[2rem] bg-white/5 p-6 ring-1 ring-white/10">
-            <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400 text-ink"><UserCheck size={26} /></span><h3 className="text-2xl font-black">{PICKERS.length} xil tanlash</h3></div>
-            <p className="mt-3 text-base text-blue-100">Javob beruvchini adolatli va qiziqarli tanlash — to‘liq ekranli sahnada, konfetti bilan.</p>
-            <div className="mt-4 space-y-2">
-              {PICKERS.map((pk) => (
-                <div key={pk.id} className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
-                  <span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${pk.grad}`}><pk.icon size={18} /></span>
-                  <span className="text-base font-black">{pk.name}</span>
-                  {pk.fresh && <span className="ml-auto rounded-full bg-amber-400 px-2 text-[11px] font-black text-ink">yangi</span>}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-[2rem] bg-white/5 p-6 ring-1 ring-white/10">
-            <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-firuza-500"><Ear size={26} /></span><h3 className="text-2xl font-black">Sinf tinchligi</h3></div>
-            <p className="mt-3 text-base text-blue-100">Mikrofon shovqin darajasini o‘lchaydi va ekranning chetida shkala ko‘rsatadi. Sinf 30 soniya jim tursa — 1 yulduz. Ovoz yozilmaydi.</p>
-            <div className="mt-5 flex items-end justify-center gap-5">
-              <div className="relative h-40 w-12 overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15">
-                <div className="dp-noise-demo absolute inset-x-0 bottom-0 rounded-b-2xl" style={{ background: 'linear-gradient(to top, #2A9D8F 0%, #2A9D8F 45%, #DCAE4A 70%, #E2463F 100%)', backgroundSize: '100% 160px', backgroundPosition: 'bottom' }} />
-                <div className="absolute inset-x-0 border-t-2 border-dashed border-white" style={{ bottom: '55%' }} />
-              </div>
-              <div className="text-center"><div className="text-6xl">🤫</div><div className="mt-1 text-sm font-black text-amber-300">Jim-jit • Past ovoz • Guruh ishi</div></div>
-            </div>
-          </div>
-          <div className="rounded-[2rem] bg-white/5 p-6 ring-1 ring-white/10">
-            <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600"><PenLine size={26} /></span><h3 className="text-2xl font-black">Elektron doska</h3></div>
-            <p className="mt-3 text-base text-blue-100">Istalgan joyda bir tugma bilan ochiladi, dars slaydi ustiga ham chizsa bo‘ladi. Soat, taymer va 9 xil fon bilan.</p>
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              {tools.map((tl) => (
-                <div key={tl.t} className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-sm font-bold ring-1 ring-white/10"><tl.icon size={18} className="shrink-0 text-amber-300" /> {tl.t}</div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Kichik yangiliklar */}
-        <div className="mx-auto mt-8 flex max-w-6xl flex-wrap justify-center gap-3">
-          {[['🔤', 'O‘zbek | Özbek alifbosi'], ['🖱️', 'Katta kursor va lazer ko‘rsatkich'], ['🕐', 'Sarlavhada real soat'], ['☁️', 'Maskot va doska bulutda'], ['🎁', 'Kirmasdan har sinfda 1 dars bepul']].map(([e, t]) => (
-            <span key={t} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-base font-bold ring-1 ring-white/15">{e} {t}</span>
-          ))}
-        </div>
-        {onGuest && (
-          <div className="mt-10 text-center">
-            <button onClick={onGuest} className="dp-btn dp-aura inline-flex items-center gap-3 rounded-2xl bg-amber-400 px-8 py-4 text-xl font-black text-ink hover:bg-amber-300"><BookOpen size={24} /> Kirmasdan sinab ko‘rish</button>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
+const LANDING_COMPARE = [
+  ['Mavzu tushuntirilmaydi — faqat savollar', 'Har mavzu darslik asosida tushuntiriladi: qoida, jadval, misollar'],
+  ['Savollarni o‘qituvchi o‘zi tuzadi', 'Tayyor darslar yillik taqvim-mavzu reja tartibida'],
+  ['Ko‘pincha o‘quvchiga telefon kerak', 'Faqat o‘qituvchi kompyuteri va proyektor'],
+  ['O‘quvchi tanlash va jamoalar alohida', 'Baraban, kamera, jamoalarga bo‘lish — shu yerning o‘zida'],
+  ['Natija o‘yin tugashi bilan yo‘qoladi', 'Sinf reytingi, natijalar tarixi va Bek maskoti'],
+];
 
 function LoginScreen({ onLogin, onGuest }) {
   const topicCount = useMemo(() => SUBJECTS.map((x) => CONTENT[x.id] || {}).reduce((a, g) => a + Object.values(g).reduce((b, arr) => b + arr.length, 0), 0), []);
-  const games = GAMES.filter((g) => !g.disabled && !(g.id === 'units' && !VISIBLE_SUBJECT_IDS.includes('fizika')));
-  const [menu, setMenu] = useState(false);
-  const nav = [['imkoniyatlar', 'Imkoniyatlar'], ['yangi', 'Yangiliklar'], ['demo', 'Sinab ko‘ring'], ['oyinlar', 'O‘yinlar'], ['fanlar', 'Sinflar'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
   const readyGrades = [...new Set(SUBJECTS.flatMap((sj) => Object.keys(CONTENT[sj.id] || {}).map(Number)))].length;
+  const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const barRef = useRef(null);
+  const nav = [['imkoniyatlar', 'Imkoniyatlar'], ['mundarija', 'Mundarija'], ['qanday', 'Qanday ishlaydi'], ['farqi', 'Farqi'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
   const go = (id) => { setMenu(false); scrollToId(id); };
 
-  const features = [
-    { icon: Presentation, title: 'Darslik asosida tushuntirish', text: 'Har mavzu — qoida, jadval, misol va topshiriqli slaydlar. Proyektorda katta shriftda.', color: 'from-blue-500 to-blue-700', wide: true },
-    { icon: LayoutGrid, title: `${games.length} xil o‘yin`, text: 'Test, Millioner, Portlash, Poyga, imlo va fikrlash o‘yinlari.', color: 'from-violet-500 to-indigo-700' },
-    { icon: Users, title: '2–4 jamoa yoki yakka', text: 'Jamoalar navbatma-navbat javob beradi, ball avtomatik hisoblanadi.', color: 'from-rose-500 to-pink-600' },
-    { icon: Disc3, title: `${PICKERS.length} xil o‘quvchi tanlash`, text: 'Baraban, Sehrli kartalar, Orbita, Ro‘yxat va Kamera — to‘liq ekranli sahnada. Bir bosishda guruhlarga bo‘lish.', color: 'from-amber-400 to-orange-500' },
-    { icon: Trophy, title: 'Reyting', text: 'Sinf, maktab va umumiy reyting — o‘quvchilar o‘sishini ko‘rasiz.', color: 'from-firuza-500 to-firuza-700' },
-    { icon: ListPlus, title: 'O‘z savollaringiz', text: 'O‘z to‘plamingizni yarating — barcha o‘yinlarda ishlaydi.', color: 'from-sky-500 to-cyan-600' },
-    { icon: PenLine, title: 'Elektron doska', text: 'Qalam, shakllar, yopishqoq qog‘oz, rag‘bat muhrlari, rasm qo‘yish, husnixat va koordinata fonlari. Bulutda saqlanadi — uyda tayyorlab, maktabda oching.', color: 'from-firuza-500 to-teal-700' },
-    { icon: History, title: 'Natijalar tarixi', text: 'Har o‘yin natijasi sinf bo‘yicha saqlanadi: kim qachon qancha ball oldi.', color: 'from-fuchsia-500 to-purple-700' },
-  ];
+  useEffect(() => {
+    let raf = 0;
+    const on = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const h = document.documentElement;
+        const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        if (barRef.current) barRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+        setScrolled(h.scrollTop > 16);
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf); };
+  }, []);
+
   const steps = [
-    { icon: BookOpen, t: 'Fan, sinf va mavzu', d: 'Bir necha bosishda kerakli darsni oching.' },
-    { icon: Presentation, t: 'Mavzuni tushuntiring', d: 'Tayyor slaydlar bilan qoida va misollar.' },
-    { icon: Dices, t: 'O‘yinni tanlang', d: 'Har mavzuga mos o‘yinlar avtomatik tavsiya qilinadi.' },
-    { icon: Trophy, t: 'Jamoalar bellashadi', d: 'Ball, g‘olib va reyting — darsdan so‘ng saqlanadi.' },
+    { icon: BookOpen, t: 'Sinf va mavzuni tanlang', d: 'Mundarija darslik va taqvim-reja tartibida. Kerakli dars 3 bosishda ochiladi.' },
+    { icon: Presentation, t: 'Slaydlar bilan tushuntiring', d: 'Qoida, misol, jadval va audiomatn — proyektorda katta shriftda.' },
+    { icon: Trophy, t: 'Mustahkamlang va baholang', d: 'O‘quvchini tanlang, jamoalar bellashsin. Ball va reyting o‘zi saqlanadi.' },
   ];
-  const classroom = [
-    [PhoneOff, 'Telefon kerak emas', 'Faqat o‘qituvchi kompyuteri va proyektor'],
-    [Projector, 'Proyektor uchun dizayn', 'Katta shrift, yorqin tugmalar, uzoqdan ko‘rinadi'],
-    [Maximize, 'To‘liq ekran rejimi', 'Bir tugma bilan butun sinfga'],
-    [Volume2, 'Ovoz effektlari', 'To‘g‘ri javob, portlash, g‘alaba ovozlari'],
-    [Clock, 'Real soat va taymer', 'Sarlavhada soat, doskada katta taymer va siferblat'],
-    [Ear, 'Sinf tinchligi', 'Mikrofon shovqinni o‘lchaydi, jimlik uchun yulduz'],
-    [MousePointer2, 'Katta kursor va lazer', 'Proyektorda sichqoncha aniq ko‘rinadi'],
-    [ShieldCheck, 'Xavfsiz', 'Har o‘qituvchi faqat o‘z maktabini ko‘radi'],
+  const chips = [
+    [ListPlus, 'O‘z savollaringiz'], [Languages, 'O‘zbek | Özbek alifbosi'], [MousePointer2, 'Katta kursor va lazer'],
+    [Clock, 'Real soat va taymer'], [Maximize, 'To‘liq ekran'], [Volume2, 'Ovoz effektlari'], [PhoneOff, 'Telefonsiz'], [ShieldCheck, 'Har maktab — alohida'],
   ];
 
   return (
     <div className="-mb-16 overflow-x-hidden">
-      {/* Navigatsiya */}
-      <div className="sticky top-0 z-50 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-3 sm:px-4 md:px-8">
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Yuqoriga" className="shrink-0"><Logo size={38} textClass="text-xl" /></button>
-          <nav className="ml-4 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
-            {nav.filter(([id]) => id !== 'demo').map(([id, t]) => (
-              <button key={id} onClick={() => go(id)} className="whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-bold text-slate-600 transition hover:bg-amber-100 hover:text-ink">{t}</button>
-            ))}
-          </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <AlphabetSwitch className="hidden sm:inline-flex" />
-            {onGuest && (
-              <button onClick={onGuest} className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-4 text-base font-black text-ink transition hover:border-amber-400 hover:bg-amber-50 md:inline-flex"><BookOpen size={18} /> Darslarni ko‘rish</button>
-            )}
-            <button onClick={() => go('kirish')} className="dp-btn inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-3 text-base font-black text-white hover:bg-blue-700 sm:px-5" aria-label="Kirish"><LogIn size={18} /> <span className="hidden sm:inline">Kirish</span></button>
-            <button onClick={() => setMenu((m) => !m)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-ink xl:hidden" aria-label="Menyu" aria-expanded={menu}>{menu ? <X size={22} /> : <List size={22} />}</button>
+      {/* Navigatsiya — suzuvchi panel */}
+      <div className="sticky top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3">
+        <div className={`relative mx-auto max-w-7xl overflow-hidden rounded-2xl border transition-all duration-300 ${scrolled || menu ? 'border-line bg-paper/90 shadow-[0_14px_34px_-18px_rgba(27,36,64,.45)] backdrop-blur-md' : 'border-transparent bg-transparent'}`}>
+          <div className="flex h-16 items-center gap-3 px-3 sm:px-4">
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Yuqoriga" className="shrink-0"><Logo size={38} textClass="text-xl" /></button>
+            <nav className="ml-4 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
+              {nav.map(([id, t]) => (
+                <button key={id} onClick={() => go(id)} className="whitespace-nowrap rounded-xl px-3.5 py-2 text-[15px] font-bold text-slate-600 transition hover:bg-white hover:text-ink">{t}</button>
+              ))}
+            </nav>
+            <div className="ml-auto flex shrink-0 items-center gap-2">
+              <AlphabetSwitch className="hidden sm:inline-flex" />
+              {onGuest && (
+                <button onClick={onGuest} className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-4 text-base font-black text-ink transition hover:border-amber-400 hover:bg-amber-50 md:inline-flex"><BookOpen size={18} /> Darslarni ko‘rish</button>
+              )}
+              <button onClick={() => go('kirish')} className="dp-btn inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-ink px-3 text-base font-black text-white hover:bg-blue-900 sm:px-5" aria-label="Kirish"><LogIn size={18} /> <span className="hidden sm:inline">Kirish</span></button>
+              <button onClick={() => setMenu((m) => !m)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-ink xl:hidden" aria-label="Menyu" aria-expanded={menu}>{menu ? <X size={22} /> : <List size={22} />}</button>
+            </div>
           </div>
+          {menu && (
+            <div className="dp-pop border-t border-line px-3 py-3 xl:hidden">
+              {nav.map(([id, t]) => <button key={id} onClick={() => go(id)} className="block w-full rounded-xl px-3 py-3 text-left text-lg font-bold text-ink hover:bg-amber-50">{t}</button>)}
+              <div className="px-3 py-2 sm:hidden"><AlphabetSwitch size="sm" /></div>
+              {onGuest && <button onClick={() => { setMenu(false); onGuest(); }} className="mt-1 block w-full rounded-xl bg-amber-100 px-3 py-3 text-left text-lg font-black text-ink hover:bg-amber-200">Kirmasdan darslarni ko‘rish</button>}
+            </div>
+          )}
+          <div ref={barRef} className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-firuza-500 via-amber-400 to-anor-500" style={{ transform: 'scaleX(0)' }} aria-hidden="true" />
         </div>
-        <div className="dp-atlas-thin" aria-hidden="true" />
-        {menu && (
-          <div className="dp-pop border-b border-line bg-paper px-4 py-3 xl:hidden">
-            {nav.map(([id, t]) => <button key={id} onClick={() => go(id)} className="block w-full rounded-xl px-3 py-3 text-left text-lg font-bold text-ink hover:bg-amber-50">{t}</button>)}
-            <div className="px-3 py-2 sm:hidden"><AlphabetSwitch size="sm" /></div>
-            {onGuest && <button onClick={() => { setMenu(false); onGuest(); }} className="mt-1 block w-full rounded-xl bg-amber-100 px-3 py-3 text-left text-lg font-black text-ink hover:bg-amber-200">Kirmasdan darslarni ko‘rish</button>}
-          </div>
-        )}
       </div>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-blue-800">
-        <div className="dp-girih pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-950/80 via-transparent to-firuza-700/40" />
-        <Doodle kind="sparkle" size={44} color="#FFD45C" className="dp-float absolute left-[46%] top-16 hidden lg:block" />
-        <Doodle kind="loop" size={90} color="#6BDDD3" className="absolute bottom-40 left-[40%] hidden lg:block" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 md:px-8 lg:grid-cols-2 lg:pb-28 lg:pt-20">
+      <section className="relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]">
+        <div className="pointer-events-none absolute -right-40 -top-32 h-[40rem] w-[40rem] rounded-full bg-firuza-300/25 blur-3xl" />
+        <div className="pointer-events-none absolute -left-48 top-56 h-[34rem] w-[34rem] rounded-full bg-amber-300/30 blur-3xl" />
+        <Rosette size={620} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -right-56 top-16 hidden lg:block" opacity={0.16} />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-20 lg:pt-14">
           <div>
-            <span className="inline-flex  items-center gap-2 rounded-lg border border-line bg-paper px-4 py-1.5 text-base font-extrabold text-ink shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)]"><Sparkles size={18} className="text-anor-500" /> Ona tili va adabiyot • {readyGradeSpan()}</span>
-            <h1 className="mt-6 text-4xl font-black leading-[1.08] text-white sm:text-5xl lg:text-7xl">
-              Darsni <span className="relative inline-block"><span className="relative z-10 text-amber-300">o‘yinga</span><svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none"><path className="dp-draw" d="M3 8 C 40 2, 70 12, 100 6 S 160 2, 197 8" stroke="#DCAE4A" strokeWidth="3" fill="none" strokeLinecap="round" strokeOpacity=".9" /></svg></span> aylantiring!
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-extrabold text-ink shadow-[0_6px_16px_-12px_rgba(27,36,64,.4)] sm:text-base">
+              <span className="relative flex h-2.5 w-2.5"><span className="dp-ping absolute inset-0 rounded-full bg-firuza-500" /><span className="relative h-2.5 w-2.5 rounded-full bg-firuza-500" /></span>
+              Ona tili va adabiyot • {readyGradeSpan()}
+            </span>
+            <h1 className="mt-6 text-[2.7rem] font-black leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-[4.6rem]">
+              Butun dars —<br />
+              <span className="dp-hand relative inline-block pb-2 italic text-blue-700">
+                bitta ekranda
+                <svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path className="dp-draw" d="M4 9 C 60 2, 120 13, 170 7 S 260 3, 296 9" stroke="#DCAE4A" strokeWidth="4" fill="none" strokeLinecap="round" /></svg>
+              </span>
             </h1>
-            <p className="mt-6 max-w-xl text-xl text-blue-100 md:text-2xl">Darslik asosidagi tushuntirish, {games.length} xil o‘yin, jamoalar va reyting — barchasi proyektor orqali, telefonsiz.</p>
+            <p className="mt-6 max-w-xl text-lg font-semibold leading-relaxed text-slate-600 md:text-xl">
+              Darslik asosidagi tayyor darslar: qoida va misollar, savol-javob, o‘quvchi tanlash, jamoaviy mustahkamlash va baholash. Kompyuter va proyektor yetarli — <span className="dp-marker text-ink">telefon kerak emas</span>.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => go('demo')} className="dp-btn dp-aura inline-flex items-center gap-3 rounded-2xl bg-amber-400 px-7 py-4 text-xl font-black text-ink hover:bg-amber-300"><Play size={24} /> Hoziroq sinab ko‘ring</button>
-              <button onClick={() => go('kirish')} className="dp-btn inline-flex items-center gap-3 rounded-2xl bg-white px-7 py-4 text-xl font-black text-ink hover:bg-paper"><LogIn size={24} /> Kirish</button>
+              {onGuest && (
+                <button onClick={onGuest} className="dp-btn dp-aura inline-flex items-center gap-3 rounded-2xl bg-amber-400 px-7 py-4 text-xl font-black text-ink hover:bg-amber-300"><BookOpen size={24} /> Darslarni bepul ko‘rish</button>
+              )}
+              <button onClick={() => go('kirish')} className="dp-btn inline-flex items-center gap-3 rounded-2xl bg-ink px-7 py-4 text-xl font-black text-white hover:bg-blue-900"><LogIn size={24} /> Kirish</button>
             </div>
-            {onGuest && (
-              <button onClick={onGuest} className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-5 py-3 text-lg font-black text-white hover:bg-white/20">
-                <BookOpen size={22} /> Kirmasdan darslarni ko‘rish <ArrowRight size={20} />
-              </button>
-            )}
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-base font-semibold text-blue-100">
-              {['Kirmasdan har sinfda 1 dars bepul', 'O‘zbek | Özbek alifbosi', 'Telefonsiz dars'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-2"><CheckCircle2 size={20} className="text-firuza-300" /> {t}</span>
-              ))}
+            <p className="mt-4 flex items-center gap-2 text-base font-semibold text-slate-500"><Gift size={18} className="text-anor-500" /> Ro‘yxatdan o‘tmasdan — har sinfda {GUEST_FREE_LESSONS} ta dars ochiq</p>
+            <div className="mt-10 flex divide-x divide-line">
+              <HeroStat value={topicCount} suffix="+" label="tayyor dars" />
+              <HeroStat value={readyGrades} label={`sinf (${readyGradeSpan().replace(/-sinf(lar)?$/, '')})`} />
+              <HeroStat value={PICKERS.length} label="tanlash usuli" />
             </div>
           </div>
-          <Ravoq tone="dark" className="px-6 pb-2 pt-16 md:px-10"><HeroMockup /></Ravoq>
+          <div className="relative">
+            <LessonReel />
+          </div>
         </div>
-        <div className="relative mx-auto -mt-6 grid max-w-6xl grid-cols-2 gap-5 px-4 pb-16 md:grid-cols-4 md:px-8">
-          <StatBox value={topicCount} suffix="+" label="tayyor mavzu" icon={BookOpen} />
-          <StatBox value={games.length} label="xil o‘yin" icon={Dices} bg="bg-amber-50" tape="dp-tape-anor" />
-          <StatBox value={readyGrades} label={`sinf: ${readyGradeSpan().replace(/-sinf(lar)?$/, "")}`} icon={GraduationCap} bg="bg-firuza-50" tape="dp-tape-gold" />
-          <StatBox value={PICKERS.length} label="o‘quvchi tanlash usuli" icon={UserCheck} bg="bg-paper" />
+
+        {/* Mavzular lentasi */}
+        <div className="relative border-y border-line bg-paper/70 py-6">
+          <div className="mb-4 text-center text-sm font-black uppercase tracking-[0.2em] text-slate-400">Darslikdagi har bir mavzu — tayyor dars</div>
+          <TopicMarquee />
         </div>
       </section>
 
-      {/* Imkoniyatlar */}
-      <section id="imkoniyatlar" className="scroll-mt-20 px-4 py-20 md:px-8 md:py-28">
-        <SectionHead kicker="Imkoniyatlar" title="Bir darsga kerak bo‘lgan hamma narsa — bir joyda" sub="Tushuntirishdan tortib o‘yin va baholashgacha. O‘qituvchi tayyorgarlikka vaqt sarflamaydi." />
-        <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-3">
-          {features.map((f) => (
-            <div key={f.title} className={`dp-sticker dp-sticker-hover group relative overflow-hidden rounded-[2rem] bg-white p-7 ${f.wide ? 'md:col-span-2' : ''}`}>
-              <div className="dp-girih-ink pointer-events-none absolute inset-y-0 right-0 w-40 opacity-90 [mask-image:linear-gradient(to_left,black,transparent)]" />
-              <span className={`relative inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-gradient-to-br ${f.color} text-white dp-bounce`}><f.icon size={32} /></span>
-              <h3 className="relative mt-5 text-2xl font-black text-ink">{f.title}</h3>
-              <p className="relative mt-2 text-lg text-slate-600">{f.text}</p>
+      {/* Imkoniyatlar — bento */}
+      <section id="imkoniyatlar" className="scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+        <SectionHead kicker="Bir dars ichida" title="Faqat o‘yin emas — butun dars uchun" sub="Mavzuni tushuntirishdan tortib baholashgacha hamma narsa tayyor. O‘qituvchi tayyorgarlikka vaqt sarflamaydi." />
+        <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <BentoTile className="md:col-span-2 lg:col-span-4 lg:row-span-2" icon={Presentation} kicker="Tushuntirish" title="Darslik asosidagi slaydlar"
+            text="Har mavzu qoida, jadval, misollar, audiomatn va topshiriqlarga bo‘lingan. Illyustratsiyalar, bosib ochiladigan javoblar, taymerli topshiriqlar bilan.">
+            <SlidesTile />
+          </BentoTile>
+
+          <BentoTile className="lg:col-span-2" icon={MessageCircleQuestion} kicker="Savol-javob" title="Butun sinf ishtirok etadi" text="Ovoz berish, «rostmi-yolg‘onmi», bosib ochiladigan javoblar.">
+            <div className="space-y-2">
+              {[['A', 72, true], ['B', 28, false]].map(([l, p, ok]) => (
+                <div key={l} className="flex items-center gap-2">
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm font-black ${ok ? 'bg-firuza-500 text-white' : 'bg-slate-200 text-slate-600'}`}>{l}</span>
+                  <div className="h-7 flex-1 overflow-hidden rounded-lg bg-ganch"><div className={`h-full rounded-lg ${ok ? 'bg-firuza-300' : 'bg-slate-300'}`} style={{ width: `${p}%` }} /></div>
+                  <span className="w-10 text-right text-sm font-black tabular-nums text-slate-600">{p}%</span>
+                </div>
+              ))}
             </div>
+          </BentoTile>
+
+          <BentoTile className="lg:col-span-2" icon={UserCheck} kicker="Adolatli tanlash" title={`${PICKERS.length} usulda o‘quvchi tanlash`} text="Baraban, Sehrli kartalar, Orbita, Ro‘yxat, Kamera. Bir bosishda jamoalarga bo‘lish.">
+            <div className="relative mx-auto h-44 w-44">
+              <div className="absolute inset-5 rounded-full border border-dashed border-line-strong" />
+              <div className="dp-orbit-ring absolute inset-0">
+                {PICKERS.map((pk, n) => {
+                  const a = (n * 360) / PICKERS.length;
+                  return (
+                    <div key={pk.id} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${a}deg) translateY(-67px) rotate(${-a}deg)` }}>
+                      <span title={pk.name} className={`dp-orbit-counter -ml-5 -mt-5 flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ${pk.grad}`}><pk.icon size={19} /></span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-400 text-2xl font-black text-ink shadow-[0_10px_24px_-10px_rgba(200,150,47,.9)]">?</div>
+            </div>
+          </BentoTile>
+
+          <BentoTile className="lg:col-span-3" icon={PenLine} kicker="Har ekranda" title="Elektron doska" text="Qalam, shakllar, yopishqoq qog‘oz, rag‘bat muhrlari, rasm, taymer. Dars slaydi ustiga ham chizish mumkin.">
+            <div className="relative h-44 overflow-hidden rounded-2xl bg-[#1F4A3F] ring-1 ring-black/10">
+              <svg viewBox="0 0 320 150" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                <text x="26" y="62" fill="#F4EEE2" fontFamily="Lora, Georgia, serif" fontStyle="italic" fontWeight="600" fontSize="30">Ega + kesim</text>
+                <path className="dp-scribble" style={{ '--len': 260 }} d="M128 30 C 196 18, 228 44, 214 68 C 200 88, 132 86, 118 64 C 108 46, 140 30, 176 32" stroke="#E8C673" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+                <path className="dp-scribble" style={{ '--len': 140, animationDelay: '.8s' }} d="M40 118 C 80 108, 120 124, 168 112" stroke="#7FCFC4" strokeWidth="4" fill="none" strokeLinecap="round" />
+                <path className="dp-scribble" style={{ '--len': 90, animationDelay: '1.2s' }} d="M176 112 L 232 104 M 222 96 L 233 104 L 222 113" stroke="#7FCFC4" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="242" y="112" fill="#F4EEE2" fontFamily="Lora, Georgia, serif" fontStyle="italic" fontSize="22">gap</text>
+              </svg>
+              <div className="absolute right-3 top-3 rounded-md bg-amber-200 px-3 py-2 text-xs font-black text-amber-900 shadow-md">Uyda tayyorlab,<br />maktabda oching</div>
+              <span className="absolute bottom-3 right-4 text-2xl">⭐</span>
+            </div>
+          </BentoTile>
+
+          <BentoTile className="lg:col-span-3" icon={Ear} kicker="Intizom" title="Sinf tinchligi" text="Mikrofon shovqin darajasini ko‘rsatadi. Sinf 30 soniya jim tursa — 1 yulduz. Ovoz yozilmaydi.">
+            <div className="rounded-2xl bg-ganch p-4">
+              <div className="flex items-center gap-3">
+                <span className="text-4xl">🤫</span>
+                <div className="relative h-6 flex-1 overflow-hidden rounded-full bg-white ring-1 ring-line">
+                  <div className="dp-meter-h absolute inset-y-0 left-0 rounded-full" style={{ background: 'linear-gradient(90deg,#2A9D8F 0%,#2A9D8F 50%,#DCAE4A 72%,#C4503F 100%)', backgroundSize: '320px 100%' }} />
+                  <div className="absolute inset-y-0 border-l-2 border-dashed border-ink/60" style={{ left: '55%' }} />
+                </div>
+                <span className="rounded-full bg-amber-400 px-3 py-1 text-sm font-black text-ink">⭐ 3</span>
+              </div>
+              <div className="mt-3 flex justify-between text-xs font-black text-slate-500"><span>Jim-jit</span><span>Past ovoz</span><span>Guruh ishi</span></div>
+            </div>
+          </BentoTile>
+
+          <BentoTile className="lg:col-span-2" icon={Users} kicker="Mustahkamlash" title="Jamoaviy bellashuv" text="Mavzu savollari 2–4 jamoa bellashuviga aylanadi. Ball va g‘olib avtomatik.">
+            <div className="space-y-2">
+              {[['Lochinlar', 86, 0], ['Burgutlar', 70, 1], ['Laylaklar', 54, 2], ['Turnalar', 40, 3]].map(([n, w, s]) => (
+                <div key={n} className="flex items-center gap-2">
+                  <span className="w-20 shrink-0 truncate text-sm font-black text-ink">{n}</span>
+                  <div className="h-3 flex-1 overflow-hidden rounded-full bg-ganch"><div className={`h-full rounded-full ${TEAM_STYLES[s].bg}`} style={{ width: `${w}%` }} /></div>
+                </div>
+              ))}
+            </div>
+          </BentoTile>
+
+          <BentoTile dark className="lg:col-span-2" kicker="Sinf maskoti" title="Har sinfning o‘z «Bek»i" text="Yulduzlar bilan bo‘ri bolasi Ko‘kbo‘rigacha o‘sadi, milliy kiyimlar ochiladi.">
+            <div className="flex justify-center">
+              <MascotArt stage={5} color="kokbori" mood="happy" wear={mascotUnlocked(MASCOT_STAGES[5].at)} size={170} className="h-40 w-40" />
+            </div>
+          </BentoTile>
+
+          <BentoTile className="lg:col-span-2" icon={Medal} kicker="Natijalar" title="Reyting va tarix" text="Har o‘yin natijasi sinf bo‘yicha saqlanadi: kim, qachon, qancha ball.">
+            <div className="space-y-2">
+              {[['8-A', 245, 'bg-amber-400 text-ink'], ['8-B', 210, 'bg-slate-300 text-ink'], ['8-V', 188, 'bg-anor-400 text-white']].map(([c, s, b], n) => (
+                <div key={c} className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2 ring-1 ring-line">
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-black ${b}`}>{n + 1}</span>
+                  <span className="flex-1 text-base font-black text-ink">{c} sinf</span>
+                  <span className="text-base font-black tabular-nums text-slate-600">{s} ⭐</span>
+                </div>
+              ))}
+            </div>
+          </BentoTile>
+        </div>
+        <div className="dp-reveal mx-auto mt-8 flex max-w-6xl flex-wrap justify-center gap-2.5">
+          {chips.map(([I, t]) => (
+            <span key={t} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-base font-bold text-ink"><I size={17} className="text-blue-700" /> {t}</span>
           ))}
         </div>
       </section>
 
-      {/* Yangiliklar */}
-      <LandingNews onGuest={onGuest} />
-
-      {/* Demo */}
-      <section id="demo" className="scroll-mt-20 relative border-y border-line bg-firuza-50/80 px-4 py-20 md:px-8 md:py-28">
-        <SectionHead kicker="Jonli demo" title="Kirmasdan turib o‘ynab ko‘ring" sub="Ikki jamoa: «Lochinlar» va «Burgutlar». Javob bering, ball to‘plang yoki barabanni aylantiring — darsda xuddi shunday ishlaydi." />
-        <div className="mx-auto mt-12 max-w-5xl"><DemoArena /></div>
-      </section>
-
-      {/* O‘yinlar */}
-      <section id="oyinlar" className="scroll-mt-20 px-4 py-20 md:px-8 md:py-28">
-        <SectionHead kicker={`${games.length} ta o‘yin`} title="Har bir mavzuga mos o‘yinlar" sub="Bilim, so‘z, jamoaviy, fikrlash va imlo o‘yinlari. Har darsda boshqacha to‘plam tavsiya qilinadi — dars zerikarli bo‘lmaydi." />
-        <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {games.map((g, i) => (
-            <div key={g.id} className={`dp-sticker-soft dp-sticker-hover group relative rounded-3xl bg-white p-5 `} style={{ animationDelay: `${i * 40}ms` }}>
-              {(g.hot || g.fresh) && <span className={`absolute -right-2 -top-3 rounded-full border border-line px-2 py-0.5 text-xs font-black uppercase ${g.hot ? 'bg-anor-500 text-white' : 'bg-amber-400 text-ink'}`}>{g.hot ? 'Sevimli' : 'Yangi'}</span>}
-              <span className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-line ${g.color} text-white dp-bounce`}><g.icon size={28} /></span>
-              <div className="mt-4 text-xl font-black text-ink">{g.name}</div>
-              <div className="mt-1 text-base text-slate-500">{g.desc}</div>
-            </div>
-          ))}
+      {/* Mundarija */}
+      <section id="mundarija" className="scroll-mt-24 relative overflow-hidden border-y border-line bg-paper px-4 py-20 md:px-8 md:py-28">
+        <div className="dp-girih-ink pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+        <div className="relative">
+          <SectionHead kicker="Mundarija" title="Darslikning har bir mavzusi — tayyor" sub="Sinfni tanlang va qaysi darslar borligini o‘zingiz ko‘ring. Kontentsiz sinflar «tez orada» deb belgilangan." />
+          <SyllabusExplorer onGuest={onGuest} />
         </div>
       </section>
 
       {/* Qanday ishlaydi */}
-      <section id="qanday" className="scroll-mt-20 relative overflow-hidden border-y border-line bg-blue-950 px-4 py-20 md:px-8 md:py-28">
-        <div className="dp-girih pointer-events-none absolute inset-0 opacity-70" />
-        <div className="relative">
-          <SectionHead light kicker="Qanday ishlaydi" title="4 qadamda qiziqarli dars" sub="Darsga tayyorlanish — 1 daqiqa. Qolgan vaqt — o‘quvchilar bilan." />
-          <div className="mx-auto mt-14 grid max-w-6xl gap-8 md:grid-cols-4 md:gap-12">
+      <section id="qanday" className="scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+        <SectionHead kicker="Qanday ishlaydi" title="Darsga tayyorlanish — 1 daqiqa" sub="Qolgan vaqt — o‘quvchilar bilan." />
+        <div className="relative mx-auto mt-16 max-w-6xl">
+          <svg className="pointer-events-none absolute left-[16%] right-[16%] top-11 hidden h-6 w-[68%] md:block" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
+            <path className="dp-dash-flow" d="M0 12 C 150 -6, 300 30, 600 12" stroke="#CDBB98" strokeWidth="2.5" strokeDasharray="8 10" fill="none" />
+          </svg>
+          <div className="dp-reveal dp-reveal-stagger relative grid gap-6 md:grid-cols-3 md:gap-8">
             {steps.map((s, i) => (
-              <div key={s.t} className={`dp-tape ${['', 'dp-tape-gold', 'dp-tape-anor', ''][i]} relative rounded-xl border border-line bg-paper p-7 pt-8 shadow-[0_18px_40px_-18px_rgba(200,150,47,.55)] ${['', '', '', ''][i]}`}>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-amber-400 text-ink"><s.icon size={28} /></span>
-                  <span className="dp-hand text-7xl leading-none text-anor-500">{i + 1}</span>
+              <div key={s.t} className="text-center">
+                <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
+                  <StarTile size={96} color={['#233F84', '#2A9D8F', '#C8962F'][i]} className="absolute inset-0" />
+                  <s.icon size={36} className="relative text-white" />
+                  <span className="dp-hand absolute -right-3 -top-2 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-2xl text-anor-500">{i + 1}</span>
                 </div>
-                <h3 className="mt-5 text-2xl font-black text-ink">{s.t}</h3>
-                <p className="mt-2 text-lg text-slate-600">{s.d}</p>
-                {i < steps.length - 1 && <Doodle kind="arrow" size={44} color="#FFD45C" className="absolute -right-12 top-1/2 z-10 hidden -translate-y-1/2 md:block" />}
+                <h3 className="mt-6 text-2xl font-black text-ink">{s.t}</h3>
+                <p className="mx-auto mt-2 max-w-xs text-lg font-semibold text-slate-600">{s.d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Sinf xonasi uchun */}
-      <section className="px-4 py-20 md:px-8 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
-          <div>
-            <span className="dp-hand inline-block  text-4xl text-firuza-600">Sinf xonasi uchun</span>
-            <h2 className="mt-2 text-3xl md:text-5xl font-black leading-tight text-ink">Dars paytida telefon <span className="dp-marker">shart emas</span></h2>
-            <p className="mt-4 text-xl text-slate-600">Dars play o‘qituvchi kompyuteri va proyektor yoki interaktiv doska uchun yaratilgan. O‘quvchilar jamoa bo‘lib doskaga chiqadi, butun sinf ishtirok etadi.</p>
-            <button onClick={() => go('demo')} className="dp-btn mt-8 inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-6 py-4 text-lg font-black text-white hover:bg-blue-700"><MousePointerClick size={22} /> Demoni ochish</button>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {classroom.map(([I, t, d]) => (
-              <div key={t} className="dp-sticker-soft flex items-start gap-4 rounded-3xl bg-white p-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-firuza-100 text-ink"><I size={26} /></span>
-                <div><div className="text-lg font-black text-ink">{t}</div><div className="text-base text-slate-500">{d}</div></div>
-              </div>
-            ))}
+      {/* Farqi */}
+      <section id="farqi" className="scroll-mt-24 relative overflow-hidden bg-ink px-4 py-20 md:px-8 md:py-28">
+        <div className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
+        <div className="pointer-events-none absolute -right-40 top-0 h-[28rem] w-[28rem] rounded-full bg-firuza-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-amber-400/15 blur-3xl" />
+        <div className="relative">
+          <SectionHead light kicker="Farqi nimada" title="O‘quvchi ham o‘rganadi, ham o‘ynaydi" sub="Oddiy o‘yin to‘plami faqat savol beradi. Dars play esa avval mavzuni tushuntiradi, keyin mustahkamlaydi." />
+          <div className="dp-reveal mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-[1fr_1.15fr]">
+            <div className="rounded-[2rem] bg-white/5 p-6 ring-1 ring-white/10 md:p-8">
+              <div className="text-lg font-black text-slate-300">Oddiy o‘yin to‘plami</div>
+              <ul className="mt-5 space-y-4">
+                {LANDING_COMPARE.map(([a]) => (
+                  <li key={a} className="flex items-start gap-3 text-base font-semibold text-slate-300"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10"><X size={14} strokeWidth={3} /></span>{a}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative overflow-hidden rounded-[2rem] bg-paper p-6 text-ink ring-2 ring-amber-300 md:p-8">
+              <div className="dp-atlas absolute inset-x-0 top-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 pt-2"><Logo size={30} showText={false} /><span className="text-lg font-black">Dars play</span></div>
+              <ul className="mt-5 space-y-4">
+                {LANDING_COMPARE.map(([a, b]) => (
+                  <li key={a} className="flex items-start gap-3 text-base font-bold"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-firuza-500 text-white"><Check size={14} strokeWidth={3} /></span>{b}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* Fanlar */}
-      <section id="fanlar" className="scroll-mt-20 border-t border-line bg-amber-50/70 px-4 py-20 md:px-8 md:py-28">
-        <SectionHead kicker="Fanlar va sinflar" title="Ona tili va adabiyot" sub="Yashil belgi — darslik va taqvim-mavzu reja asosida to‘liq tayyorlangan sinflar. Boshqa fanlar tez orada qo‘shiladi." />
-        <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
-          {SUBJECTS.map((s) => {
-            const ready = Object.entries(CONTENT[s.id] || {});
-            return (
-              <div key={s.id} className="dp-arch dp-arch-line dp-sticker relative overflow-hidden bg-white px-8 pb-8 pt-16 text-center">
-                <div className="dp-girih-ink pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-                <span className={`relative mx-auto flex h-20 w-20 items-center justify-center rounded-3xl ${s.color} text-white shadow-[0_14px_30px_-16px_rgba(27,36,64,.6)]`}><s.icon size={40} /></span>
-                <div className="relative mt-5 text-3xl font-black text-ink">{s.name}</div>
-                <KoshinDivider className="relative mt-3" />
-                <div className="relative mt-5 flex flex-wrap justify-center gap-2">
-                  {ready.map(([g, arr]) => (
-                    <span key={g} className="inline-flex items-center gap-1.5 rounded-full border border-firuza-300 bg-firuza-50 px-4 py-1.5 text-base font-extrabold text-firuza-700"><Check size={16} strokeWidth={3} /> {g}-sinf • {arr.length} dars</span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        {onGuest && (
-          <div className="mt-10 text-center">
-            <button onClick={onGuest} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-7 py-4 text-xl font-black text-white hover:bg-blue-700">
-              <BookOpen size={24} /> Mundarijani ko‘rish — kirmasdan
-            </button>
-            <p className="mt-3 text-base font-semibold text-slate-500">Har sinfda {GUEST_FREE_LESSONS}-dars va {GUEST_FREE_GAMES} ta o‘yin bepul</p>
-          </div>
-        )}
       </section>
 
       {/* Tariflar */}
       <PricingSection />
 
       {/* Savollar */}
-      <section id="savollar" className="scroll-mt-20 px-4 py-20 md:px-8 md:py-28">
+      <section id="savollar" className="scroll-mt-24 border-t border-line bg-paper/60 px-4 py-20 md:px-8 md:py-28">
         <SectionHead kicker="Savol-javob" title="Ko‘p beriladigan savollar" />
-        <div className="mx-auto mt-12 max-w-3xl space-y-3">
-          {LANDING_FAQ.map(([q, a]) => <FaqItem key={q} q={q} a={a} />)}
+        <div className="mx-auto mt-12 grid max-w-5xl items-start gap-3 lg:grid-cols-2">
+          {[0, 1].map((col) => (
+            <div key={col} className="space-y-3">
+              {LANDING_FAQ.filter((_, n) => n % 2 === col).map(([q, a]) => <FaqItem key={q} q={q} a={a} />)}
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Kirish */}
-      <section id="kirish" className="scroll-mt-20 relative overflow-hidden border-t border-line bg-blue-700 px-4 py-20 md:px-8 md:py-28">
+      <section id="kirish" className="scroll-mt-24 relative overflow-hidden border-t border-line bg-blue-800 px-4 py-20 md:px-8 md:py-28">
         <div className="dp-girih pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-950/70 via-transparent to-firuza-700/40" />
-        <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow absolute -bottom-36 -left-28" opacity={0.55} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-950/80 via-transparent to-firuza-700/40" />
+        <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow absolute -bottom-36 -left-28" opacity={0.5} />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <div className="text-white">
-            <h2 className="text-4xl md:text-6xl font-black leading-tight">Bugungi darsni <span className="text-amber-300">boshqacha</span> o‘tkazing</h2>
-            <p className="mt-5 text-xl text-blue-100">Kiring, fan va sinfni tanlang — bir daqiqada sinf o‘yinga tayyor.</p>
+            <h2 className="text-4xl font-black leading-tight md:text-6xl">Ertangi darsni <span className="dp-hand italic text-amber-300">bugun</span> tayyorlang</h2>
+            <p className="mt-5 text-xl text-blue-100">Kiring, fan va sinfni tanlang — bir daqiqada dars proyektorda.</p>
             <ul className="mt-8 space-y-3 text-lg font-semibold">
-              {['Darslik asosidagi tayyor mavzular', `${games.length} xil o‘yin va 2–4 jamoa`, 'Baraban, kamera va ro‘yxat orqali tanlash', 'Sinf va maktab reytingi'].map((t) => (
-                <li key={t} className="flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-amber-400 text-ink"><Check size={18} strokeWidth={3} /></span>{t}</li>
+              {[`${topicCount}+ tayyor dars — darslik asosida`, 'Slaydlar, savol-javob va mustahkamlash', `${PICKERS.length} usulda o‘quvchi tanlash`, 'Sinf reytingi va Bek maskoti'].map((t) => (
+                <li key={t} className="flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-ink"><Check size={18} strokeWidth={3} /></span>{t}</li>
               ))}
             </ul>
+            {onGuest && (
+              <button onClick={onGuest} className="mt-8 inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-5 py-3 text-lg font-black text-white hover:bg-white/20">
+                <BookOpen size={22} /> Avval kirmasdan ko‘rish <ArrowRight size={20} />
+              </button>
+            )}
           </div>
           <LoginCard onLogin={onLogin} />
         </div>
