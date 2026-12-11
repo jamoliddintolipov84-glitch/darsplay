@@ -61,6 +61,8 @@ export function tozalaSlayd(s0) {
   const s = treeTuzat(s0);
   if (!s || !(s.reveal || s.vs || s.mission)) return s;
   const { reveal, vs, mission, ...out } = s;
+  // musobaqa ruhidagi sarlavhalar almashtiriladi
+  if (/tezroq|bellashuv|musobaqa|poyga/i.test(out.title || '')) out.title = reveal ? 'Savol va javoblar' : 'Sinfda ishlaymiz';
   if (reveal) revealToBlock(s, out);
   if (vs) vsToBlock(s, out);
   if (mission) missionToBlock(s, out);
