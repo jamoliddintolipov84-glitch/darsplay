@@ -565,7 +565,7 @@ export const OT5_D1 = {
     {
       title: 'Rasmlardagi harakatlar',
       emoji: '🏃',
-      mission: { t: 'Kim ko‘p fe’l topadi?', d: 'Darslikdagi rasmlarni kuzating: kim nima qilyapti? Harakat va holatni bildiradigan so‘zlarni yozing (o‘qiyapti, yuguryapti, quvonyapti…). Jamoalar bellashadi.', sec: 180 },
+      memo: { e: '👥', t: 'Sinfda: rasmdagi fe’llar', d: 'Darslikdagi rasmlarni kuzating: kim nima qilyapti? Harakat va holatni bildiradigan so‘zlarni yozing (o‘qiyapti, yuguryapti, quvonyapti…).' },
     },
     {
       title: 'Fe’l',
