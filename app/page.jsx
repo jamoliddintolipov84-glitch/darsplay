@@ -23634,7 +23634,7 @@ const GAMES = [
   { id: 'debate', name: 'Bahs maydoni', desc: 'Ikki tomon dalil keltiradi, o‘qituvchi baholaydi', icon: Scale, color: 'bg-amber-600', fresh: true },
   { id: 'letters', name: 'Qaysi harf?', desc: 'x yoki h? q yoki k? Tushgan harfni toping', icon: Type, color: 'bg-violet-700', fresh: true },
   { id: 'spell', name: 'Imlo bellashuvi', desc: 'Ikki yozilishdan to‘g‘risini 10 soniyada tanlang', icon: SpellCheck2, color: 'bg-emerald-700', fresh: true },
-  { id: 'twins', name: 'Egizak so‘zlar', desc: 'Omonim, ko‘p ma’noli, sinonim, antonim — rasmli 6 xil o‘yin', icon: Copy, color: 'bg-anor-500', fresh: true },
+  { id: 'twins', name: 'Egizak so‘zlar', desc: 'Omonim, ko‘p ma’noli, sinonim, antonim — rasmli 6 xil o‘yin', icon: Copy, color: 'bg-anor-500', disabled: true }, // 2026-12: o‘qituvchi so‘rovi bilan yashirildi
   { id: 'units', name: 'Birlik o‘tkazish', desc: 'km/soat → m/s, °C → K: tez va to‘g‘ri o‘tkazing', icon: Repeat, color: 'bg-cyan-700', fresh: true },
   { id: 'crossword', name: 'Krossvord', desc: 'Dars so‘zlaridan krossvord: izohni o‘qing, so‘zni yozing', icon: Grid3x3, color: 'bg-blue-700', fresh: true },
   { id: 'wordle', name: 'So‘ztop', desc: 'Yashirin so‘zni 6 urinishda toping: yashil — joyida, sariq — bor', icon: LayoutGrid, color: 'bg-emerald-600', fresh: true },
@@ -23682,10 +23682,13 @@ function featuredGames(topic, index) {
 
 const PICKERS = [
   { id: 'wheel', name: 'Baraban', desc: 'Chiroqli koshin barabanni aylantiring', icon: Disc3, grad: 'from-amber-400 to-orange-500' },
-  { id: 'cards', name: 'Sehrli kartalar', desc: 'Kartalar aralashadi — o‘quvchi bittasini ochadi', icon: GalleryHorizontalEnd, grad: 'from-blue-500 to-indigo-700', fresh: true },
-  { id: 'orbit', name: 'Orbita', desc: 'Ismlar quyosh atrofida aylanadi, biri markazga tortiladi', icon: Orbit, grad: 'from-firuza-500 to-blue-700', fresh: true },
+  { id: 'cards', name: 'Sehrli kartalar', desc: 'Kartalar aralashadi — o‘quvchi bittasini ochadi', icon: GalleryHorizontalEnd, grad: 'from-blue-500 to-indigo-700' },
+  { id: 'orbit', name: 'Orbita', desc: 'Ismlar quyosh atrofida aylanadi, biri markazga tortiladi', icon: Orbit, grad: 'from-firuza-500 to-blue-700' },
   { id: 'list', name: 'Ro‘yxat', desc: 'Nur ismlar ustida yuguradi • guruhlarga bo‘lish', icon: List, grad: 'from-violet-500 to-fuchsia-600' },
   { id: 'camera', name: 'Kamera', desc: 'Kamera orqali sinfdan tasodifiy tanlash', icon: Camera, grad: 'from-anor-500 to-rose-700' },
+  { id: 'race', name: 'Ot poygasi', desc: 'O‘quvchilar yo‘lakda chopadi — birinchi kelgan javob beradi', icon: Flag, grad: 'from-emerald-500 to-firuza-700', fresh: true },
+  { id: 'lottery', name: 'Lotereya', desc: 'Sharlar barabanda aralashadi, bittasi chiqib keladi', icon: Dices, grad: 'from-rose-500 to-anor-600', fresh: true },
+  { id: 'bek', name: 'Bek sakraydi', desc: 'Sinf maskoti ismlar ustida sakrab, bittasida to‘xtaydi', icon: Star, grad: 'from-amber-400 to-amber-600', fresh: true },
 ];
 
 const TEAM_STYLES = [
@@ -25862,7 +25865,7 @@ const LANDING_FAQ = [
   ['Login va parolni qayerdan olaman?', `Telegram'da @${TELEGRAM_USER} ga yozing: fan va sinflarni tanlaysiz, to‘lovdan keyin login va parol yuboriladi. Ommaviy ro‘yxatdan o‘tish yopiq — bu o‘quvchilar ma’lumotlarini himoya qiladi.`],
   ['Obuna muddati tugasa nima bo‘ladi?', `Obuna ${SUBSCRIPTION_MONTHS} oyga beriladi. Tugashiga ${EXPIRY_WARN_DAYS} kun qolganda eslatma chiqadi. Muddat tugagach darslar yopiladi, lekin sinflaringiz va natijalaringiz saqlanib qoladi — uzaytirsangiz, hammasi joyida.`],
   ['Internet bo‘lmasa ishlaydimi?', 'Sahifa bir marta ochilgach, darslar va o‘yinlar brauzerda ishlaydi. Natijalar, reyting, maskot yulduzlari va doska bulutda saqlanadi — internet uzilsa, yulduzlar navbatda turib, keyin yuboriladi.'],
-  ['O‘quvchini qanday tanlayman?', 'Besh usul bor: Baraban, Sehrli kartalar, Orbita, Ro‘yxat va Kamera. Hammasi to‘liq ekranli sahnada ochiladi, «Takrorlanmasin» yoqilsa bir o‘quvchi qayta chiqmaydi. Ro‘yxat bo‘yicha bir bosishda jamoalarga bo‘lish ham bor.'],
+  ['O‘quvchini qanday tanlayman?', `${PICKERS.length} usul bor: ${PICKERS.map((p) => p.name).join(', ')}.` + ' Hammasi to‘liq ekranli sahnada ochiladi, «Takrorlanmasin» yoqilsa bir o‘quvchi qayta chiqmaydi. Ro‘yxat bo‘yicha bir bosishda jamoalarga bo‘lish ham bor.'],
   ['Sinf maskoti nima?', 'Har sinfning o‘z «Bek» bo‘risi bor. To‘g‘ri javoblar, sinf tinchligi va ustoz rag‘bati yulduz beradi. Yulduzlar bilan bo‘ri bolasi 8 darajada Afsonaviy Ko‘kbo‘rigacha o‘sadi va milliy kiyimlar ochiladi: tumor, Chust do‘ppisi, belbog‘, atlas chopon, dutor, Bek sallasi. O‘yin paytida Bek burchakda turib, javoblarga quvonadi yoki dalda beradi.'],
   ['Kirmasdan nimalarni ko‘rsa bo‘ladi?', `«Kirmasdan darslarni ko‘rish» tugmasi orqali barcha sinflar mundarijasi ochiq. Har sinfda ${GUEST_FREE_LESSONS} ta dars va ${GUEST_FREE_GAMES} ta o‘yin bepul — darsda qanday ishlashini sinab ko‘rasiz.`],
   ['Yangi alifboda ko‘rsatish mumkinmi?', 'Ha. Yuqoridagi «O‘zbek | Özbek» tugmasi butun saytni amaldagi yoki yangi lotin alifbosida (Ö, Ğ, Ş, Ç) ko‘rsatadi. Imlo o‘yinlari darslikka mos qoladi.'],
@@ -26187,7 +26190,7 @@ function LoginScreen({ onLogin, onGuest }) {
             </div>
           </BentoTile>
 
-          <BentoTile className="lg:col-span-2" icon={UserCheck} kicker="Adolatli tanlash" title={`${PICKERS.length} usulda o‘quvchi tanlash`} text="Baraban, Sehrli kartalar, Orbita, Ro‘yxat, Kamera. Bir bosishda jamoalarga bo‘lish.">
+          <BentoTile className="lg:col-span-2" icon={UserCheck} kicker="Adolatli tanlash" title={`${PICKERS.length} usulda o‘quvchi tanlash`} text={`${PICKERS.map((p) => p.name).join(', ')}. Bir bosishda jamoalarga bo‘lish.`}>
             <div className="relative mx-auto h-44 w-44">
               <div className="absolute inset-5 rounded-full border border-dashed border-line-strong" />
               <div className="dp-orbit-ring absolute inset-0">
@@ -27013,9 +27016,10 @@ const GUIDE_STEPS = [
   },
   {
     icon: UserCheck, color: 'bg-amber-500', title: 'O‘quvchi tanlash',
-    text: 'Javob beruvchini tanlashning besh usuli: Baraban, Sehrli kartalar, Orbita, Ro‘yxat va Kamera. Hammasi to‘liq ekranli sahnada ochiladi.',
+    text: `Javob beruvchini tanlashning ${PICKERS.length} usuli: ${PICKERS.map((p) => p.name).join(', ')}. Hammasi to‘liq ekranli sahnada ochiladi.`,
     tips: [
       '«Sehrli kartalar»da kartalar aralashadi va o‘quvchining o‘zi bittasini ochadi. «Orbita»da ismlar aylanib, biri markazga tortiladi.',
+      '«Ot poygasi»da 8 tagacha o‘quvchi yo‘lakda chopadi, «Lotereya»da sharlar barabandan chiqadi, «Bek sakraydi»da sinf maskoti ismlar ustida sakrab yuradi.',
       '«Takrorlanmasin» yoqilsa, bir marta chiqqan o‘quvchi qayta chiqmaydi.',
       'Kamera faqat Chrome yoki Edge’da, ruxsat berilganda ishlaydi. Ishlamasa, «Kamerasiz tanlash» tugmasi bor.',
       'Tanlangan o‘quvchi topgan ball uning «shaxsiy» baliga qo‘shiladi.',
@@ -27059,7 +27063,6 @@ const GUIDE_STEPS = [
 
 const GUIDE_FAQ = [
   ['Krossvord, So‘ztop va boshqa so‘z o‘yinlari qayerda?', 'Har bir darsning «O‘yinlar» oynasida («Boshqa o‘yinlar» ichida ham). So‘zlar va izohlar shu darsning test, juftlik va guruhlash materialidan avtomatik olinadi; yetmasa, shu sinfning yaqin darslaridan qo‘shiladi. Yettilikda lug‘atda yo‘q so‘zni ustoz «Ha, qabul» tugmasi bilan qabul qiladi.'],
-  ['«Egizak so‘zlar» o‘yini qayerda?', 'Mavzular ro‘yxatining tepasidagi «Egizak so‘zlar» kartasida (har bir sinfda). Omonim, sinonim, antonim va ko‘p ma’noli so‘zlar darslarida ham «O‘yinlar» ichida chiqadi. 6 rejim bor: Sirli so‘z, Yozib top, Egizagini top, Qaysi ma’no?, To‘rt tugun, Juftini top.'],
   ['Parolimni unutdim', `Telegram'da @${TELEGRAM_USER} ga yozing — yangi parol yuboriladi.`],
   ['Sinf ro‘yxatini o‘zgartirmoqchiman', 'O‘yin oldidagi «Jamoalar va o‘quvchilar» sahifasida ro‘yxatni tahrirlab, saqlang. O‘zgarish maktabingizdagi barcha o‘qituvchilarda ko‘rinadi.'],
   ['Kamera ishlamayapti', 'Saytni Chrome yoki Edge’da oching. Manzil satridagi qulf belgisini bosib, kameraga ruxsat bering va sahifani yangilang. Kamera Zoom yoki Telegram’da ochiq bo‘lsa, o‘sha dasturni yoping.'],
@@ -28329,7 +28332,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
               ))}
               <button onClick={onStart} disabled={!allowed.length} className="disabled:hidden flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line/40 p-5 text-ink transition hover:border-line hover:bg-amber-50">
                 <LayoutGrid size={28} />
-                <span className="text-lg font-black">{allowed.length > 1 ? 'Fanlarim' : 'Boshqa sinflar'}</span>
+                <span className="text-lg font-black">Barcha darslarim</span>
               </button>
             </div>
           </section>
@@ -28419,52 +28422,73 @@ function StepBar({ items, current, onJump }) {
    5. TANLOV BOSQICHLARI: FAN → SINF → MAVZU → DARS
    ============================================================ */
 
-function SubjectScreen({ onPick, onBack, onQuick, allowed = [], guestNote = null }) {
+function SubjectScreen({ onPick, onBack, onQuick, onQuickClass, allowed = [], gradesOf = null, schoolClasses = [], guestNote = null, isGuest = false }) {
   const mine = SUBJECTS.filter((s) => allowed.includes(s.id));
-  const ready = mine.filter((s) => CONTENT[s.id]);
-  const rest = mine.filter((s) => !CONTENT[s.id]);
+  const books = mine.map((s) => {
+    const own = gradesOf ? gradesOf(s.id) : Object.keys(CONTENT[s.id] || {}).map(Number);
+    return { s, grades: own.filter((g) => (CONTENT[s.id]?.[g] || []).length).sort((a, b) => a - b) };
+  }).filter((b) => b.grades.length);
+  const total = books.reduce((a, b) => a + b.grades.length, 0);
+  const bands = { 'ona-tili': 'from-blue-600 to-blue-900', adabiyot: 'from-violet-500 to-indigo-800' };
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-      <PageTitle title="Fanni tanlang" subtitle="Tayyor darsliklar yuqorida — sinf raqamini bossangiz, to‘g‘ri o‘tasiz" onBack={onBack} />
+      <PageTitle title={isGuest ? 'Fan va sinfni tanlang' : 'Darslarim'}
+        subtitle={isGuest ? 'Har sinfda 1 ta dars bepul ochiq' : `Obunangizdagi ${total} ta sinf. Sinf guruhini bossangiz, to‘g‘ri mavzularga o‘tasiz.`} onBack={onBack} />
       {guestNote}
-      <div className="grid gap-4 md:grid-cols-2">
-        {ready.map((s) => {
-          const grades = Object.entries(CONTENT[s.id]);
-          return (
-            <div key={s.id} className="dp-sticker group relative overflow-hidden rounded-[2rem] bg-white p-6">
-              <div className="dp-girih-ink pointer-events-none absolute inset-y-0 right-0 w-48 [mask-image:linear-gradient(to_left,black,transparent)]" />
-              <button onClick={() => onPick(s.id)} className="flex w-full items-center gap-4 text-left">
-                <span className={`relative flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border border-line ${s.color} text-white transition group-hover:-rotate-6`}><s.icon size={42} /></span>
-                <span className="relative">
-                  <span className="block text-3xl font-black text-ink">{s.name}</span>
-                  <span className="mt-1 inline-flex items-center gap-1 rounded-md border border-line bg-firuza-100 px-2 py-0.5 text-sm font-extrabold text-ink"><Check size={14} strokeWidth={3} /> Darslik asosida tayyor</span>
-                </span>
-              </button>
-              <div className="relative mt-5 flex flex-wrap gap-2">
-                {grades.map(([g, arr]) => (
-                  <button key={g} onClick={() => onQuick(s.id, Number(g))} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-lg font-black text-white hover:bg-blue-700">
-                    {g}-sinf <span className="rounded-md bg-amber-400 px-2 text-sm text-ink">{arr.length} mavzu</span>
-                  </button>
-                ))}
-                <button onClick={() => onPick(s.id)} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-lg font-black text-ink hover:bg-amber-50">Boshqa sinf</button>
+      <div className="space-y-10">
+        {books.map(({ s, grades }) => (
+          <section key={s.id}>
+            {books.length > 1 && (
+              <div className="mb-4 flex items-center gap-3">
+                <span className={`flex h-11 w-11 items-center justify-center rounded-2xl text-white ${s.color}`}><s.icon size={24} /></span>
+                <h2 className="text-2xl font-black text-ink md:text-3xl">{s.name}</h2>
+                <span className="rounded-full bg-white px-3 py-1 text-sm font-black text-slate-500 ring-1 ring-line">{grades.length} sinf</span>
               </div>
+            )}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {grades.map((g) => {
+                const n = CONTENT[s.id][g].length;
+                const cls = schoolClasses.filter((c) => c.grade === g).sort((a, b) => a.letter.localeCompare(b.letter));
+                return (
+                  <div key={g} className="dp-sticker dp-sticker-hover flex flex-col overflow-hidden rounded-[1.75rem] bg-white">
+                    <button type="button" onClick={() => onQuick(s.id, g)} className={`relative flex items-end justify-between gap-3 overflow-hidden bg-gradient-to-br px-5 pb-4 pt-5 text-left text-white ${bands[s.id] || 'from-blue-600 to-blue-900'}`}>
+                      <span className="dp-girih pointer-events-none absolute inset-0 opacity-50" />
+                      <span className="relative">
+                        <span className="block text-sm font-black uppercase tracking-wider text-white/75">{s.name}</span>
+                        <span className="mt-1 flex items-baseline gap-2"><span className="text-6xl font-black leading-none">{g}</span><span className="text-xl font-bold text-white/85">sinf</span></span>
+                      </span>
+                      <span className="relative rounded-full bg-amber-300 px-3 py-1 text-sm font-black text-ink">{n} mavzu</span>
+                    </button>
+                    <div className="flex flex-1 flex-col p-4">
+                      {!isGuest && cls.length > 0 && (
+                        <>
+                          <div className="mb-2 text-xs font-black uppercase tracking-wider text-slate-400">Sinf guruhi</div>
+                          <div className="flex flex-wrap gap-2">
+                            {cls.map((c) => (
+                              <button key={c.id} type="button" onClick={() => onQuickClass(s.id, g, c.id)}
+                                className="dp-btn inline-flex items-center gap-1.5 rounded-xl bg-ganch px-4 py-2.5 text-lg font-black text-ink hover:bg-amber-100">
+                                {classLabel(c)} <span className="text-xs font-bold text-slate-500">{c.students.length}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                      {!isGuest && !cls.length && <p className="mb-3 text-sm font-semibold text-slate-500">Sinf guruhi hali yo‘q — birinchi darsda o‘quvchilar ro‘yxatini kiritasiz.</p>}
+                      <button type="button" onClick={() => onQuick(s.id, g)}
+                        className={`mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-black transition ${!isGuest && cls.length ? 'mt-3 text-blue-700 hover:bg-blue-50' : 'dp-btn bg-blue-600 text-white hover:bg-blue-700'}`}>
+                        {isGuest ? <><BookOpen size={20} /> Mavzularni ko‘rish</> : cls.length ? <><Plus size={18} /> Yangi sinf guruhi</> : <><Play size={20} /> Boshlash</>}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          );
-        })}
-      </div>
-      {rest.length > 0 && <h3 className="mb-3 mt-10 text-xl font-extrabold text-slate-500">Namunaviy mavzular va o‘z savollaringiz</h3>}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {rest.map((s) => (
-          <button key={s.id} onClick={() => onPick(s.id)} className="dp-sticker-soft dp-sticker-hover flex items-center gap-3 rounded-2xl bg-white p-4 text-left">
-            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line ${s.color} text-white`}><s.icon size={26} /></span>
-            <span className="text-lg font-black text-ink">{s.name}</span>
-          </button>
+          </section>
         ))}
       </div>
-      {!mine.length && (
-        <p className="rounded-3xl border-2 border-rose-200 bg-rose-50 p-6 text-xl font-bold text-rose-800">Hisobingizda ochiq fan yo‘q (fan biriktirilmagan yoki obuna muddati tugagan). Telegram: <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline">@{TELEGRAM_USER}</a></p>
+      {!books.length && (
+        <p className="rounded-3xl border-2 border-rose-200 bg-rose-50 p-6 text-xl font-bold text-rose-800">Hisobingizda ochiq sinf yo‘q (biriktirilmagan yoki obuna muddati tugagan). Telegram: <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline">@{TELEGRAM_USER}</a></p>
       )}
-      <p className="mt-8 text-base font-semibold text-slate-400">Boshqa fanlar tez orada qo‘shiladi.</p>
     </div>
   );
 }
@@ -28474,7 +28498,7 @@ function GradeScreen({ subject, onPick, onBack, schoolClasses = [], allowedGrade
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       <PageTitle title="Sinfni tanlang" subtitle={subject?.name} onBack={onBack} />
       <div className="dp-reveal dp-reveal-stagger grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-7">
-        {GRADES.map((g) => {
+        {GRADES.filter((g) => allowedGrades.includes(g)).map((g) => {
           const locked = !allowedGrades.includes(g);
           const arr = locked ? null : CONTENT[subject?.id]?.[g];
           const cls = schoolClasses.filter((c) => c.grade === g).length;
@@ -28509,93 +28533,56 @@ function GradeScreen({ subject, onPick, onBack, schoolClasses = [], allowedGrade
           );
         })}
       </div>
-      {allowedGrades.length < GRADES.length && (
-        <p className="mt-6 flex items-center gap-2 rounded-2xl bg-amber-50 px-5 py-4 text-lg font-semibold text-amber-900">
-          <Lock size={20} className="shrink-0" /> <span>Hisobingizga {subject?.name ? `${subject.name} — ` : ''}{allowedGrades.length ? gradesLabel(allowedGrades) : 'hech qaysi sinf'} ochilgan. Boshqa sinf qo‘shish uchun: <a href={telegramLink(`Assalomu alaykum! Dars play obunamga ${subject?.name || ''} fanidan yana sinf qo‘shmoqchiman.`)} target="_blank" rel="noopener noreferrer" className="font-black underline">@{TELEGRAM_USER}</a> (1 sinf — {formatSum(PRICE_TIERS[0].price)} / yil)</span>
-        </p>
-      )}
     </div>
   );
 }
 
-function TopicCard({ t, i, onPick, onEditSet, onDeleteSet, locked, free, onLocked }) {
+function TopicRow({ t, i, onPick, onEditSet, onDeleteSet, locked, free, onLocked, current }) {
   const [confirmDel, setConfirmDel] = useState(false);
+  const num = t.custom ? <NotebookPen size={22} /> : i + 1;
   if (locked) {
     return (
-      <button type="button" onClick={() => onLocked?.(t)} className="dp-sticker-soft flex items-start gap-4 rounded-3xl bg-white/70 p-6 text-left opacity-80 transition hover:opacity-100">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line bg-slate-100 text-slate-400"><Lock size={26} /></div>
-        <div className="min-w-0">
-          <h3 className="text-xl md:text-2xl font-black text-slate-600">{i >= 0 ? `${i + 1}. ` : ''}{t.title}</h3>
-          {t.short && <p className="mt-1 text-base text-slate-400">{t.short}</p>}
-          <span className="mt-2 inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-sm font-bold text-slate-500"><Lock size={14} /> Obuna bilan ochiladi</span>
-        </div>
+      <button type="button" onClick={() => onLocked?.(t)} className="flex w-full items-center gap-4 rounded-2xl bg-white/60 px-4 py-3 text-left ring-1 ring-line transition hover:bg-white">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg font-black text-slate-400">{num}</span>
+        <span className="min-w-0 flex-1 text-lg font-bold text-slate-500 md:text-xl">{t.title}</span>
+        <Lock size={20} className="shrink-0 text-slate-400" />
       </button>
     );
   }
   return (
-    <div className={`dp-sticker-soft relative flex flex-col rounded-3xl bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-20px_rgba(27,36,64,.38)] ${free ? 'ring-2 ring-amber-300' : ''}`}>
-      {free && <span className="absolute -top-3 left-6 rounded-full bg-amber-400 px-3 py-0.5 text-sm font-black text-ink">Bepul dars</span>}
-      <div className="flex items-start gap-4">
-        {!t.custom && artOf(t) ? (
-          <div className="relative h-20 w-28 shrink-0">
-            <div className="h-full w-full overflow-hidden rounded-2xl border border-line">
-              <Scene id={artOf(t)} title={t.title} slice rounded={false} className="h-full w-full" />
-            </div>
-            <span className="absolute -bottom-2 -right-2 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-white bg-blue-700 px-1.5 text-sm font-black text-white">{i + 1}</span>
+    <div className={`group rounded-2xl bg-white px-4 py-3 ring-1 transition hover:shadow-[0_14px_30px_-18px_rgba(27,36,64,.45)] ${current ? 'ring-2 ring-amber-400' : 'ring-line hover:ring-amber-300'}`}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black ${t.custom ? 'bg-violet-600 text-white' : current ? 'bg-amber-400 text-ink' : 'bg-ganch text-ink'}`}>{num}</span>
+        <div className="min-w-0 flex-1 basis-56">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-black leading-snug text-ink md:text-xl">{t.title}</h3>
+            {free && <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-black text-ink">Bepul</span>}
+            {current && <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-black text-amber-800">Oxirgi ochilgan</span>}
           </div>
-        ) : t.theme && !t.custom ? (
-          <div className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line bg-gradient-to-br text-3xl ${t.theme.grad}`}>
-            {t.theme.emoji}
-            <span className="absolute -bottom-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-md border border-line bg-amber-400 px-1 text-xs font-black text-ink">{i + 1}</span>
-          </div>
-        ) : (
-          <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line text-2xl font-black text-white ${t.custom ? 'bg-violet-600' : 'bg-blue-700'}`}>
-            {t.custom ? <NotebookPen size={28} /> : i + 1}
-          </div>
-        )}
-        <div className="min-w-0">
-          <h3 className="text-2xl font-black text-ink">{t.title}</h3>
-          {t.source && <span className="mt-2 inline-flex items-center gap-1 rounded-md bg-firuza-50 px-2 py-0.5 text-sm font-bold text-firuza-700 ring-1 ring-firuza-300"><BookOpen size={14} /> {t.source}</span>}
-          {t.general && <span className="mt-1 inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-700">Barcha fanlar uchun takrorlash</span>}
-          {t.custom && (
-            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-700">
-              <NotebookPen size={14} /> {t.mine ? 'Mening to‘plamim' : `Hamkasb: ${t.ownerName}`}{t.mine && !t.shared ? ' • faqat menga' : ''}
-            </span>
+          {t.short && <p className="mt-0.5 line-clamp-1 text-base text-slate-500">{t.short}</p>}
+        </div>
+        <div className="flex shrink-0 gap-2">
+          {!t.custom && (
+            <button type="button" onClick={() => onPick(t.id, 'lesson')} className="dp-btn inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-base font-black text-white hover:bg-blue-700 md:px-5 md:text-lg">
+              <Presentation size={20} /> Dars
+            </button>
           )}
-          <p className="mt-1 text-lg text-slate-500">{t.short}</p>
+          <button type="button" onClick={() => onPick(t.id, 'game')} className={`dp-btn inline-flex items-center gap-2 rounded-xl px-4 py-3 text-base font-black md:px-5 md:text-lg ${t.custom ? 'bg-violet-600 text-white hover:bg-violet-700' : 'bg-amber-400 text-ink hover:bg-amber-300'}`}>
+            <Play size={20} /> O‘yin
+          </button>
+          {t.custom && t.mine && !confirmDel && (
+            <>
+              <button type="button" onClick={() => onEditSet(t)} title="Tahrirlash" className="rounded-xl px-3 text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50"><Pencil size={20} /></button>
+              <button type="button" onClick={() => setConfirmDel(true)} title="O‘chirish" className="rounded-xl px-3 text-rose-600 ring-1 ring-rose-200 hover:bg-rose-50"><Trash2 size={20} /></button>
+            </>
+          )}
         </div>
       </div>
-      <div className="mt-5 flex flex-wrap gap-3">
-        {!t.custom && (
-          <button
-            onClick={() => onPick(t.id, 'lesson')}
-            className="dp-btn inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-lg font-black text-white hover:bg-blue-700"
-          >
-            <Lightbulb size={24} /> Darsni boshlash
-          </button>
-        )}
-        <button
-          onClick={() => onPick(t.id, 'game')}
-          className={`dp-btn inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-4 text-lg font-black ${t.custom ? 'flex-1 bg-violet-600 text-white hover:bg-violet-700' : 'bg-amber-400 text-ink hover:bg-amber-300'}`}
-        >
-          <LayoutGrid size={24} /> O‘yinlar
-        </button>
-        {t.custom && t.mine && !confirmDel && (
-          <>
-            <button onClick={() => onEditSet(t)} className="inline-flex items-center gap-2 rounded-2xl border-2 border-violet-200 px-4 py-4 text-lg font-bold text-violet-800 hover:bg-violet-50" title="Tahrirlash">
-              <Pencil size={22} />
-            </button>
-            <button onClick={() => setConfirmDel(true)} className="inline-flex items-center gap-2 rounded-2xl border-2 border-rose-200 px-4 py-4 text-lg font-bold text-rose-700 hover:bg-rose-50" title="O‘chirish">
-              <Trash2 size={22} />
-            </button>
-          </>
-        )}
-      </div>
       {confirmDel && (
-        <div className="dp-pop mt-3 flex flex-wrap items-center gap-3 rounded-2xl bg-rose-50 p-3">
+        <div className="dp-pop mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-rose-50 p-3">
           <span className="flex-1 text-lg font-bold text-rose-800">To‘plam o‘chirilsinmi?</span>
-          <button onClick={() => onDeleteSet(t)} className="rounded-xl bg-rose-600 px-4 py-2 text-lg font-bold text-white hover:bg-rose-700">Ha, o‘chirish</button>
-          <button onClick={() => setConfirmDel(false)} className="rounded-xl bg-white px-4 py-2 text-lg font-bold text-slate-700 hover:bg-slate-100">Yo‘q</button>
+          <button type="button" onClick={() => onDeleteSet(t)} className="rounded-xl bg-rose-600 px-4 py-2 text-lg font-bold text-white hover:bg-rose-700">Ha, o‘chirish</button>
+          <button type="button" onClick={() => setConfirmDel(false)} className="rounded-xl bg-white px-4 py-2 text-lg font-bold text-slate-700 hover:bg-slate-100">Yo‘q</button>
         </div>
       )}
     </div>
@@ -28603,166 +28590,123 @@ function TopicCard({ t, i, onPick, onEditSet, onDeleteSet, locked, free, onLocke
 }
 
 function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, classInfo, onResults, onNewSet, onEditSet, onDeleteSet, freeIds = null, onLocked, guestNote }) {
-  const storeKey = `darsplay_open_bob_${subject?.id}_${grade}`;
+  const storeKey = `darsplay_topic_part_${subject?.id}_${grade}`;
   const [query, setQuery] = useState('');
-
   const groups = useMemo(() => {
     const list = [];
+    const customN = topics.filter((x) => x.custom).length;
     topics.forEach((t, i) => {
       if (t.extra) return;
       const name = t.custom ? 'Mening savollarim' : t.source ? t.source.split(' • ')[0] : 'Takrorlash';
       let g = list.find((x) => x.name === name);
       if (!g) { g = { name, items: [], custom: !!t.custom }; list.push(g); }
-      g.items.push({ t, i: t.custom ? -1 : i - topics.filter((x) => x.custom).length });
+      g.items.push({ t, i: t.custom ? -1 : i - customN });
     });
     return list;
   }, [topics]);
-
-  const [open, setOpen] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
-      if (Array.isArray(saved)) return saved;
-    } catch { /* */ }
-    return null;
+  const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
+  const [part, setPart] = useState(() => {
+    const withLast = groups.find((g) => g.items.some(({ t }) => t.id === lastTopicId));
+    if (withLast) return withLast.name;
+    try { const v = localStorage.getItem(storeKey); if (v && groups.some((g) => g.name === v)) return v; } catch { /* */ }
+    return groups.find((g) => !g.custom)?.name || groups[0]?.name;
   });
-  const openList = useMemo(() => {
-    if (open) return open;
-    const withLast = groups.find((g) => g.items.some(({ t }) => t.id === lastTopicId));
-    const first = groups.find((g) => !g.custom);
-    return [...new Set([withLast?.name, groups.find((g) => g.custom)?.name, !withLast ? first?.name : null].filter(Boolean))];
-  }, [open, groups, lastTopicId]);
-  const setOpenList = (next) => {
-    setOpen(next);
-    try { localStorage.setItem(storeKey, JSON.stringify(next)); } catch { /* */ }
-  };
-  const toggle = (name) => setOpenList(openList.includes(name) ? openList.filter((n) => n !== name) : [...openList, name]);
-  // Oxirgi ochilgan mavzu bobini avtomatik ochib qo‘yamiz
-  useEffect(() => {
-    const withLast = groups.find((g) => g.items.some(({ t }) => t.id === lastTopicId));
-    if (open && withLast && !open.includes(withLast.name)) setOpenList([...open, withLast.name]);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
+  const choose = (name) => { setPart(name); try { localStorage.setItem(storeKey, name); } catch { /* */ } };
+  const cur = groups.find((g) => g.name === part) || groups[0];
   const q = query.trim().toLowerCase();
-  const shownGroups = q
-    ? groups.map((g) => ({ ...g, items: g.items.filter(({ t }) => `${t.title} ${t.short || ''}`.toLowerCase().includes(q)) })).filter((g) => g.items.length)
-    : groups;
-  const regularCount = topics.filter((t) => !t.custom && !t.general && !t.extra).length;
-  const twinTopic = topics.find((t) => t.extra && t.twins);
+  const found = q ? flat.filter(({ t }) => `${t.title} ${t.short || ''}`.toLowerCase().includes(q)) : null;
+  const isLocked = (t) => !!freeIds && !freeIds.includes(t.id);
+  const lastIdx = flat.findIndex(({ t }) => t.id === lastTopicId);
+  const last = lastIdx >= 0 ? flat[lastIdx] : null;
+  const next = lastIdx >= 0 ? flat.slice(lastIdx + 1).find(({ t }) => !t.custom) : null;
+  const regularCount = flat.filter(({ t }) => !t.custom && !t.general).length;
+  const row = ({ t, i }) => (
+    <TopicRow key={t.id} t={t} i={i} onPick={onPick} onEditSet={onEditSet} onDeleteSet={onDeleteSet} current={t.id === lastTopicId}
+      locked={isLocked(t)} free={!!freeIds && freeIds.includes(t.id)} onLocked={onLocked} />
+  );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       <PageTitle
-        title="Mavzuni tanlang"
-        subtitle={`3-qadam: ${subject?.name}, ${grade}-sinf${classInfo ? ` • ${classInfo} sinf` : ''}`}
+        title={`${subject?.name || ''} • ${grade}-sinf`}
+        subtitle={`${classInfo ? `${classInfo} sinf • ` : ''}${regularCount} ta mavzu`}
         onBack={onBack}
         right={onResults && (
-          <button onClick={onResults} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300">
-            <Trophy size={24} /> Natijalar va reyting
+          <button type="button" onClick={onResults} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-lg font-black text-ink hover:bg-amber-50">
+            <Trophy size={22} className="text-amber-500" /> Natijalar
           </button>
         )}
       />
+      {guestNote}
 
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      {last && !q && !isLocked(last.t) && (
+        <div className="dp-sticker relative mb-6 overflow-hidden rounded-[1.75rem] bg-ink p-5 text-white md:p-6">
+          <div className="dp-girih pointer-events-none absolute inset-0 opacity-30" />
+          <div className={`relative grid gap-4 ${next ? 'md:grid-cols-2' : ''}`}>
+            {[[last, 'Oxirgi dars', 'Davom ettirish'], next && !isLocked(next.t) ? [next, 'Keyingi mavzu', 'Boshlash'] : null].filter(Boolean).map(([it, label, btn], k) => (
+              <div key={label} className={`flex items-center gap-4 rounded-2xl p-3 ${k ? 'bg-amber-400/15 ring-1 ring-amber-300/40' : 'bg-white/5 ring-1 ring-white/10'}`}>
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black ${k ? 'bg-amber-400 text-ink' : 'bg-white/10'}`}>{it.i + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-black uppercase tracking-wider text-amber-300">{label}</div>
+                  <div className="truncate text-lg font-black">{it.t.title}</div>
+                </div>
+                <button type="button" onClick={() => onPick(it.t.id, 'lesson')} className={`dp-btn shrink-0 rounded-xl px-4 py-2.5 text-base font-black ${k ? 'bg-amber-400 text-ink hover:bg-amber-300' : 'bg-white text-ink hover:bg-paper'}`}>{btn}</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mb-5 flex flex-wrap items-center gap-3">
         <div className="relative min-w-[16rem] flex-1">
           <Search size={22} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Mavzuni qidirish..."
-            className="w-full rounded-2xl border border-line/70 bg-white py-3 pl-12 pr-4 text-lg font-semibold outline-none focus:border-line focus:shadow-[0_18px_40px_-18px_rgba(200,150,47,.55)]"
-          />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Mavzuni qidirish..."
+            className="w-full rounded-2xl border border-line bg-white py-3.5 pl-12 pr-12 text-lg font-semibold outline-none focus:border-amber-400" />
+          {query && <button type="button" onClick={() => setQuery('')} aria-label="Tozalash" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X size={20} /></button>}
         </div>
-        {!q && groups.length > 2 && (
-          <>
-            <button onClick={() => setOpenList(groups.map((g) => g.name))} className="dp-btn rounded-2xl bg-white px-4 py-2.5 text-base font-extrabold text-ink hover:bg-amber-50">Hammasini ochish</button>
-            <button onClick={() => setOpenList([])} className="dp-btn rounded-2xl bg-white px-4 py-2.5 text-base font-extrabold text-ink hover:bg-amber-50">Hammasini yopish</button>
-          </>
-        )}
         {onNewSet && (
-          <button onClick={onNewSet} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-violet-600 px-5 py-3 text-lg font-black text-white hover:bg-violet-700">
-            <ListPlus size={24} /> O‘z savollarim
+          <button type="button" onClick={onNewSet} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-lg font-black text-violet-700 hover:bg-violet-50">
+            <ListPlus size={22} /> O‘z savollarim
           </button>
         )}
       </div>
-      {guestNote}
-
-      {twinTopic && !q && (() => {
-        const lockedTw = !!freeIds && !freeIds.includes(twinTopic.id);
-        const go = (mode) => (lockedTw ? onLocked?.(twinTopic) : onPick(twinTopic.id, mode));
-        const sample = twinTopic.twins.find((x) => x.k === 'om');
-        return (
-          <div className="dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-ink via-blue-900 to-blue-700 p-5 md:p-6 text-white">
-            <div className="dp-girih-ink pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
-            <div className="relative flex flex-wrap items-center gap-5">
-              {sample && (
-                <div className="flex items-center">
-                  <div className="h-20 w-20 -rotate-6 overflow-hidden rounded-2xl border-2 border-white/60 bg-white"><TwinPic pic={sample.pa} label={sample.a} /></div>
-                  <div className="z-10 -mx-3 flex h-12 min-w-12 items-center justify-center rounded-full border-2 border-white bg-amber-400 px-3 text-xl font-black text-ink">{sample.w}</div>
-                  <div className="h-20 w-20 rotate-6 overflow-hidden rounded-2xl border-2 border-white/60 bg-white"><TwinPic pic={sample.pb} label={sample.b} tone="b" /></div>
-                </div>
-              )}
-              <div className="min-w-[14rem] flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-2xl md:text-3xl font-black">Egizak so‘zlar</h3>
-                  <span className="rounded-full bg-amber-400 px-3 py-0.5 text-sm font-black text-ink">Yangi • 6 xil o‘yin</span>
-                  {lockedTw && <Lock size={20} className="text-amber-300" />}
-                </div>
-                <p className="mt-1 text-lg text-blue-100">{twinTopic.short}</p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <button onClick={() => go('lesson')} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white/15 px-5 py-3 text-lg font-black text-white hover:bg-white/25"><Lightbulb size={22} /> Qisqa dars</button>
-                <button onClick={() => go('game')} className="dp-btn dp-aura inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-6 py-3 text-lg font-black text-ink hover:bg-amber-300"><Play size={22} /> O‘ynash</button>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
 
       {regularCount === 0 && !topics.some((t) => t.custom) && (
         <div className="mb-5 flex items-start gap-3 rounded-2xl bg-blue-50 p-4 text-lg text-blue-900">
-          <Lightbulb size={24} className="mt-0.5 shrink-0" />
-          Bu sinf uchun darslik mavzulari tez orada qo‘shiladi. Hozircha umumiy takrorlash savollari bilan o‘ynashingiz yoki o‘z savollaringizni qo‘shishingiz mumkin.
+          <Lightbulb size={24} className="mt-0.5 shrink-0" /> Bu sinf uchun darslik mavzulari tez orada qo‘shiladi.
         </div>
       )}
 
-      {shownGroups.length === 0 && (
-        <div className="rounded-3xl border-2 border-dashed border-blue-200 bg-white p-10 text-center text-xl text-slate-500">«{query}» bo‘yicha mavzu topilmadi</div>
+      {found ? (
+        <div>
+          <div className="mb-3 text-base font-bold text-slate-500">«{query}» bo‘yicha {found.length} ta mavzu</div>
+          {found.length ? <div className="space-y-2.5">{found.map(row)}</div>
+            : <div className="rounded-3xl border-2 border-dashed border-line bg-white p-10 text-center text-xl text-slate-500">Mavzu topilmadi</div>}
+        </div>
+      ) : groups.length > 0 && (
+        <div className="grid items-start gap-5 lg:grid-cols-[300px_1fr]">
+          <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:sticky lg:top-24 lg:mx-0 lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:overflow-y-auto lg:px-0 lg:pb-0" aria-label="Bo‘limlar">
+            {groups.map((g) => {
+              const on = g === cur;
+              const nums = g.items.filter(({ i }) => i >= 0).map(({ i }) => i + 1);
+              return (
+                <button key={g.name} type="button" onClick={() => choose(g.name)}
+                  className={`flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-left transition lg:w-full ${on ? 'bg-ink text-white shadow-[0_14px_30px_-18px_rgba(27,36,64,.8)]' : 'bg-white text-ink ring-1 ring-line hover:ring-amber-300'}`}>
+                  <span className="min-w-0 flex-1">
+                    <span className="block max-w-[14rem] truncate text-base font-black lg:max-w-none lg:whitespace-normal lg:leading-snug">{g.custom ? '⭐ ' : ''}{g.name}</span>
+                    <span className={`block text-xs font-bold ${on ? 'text-amber-300' : 'text-slate-500'}`}>{g.items.length} mavzu{nums.length > 1 && nums[nums.length - 1] - nums[0] + 1 === nums.length ? ` • ${nums[0]}–${nums[nums.length - 1]}` : ''}</span>
+                  </span>
+                  {on && <ChevronRight size={20} className="hidden shrink-0 text-amber-300 lg:block" />}
+                </button>
+              );
+            })}
+          </nav>
+          <div>
+            <h2 className="mb-3 text-xl font-black text-ink md:text-2xl">{cur?.name}</h2>
+            <div key={cur?.name} className="dp-pop space-y-2.5">{(cur?.items || []).map(row)}</div>
+          </div>
+        </div>
       )}
-
-      <div className="space-y-4">
-        {shownGroups.map((g) => {
-          const isOpen = q ? true : openList.includes(g.name);
-          const nums = g.items.filter(({ i }) => i >= 0).map(({ i }) => i + 1);
-          return (
-            <section key={g.name} className={`dp-sticker-soft rounded-3xl ${g.custom ? 'bg-violet-50' : 'bg-paper'}`}>
-              <button
-                onClick={() => !q && toggle(g.name)}
-                className="flex w-full items-center gap-3 rounded-3xl px-5 py-4 text-left transition hover:bg-amber-50"
-                aria-expanded={isOpen}
-              >
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line text-white ${g.custom ? 'bg-violet-600' : 'bg-firuza-500'}`}>
-                  {g.custom ? <NotebookPen size={26} /> : <BookOpen size={26} />}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-xl md:text-2xl font-black text-ink">{g.name}</div>
-                  <div className="text-base font-semibold text-slate-500">
-                    {g.items.length} ta mavzu{nums.length > 1 ? ` • ${nums[0]}–${nums[nums.length - 1]}` : ''}
-                  </div>
-                </div>
-                {!q && <ChevronDown size={30} className={`shrink-0 text-blue-700 transition ${isOpen ? 'rotate-180' : ''}`} />}
-              </button>
-              {isOpen && (
-                <div className="dp-pop grid gap-4 px-4 pb-5 md:grid-cols-2">
-                  {g.items.map(({ t, i }) => (
-                    <TopicCard key={t.id} t={t} i={i} onPick={onPick} onEditSet={onEditSet} onDeleteSet={onDeleteSet}
-                      locked={!!freeIds && !freeIds.includes(t.id)} free={!!freeIds && freeIds.includes(t.id)} onLocked={onLocked} />
-                  ))}
-                </div>
-              )}
-            </section>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -30023,29 +29967,48 @@ function LessonScreen({ topic, onBack, onGames }) {
   );
 }
 
-function GameCard({ g, n, onPick, topic, featured, small, locked, onLocked }) {
+const GAME_CATS = [
+  { id: 'all', name: 'Hammasi' },
+  { id: 'team', name: 'Jamoaviy', ids: ['stations', 'boom', 'race'] },
+  { id: 'know', name: 'Bilim', ids: ['quiz', 'truefalse', 'millioner', 'qa'] },
+  { id: 'word', name: 'So‘z', ids: ['match', 'anagram', 'memory', 'hangman', 'sort'] },
+  { id: 'think', name: 'Fikrlash', ids: ['sequence', 'odd', 'debate', 'creative'] },
+  { id: 'spell', name: 'Imlo', ids: ['letters', 'spell'] },
+  { id: 'puzzle', name: 'Jumboq', ids: ['crossword', 'wordle', 'bee', 'groups', 'strands'] },
+  { id: 'fiz', name: 'Fizika', ids: ['units'] },
+];
+const GAME_HEX = {
+  'bg-amber-600': ['#C8962F', '#86601D'], 'bg-blue-600': ['#3D60B0', '#1D336C'], 'bg-indigo-600': ['#5262A3', '#2D375E'], 'bg-sky-600': ['#2F8FC4', '#1D5F86'],
+  'bg-emerald-600': ['#2E9E6E', '#1D6A4A'], 'bg-amber-500': ['#DCAE4A', '#A87A22'], 'bg-rose-500': ['#DC6A72', '#A63E4A'], 'bg-violet-600': ['#775C9E', '#43335C'],
+  'bg-teal-600': ['#2A9D8F', '#1E6964'], 'bg-fuchsia-600': ['#B3507E', '#82335A'], 'bg-indigo-800': ['#364273', '#1B2440'], 'bg-orange-500': ['#E08A3C', '#A85E1E'],
+  'bg-cyan-600': ['#2A97A8', '#1C6672'], 'bg-teal-700': ['#1E6964', '#123F3C'], 'bg-violet-700': ['#634A88', '#382B4C'], 'bg-emerald-700': ['#1D6A4A', '#0F3E2B'],
+  'bg-cyan-700': ['#1C6672', '#0F3D45'], 'bg-blue-700': ['#233F84', '#101C3B'], 'bg-firuza-600': ['#23827A', '#1E6964'], 'bg-fuchsia-700': ['#82335A', '#55203A'],
+  'bg-anor-500': ['#C4503F', '#A63E30'],
+};
+const gameGrad = (g) => { const [a, b] = GAME_HEX[g.color] || ['#3D60B0', '#1D336C']; return `linear-gradient(135deg, ${a}, ${b})`; };
+
+function GameTile({ g, n, onPick, big = false, locked, onLocked }) {
   const I = g.icon;
-  const unavailable = !gameAvailable(g.id, topic);
   return (
-    <button
-      disabled={unavailable}
-      onClick={() => (locked ? onLocked?.(g) : onPick(g.id))}
-      className={`group relative flex flex-col items-start overflow-hidden rounded-3xl bg-white text-left disabled:cursor-not-allowed disabled:opacity-50 ${
-        small ? 'dp-sticker-soft gap-3 p-5 enabled:hover:-translate-y-1' : 'dp-sticker dp-sticker-hover gap-4 p-6 md:p-8'
-      }`}
-    >
-      {n && <span className="dp-hand absolute right-5 top-2 text-6xl leading-none text-amber-400">{n}</span>}
-      {featured && <div className="dp-girih-ink pointer-events-none absolute inset-x-0 bottom-0 h-20 [mask-image:linear-gradient(to_top,black,transparent)]" />}
-      <div className={`relative flex items-center justify-center rounded-3xl border border-line ${g.color} text-white dp-bounce ${small ? 'h-14 w-14' : 'h-20 w-20'}`}>
-        <I size={small ? 30 : 42} />
+    <button type="button" onClick={() => (locked ? onLocked?.(g) : onPick(g.id))}
+      className={`group relative flex flex-col overflow-hidden rounded-[1.6rem] bg-white text-left ring-1 ring-line transition hover:-translate-y-1 hover:shadow-[0_24px_44px_-22px_rgba(27,36,64,.55)] ${big ? '' : ''}`}>
+      <div className={`relative flex items-center justify-between overflow-hidden ${big ? 'h-32 px-6' : 'h-24 px-5'}`} style={{ background: gameGrad(g) }}>
+        <span className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
+        <span className={`pointer-events-none absolute -right-6 -bottom-8 text-white/10 transition group-hover:scale-110`}><I size={big ? 150 : 110} /></span>
+        <span className={`relative flex items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm transition group-hover:scale-110 ${big ? 'h-16 w-16' : 'h-12 w-12'}`}><I size={big ? 34 : 26} /></span>
+        {n && <span className="dp-hand relative text-5xl leading-none text-white/80">{n}</span>}
+        {(g.hot) && !n && <span className="relative rounded-full bg-amber-300 px-2.5 py-0.5 text-xs font-black text-ink">Sevimli</span>}
       </div>
-      <div>
-        <div className={`${small ? 'text-xl' : 'text-2xl md:text-3xl'} relative font-black text-ink`}>{g.name}</div>
-        <div className={`mt-1 ${small ? 'text-base' : 'text-lg'} text-slate-500`}>{g.desc}</div>
+      <div className={`flex flex-1 flex-col ${big ? 'p-5' : 'p-4'}`}>
+        <div className={`font-black text-ink ${big ? 'text-2xl' : 'text-lg'}`}>{g.name}</div>
+        <div className={`mt-1 text-slate-500 ${big ? 'text-base' : 'text-sm'} line-clamp-2`}>{g.desc}</div>
+        {big && (
+          <span className="mt-4 inline-flex items-center gap-1.5 self-start rounded-xl bg-ganch px-3 py-2 text-base font-black text-ink transition group-hover:bg-amber-400">
+            <Play size={18} /> Boshlash
+          </span>
+        )}
       </div>
-      {unavailable && <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-bold text-slate-500">Bu mavzuda hali yo‘q</span>}
-      {!unavailable && locked && <span className="absolute inset-0 flex items-start justify-end bg-white/55 p-4"><span className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1 text-sm font-black text-white"><Lock size={14} /> Obuna bilan</span></span>}
-      {!unavailable && (g.fresh || g.hot) && !small && <span className="absolute left-24 top-5 rounded-full bg-anor-500 px-2 py-0.5 text-sm font-black text-white md:left-28 md:top-7">Yangi</span>}
+      {locked && <span className="absolute inset-0 flex items-start justify-end bg-white/55 p-4"><span className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1 text-sm font-black text-white"><Lock size={14} /> Obuna bilan</span></span>}
     </button>
   );
 }
@@ -30055,44 +30018,53 @@ function GameSelectScreen({ topic, topicIndex, onPick, onBack, freeLimit = null,
   const freeIds = freeLimit == null ? null : featuredIds.filter((id) => gameAvailable(id, topic)).slice(0, freeLimit);
   const isLocked = (id) => !!freeIds && !freeIds.includes(id);
   const featured = featuredIds.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean);
-  const rest = GAMES.filter((g) => !g.disabled && !featuredIds.includes(g.id) && !(g.id === 'units' && !gameAvailable('units', topic)));
-  const [showAll, setShowAll] = useState(false);
+  const others = GAMES.filter((g) => !g.disabled && !featuredIds.includes(g.id) && gameAvailable(g.id, topic));
+  const cats = GAME_CATS.filter((c) => c.id === 'all' || others.some((g) => c.ids.includes(g.id)));
+  const [cat, setCat] = useState('all');
+  const shown = cat === 'all' ? others : others.filter((g) => GAME_CATS.find((c) => c.id === cat)?.ids.includes(g.id));
   const random = () => {
     if (freeIds) { if (freeIds.length) onPick(freeIds[0]); return; }
-    const pool = featuredIds.length ? featuredIds : rest.filter((g) => gameAvailable(g.id, topic)).map((g) => g.id);
+    const pool = featuredIds.length ? featuredIds : others.map((g) => g.id);
     if (pool.length) onPick(pool[Math.floor(Math.random() * pool.length)]);
   };
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-      <PageTitle title="O‘yinni tanlang" subtitle={topic?.title} onBack={onBack} />
+    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
+      <PageTitle title="O‘yinni tanlang" subtitle={topic?.title} onBack={onBack}
+        right={(
+          <button type="button" onClick={random} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-ink px-5 py-3 text-lg font-black text-white hover:bg-blue-900">
+            <Dices size={22} className="text-amber-300" /> Tasodifiy o‘yin
+          </button>
+        )} />
       {freeIds && (
         <div className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-lg font-bold text-amber-900">
           <Gift size={22} className="shrink-0" /> Mehmon rejimida {GUEST_FREE_GAMES} ta o‘yin bepul: «{GAMES.find((g) => g.id === freeIds[0])?.name || '—'}». Qolgan o‘yinlar obuna bilan ochiladi.
         </div>
       )}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="dp-hand inline-flex  items-center gap-2 text-3xl text-anor-500">
-          <Doodle kind="sparkle" size={26} color="#E2463F" /> bu darsning o‘yinlari
-        </div>
-        <button onClick={random} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-xl font-black text-ink hover:bg-amber-300">
-          <Dices size={26} /> Tasodifiy o‘yin
-        </button>
-      </div>
-      <div className="dp-reveal dp-reveal-stagger grid grid-cols-2 gap-4 md:grid-cols-3">
-        {featured.map((g, i) => <GameCard key={g.id} g={g} n={i + 1} onPick={onPick} topic={topic} featured locked={isLocked(g.id)} onLocked={onLocked} />)}
-      </div>
-      {rest.length > 0 && (
-        <div className="mt-8">
-          <button onClick={() => setShowAll((v) => !v)} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xl font-black text-ink hover:bg-amber-50">
-            <LayoutGrid size={24} /> {showAll ? 'Boshqa o‘yinlarni yashirish' : `Boshqa o‘yinlar (${rest.length})`}
-            <ChevronDown size={24} className={`transition ${showAll ? 'rotate-180' : ''}`} />
-          </button>
-          {showAll && (
-            <div className="dp-pop mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-              {rest.map((g) => <GameCard key={g.id} g={g} onPick={onPick} topic={topic} small locked={isLocked(g.id)} onLocked={onLocked} />)}
+      {featured.length > 0 && (
+        <section>
+          <div className="mb-4 flex items-center gap-2 text-sm font-black uppercase tracking-wider text-amber-600"><Sparkles size={18} /> Bu dars uchun tavsiya</div>
+          <div className={`dp-reveal dp-reveal-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${featured.length === 4 ? 'xl:grid-cols-4' : featured.length === 5 ? 'xl:grid-cols-5' : ''}`}>
+            {featured.map((g, i) => <GameTile key={g.id} g={g} n={i + 1} big onPick={onPick} locked={isLocked(g.id)} onLocked={onLocked} />)}
+          </div>
+        </section>
+      )}
+      {others.length > 0 && (
+        <section className="mt-10">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <h2 className="mr-2 text-2xl font-black text-ink">Boshqa o‘yinlar</h2>
+            <div className="flex flex-wrap gap-1.5 rounded-2xl bg-white p-1.5 ring-1 ring-line">
+              {cats.map((c) => (
+                <button key={c.id} type="button" onClick={() => setCat(c.id)} className={`rounded-xl px-3.5 py-2 text-base font-black transition ${cat === c.id ? 'bg-ink text-amber-300' : 'text-slate-600 hover:bg-ganch'}`}>{c.name}</button>
+              ))}
             </div>
-          )}
-        </div>
+          </div>
+          <div key={cat} className="dp-pop grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {shown.map((g) => <GameTile key={g.id} g={g} onPick={onPick} locked={isLocked(g.id)} onLocked={onLocked} />)}
+          </div>
+        </section>
+      )}
+      {!featured.length && !others.length && (
+        <div className="rounded-3xl border-2 border-dashed border-line bg-white p-10 text-center text-xl text-slate-500">Bu mavzu uchun o‘yinlar tez orada qo‘shiladi.</div>
       )}
     </div>
   );
@@ -30751,6 +30723,263 @@ function OrbitPicker({ students, onPicked }) {
   );
 }
 
+/* ---------- Yangi tanlash usullari (2026-12): Ot poygasi, Lotereya, Bek sakraydi ---------- */
+function usePickPool(students) {
+  const [noRepeat, setNoRepeat] = useState(true);
+  const [used, setUsed] = useState([]);
+  const pool = noRepeat ? students.filter((s) => !used.includes(s)) : students;
+  const markUsed = (n) => setUsed((u) => (u.includes(n) ? u : [...u, n]));
+  return { noRepeat, setNoRepeat, used, setUsed, pool, markUsed };
+}
+
+function PickSide({ P, label, btnIcon, btnText, busy, onStart, chosen, onAgain, removeLabel, onReset }) {
+  return (
+    <div className="space-y-4">
+      <StageBtn icon={btnIcon} onClick={onStart} disabled={busy || P.pool.length === 0} className="w-full py-5 text-2xl">{btnText}</StageBtn>
+      <StageToggle checked={P.noRepeat} onChange={(v) => { P.setNoRepeat(v); onReset(); }}>Takrorlanmasin</StageToggle>
+      {chosen && !busy && <WinnerReveal name={chosen} compact onAgain={onAgain} removeLabel={removeLabel} />}
+      <div className="rounded-2xl bg-white/[.07] p-4 text-lg font-bold text-blue-100 ring-1 ring-white/10">
+        {label}: <b className="text-white">{P.pool.length}</b> ta o‘quvchi
+        {P.used.length > 0 && <button type="button" onClick={() => { P.setUsed([]); onReset(); }} className="ml-2 font-black text-amber-300 underline">qaytarish ({P.used.length})</button>}
+      </div>
+      {P.pool.length === 0 && <p className="rounded-2xl bg-anor-500/20 p-4 text-lg font-bold text-anor-100">{students0(P)}</p>}
+    </div>
+  );
+}
+const students0 = (P) => (P.used.length ? 'Hamma tanlandi — «qaytarish»ni bosing.' : 'Avval sinf ro‘yxatini kiriting.');
+
+/* Ot poygasi: 8 tagacha o‘quvchi yo‘lakda chopadi, birinchi marraga yetgan javob beradi */
+const RACE_MAX = 8;
+const RACE_COLORS = ['#DCAE4A', '#2A9D8F', '#3D60B0', '#C4503F', '#775C9E', '#E08A3C', '#1E7A6E', '#B3507E'];
+function RacePicker({ students, onPicked }) {
+  const P = usePickPool(students);
+  const [runners, setRunners] = useState(() => shuffle(P.pool).slice(0, RACE_MAX));
+  const [phase, setPhase] = useState('idle');
+  const [chosen, setChosen] = useState(null);
+  const [winIdx, setWinIdx] = useState(-1);
+  const refs = useRef([]);
+  const raf = useRef(0);
+  const poolKey = P.pool.join('|');
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  useEffect(() => { if (phase !== 'run') { setRunners(shuffle(P.pool).slice(0, RACE_MAX)); setWinIdx(-1); } }, [poolKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const place = (i, p) => { const el = refs.current[i]; if (el) { el.style.left = `${p * 100}%`; el.style.transform = `translate(-${p * 100}%, -50%)`; } };
+  const reset = () => { setChosen(null); setPhase('idle'); setWinIdx(-1); runners.forEach((_, i) => place(i, 0)); };
+  const start = (list = runners) => {
+    if (phase === 'run' || !list.length) return;
+    list.forEach((_, i) => place(i, 0));
+    const w = Math.floor(Math.random() * list.length);
+    const T = list.map((_, i) => (i === w ? 4300 : 5300 + Math.random() * 2800));
+    const seeds = list.map(() => Math.random() * 6.28);
+    setPhase('run'); setChosen(null); setWinIdx(-1);
+    let ticks = 0;
+    const tk = setInterval(() => { playSound('tick'); if (++ticks > 18) clearInterval(tk); }, 230);
+    const t0 = performance.now();
+    const step = (t) => {
+      const el = t - t0;
+      list.forEach((_, i) => {
+        const k = Math.min(1, el / T[i]);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        place(i, Math.max(0, Math.min(1, e + Math.sin(k * 9 + seeds[i]) * 0.05 * k * (1 - k) * 4)));
+      });
+      if (el < T[w]) raf.current = requestAnimationFrame(step);
+      else {
+        clearInterval(tk); place(w, 1);
+        setWinIdx(w); setPhase('done'); setChosen(list[w]); onPicked && onPicked(list[w]);
+      }
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+  const again = () => {
+    let next = runners;
+    if (P.noRepeat && chosen) { P.markUsed(chosen); next = shuffle(P.pool.filter((x) => x !== chosen)).slice(0, RACE_MAX); setRunners(next); }
+    setChosen(null); setPhase('idle');
+    setTimeout(() => start(next), 80);
+  };
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="rounded-[2rem] bg-[#2B5A3F] p-3 ring-1 ring-white/15 md:p-4">
+        <div className="space-y-2">
+          {runners.map((name, i) => (
+            <div key={name} className="relative h-14 overflow-hidden rounded-xl bg-[#3C7A55] md:h-16">
+              <div className="absolute inset-y-0 left-0 w-10 border-r-2 border-dashed border-white/40 bg-black/10 text-center text-lg font-black leading-[3.5rem] text-white/70 md:leading-[4rem]">{i + 1}</div>
+              <div className="absolute inset-y-0 right-0 w-5" style={{ backgroundImage: 'repeating-conic-gradient(#fff 0 25%, #1B2440 0 50%)', backgroundSize: '10px 10px' }} />
+              <div className="absolute inset-y-0 left-12 right-7">
+                <span ref={(el) => { refs.current[i] = el; }} className={`absolute top-1/2 inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-4 text-base font-black text-white shadow-lg md:text-lg ${winIdx === i ? 'ring-4 ring-amber-300' : ''}`}
+                  style={{ left: 0, transform: 'translate(0, -50%)', background: RACE_COLORS[i % RACE_COLORS.length] }}>
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/25 text-xl ${phase === 'run' ? 'dp-gallop' : ''}`}>🐎</span>{name}
+                </span>
+              </div>
+            </div>
+          ))}
+          {!runners.length && <div className="p-10 text-center text-xl font-bold text-white/80">{students0(P)}</div>}
+        </div>
+        {P.pool.length > RACE_MAX && <p className="mt-3 text-center text-sm font-bold text-white/70">Har poygaga {RACE_MAX} ta o‘quvchi tasodifiy chiqadi</p>}
+      </div>
+      <PickSide P={P} label="Poygada qatnashadi" btnIcon={Flag} btnText={phase === 'run' ? 'Chopmoqda…' : 'Poygani boshlash'} busy={phase === 'run'}
+        onStart={() => start()} chosen={chosen} onAgain={again} onReset={reset} />
+    </div>
+  );
+}
+
+/* Lotereya: sharlar baraban ichida aralashadi, bittasi tashqariga chiqadi */
+function LotteryPicker({ students, onPicked }) {
+  const P = usePickPool(students);
+  const [phase, setPhase] = useState('idle');
+  const [chosen, setChosen] = useState(null);
+  const [out, setOut] = useState(-1);
+  const boxRef = useRef(null);
+  const refs = useRef([]);
+  const sim = useRef({ balls: [], energy: 0.6, raf: 0 });
+  const poolKey = P.pool.join('|');
+  useEffect(() => {
+    sim.current.balls = P.pool.map(() => ({ x: (Math.random() - 0.5) * 120, y: (Math.random() - 0.5) * 120, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2 }));
+    setOut(-1);
+  }, [poolKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const st = sim.current;
+    const loop = () => {
+      const box = boxRef.current;
+      if (box) {
+        const R = box.clientWidth / 2 - 30;
+        st.balls.forEach((b, i) => {
+          if (b.out) return;
+          b.vx += (Math.random() - 0.5) * st.energy; b.vy += (Math.random() - 0.5) * st.energy + (st.energy < 1 ? 0.08 : 0);
+          b.vx *= 0.97; b.vy *= 0.97; b.x += b.vx; b.y += b.vy;
+          const d = Math.hypot(b.x, b.y);
+          if (d > R) {
+            const nx = b.x / d; const ny = b.y / d;
+            b.x = nx * R; b.y = ny * R;
+            const dot = b.vx * nx + b.vy * ny;
+            b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny;
+          }
+          const el = refs.current[i];
+          if (el) el.style.transform = `translate(-50%, -50%) translate(${b.x}px, ${b.y}px)`;
+        });
+      }
+      st.raf = requestAnimationFrame(loop);
+    };
+    st.raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(st.raf);
+  }, []);
+  const reset = () => { setChosen(null); setPhase('idle'); setOut(-1); sim.current.balls.forEach((b) => { b.out = false; }); };
+  const start = () => {
+    if (phase === 'mix' || !P.pool.length) return;
+    reset();
+    setPhase('mix');
+    const st = sim.current;
+    st.energy = 7;
+    let ticks = 0;
+    const tk = setInterval(() => { playSound('tick'); if (++ticks > 12) clearInterval(tk); }, 190);
+    setTimeout(() => {
+      st.energy = 0.6;
+      const idx = Math.floor(Math.random() * P.pool.length);
+      const b = st.balls[idx]; const el = refs.current[idx];
+      if (b) b.out = true;
+      if (el) {
+        const h = boxRef.current ? boxRef.current.clientWidth / 2 : 200;
+        el.style.transition = 'transform .9s cubic-bezier(.3,1.3,.5,1)';
+        el.style.transform = `translate(-50%, -50%) translate(0px, ${h + 46}px) scale(1.5)`;
+        setTimeout(() => { if (el) el.style.transition = ''; }, 950);
+      }
+      setOut(idx);
+      setTimeout(() => { const name = P.pool[idx]; setChosen(name); setPhase('done'); onPicked && onPicked(name); }, 950);
+    }, 2500);
+  };
+  const again = () => { if (P.noRepeat && chosen) P.markUsed(chosen); setChosen(null); setPhase('idle'); setTimeout(start, 120); };
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="relative mx-auto w-full max-w-[460px] pb-24">
+        <div ref={boxRef} className={`relative aspect-square w-full rounded-full bg-gradient-to-br from-white/15 to-white/[.03] ring-[10px] ring-amber-300/70 ${phase === 'mix' ? 'dp-shake-soft' : ''}`}
+          style={{ boxShadow: 'inset 0 0 60px rgba(255,255,255,.12), 0 30px 60px -30px rgba(0,0,0,.6)' }}>
+          <div className="pointer-events-none absolute left-[18%] top-[12%] h-[22%] w-[30%] rounded-full bg-white/15 blur-md" />
+          {P.pool.map((name, i) => (
+            <span key={name} ref={(el) => { refs.current[i] = el; }} title={name}
+              className={`absolute left-1/2 top-1/2 flex h-14 w-14 items-center justify-center rounded-full text-center text-[11px] font-black leading-tight text-white shadow-[inset_-6px_-8px_12px_rgba(0,0,0,.25),0_6px_12px_-6px_rgba(0,0,0,.6)] ${out === i ? 'z-20 ring-4 ring-amber-300' : ''} ${out >= 0 && out !== i ? 'opacity-50' : ''}`}
+              style={{ background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 40%), ${STAGE_COLORS[i % STAGE_COLORS.length]}` }}>
+              <span className="max-w-[3rem] truncate px-0.5">{name.split(' ')[0]}</span>
+            </span>
+          ))}
+        </div>
+        <div className="absolute bottom-6 left-1/2 h-16 w-20 -translate-x-1/2 rounded-b-2xl bg-white/10 ring-1 ring-white/20" />
+      </div>
+      <PickSide P={P} label="Barabanda" btnIcon={Dices} btnText={phase === 'mix' ? 'Aralashmoqda…' : 'Sharni chiqarish'} busy={phase === 'mix'}
+        onStart={start} chosen={chosen} onAgain={again} onReset={reset} />
+    </div>
+  );
+}
+
+/* Bek sakraydi: sinf maskoti ismlar ustida sakrab yuradi va bittasida to‘xtaydi */
+function BekPicker({ students, onPicked }) {
+  const P = usePickPool(students);
+  const [phase, setPhase] = useState('idle');
+  const [at, setAt] = useState(-1);
+  const [hop, setHop] = useState(0);
+  const [chosen, setChosen] = useState(null);
+  const [pos, setPos] = useState(null);
+  const wrapRef = useRef(null);
+  const tiles = useRef([]);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    const el = tiles.current[at]; const w = wrapRef.current;
+    if (!el || !w) { setPos(null); return; }
+    const a = el.getBoundingClientRect(); const b = w.getBoundingClientRect();
+    setPos({ x: a.left - b.left + a.width / 2, y: a.top - b.top });
+  }, [at, hop]);
+  const reset = () => { timers.current.forEach(clearTimeout); setChosen(null); setPhase('idle'); setAt(-1); };
+  const start = () => {
+    if (phase === 'hop' || !P.pool.length) return;
+    setChosen(null); setPhase('hop');
+    const n = P.pool.length;
+    const target = Math.floor(Math.random() * n);
+    const hops = n === 1 ? 1 : 14 + Math.floor(Math.random() * 5);
+    let cur = at >= 0 && at < n ? at : Math.floor(Math.random() * n);
+    let t = 0;
+    for (let k = 0; k < hops; k++) {
+      let nx = k === hops - 1 ? target : Math.floor(Math.random() * n);
+      if (n > 1 && nx === cur && k !== hops - 1) nx = (nx + 1) % n;
+      if (n > 1 && k === hops - 2 && nx === target) nx = (target + 1) % n;
+      cur = nx;
+      t += 110 + Math.pow(k / hops, 2.2) * 520;
+      const val = nx;
+      timers.current.push(setTimeout(() => { setAt(val); setHop((h) => h + 1); playSound('tick'); }, t));
+    }
+    timers.current.push(setTimeout(() => {
+      const name = P.pool[target];
+      setPhase('done'); setChosen(name); onPicked && onPicked(name);
+    }, t + 450));
+  };
+  const again = () => { if (P.noRepeat && chosen) { P.markUsed(chosen); setAt(-1); } setChosen(null); setPhase('idle'); setTimeout(start, 120); };
+  const cols = P.pool.length > 24 ? 'grid-cols-3 sm:grid-cols-5 lg:grid-cols-6' : P.pool.length > 12 ? 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-5' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div ref={wrapRef} className="relative pt-16">
+        <div className={`grid gap-2.5 ${cols}`}>
+          {P.pool.map((name, i) => (
+            <div key={name} ref={(el) => { tiles.current[i] = el; }}
+              className={`flex h-16 items-center justify-center rounded-2xl px-2 text-center text-base font-black transition md:text-lg ${at === i ? (phase === 'done' ? 'scale-105 bg-amber-400 text-ink shadow-[0_0_40px_-6px_rgba(232,198,115,.9)]' : 'bg-amber-200 text-ink') : 'bg-white/10 text-white ring-1 ring-white/15'}`}>
+              <span className="line-clamp-2 leading-tight">{name}</span>
+            </div>
+          ))}
+        </div>
+        {pos && (
+          <div className="pointer-events-none absolute z-10 transition-all duration-200 ease-out" style={{ left: pos.x, top: pos.y, transform: 'translate(-50%, -88%)' }}>
+            <div key={hop} className="dp-hop">
+              <MascotArt stage={2} color="kokbori" mood={phase === 'done' ? 'happy' : 'idle'} size={84} className="h-20 w-20" />
+            </div>
+          </div>
+        )}
+        {!pos && P.pool.length > 0 && (
+          <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"><MascotArt stage={2} color="kokbori" mood="idle" size={70} className="h-16 w-16" /></div>
+        )}
+        {!P.pool.length && <div className="p-10 text-center text-xl font-bold text-blue-100">{students0(P)}</div>}
+      </div>
+      <PickSide P={P} label="Maydonda" btnIcon={Star} btnText={phase === 'hop' ? 'Bek sakramoqda…' : 'Bekni yuborish'} busy={phase === 'hop'}
+        onStart={start} chosen={chosen} onAgain={again} onReset={reset} />
+    </div>
+  );
+}
+
 /* ---------- Sahna (modal) ---------- */
 function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onContinue, context }) {
   const [tab, setTab] = useState(initialTab || 'wheel');
@@ -30803,6 +31032,9 @@ function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onCon
           {tab === 'wheel' && <WheelPicker students={students} onPicked={setPicked} />}
           {tab === 'cards' && <CardsPicker students={students} onPicked={setPicked} />}
           {tab === 'orbit' && <OrbitPicker students={students} onPicked={setPicked} />}
+          {tab === 'race' && <RacePicker students={students} onPicked={setPicked} />}
+          {tab === 'lottery' && <LotteryPicker students={students} onPicked={setPicked} />}
+          {tab === 'bek' && <BekPicker students={students} onPicked={setPicked} />}
         </div>
       </div>
 
@@ -34339,9 +34571,9 @@ export default function DarsPlayApp() {
   const access = useMemo(() => teacherAccess(teacher), [teacher]);
   const allowed = useMemo(() => Object.keys(access), [access]);
   const gradesOf = (sid) => access[sid] || [];
-  // Paketda bitta fan bo‘lsa, fan tanlash ekrani o‘tkazib yuboriladi
-  const flowStart = isGuest ? ['login', 'subject'] : allowed.length === 1 ? ['home'] : ['home', 'subject'];
-  const startLesson = () => { if (allowed.length === 1) { setSubjectId(allowed[0]); resetTo(['home', 'grade']); } else resetTo(['home', 'subject']); };
+  // «Darslarim» ekrani (SubjectScreen) — faqat obunadagi fan va sinflar, sinf guruhlari bilan
+  const flowStart = isGuest ? ['login', 'subject'] : ['home', 'subject'];
+  const startLesson = () => resetTo(['home', 'subject']);
   const schoolClasses = useMemo(
     () => (teacher && !teacher.guest ? db.classes.filter((c) => normSchool(c.school) === normSchool(teacher.school)) : []),
     [db.classes, teacher]
@@ -34739,6 +34971,12 @@ export default function DarsPlayApp() {
     setSubjectId(sid); setGrade(g);
     if (isGuest) { setClassId(GUEST_CLASS_ID); resetTo([...flowStart, 'grade', 'topic']); } else resetTo([...flowStart, 'grade', 'class']);
   };
+  const quickOpenClass = (sid, g, cid) => {
+    if (!gradesOf(sid).includes(Number(g))) return;
+    if (cid !== classId) setGroups(null);
+    setSubjectId(sid); setGrade(g); setClassId(cid);
+    resetTo([...flowStart, 'grade', 'class', 'topic']);
+  };
   const resumeRecent = (r) => { if (!gradesOf(r.subjectId).includes(Number(r.grade))) return; setSubjectId(r.subjectId); setGrade(r.grade); setClassId(r.classId); setTopicId(r.topicId); setGroups(null); resetTo([...flowStart, 'grade', 'class', 'topic', 'lesson']); };
   const FLOW = ['subject', 'grade', 'class', 'topic'];
   const jumpTo = (key) => setHistory((h) => { const i = h.lastIndexOf(key); return i >= 0 ? h.slice(0, i + 1) : h; });
@@ -34877,7 +35115,7 @@ export default function DarsPlayApp() {
         )}
 
         {safeStep === 'subject' && (
-          <SubjectScreen allowed={allowed} guestNote={isGuest ? <GuestBanner onLogin={guestToLogin} /> : null} onBack={back} onPick={(id) => { if (allowed.includes(id)) { setSubjectId(id); go('grade'); } }} onQuick={quickOpen} />
+          <SubjectScreen allowed={allowed} gradesOf={gradesOf} schoolClasses={schoolClasses} isGuest={isGuest} guestNote={isGuest ? <GuestBanner onLogin={guestToLogin} /> : null} onBack={back} onPick={(id) => { if (allowed.includes(id)) { setSubjectId(id); go('grade'); } }} onQuick={quickOpen} onQuickClass={quickOpenClass} />
         )}
 
         {safeStep === 'grade' && (

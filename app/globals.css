@@ -447,3 +447,12 @@ html.dp-cursor-lg {
   .dp-scribble { animation: none !important; stroke-dashoffset: 0; }
   .dp-reel-in, .dp-reel-up, .dp-reel-pop, .dp-reel-grow, .dp-reel-grow-y, .dp-reel-hl, .dp-reel-wheel, .dp-reel-right { animation-duration: .01ms !important; animation-delay: 0s !important; }
 }
+
+/* ---------- Yangi tanlash usullari (2026-12) ---------- */
+@keyframes dpHop { 0% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.08, .9); } 50% { transform: translateY(-34px) scale(.96, 1.06); } 85% { transform: translateY(0) scale(1.06, .92); } 100% { transform: translateY(0) scale(1, 1); } }
+.dp-hop { animation: dpHop .32s ease-out; transform-origin: bottom center; }
+@keyframes dpGallop { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-6deg); } }
+.dp-gallop { animation: dpGallop .28s ease-in-out infinite; }
+@keyframes dpShakeSoft { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+.dp-shake-soft { animation: dpShakeSoft .25s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dp-gallop, .dp-shake-soft { animation: none !important; } }
