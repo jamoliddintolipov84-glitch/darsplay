@@ -24612,7 +24612,7 @@ function MascotThumb({ cls, onOpen, rank }) {
 }
 
 /** Maskot sahnasi — proyektor uchun bitta ekranga sig‘adigan katta sahna. */
-function MascotStage({ cls, classes = [], onClose }) {
+function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
   const m = useMascot(cls.id);
   const st = mascotStage(m.xp);
   const cur = MASCOT_STAGES[st];
@@ -24631,9 +24631,10 @@ function MascotStage({ cls, classes = [], onClose }) {
     return () => { window.removeEventListener('keydown', h); document.body.style.overflow = prev; };
   }, [onClose, editing]);
   const joy = (ms = 1400) => { setMood('happy'); clearTimeout(moodT.current); moodT.current = setTimeout(() => setMood('idle'), ms); };
-  const cheer = (n) => { mascotAdd(cls.id, n, 'Ustoz rag‘bati', 'silent'); playSound('correct'); joy(); };
+  const cheer = (n) => { if (!canEdit) return; mascotAdd(cls.id, n, 'Ustoz rag‘bati', 'silent'); playSound('correct'); joy(); };
   const pet = () => { playSound('flip'); joy(1200); };
   const toggleWear = (id) => {
+    if (!canEdit) return;
     const set = new Set(worn);
     if (set.has(id)) set.delete(id); else set.add(id);
     mascotUpdate(cls.id, { wear: [...set] });
@@ -24707,7 +24708,7 @@ function MascotStage({ cls, classes = [], onClose }) {
               ) : (
                 <>
                   <span className="text-5xl font-black tracking-tight">{m.name}</span>
-                  <button onClick={() => { setName(m.name); setEditing(true); }} aria-label="Ismini o‘zgartirish" data-tip="Ismini o‘zgartirish" className="rounded-xl bg-white/10 p-2 ring-1 ring-white/15 hover:bg-white/20"><Pencil size={20} /></button>
+                  {canEdit && <button onClick={() => { setName(m.name); setEditing(true); }} aria-label="Ismini o‘zgartirish" data-tip="Ismini o‘zgartirish" className="rounded-xl bg-white/10 p-2 ring-1 ring-white/15 hover:bg-white/20"><Pencil size={20} /></button>}
                 </>
               )}
             </div>
@@ -24725,25 +24726,29 @@ function MascotStage({ cls, classes = [], onClose }) {
               <div className="mt-3 h-4 overflow-hidden rounded-full bg-white/15">
                 <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-amber-500 transition-[width] duration-700" style={{ width: `${pct}%` }} />
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
+              {canEdit ? <div className="mt-3 flex flex-wrap gap-2">
                 <button onClick={() => cheer(1)} className="dp-btn rounded-2xl bg-amber-400 px-5 py-2.5 text-xl font-black text-ink hover:bg-amber-300">+1 ⭐</button>
                 <button onClick={() => cheer(5)} className="dp-btn rounded-2xl bg-amber-400 px-5 py-2.5 text-xl font-black text-ink hover:bg-amber-300">+5 ⭐</button>
                 <button onClick={() => mascotAdd(cls.id, -1, 'Tuzatish', 'silent')} disabled={!m.xp} className="rounded-2xl bg-white/10 px-4 py-2.5 text-lg font-black ring-1 ring-white/15 hover:bg-white/20 disabled:opacity-40">−1</button>
-              </div>
+              </div> : (
+                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-white/10 px-3 py-2.5 text-sm font-bold text-blue-100 ring-1 ring-white/15">
+                  <Lock size={16} className="mt-0.5 shrink-0 text-amber-300" /> Faqat ko‘rish. Bekni shu sinfda dars o‘tadigan ustoz o‘zgartira oladi.
+                </div>
+              )}
               <div className="mt-2 text-xs font-semibold text-blue-200">O‘yinda har 10 ball = 1 ⭐ • «Sinf tinchligi»da 30 soniya jimlik = 1 ⭐</div>
             </div>
 
             <div className={`${panel} min-h-0 flex-1 overflow-y-auto`}>
               <div className="flex items-center justify-between">
                 <div className="dp-kicker text-amber-300">Milliy kiyimlar</div>
-                <div className="text-xs font-bold text-blue-200">Ochilganini bosib kiydiring/yeching</div>
+                <div className="text-xs font-bold text-blue-200">{canEdit ? 'Ochilganini bosib kiydiring/yeching' : 'Faqat ko‘rish'}</div>
               </div>
               <div className="mt-3 grid grid-cols-4 gap-2">
                 {MASCOT_ITEMS.map((it) => {
                   const open = m.xp >= it.at;
                   const on = worn.includes(it.id);
                   return (
-                    <button key={it.id} disabled={!open} onClick={() => toggleWear(it.id)} aria-pressed={on}
+                    <button key={it.id} disabled={!open || !canEdit} onClick={() => toggleWear(it.id)} aria-pressed={on}
                       className={`flex flex-col items-center rounded-xl p-1.5 text-center transition ${open ? (on ? 'bg-amber-400 text-ink ring-2 ring-amber-200' : 'bg-white/15 text-white hover:bg-white/25') : 'bg-white/5 text-blue-200 ring-1 ring-white/10'}`}>
                       <span className={open ? '' : 'opacity-30 grayscale'}><MascotItemIcon id={it.id} /></span>
                       <span className="mt-0.5 text-[11px] font-black leading-tight">{it.n}</span>
@@ -24754,8 +24759,8 @@ function MascotStage({ cls, classes = [], onClose }) {
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="text-sm font-bold text-blue-100">Rangi:</span>
-                {Object.entries(MASCOT_COLORS).map(([k, v]) => (
-                  <button key={k} aria-label={v.name} data-tip={v.name} onClick={() => mascotUpdate(cls.id, { color: k })}
+                {Object.entries(MASCOT_COLORS).filter(([k]) => canEdit || k === m.color).map(([k, v]) => (
+                  <button key={k} aria-label={v.name} data-tip={v.name} disabled={!canEdit} onClick={() => canEdit && mascotUpdate(cls.id, { color: k })}
                     className={`h-9 w-9 rounded-full ring-offset-2 ring-offset-ink transition ${m.color === k ? 'ring-4 ring-amber-300' : 'ring-1 ring-white/30'}`} style={{ background: v.body }} />
                 ))}
               </div>
@@ -25345,13 +25350,19 @@ async function remoteLoadData(profile) {
   }
   const { data: sets, error: sErr } = await supabase.from('custom_sets').select('*').order('updated_at', { ascending: false });
   if (sErr) throw sErr;
-  if (profile.role !== 'admin') mascotRemoteSync((classes || []).map((c) => c.id));
+  let myClasses = null;
+  if (profile.role !== 'admin') {
+    const { data: ct, error: ctErr } = await supabase.from('class_teachers').select('class_id').eq('teacher_id', profile.id);
+    myClasses = ctErr ? null : (ct || []).map((r) => r.class_id); // null — jadval yo‘q/xato: cheklamaymiz
+    mascotRemoteSync((classes || []).filter((c) => !myClasses || myClasses.includes(c.id) || c.created_by === profile.id).map((c) => c.id));
+  }
   return {
     version: 1,
     admin: { login: profile.role === 'admin' ? profile.login : 'admin', password: '' },
     teachers,
     classes: (classes || []).map(mapClassRow),
     customSets: (sets || []).map(mapSetRow),
+    myClasses,
   };
 }
 
@@ -34865,6 +34876,25 @@ export default function DarsPlayApp() {
     updateDb((d) => ({ ...d, customSets: (d.customSets || []).filter((x) => x.id !== t.customId) }));
   };
 
+  /** O‘qituvchi shu sinfda dars o‘tadimi: sinfni yaratgan yoki shu sinfni tanlab dars boshlagan. Faqat shunday ustoz Bekni o‘zgartiradi. */
+  const teachesClass = (c) => {
+    if (!c || !teacher || isGuest) return false;
+    if (c.createdBy === teacher.id) return true;
+    if (REMOTE) return db.myClasses == null ? true : db.myClasses.includes(c.id);
+    return (db.classTeachers || []).some((x) => x.c === c.id && x.t === teacher.id);
+  };
+  const joinClass = (c) => {
+    if (!c || !teacher || isGuest || teachesClass(c)) return;
+    if (!Object.values(access).some((gs) => (gs || []).includes(c.grade))) return;
+    if (REMOTE) {
+      updateDb((d) => ({ ...d, myClasses: [...(d.myClasses || []), c.id] }));
+      supabase.from('class_teachers').insert({ class_id: c.id, teacher_id: teacher.id }).then(({ error }) => {
+        if (error && error.code !== '23505') console.warn('Sinfga qo‘shilish:', errText(error));
+      });
+    } else updateDb((d) => ({ ...d, classTeachers: [...(d.classTeachers || []), { c: c.id, t: teacher.id }] }));
+  };
+  useEffect(() => { if (selectedClass) joinClass(selectedClass); }, [selectedClass?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const createClass = async (letter, list) => {
     let c;
     if (REMOTE) {
@@ -34999,7 +35029,7 @@ export default function DarsPlayApp() {
       <NoiseMeterHost />
       {safeStep === 'play' && !isGuest && selectedClass && !finished && <MascotCorner cls={selectedClass} total={teams.reduce((a, t) => a + (t.score || 0), 0)} onOpen={(c) => setMascotCls(c)} />}
       {!isGuest && teacher && <MascotToastHost onOpen={(id) => { const c = schoolClasses.find((x) => x.id === id); if (c) setMascotCls(c); }} />}
-      {mascotCls && <MascotStage cls={mascotCls} classes={schoolClasses} onClose={() => setMascotCls(null)} />}
+      {mascotCls && <MascotStage cls={mascotCls} classes={schoolClasses} canEdit={teachesClass(mascotCls)} onClose={() => setMascotCls(null)} />}
       <style>{`
         @keyframes dpPop { from { opacity: 0; transform: scale(.96) translateY(6px); } to { opacity: 1; transform: none; } }
         @keyframes dpShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
