@@ -2,8 +2,9 @@
 import { OT6_CH1 } from './ot6-chuqur-1';
 import { OT6_CH2 } from './ot6-chuqur-2';
 import { OT6_CH3 } from './ot6-chuqur-3';
+import { OT6_CH4 } from './ot6-chuqur-4';
 
-export const OT6_CH = { ...OT6_CH1, ...OT6_CH2, ...OT6_CH3 };
+export const OT6_CH = { ...OT6_CH1, ...OT6_CH2, ...OT6_CH3, ...OT6_CH4 };
 
 // Darslikdagi audiomatnlarning YouTube’dagi o‘qilishi (embed ruxsati tekshirilgan, 2026-12-11).
 const yt = (id, page, title, dur) => ({
