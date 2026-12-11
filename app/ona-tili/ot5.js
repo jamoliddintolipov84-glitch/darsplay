@@ -1,13 +1,14 @@
 /* 5-sinf Ona tili (darslik «Ona tili 5», 1-qism, K. Mavlonova va boshq., Novda Edutainment, 2024; taqvim-mavzu reja 2026–2027).
    Slaydlar ot5-darslar-N.js, o‘yin ma’lumotlari ot5-mavzular-N.js fayllarida (ixcham shakl). */
 import { OT5_T1 } from './ot5-mavzular-1';
+import { OT5_T2 } from './ot5-mavzular-2';
 import { tozalaDars } from './ot6-tozalash';
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
 function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 
-export const ONA_TILI_5_ALL = [...OT5_T1].map((t) => ({
+export const ONA_TILI_5_ALL = [...OT5_T1, ...OT5_T2].map((t) => ({
   ...t,
   // reveal/vs/mission ustoz talabiga ko‘ra jadval va eslatmaga almashtiriladi (ot6-tozalash.js)
   lesson: tozalaDars(t.lesson || []),

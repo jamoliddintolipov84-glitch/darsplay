@@ -10,6 +10,8 @@ export const TOPIC_ART = {
   'ot5-5': 'dombra',
   'ot5-7': 'bog',
   'ot5-9': 'qushlar',
+  'ot5-14': 'vatan',
+  'ot5-18': 'rasadxona',
   'ot6-1': 'til',
   'ot6-2': 'shahar',
   'ot6-3': 'sher',
