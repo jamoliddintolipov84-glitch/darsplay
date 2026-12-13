@@ -493,3 +493,10 @@ html.dp-cursor-lg {
 .dp-slide-next { animation: dpSlideNext .55s cubic-bezier(.2,.8,.2,1) both; transform-origin: 0 50%; }
 .dp-slide-prev { animation: dpSlidePrev .55s cubic-bezier(.2,.8,.2,1) both; transform-origin: 100% 50%; }
 @media (prefers-reduced-motion: reduce) { .dp-screen3d, .dp-slide-next, .dp-slide-prev, .dp-glare { animation: none !important; } }
+
+/* Maskot mukofotlari: kiyilganda paydo bo‘ladi, plash yengil hilpiraydi */
+@keyframes dpItemIn { 0% { opacity: 0; transform: translateY(-8%) scale(.6); } 70% { opacity: 1; transform: translateY(1%) scale(1.08); } 100% { opacity: 1; transform: none; } }
+.dp-item-in { transform-box: fill-box; transform-origin: center; animation: dpItemIn .55s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes dpCape { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-2.5deg); } }
+.dp-cape { transform-box: fill-box; transform-origin: 50% 0; animation: dpCape 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dp-item-in, .dp-cape { animation: none !important; } }

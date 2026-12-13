@@ -8,6 +8,7 @@
  */
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { createClient } from '@supabase/supabase-js';
 import {
   Play, LogOut, Send, ArrowLeft, ArrowRight, ChevronRight, ChevronLeft, BookOpen,
@@ -24315,13 +24316,13 @@ const mascotKind = (k) => MASCOT_KINDS[k] || MASCOT_KINDS.bori;
 /** Bo‘ridan boshqa maskotlar uchun umumiy daraja nomlari */
 const MASCOT_STAGES_GEN = [
   { n: 'Uyquda', hint: 'Hali shirin uyquda… Yulduz yig‘ib uyg‘oting!' },
-  { n: 'Uyg‘ondi', hint: 'Ko‘zini ochdi va sinfni tanidi!' },
-  { n: 'Sho‘x', hint: 'Sinf bo‘ylab quvnoq yugurmoqda.' },
-  { n: 'Chaqqon', hint: 'Har bir to‘g‘ri javobga tayyor.' },
-  { n: 'Bilimdon', hint: 'Endi uni hech bir savol qo‘rqitmaydi.' },
-  { n: 'Dovyurak', hint: 'Bellashuvlarda sinfni oldinga boshlaydi.' },
+  { n: 'Uyg‘ondi', hint: 'Ko‘zini ochdi! Bo‘ynida birinchi omad tumori.' },
+  { n: 'Sho‘x', hint: 'Ko‘ksida oltin «Bilimdon» nishoni porlayapti.' },
+  { n: 'Chaqqon', hint: 'Kitobxon ko‘zoynagini taqdi — endi har harfni ko‘radi.' },
+  { n: 'Bilimdon', hint: 'Yelkasiga ipak atlas plash yopdi.' },
+  { n: 'Dovyurak', hint: 'A’lochi medalini oldi — sinfning faxri!' },
   { n: 'Sinf begi', hint: 'Oltin toj kiydi — sinfning haqiqiy begi!' },
-  { n: 'Afsonaviy', hint: 'Afsonalardagi qahramonga aylandi! Eng yuqori daraja.' },
+  { n: 'Afsonaviy', hint: 'Atrofida yulduzli nur — afsonaviy qahramon! Eng yuqori daraja.' },
 ];
 const mascotStageInfo = (m, st) => (m?.kind && m.kind !== 'bori' ? { ...MASCOT_STAGES[st], ...MASCOT_STAGES_GEN[st] } : MASCOT_STAGES[st]);
 const mascotIsImg = (m) => !!mascotKind(m?.kind).img;
@@ -24333,8 +24334,8 @@ const MASCOT_COLORS = {
   qor: { name: 'Qorbo‘ri', body: '#D5DCE6', dark: '#9BA6B7', light: '#FFFFFF' },
   tun: { name: 'Tun', body: '#454C61', dark: '#2A3042', light: '#C3CAD9' },
 };
-const mascotUnlocked = (xp) => MASCOT_ITEMS.filter((it) => xp >= it.at).map((it) => it.id);
-const mascotWorn = (m) => { const un = mascotUnlocked(m.xp); return Array.isArray(m.wear) ? m.wear.filter((w) => un.includes(w)) : un; };
+const mascotUnlocked = (xp, kind = 'bori') => (MASCOT_KINDS[kind]?.img ? MASCOT_ITEMS_IMG : MASCOT_ITEMS).filter((it) => xp >= it.at).map((it) => it.id);
+const mascotWorn = (m) => { const un = mascotUnlocked(m.xp, m.kind); return Array.isArray(m.wear) ? m.wear.filter((w) => un.includes(w)) : un; };
 let mascotDb = {};
 try { mascotDb = JSON.parse(localStorage.getItem(MASCOT_KEY) || '{}') || {}; } catch { /* server */ }
 const mascotListeners = new Set();
@@ -24444,7 +24445,7 @@ function mascotAdd(id, n, reason, label) {
       .catch(() => { mascotPending([...mascotPending(), { id, n, r: reason }]); });
   }
   const after = mascotStage(xp);
-  const newItems = MASCOT_ITEMS.filter((it) => m.xp < it.at && xp >= it.at);
+  const newItems = mascotItemsFor(m.kind).filter((it) => m.xp < it.at && xp >= it.at);
   mascotEventListeners.forEach((f) => f({ id, n, reason, label, name: m.name, color: m.color, kind: m.kind, xp, wear: mascotWorn({ ...m, xp }), newItems, stage: after, levelUp: after > before }));
 }
 function useMascot(id) {
@@ -24456,7 +24457,7 @@ function useMascot(id) {
 /** «Bek» bo‘ri rasmi (o‘zimiz chizgan SVG). wear — kiyilgan buyumlar ro‘yxati. */
 function MascotArt({ stage = 0, color = 'kulrang', mood = 'idle', wear = [], size = 200, className = '', style, kind = 'bori' }) {
   const K = mascotKind(kind);
-  if (K.img) return <MascotImg K={K} stage={stage} mood={mood} size={size} className={className} style={style} />;
+  if (K.img) return <MascotImg K={K} kindId={kind} stage={stage} mood={mood} size={size} className={className} style={style} wear={wear} />;
   const c = MASCOT_COLORS[color] || MASCOT_COLORS.kulrang;
   const w = new Set(wear);
   const happy = mood === 'happy';
@@ -24624,30 +24625,164 @@ function MascotItemIcon({ id, size = 34 }) {
     chopon: <><path d="M8 36 L6 10 Q20 2 34 10 L32 36 Z" fill="#1E4E9C" /><path d="M12 36 L14 8 M28 36 L26 8" stroke="#F2C14E" strokeWidth="3" /><path d="M16 36 L18 10 L22 10 L24 36 Z" fill="#E2463F" /></>,
     dutor: <g transform="translate(20 22) rotate(30)"><rect x="-1.5" y="-20" width="3" height="18" fill="#8B5A2B" /><ellipse cx="0" cy="4" rx="7" ry="9" fill="#C27C3A" /></g>,
     salla: <><path d="M4 26 C2 8, 38 8, 36 26 Q20 32 4 26 Z" fill="#FBF7EF" stroke="#D8CBB2" strokeWidth="2" /><path d="M20 14 C24 6, 30 4, 34 0" stroke="#F2C14E" strokeWidth="3" fill="none" /><circle cx="20" cy="16" r="3.5" fill="#C8302A" /></>,
+    nishon: <><path d={starPath(16)} transform="translate(20 20)" fill="#E8C673" stroke="#8A5A14" strokeWidth="1.5" /><path d={starPath(8, 0.6)} transform="translate(20 20) rotate(22.5)" fill="#2A4C9A" /><circle cx="20" cy="20" r="2.5" fill="#7FCFC4" /></>,
+    kozoynak: <><circle cx="12" cy="21" r="7" fill="rgba(180,220,255,.5)" stroke="#1B2440" strokeWidth="2.5" /><circle cx="28" cy="21" r="7" fill="rgba(180,220,255,.5)" stroke="#1B2440" strokeWidth="2.5" /><path d="M19 19 q1 -2 2 0" stroke="#1B2440" strokeWidth="2.5" fill="none" /></>,
+    plash: <><path d="M12 6 L28 6 L36 36 Q20 39 4 36 Z" fill="#7A2E55" /><path d="M16 7 L12 36 M24 7 L28 36" stroke="#E8C673" strokeWidth="3" /><path d="M20 7 L20 37" stroke="#C4503F" strokeWidth="3" /></>,
+    medal: <><path d="M12 2 L20 20 L28 2" stroke="#233F84" strokeWidth="5" fill="none" /><circle cx="20" cy="26" r="10" fill="#E8C673" stroke="#8A5A14" strokeWidth="2" /><path d={starPath(5, 0.45, 5)} transform="translate(20 26)" fill="#FFF8DE" /></>,
+    toj: <><path d="M5 32 L5 16 L12 22 L16 8 L20 18 L24 8 L28 22 L35 16 L35 32 Z" fill="#E8C673" stroke="#8A5A14" strokeWidth="2" strokeLinejoin="round" /><rect x="5" y="27" width="30" height="5" fill="#C4503F" /><circle cx="20" cy="29.5" r="2" fill="#FFF4C2" /></>,
     aura: <><circle cx="20" cy="20" r="16" fill="#7FB2FF" opacity=".5" /><path d="M24 6 a10 10 0 1 0 8 16 a8 8 0 1 1 -8 -16 Z" fill="#F7D774" /></>,
   };
   return <svg viewBox="0 0 40 40" style={box} aria-hidden="true">{icons[id]}</svg>;
 }
 
 /** Kichik maskot kartochkasi (bosh sahifa uchun). */
-/** Rasmli maskot: darajaga qarab kattalashadi, 5-darajadan nur, 7-dan toj; kayfiyatga qarab sakraydi/chayqaladi. */
-function MascotImg({ K, stage = 0, mood = 'idle', size = 200, className = '', style }) {
+/* Rasmli maskotlar uchun kiyiladigan mukofotlar (2026-12-13).
+   Har bir rasm uchun bosh, ko‘z, bo‘yin, ko‘krak, yelka nuqtalari (rasm eni/bo‘yiga nisbatan). */
+const MASCOT_ITEMS_IMG = [
+  { id: 'tumor', n: 'Tumor', at: 10, d: 'Bo‘yinda — omad tumori' },
+  { id: 'nishon', n: 'Bilimdon nishoni', at: 30, d: 'Ko‘krakda oltin girih nishon' },
+  { id: 'kozoynak', n: 'Ko‘zoynak', at: 60, d: 'Kitobxon ko‘zoynagi' },
+  { id: 'plash', n: 'Atlas plash', at: 100, d: 'Yelkada ipak atlas' },
+  { id: 'medal', n: 'A’lochi medali', at: 160, d: 'Oltin medal' },
+  { id: 'toj', n: 'Oltin toj', at: 250, d: 'Sinf begi toji' },
+  { id: 'aura', n: 'Afsonaviy nur', at: 400, d: 'Yulduzli nur' },
+];
+const MASCOT_ANCHORS = {
+  qoplon: { w: 395, h: 520, head: [0.48, 0.035, 0.42], eyes: [0.49, 0.18, 0.3], neck: [0.47, 0.31], chest: [0.4, 0.43], sh: [0.24, 0.7, 0.33], bottom: 0.8 },
+  burgut: { w: 502, h: 502, head: [0.65, 0.02, 0.22], eyes: [0.66, 0.075, 0.13], neck: [0.58, 0.25], chest: [0.52, 0.4], sh: [0.4, 0.7, 0.27], bottom: 0.78 },
+  alabay: { w: 353, h: 520, head: [0.52, 0.012, 0.42], eyes: [0.51, 0.135, 0.28], neck: [0.52, 0.31], chest: [0.48, 0.44], sh: [0.24, 0.84, 0.34], bottom: 0.82 },
+  bugu: { w: 271, h: 520, head: [0.45, 0.17, 0.32], eyes: [0.45, 0.245, 0.26], neck: [0.46, 0.38], chest: [0.46, 0.49], sh: [0.26, 0.72, 0.42], bottom: 0.84 },
+  jayron: { w: 277, h: 520, head: [0.52, 0.12, 0.3], eyes: [0.52, 0.215, 0.28], neck: [0.52, 0.36], chest: [0.52, 0.48], sh: [0.36, 0.72, 0.42], bottom: 0.78 },
+  lochin: { w: 426, h: 507, head: [0.37, 0.02, 0.36], eyes: [0.38, 0.165, 0.27], neck: [0.42, 0.31], chest: [0.42, 0.41], sh: [0.16, 0.66, 0.34], bottom: 0.8 },
+  silovsin: { w: 309, h: 516, head: [0.5, 0.15, 0.5], eyes: [0.52, 0.25, 0.38], neck: [0.5, 0.4], chest: [0.45, 0.51], sh: [0.14, 0.86, 0.45], bottom: 0.82 },
+  ayiq: { w: 347, h: 520, head: [0.48, 0.015, 0.5], eyes: [0.48, 0.18, 0.32], neck: [0.48, 0.37], chest: [0.48, 0.48], sh: [0.08, 0.9, 0.41], bottom: 0.86 },
+  tulki: { w: 353, h: 502, head: [0.45, 0.1, 0.42], eyes: [0.43, 0.25, 0.3], neck: [0.45, 0.42], chest: [0.45, 0.53], sh: [0.2, 0.72, 0.46], bottom: 0.84 },
+  boyqush: { w: 303, h: 478, head: [0.52, 0.02, 0.62], eyes: null, neck: [0.5, 0.43], chest: [0.5, 0.53], sh: [0.1, 0.92, 0.46], bottom: 0.88 },
+};
+const mascotItemsFor = (kind) => (mascotKind(kind).img ? MASCOT_ITEMS_IMG : MASCOT_ITEMS);
+
+const starPath = (R, k = 0.62, n = 8) => Array.from({ length: n * 2 }, (_, i) => {
+  const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2;
+  const r = i % 2 ? R * k : R;
+  return `${i ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(2)},${(Math.sin(a) * r).toFixed(2)}`;
+}).join(' ') + 'Z';
+
+/** Plash — rasm orqasida chiziladi */
+function MascotCape({ A }) {
+  const { w, h } = A;
+  const [x1, x2, y] = A.sh;
+  const L = x1 * w; const R = x2 * w; const T = y * h; const B = A.bottom * h; const sp = (R - L) * 0.22;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+      <defs>
+        <pattern id={`ikat-${w}`} width="36" height="60" patternUnits="userSpaceOnUse">
+          <rect width="36" height="60" fill="#7A2E55" />
+          <path d="M0 0 h9 v60 h-9z" fill="#C4503F" /><path d="M18 0 h9 v60 h-9z" fill="#E8C673" />
+          <path d="M9 10 q4.5 10 0 20 q-4.5 10 0 20" stroke="#2A9D8F" strokeWidth="4" fill="none" />
+          <path d="M27 0 q4.5 10 0 20 q-4.5 10 0 20 q4.5 10 0 20" stroke="#FBF7EF" strokeWidth="3" fill="none" />
+        </pattern>
+        <linearGradient id={`capeShade-${w}`} x1="0" x2="1"><stop offset="0" stopColor="#000" stopOpacity=".35" /><stop offset=".5" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".35" /></linearGradient>
+      </defs>
+      <g className="dp-cape">
+        <path d={`M${L},${T} C${L - sp},${T + (B - T) * 0.4} ${L - sp * 1.6},${B * 0.95} ${L - sp * 1.4},${B} Q${(L + R) / 2},${B + h * 0.04} ${R + sp * 1.4},${B} C${R + sp * 1.6},${B * 0.95} ${R + sp},${T + (B - T) * 0.4} ${R},${T} Z`} fill={`url(#ikat-${w})`} stroke="#5A1F3D" strokeWidth="3" />
+        <path d={`M${L},${T} C${L - sp},${T + (B - T) * 0.4} ${L - sp * 1.6},${B * 0.95} ${L - sp * 1.4},${B} Q${(L + R) / 2},${B + h * 0.04} ${R + sp * 1.4},${B} C${R + sp * 1.6},${B * 0.95} ${R + sp},${T + (B - T) * 0.4} ${R},${T} Z`} fill={`url(#capeShade-${w})`} />
+      </g>
+    </svg>
+  );
+}
+
+/** Rasm ustidagi mukofotlar */
+function MascotOverlay({ A, worn }) {
+  const { w, h } = A;
+  const u = A.head[2] * w; // bosh eni, piksel
+  const [nx, ny] = [A.neck[0] * w, A.neck[1] * h];
+  const [cx, cy] = [A.chest[0] * w, A.chest[1] * h];
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+      <defs>
+        <radialGradient id="mGold" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#FFF4C2" /><stop offset=".45" stopColor="#E8C673" /><stop offset="1" stopColor="#A8761E" /></radialGradient>
+      </defs>
+      {worn.has('medal') && (
+        <g className="dp-item-in">
+          <path d={`M${nx - u * 0.16},${ny - u * 0.02} L${cx - u * 0.05},${cy + h * 0.05} L${cx + u * 0.05},${cy + h * 0.05} L${nx + u * 0.16},${ny - u * 0.02}`} fill="none" stroke="#233F84" strokeWidth={u * 0.07} strokeLinejoin="round" />
+          <path d={`M${nx - u * 0.16},${ny - u * 0.02} L${cx - u * 0.05},${cy + h * 0.05} M${nx + u * 0.16},${ny - u * 0.02} L${cx + u * 0.05},${cy + h * 0.05}`} fill="none" stroke="#E8C673" strokeWidth={u * 0.022} />
+          <g transform={`translate(${cx} ${cy + h * 0.05 + u * 0.13})`}>
+            <circle r={u * 0.15} fill="url(#mGold)" stroke="#8A5A14" strokeWidth={u * 0.02} />
+            <path d={starPath(u * 0.09, 0.45, 5)} fill="#FFF8DE" opacity=".95" />
+          </g>
+        </g>
+      )}
+      {worn.has('tumor') && (
+        <g className="dp-item-in"><g transform={`translate(${nx} ${ny + h * 0.022}) scale(${u / 100})`}>
+          <path d="M-30,-14 Q0,16 30,-14" fill="none" stroke="#7A1F1F" strokeWidth="4" strokeLinecap="round" />
+          <path d="M-13,2 L13,2 L0,28 Z" fill="url(#mGold)" stroke="#8A5A14" strokeWidth="2" />
+          <path d="M-6,6 L6,6 L0,18 Z" fill="#C4503F" />
+          <circle cy="2" r="3.2" fill="#2A9D8F" />
+          <path d="M-3,28 L-5,40 M3,28 L5,40 M0,28 L0,42" stroke="#C4503F" strokeWidth="2.6" strokeLinecap="round" />
+        </g></g>
+      )}
+      {worn.has('nishon') && (
+        <g className="dp-item-in"><g transform={`translate(${cx - u * 0.32} ${cy - h * 0.01})`}>
+          <path d={starPath(u * 0.13)} fill="url(#mGold)" stroke="#8A5A14" strokeWidth={u * 0.015} />
+          <path d={starPath(u * 0.07, 0.6)} fill="#2A4C9A" transform="rotate(22.5)" />
+          <circle r={u * 0.025} fill="#7FCFC4" />
+        </g></g>
+      )}
+      {worn.has('kozoynak') && A.eyes && (() => {
+        const ex = A.eyes[0] * w; const ey = A.eyes[1] * h; const ew = A.eyes[2] * w; const r = ew * 0.21; const d = ew * 0.26;
+        return (
+          <g className="dp-item-in" fill="rgba(210,235,255,.28)" stroke="#1B2440" strokeWidth={Math.max(2, r * 0.2)}>
+            <circle cx={ex - d} cy={ey} r={r} /><circle cx={ex + d} cy={ey} r={r} />
+            <path d={`M${ex - d + r},${ey - r * 0.15} Q${ex},${ey - r * 0.55} ${ex + d - r},${ey - r * 0.15}`} fill="none" />
+            <path d={`M${ex - d - r * 0.7},${ey - r * 0.55} l${r * 0.35},${r * 0.2}`} stroke="#fff" strokeWidth={r * 0.14} strokeLinecap="round" />
+          </g>
+        );
+      })()}
+      {worn.has('toj') && (() => {
+        const hx = A.head[0] * w; const hy = A.head[1] * h + h * 0.035; const cw = u * 0.62; const ch = cw * 0.55;
+        return (
+          <g className="dp-item-in"><g transform={`translate(${hx} ${hy})`}>
+            <path d={`M${-cw / 2},0 L${-cw / 2},${-ch * 0.55} L${-cw * 0.28},${-ch * 0.25} L${-cw * 0.14},${-ch} L0,${-ch * 0.35} L${cw * 0.14},${-ch} L${cw * 0.28},${-ch * 0.25} L${cw / 2},${-ch * 0.55} L${cw / 2},0 Z`} fill="url(#mGold)" stroke="#8A5A14" strokeWidth={cw * 0.03} strokeLinejoin="round" />
+            <rect x={-cw / 2} y={-ch * 0.16} width={cw} height={ch * 0.2} fill="#C4503F" opacity=".85" />
+            {[-0.3, 0, 0.3].map((k) => <circle key={k} cx={cw * k} cy={-ch * 0.06} r={cw * 0.05} fill={k ? '#2A9D8F' : '#FFF4C2'} />)}
+            {[-0.14, 0.14].map((k) => <circle key={k} cx={cw * k} cy={-ch} r={cw * 0.045} fill="#FFF4C2" />)}
+          </g></g>
+        );
+      })()}
+    </svg>
+  );
+}
+
+/** Rasmli maskot: darajaga qarab o‘sadi, ochilgan mukofotlarni kiyadi; kayfiyatga qarab sakraydi/chayqaladi. */
+function MascotImg({ K, kindId, stage = 0, mood = 'idle', size = 200, className = '', style, wear = [] }) {
+  const A = MASCOT_ANCHORS[kindId] || { w: 400, h: 520, head: [0.5, 0.05, 0.4], eyes: null, neck: [0.5, 0.3], chest: [0.5, 0.42], sh: [0.25, 0.75, 0.33], bottom: 0.8 };
+  const worn = new Set(wear || []);
   const sleep = stage === 0 && mood === 'idle';
-  const sc = [0.8, 0.84, 0.88, 0.91, 0.94, 0.97, 1, 1][stage] ?? 1;
+  const sc = [0.66, 0.72, 0.78, 0.84, 0.89, 0.94, 0.98, 1][stage] ?? 1;
   const anim = mood === 'happy' ? 'dp-mjump' : mood === 'sad' ? 'dp-mshake' : 'dp-mbob';
   const box = size ? { width: size, height: size } : {};
   return (
     <span className={`relative inline-flex select-none items-end justify-center ${size ? '' : 'aspect-square'} ${className}`} style={{ ...box, ...style }}>
-      {stage >= 5 && <span className={`dp-glow-soft pointer-events-none absolute inset-[12%] rounded-full blur-2xl ${stage >= 7 ? 'bg-sky-400/55' : 'bg-amber-300/50'}`} />}
-      {stage >= 7 && <span className="dp-spin-slow pointer-events-none absolute inset-[2%] rounded-full border-2 border-dashed border-sky-300/50" />}
-      <span className={`relative block h-full w-full ${anim}`} style={{ transformOrigin: 'bottom center' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={K.img} alt={K.name} draggable={false} loading="lazy"
-          className={`block h-full w-full object-contain object-bottom ${sleep ? 'brightness-95 saturate-[.6]' : ''} ${mood === 'sad' ? 'saturate-[.7]' : ''}`}
-          style={{ transform: `scale(${sc})`, transformOrigin: 'bottom center', filter: 'drop-shadow(0 10px 14px rgba(27,36,64,.28))' }} />
+      {worn.has('aura') && (
+        <>
+          <span className="dp-glow-soft pointer-events-none absolute inset-[8%] rounded-full bg-sky-400/50 blur-2xl" />
+          <span className="dp-spin-slow pointer-events-none absolute inset-[2%] rounded-full border-2 border-dashed border-sky-300/60" />
+          <span className="dp-orbit-ring pointer-events-none absolute inset-[4%]">
+            {[['50%', '0%'], ['6%', '72%'], ['94%', '72%']].map(([l, t]) => <span key={l + t} className="absolute -translate-x-1/2 -translate-y-1/2 text-[clamp(.7rem,10%,1.6rem)] leading-none text-amber-200 drop-shadow" style={{ left: l, top: t }}>✦</span>)}
+          </span>
+        </>
+      )}
+      {!worn.has('aura') && stage >= 5 && <span className="dp-glow-soft pointer-events-none absolute inset-[14%] rounded-full bg-amber-300/40 blur-2xl" />}
+      <span className="relative block h-full" style={{ aspectRatio: `${A.w} / ${A.h}`, maxWidth: '100%', transform: `scale(${sc})`, transformOrigin: 'bottom center', transition: 'transform .6s cubic-bezier(.3,1.4,.5,1)' }}>
+        <span className={`relative block h-full w-full ${anim}`} style={{ transformOrigin: 'bottom center', filter: 'drop-shadow(0 10px 14px rgba(27,36,64,.28))' }}>
+          {worn.has('plash') && <MascotCape A={A} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={K.img} alt={K.name} draggable={false} loading="lazy"
+            className={`relative block h-full w-full object-contain object-bottom ${sleep ? 'brightness-95 saturate-[.6]' : ''} ${mood === 'sad' ? 'saturate-[.7]' : ''}`} />
+          <MascotOverlay A={A} worn={worn} />
+        </span>
       </span>
       {sleep && <span className="dp-zzz pointer-events-none absolute right-[6%] top-[4%] text-[clamp(.8rem,12%,1.6rem)] font-black text-sky-300">z z</span>}
-      {stage >= 6 && <span className="pointer-events-none absolute left-1/2 top-[-4%] -translate-x-1/2 text-[clamp(1rem,18%,3rem)] drop-shadow">👑</span>}
       {mood === 'sad' && <span className="pointer-events-none absolute left-[18%] top-[20%] text-[clamp(.8rem,10%,1.6rem)]">💧</span>}
     </span>
   );
@@ -24816,26 +24951,26 @@ function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
                       if (!m.name || m.name === prev.def || m.name === MASCOT_DEFAULT_NAME) { patch.name = MASCOT_KINDS[k].def; setName(MASCOT_KINDS[k].def); }
                       mascotUpdate(cls.id, patch); setPickKind(false); joy(1200);
                     }} className={`flex flex-col items-center rounded-xl p-1 text-center transition ${m.kind === k ? 'bg-amber-400 text-ink' : 'bg-white/10 hover:bg-white/20'}`}>
-                      <MascotArt kind={k} stage={3} color="kokbori" wear={[]} size={58} />
+                      <MascotArt kind={k} stage={4} color="kokbori" wear={mascotUnlocked(100, k)} size={58} />
                       <span className="mt-0.5 text-[11px] font-black leading-tight">{MASCOT_KINDS[k].name}</span>
                     </button>
                   ))}
                 </div>
               )}
               <div className="flex items-center justify-between">
-                <div className="dp-kicker text-amber-300">{isImg ? 'Sovg‘alar kolleksiyasi' : 'Milliy kiyimlar'}</div>
-                <div className="text-xs font-bold text-blue-200">{isImg ? 'Yulduz yig‘ib oching' : canEdit ? 'Ochilganini bosib kiydiring/yeching' : 'Faqat ko‘rish'}</div>
+                <div className="dp-kicker text-amber-300">{isImg ? 'Kiyim va mukofotlar' : 'Milliy kiyimlar'}</div>
+                <div className="text-xs font-bold text-blue-200">{canEdit ? 'Ochilganini bosib kiydiring/yeching' : 'Faqat ko‘rish'}</div>
               </div>
               <div className="mt-3 grid grid-cols-4 gap-2">
-                {MASCOT_ITEMS.map((it) => {
+                {mascotItemsFor(m.kind).map((it) => {
                   const open = m.xp >= it.at;
                   const on = worn.includes(it.id);
                   return (
-                    <button key={it.id} disabled={!open || !canEdit || isImg} onClick={() => toggleWear(it.id)} aria-pressed={on}
+                    <button key={it.id} disabled={!open || !canEdit} onClick={() => toggleWear(it.id)} aria-pressed={on} title={it.d || it.n}
                       className={`flex flex-col items-center rounded-xl p-1.5 text-center transition ${open ? (on ? 'bg-amber-400 text-ink ring-2 ring-amber-200' : 'bg-white/15 text-white hover:bg-white/25') : 'bg-white/5 text-blue-200 ring-1 ring-white/10'}`}>
                       <span className={open ? '' : 'opacity-30 grayscale'}><MascotItemIcon id={it.id} /></span>
                       <span className="mt-0.5 text-[11px] font-black leading-tight">{it.n}</span>
-                      <span className="text-[10px] font-bold">{open ? (isImg ? 'ochilgan' : on ? 'kiyilgan' : 'yechilgan') : <><Lock size={10} className="inline" /> {it.at} ⭐</>}</span>
+                      <span className="text-[10px] font-bold">{open ? (on ? 'kiyilgan' : 'yechilgan') : <><Lock size={10} className="inline" /> {it.at} ⭐</>}</span>
                     </button>
                   );
                 })}
@@ -25183,15 +25318,153 @@ function useNow(interval = 1000) {
   return now;
 }
 const uzDate = (d) => `${UZ_WEEKDAYS[d.getDay()]}, ${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
+/** Kichik analog siferblat (sarlavha uchun) */
+function MiniDial({ d, size = 26 }) {
+  const h = d.getHours() % 12; const m = d.getMinutes(); const sec = d.getSeconds();
+  const ha = (h + m / 60) * 30; const ma = (m + sec / 60) * 6;
+  return (
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#1B2440" />
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#E8C673" strokeWidth="2" />
+      {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={20 + Math.sin((i * Math.PI) / 6) * 14} cy={20 - Math.cos((i * Math.PI) / 6) * 14} r={i % 3 ? 0.9 : 1.6} fill={i % 3 ? '#7FCFC4' : '#E8C673'} />)}
+      <line x1="20" y1="20" x2={20 + Math.sin((ha * Math.PI) / 180) * 8} y2={20 - Math.cos((ha * Math.PI) / 180) * 8} stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+      <line x1="20" y1="20" x2={20 + Math.sin((ma * Math.PI) / 180) * 12} y2={20 - Math.cos((ma * Math.PI) / 180) * 12} stroke="#E8C673" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="20" cy="20" r="2" fill="#E8C673" />
+    </svg>
+  );
+}
+
 function HeaderClock({ className = '' }) {
   const now = useNow();
-  if (!now) return <span className={`h-11 w-[104px] ${className}`} />;
+  const [big, setBig] = useState(false);
+  if (!now) return <span className={`h-11 w-[124px] ${className}`} />;
   const hh = pad2(now.getHours()); const mm = pad2(now.getMinutes());
   return (
-    <span className={`h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 ${className}`} title={uzDate(now)} data-tip={uzDate(now)} aria-label={`Soat ${hh}:${mm}`}>
-      <Clock size={18} className="text-firuza-600" />
-      <span className="text-lg font-black tabular-nums text-ink">{hh}<span className="dp-blink">:</span>{mm}</span>
-    </span>
+    <>
+      <button type="button" onClick={() => setBig(true)} className={`group h-11 items-center gap-2 rounded-xl border border-line bg-white pl-1.5 pr-3 transition hover:border-amber-400 hover:bg-amber-50 ${className}`} data-tip={`${uzDate(now)} • katta soat`} aria-label={`Soat ${hh}:${mm} — katta soatni ochish`}>
+        <MiniDial d={now} size={30} />
+        <span className="flex flex-col items-start leading-none">
+          <span className="text-lg font-black tabular-nums text-ink">{hh}<span className="dp-blink">:</span>{mm}<span className="ml-0.5 text-xs font-bold text-slate-400">{pad2(now.getSeconds())}</span></span>
+          <span className="mt-0.5 text-[10px] font-bold text-slate-500">{UZ_WEEKDAYS[now.getDay()]}, {now.getDate()}-{UZ_MONTHS[now.getMonth()].slice(0, 3)}</span>
+        </span>
+      </button>
+      {big && typeof document !== 'undefined' && createPortal(<BigClock onClose={() => setBig(false)} />, document.body)}
+    </>
+  );
+}
+
+/** Proyektor uchun katta soat: milliy siferblat, raqamli vaqt, sana va tezkor taymer */
+const BIG_TIMERS = [1, 3, 5, 10, 15, 20];
+function BigClock({ onClose }) {
+  const [now, setNow] = useState(() => new Date());
+  const [end, setEnd] = useState(null); // taymer tugash vaqti (ms)
+  const [total, setTotal] = useState(0);
+  const [done, setDone] = useState(false);
+  const boxRef = useRef(null);
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => { setNow(new Date()); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  useEffect(() => {
+    const h = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', h);
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', h); document.body.style.overflow = prev; };
+  }, [onClose]);
+  const left = end ? Math.max(0, end - now.getTime()) : 0;
+  const lastSec = useRef(-1);
+  useEffect(() => {
+    if (!end) return;
+    const sLeft = Math.ceil(left / 1000);
+    if (sLeft !== lastSec.current) {
+      lastSec.current = sLeft;
+      if (sLeft <= 5 && sLeft > 0) playSound('tick');
+      if (sLeft === 0 && !done) { setDone(true); playSound('boom'); setTimeout(() => playSound('win'), 500); }
+    }
+  }, [left, end, done]);
+  const start = (min) => { setTotal(min * 60000); setEnd(Date.now() + min * 60000); setDone(false); lastSec.current = -1; };
+  const add = (sec) => { if (end) { setEnd((e) => e + sec * 1000); setTotal((t) => t + sec * 1000); setDone(false); } };
+  const stop = () => { setEnd(null); setDone(false); };
+  const full = () => { const el = boxRef.current; if (document.fullscreenElement) document.exitFullscreen?.(); else el?.requestFullscreen?.().catch(() => {}); };
+
+  const ms = now.getMilliseconds(); const sec = now.getSeconds() + ms / 1000; const min = now.getMinutes() + sec / 60; const hr = (now.getHours() % 12) + min / 60;
+  const R = 200; const C = 220;
+  const hand = (deg, len, w, color, back = 0) => {
+    const a = (deg * Math.PI) / 180;
+    return <line x1={C - Math.sin(a) * back} y1={C + Math.cos(a) * back} x2={C + Math.sin(a) * len} y2={C - Math.cos(a) * len} stroke={color} strokeWidth={w} strokeLinecap="round" />;
+  };
+  const frac = end && total ? left / total : 0;
+  const ringR = R + 11; const ringL = 2 * Math.PI * ringR;
+  const lm = Math.floor(left / 60000); const ls = Math.ceil((left % 60000) / 1000) % 60;
+  const leftStr = `${lm}:${pad2(ls === 0 && left % 60000 > 0 ? 0 : ls)}`;
+  const warn = end && left <= 10000;
+  return (
+    <div ref={boxRef} role="dialog" aria-modal="true" aria-label="Katta soat" className={`fixed inset-0 z-[86] overflow-y-auto text-white ${done ? 'bg-anor-600' : 'bg-ink'}`}>
+      <div className="fixed inset-0"><ShaderBackdrop quality={0.4} colors={done ? ['#C4503F', '#7A2E55', '#E8C673'] : ['#2A4C9A', '#2A9D8F', '#E8C673']} bg={done ? '#4A1420' : '#0F1733'} /></div>
+      <div className="dp-girih pointer-events-none fixed inset-0 opacity-20" />
+      <div className="relative mx-auto flex min-h-full max-w-7xl flex-col px-4 py-5 md:px-8">
+        <div className="flex items-center gap-3">
+          <span className="text-lg font-black text-amber-300">Katta soat</span>
+          <span className="text-sm font-semibold text-blue-100">Proyektorda vaqtni ko‘rsatish va taymer</span>
+          <button onClick={full} className="ml-auto flex h-12 items-center gap-2 rounded-2xl bg-white/10 px-4 text-base font-black ring-1 ring-white/20 hover:bg-white/20"><Maximize size={20} /> To‘liq ekran</button>
+          <button onClick={onClose} aria-label="Yopish" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 hover:bg-white/20"><X size={26} /></button>
+        </div>
+        <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-[auto_1fr]">
+          <svg viewBox="0 0 440 440" className={`mx-auto w-[min(86vw,62vh,520px)] drop-shadow-[0_30px_50px_rgba(0,0,0,.45)] ${warn ? 'dp-mshake' : ''}`}>
+            <defs>
+              <radialGradient id="bcFace" cx=".4" cy=".35" r=".8"><stop offset="0" stopColor="#24346B" /><stop offset="1" stopColor="#101B3D" /></radialGradient>
+              <linearGradient id="bcGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#FFF0B8" /><stop offset=".5" stopColor="#E8C673" /><stop offset="1" stopColor="#A8761E" /></linearGradient>
+            </defs>
+            <circle cx={C} cy={C} r={R + 12} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="10" />
+            {end && <circle cx={C} cy={C} r={ringR} fill="none" stroke={warn ? '#F27A6B' : '#7FCFC4'} strokeWidth="12" strokeLinecap="round" strokeDasharray={ringL} strokeDashoffset={ringL * (1 - frac)} transform={`rotate(-90 ${C} ${C})`} />}
+            <circle cx={C} cy={C} r={R} fill="url(#bcFace)" stroke="url(#bcGold)" strokeWidth="8" />
+            <g opacity=".18" transform={`translate(${C} ${C})`}>
+              {Array.from({ length: 8 }).map((_, i) => <path key={i} d={starPath(150, 0.62)} transform={`rotate(${i * 5.6})`} fill="none" stroke="#E8C673" strokeWidth="1.2" />)}
+            </g>
+            {Array.from({ length: 60 }).map((_, i) => {
+              const a = (i * 6 * Math.PI) / 180; const big = i % 5 === 0;
+              return <line key={i} x1={C + Math.sin(a) * (R - (big ? 26 : 14))} y1={C - Math.cos(a) * (R - (big ? 26 : 14))} x2={C + Math.sin(a) * (R - 8)} y2={C - Math.cos(a) * (R - 8)} stroke={big ? '#E8C673' : 'rgba(255,255,255,.45)'} strokeWidth={big ? 4 : 1.6} strokeLinecap="round" />;
+            })}
+            {[12, 3, 6, 9].map((n, i) => { const a = (i * 90 * Math.PI) / 180; return <text key={n} x={C + Math.sin(a) * (R - 56)} y={C - Math.cos(a) * (R - 56) + 15} textAnchor="middle" fontSize="42" fontWeight="900" fill="#FBF7EF" fontFamily="Nunito Variable, Nunito, sans-serif">{n}</text>; })}
+            {[1, 2, 4, 5, 7, 8, 10, 11].map((n) => { const a = (n * 30 * Math.PI) / 180; return <path key={n} d={starPath(9, 0.55)} transform={`translate(${C + Math.sin(a) * (R - 52)} ${C - Math.cos(a) * (R - 52)})`} fill="#7FCFC4" opacity=".85" />; })}
+            {hand(hr * 30, 110, 14, '#FBF7EF', 18)}
+            {hand(min * 6, 160, 9, 'url(#bcGold)', 22)}
+            {hand(sec * 6, 175, 3.5, '#F27A6B', 34)}
+            <circle cx={C} cy={C} r="14" fill="url(#bcGold)" /><circle cx={C} cy={C} r="5" fill="#F27A6B" />
+          </svg>
+          <div className="text-center lg:text-left">
+            {end ? (
+              <>
+                <div className="text-lg font-black uppercase tracking-widest text-firuza-300">{done ? 'Vaqt tugadi!' : 'Taymer'}</div>
+                <div className={`text-[clamp(4.5rem,13vw,11rem)] font-black leading-none tabular-nums ${warn ? 'text-anor-100' : 'text-white'} ${done ? 'dp-blink' : ''}`}>{leftStr}</div>
+                <div className="mt-2 text-2xl font-bold tabular-nums text-blue-100">Hozir {pad2(now.getHours())}:{pad2(now.getMinutes())}</div>
+              </>
+            ) : (
+              <>
+                <div className="text-[clamp(4.5rem,13vw,11rem)] font-black leading-none tabular-nums">{pad2(now.getHours())}<span className="dp-blink text-amber-300">:</span>{pad2(now.getMinutes())}<span className="ml-2 text-[0.38em] text-amber-300">{pad2(now.getSeconds())}</span></div>
+                <div className="mt-3 text-3xl font-black text-amber-200">{UZ_WEEKDAYS[now.getDay()]}</div>
+                <div className="text-2xl font-bold text-blue-100">{now.getDate()}-{UZ_MONTHS[now.getMonth()]}, {now.getFullYear()}-yil</div>
+              </>
+            )}
+            <div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {BIG_TIMERS.map((m) => (
+                <button key={m} onClick={() => start(m)} className="dp-btn rounded-2xl bg-white/10 px-5 py-3 text-xl font-black ring-1 ring-white/20 hover:bg-white/20">{m} daq</button>
+              ))}
+            </div>
+            {end && (
+              <div className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
+                <button onClick={() => add(-30)} className="rounded-2xl bg-white/10 px-4 py-2.5 text-lg font-black ring-1 ring-white/20 hover:bg-white/20">−30 s</button>
+                <button onClick={() => add(30)} className="rounded-2xl bg-white/10 px-4 py-2.5 text-lg font-black ring-1 ring-white/20 hover:bg-white/20">+30 s</button>
+                <button onClick={stop} className="rounded-2xl bg-amber-400 px-5 py-2.5 text-lg font-black text-ink hover:bg-amber-300">Taymerni to‘xtatish</button>
+              </div>
+            )}
+          </div>
+        </div>
+        {done && <Confetti count={80} />}
+      </div>
+    </div>
   );
 }
 
