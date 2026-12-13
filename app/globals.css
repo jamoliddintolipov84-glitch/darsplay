@@ -456,3 +456,19 @@ html.dp-cursor-lg {
 @keyframes dpShakeSoft { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
 .dp-shake-soft { animation: dpShakeSoft .25s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .dp-gallop, .dp-shake-soft { animation: none !important; } }
+
+/* ---------- 2026-12: shiny matn, qo‘ng‘iroq, maskot yurishi ---------- */
+.dp-shiny { background: linear-gradient(110deg, currentColor 35%, #fff8e1 50%, currentColor 65%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: dpShiny 4.5s linear infinite; }
+@keyframes dpShiny { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+@keyframes dpBell { 0%, 60%, 100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-12deg); } 30% { transform: rotate(9deg); } 40% { transform: rotate(-6deg); } 50% { transform: rotate(3deg); } }
+.dp-bell { animation: dpBell 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes dpWalk { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+.dp-walk { animation: dpWalk .42s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dp-shiny, .dp-bell, .dp-walk { animation: none !important; } .dp-shiny { -webkit-text-fill-color: currentColor; } }
+/* Slayd ichidagi bloklar ketma-ket chiqadi */
+@keyframes dpStaggerIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.dp-stagger > * { animation: dpStaggerIn .5s cubic-bezier(.2,.8,.2,1) both; }
+.dp-stagger > *:nth-child(2) { animation-delay: .06s; } .dp-stagger > *:nth-child(3) { animation-delay: .14s; }
+.dp-stagger > *:nth-child(4) { animation-delay: .22s; } .dp-stagger > *:nth-child(5) { animation-delay: .3s; }
+.dp-stagger > *:nth-child(6) { animation-delay: .38s; } .dp-stagger > *:nth-child(n+7) { animation-delay: .44s; }
+@media (prefers-reduced-motion: reduce) { .dp-stagger > * { animation: none !important; } }

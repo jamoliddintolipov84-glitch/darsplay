@@ -21,7 +21,10 @@ import {
   ListOrdered, Shapes, Scale, Palette, Type, SpellCheck2, Projector, PhoneOff, Presentation, MousePointerClick, MousePointer2, Orbit, GalleryHorizontalEnd, Triangle, StickyNote, Stamp, ImagePlus, Clock, Hourglass, PaintBucket, Move, Ear, MicOff, ChevronsRight, Cloud, CloudOff,
   Highlighter, Wand2, MoveUpRight, Square, Circle, Eraser, Undo2, Redo2, FilePlus2, Download,
   Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost, Grid3x3, Hexagon, Rows3, Waypoints,
+  Bell,
 } from 'lucide-react';
+import { BELLS, SHIFT_NAMES, SHIFT_GRADES, shiftOf, WEEK_DAYS, REMIND_MIN, slotTimes, emptyTimetable, normTimetable, lessonsOfDay, setSlot, ttCount, lessonState, minutesNow, fmtLeft } from './school';
+import { ShaderBackdrop, ClickSparks, ShinyText } from './fx';
 import { FizCalc, FizSim, FizLab, FizExperiment } from './fizika/lab';
 import { GrammarBlocks } from './ona-tili/grammar';
 import { ONA_TILI_8_ALL } from './ona-tili/ot8';
@@ -23767,6 +23770,7 @@ const SOUNDS = {
   tick: (c) => tone(c, 1250, 0, 0.05, 'square', 0.05),
   flip: (c) => tone(c, 420, 0, 0.09, 'sine', 0.1, 760),
   boom: (c) => { tone(c, 140, 0, 0.7, 'sawtooth', 0.22, 35); tone(c, 70, 0.05, 0.6, 'square', 0.12, 30); },
+  bell: (c) => { [1319, 1047, 1319, 1047].forEach((f, i) => tone(c, f, i * 0.22, 0.4, 'sine', 0.16)); tone(c, 659, 0.9, 0.9, 'triangle', 0.1); },
   gift: (c) => { [784, 988, 1175, 1568].forEach((f, i) => tone(c, f, i * 0.07, 0.16, 'triangle', 0.12)); },
   win: (c) => {
     [523, 659, 784, 1047].forEach((f, i) => tone(c, f, i * 0.13, 0.3, 'triangle', 0.16));
@@ -24292,6 +24296,37 @@ const MASCOT_ITEMS = [
   { id: 'salla', n: 'Bek sallasi', at: 250 },
   { id: 'aura', n: 'Ko‘kbo‘ri nuri', at: 400 },
 ];
+/* Maskot turlari (2026-12): 10 ta milliy kiyimdagi hayvon + bo‘ri. Rasmlar public/mascots/ da.
+   Bo‘ri rasmi qo‘shilmaguncha bo‘ri SVG ko‘rinishda chiziladi (img: null). */
+const MASCOT_KINDS = {
+  bori: { name: 'Bo‘ri', def: 'Bek', img: null, sub: 'Ko‘kbo‘ri avlodi' },
+  qoplon: { name: 'Qor qoploni', def: 'Qoplon', img: '/mascots/qoplon.webp', sub: 'Bilimga chanqoq sayyoh' },
+  burgut: { name: 'Burgut', def: 'Burgut', img: '/mascots/burgut.webp', sub: 'Qalam ustasi, uzoqni ko‘radi' },
+  alabay: { name: 'Alabay', def: 'Alabay', img: '/mascots/alabay.webp', sub: 'Sadoqatli izquvar' },
+  bugu: { name: 'Buxoro bug‘usi', def: 'Bug‘u', img: '/mascots/bugu.webp', sub: 'Tarix va bitiklar sohibi' },
+  jayron: { name: 'Jayron', def: 'Jayron', img: '/mascots/jayron.webp', sub: 'Chaqqon va ziyrak' },
+  lochin: { name: 'Lochin', def: 'Lochin', img: '/mascots/lochin.webp', sub: 'Kashfiyotchi va ixtirochi' },
+  silovsin: { name: 'Silovsin', def: 'Silovsin', img: '/mascots/silovsin.webp', sub: 'Sport va g‘alaba ishqibozi' },
+  ayiq: { name: 'Ayiq', def: 'Ayiq', img: '/mascots/ayiq.webp', sub: 'Mehnatkash va kuchli' },
+  tulki: { name: 'Tulki', def: 'Tulki', img: '/mascots/tulki.webp', sub: 'Topqir va zukko' },
+  boyqush: { name: 'Boyqush', def: 'Boyqush', img: '/mascots/boyqush.webp', sub: 'Donishmand kitobxon' },
+};
+const MASCOT_KIND_IDS = Object.keys(MASCOT_KINDS);
+const mascotKind = (k) => MASCOT_KINDS[k] || MASCOT_KINDS.bori;
+/** Bo‘ridan boshqa maskotlar uchun umumiy daraja nomlari */
+const MASCOT_STAGES_GEN = [
+  { n: 'Uyquda', hint: 'Hali shirin uyquda… Yulduz yig‘ib uyg‘oting!' },
+  { n: 'Uyg‘ondi', hint: 'Ko‘zini ochdi va sinfni tanidi!' },
+  { n: 'Sho‘x', hint: 'Sinf bo‘ylab quvnoq yugurmoqda.' },
+  { n: 'Chaqqon', hint: 'Har bir to‘g‘ri javobga tayyor.' },
+  { n: 'Bilimdon', hint: 'Endi uni hech bir savol qo‘rqitmaydi.' },
+  { n: 'Dovyurak', hint: 'Bellashuvlarda sinfni oldinga boshlaydi.' },
+  { n: 'Sinf begi', hint: 'Oltin toj kiydi — sinfning haqiqiy begi!' },
+  { n: 'Afsonaviy', hint: 'Afsonalardagi qahramonga aylandi! Eng yuqori daraja.' },
+];
+const mascotStageInfo = (m, st) => (m?.kind && m.kind !== 'bori' ? { ...MASCOT_STAGES[st], ...MASCOT_STAGES_GEN[st] } : MASCOT_STAGES[st]);
+const mascotIsImg = (m) => !!mascotKind(m?.kind).img;
+
 const MASCOT_COLORS = {
   kulrang: { name: 'Kulrang', body: '#8A94A6', dark: '#5E6778', light: '#EEF1F6' },
   kokbori: { name: 'Ko‘kbo‘ri', body: '#5B7FB8', dark: '#3B5A8F', light: '#DFE8F7' },
@@ -24310,7 +24345,7 @@ const mascotReactListeners = new Set();
 let mascotActiveClass = null;
 function setMascotActiveClass(id) { mascotActiveClass = id || null; }
 function mascotOf(id) {
-  return { name: MASCOT_DEFAULT_NAME, color: 'kulrang', xp: 0, log: [], wear: null, ...(mascotDb[id] || {}) };
+  return { name: MASCOT_DEFAULT_NAME, color: 'kulrang', kind: 'bori', xp: 0, log: [], wear: null, ...(mascotDb[id] || {}) };
 }
 function mascotStage(xp) {
   let k = 0;
@@ -24328,7 +24363,7 @@ function mascotSave(id, m) {
    Internet uzilsa, qo‘shilgan yulduzlar navbatda turadi va keyingi safar yuboriladi. */
 const MASCOT_PENDING_KEY = 'darsplay_mascot_pending_v2';
 let mascotRemoteOn = false;
-const mapMascotRow = (r) => ({ name: r.name, color: r.color, xp: r.xp, log: Array.isArray(r.log) ? r.log : [], wear: Array.isArray(r.wear) ? r.wear : null });
+const mapMascotRow = (r) => ({ name: r.name, color: r.color, kind: MASCOT_KINDS[r.kind] ? r.kind : 'bori', xp: r.xp, log: Array.isArray(r.log) ? r.log : [], wear: Array.isArray(r.wear) ? r.wear : null });
 function mascotPending(list) {
   if (list) { try { localStorage.setItem(MASCOT_PENDING_KEY, JSON.stringify(list.slice(-200))); } catch { /* */ } return list; }
   try { return JSON.parse(localStorage.getItem(MASCOT_PENDING_KEY) || '[]') || []; } catch { return []; }
@@ -24362,7 +24397,7 @@ async function mascotRemoteSync(classIds = []) {
     for (const id of classIds) {
       const m = local[id];
       if (!have.has(id) && m && (m.xp > 0 || (m.name && m.name !== MASCOT_DEFAULT_NAME) || (m.color && m.color !== 'kulrang'))) {
-        const row = { class_id: id, name: (m.name || MASCOT_DEFAULT_NAME).slice(0, 18), color: MASCOT_COLORS[m.color] ? m.color : 'kulrang', xp: Math.max(0, m.xp | 0), log: (m.log || []).slice(0, 30), wear: Array.isArray(m.wear) ? m.wear : null };
+        const row = { class_id: id, name: (m.name || MASCOT_DEFAULT_NAME).slice(0, 18), color: MASCOT_COLORS[m.color] ? m.color : 'kulrang', kind: MASCOT_KINDS[m.kind] ? m.kind : 'bori', xp: Math.max(0, m.xp | 0), log: (m.log || []).slice(0, 30), wear: Array.isArray(m.wear) ? m.wear : null };
         const { error: e2 } = await supabase.from('class_mascots').upsert(row, { onConflict: 'class_id', ignoreDuplicates: true });
         if (!e2) next[id] = mapMascotRow(row);
       }
@@ -24389,9 +24424,9 @@ function mascotUpdate(id, patch) {
   if (REMOTE && mascotRemoteOn) {
     (async () => {
       try {
-        const { data, error } = await supabase.from('class_mascots').update({ name: m.name, color: m.color, wear: Array.isArray(m.wear) ? m.wear : null, updated_at: new Date().toISOString() }).eq('class_id', id).select('class_id');
+        const { data, error } = await supabase.from('class_mascots').update({ name: m.name, color: m.color, kind: m.kind || 'bori', wear: Array.isArray(m.wear) ? m.wear : null, updated_at: new Date().toISOString() }).eq('class_id', id).select('class_id');
         if (error) throw error;
-        if (!data?.length) await supabase.from('class_mascots').insert({ class_id: id, name: m.name, color: m.color, wear: Array.isArray(m.wear) ? m.wear : null });
+        if (!data?.length) await supabase.from('class_mascots').insert({ class_id: id, name: m.name, color: m.color, kind: m.kind || 'bori', wear: Array.isArray(m.wear) ? m.wear : null });
       } catch (e) { console.warn('Maskot saqlash:', errText(e)); }
     })();
   }
@@ -24411,7 +24446,7 @@ function mascotAdd(id, n, reason, label) {
   }
   const after = mascotStage(xp);
   const newItems = MASCOT_ITEMS.filter((it) => m.xp < it.at && xp >= it.at);
-  mascotEventListeners.forEach((f) => f({ id, n, reason, label, name: m.name, color: m.color, xp, wear: mascotWorn({ ...m, xp }), newItems, stage: after, levelUp: after > before }));
+  mascotEventListeners.forEach((f) => f({ id, n, reason, label, name: m.name, color: m.color, kind: m.kind, xp, wear: mascotWorn({ ...m, xp }), newItems, stage: after, levelUp: after > before }));
 }
 function useMascot(id) {
   const [, set] = useState(0);
@@ -24420,7 +24455,9 @@ function useMascot(id) {
 }
 
 /** «Bek» bo‘ri rasmi (o‘zimiz chizgan SVG). wear — kiyilgan buyumlar ro‘yxati. */
-function MascotArt({ stage = 0, color = 'kulrang', mood = 'idle', wear = [], size = 200, className = '', style }) {
+function MascotArt({ stage = 0, color = 'kulrang', mood = 'idle', wear = [], size = 200, className = '', style, kind = 'bori' }) {
+  const K = mascotKind(kind);
+  if (K.img) return <MascotImg K={K} stage={stage} mood={mood} size={size} className={className} style={style} />;
   const c = MASCOT_COLORS[color] || MASCOT_COLORS.kulrang;
   const w = new Set(wear);
   const happy = mood === 'happy';
@@ -24594,17 +24631,40 @@ function MascotItemIcon({ id, size = 34 }) {
 }
 
 /** Kichik maskot kartochkasi (bosh sahifa uchun). */
+/** Rasmli maskot: darajaga qarab kattalashadi, 5-darajadan nur, 7-dan toj; kayfiyatga qarab sakraydi/chayqaladi. */
+function MascotImg({ K, stage = 0, mood = 'idle', size = 200, className = '', style }) {
+  const sleep = stage === 0 && mood === 'idle';
+  const sc = [0.8, 0.84, 0.88, 0.91, 0.94, 0.97, 1, 1][stage] ?? 1;
+  const anim = mood === 'happy' ? 'dp-mjump' : mood === 'sad' ? 'dp-mshake' : 'dp-mbob';
+  const box = size ? { width: size, height: size } : {};
+  return (
+    <span className={`relative inline-flex select-none items-end justify-center ${size ? '' : 'aspect-square'} ${className}`} style={{ ...box, ...style }}>
+      {stage >= 5 && <span className={`dp-glow-soft pointer-events-none absolute inset-[12%] rounded-full blur-2xl ${stage >= 7 ? 'bg-sky-400/55' : 'bg-amber-300/50'}`} />}
+      {stage >= 7 && <span className="dp-spin-slow pointer-events-none absolute inset-[2%] rounded-full border-2 border-dashed border-sky-300/50" />}
+      <span className={`relative block h-full w-full ${anim}`} style={{ transformOrigin: 'bottom center' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={K.img} alt={K.name} draggable={false} loading="lazy"
+          className={`block h-full w-full object-contain object-bottom ${sleep ? 'brightness-95 saturate-[.6]' : ''} ${mood === 'sad' ? 'saturate-[.7]' : ''}`}
+          style={{ transform: `scale(${sc})`, transformOrigin: 'bottom center', filter: 'drop-shadow(0 10px 14px rgba(27,36,64,.28))' }} />
+      </span>
+      {sleep && <span className="dp-zzz pointer-events-none absolute right-[6%] top-[4%] text-[clamp(.8rem,12%,1.6rem)] font-black text-sky-300">z z</span>}
+      {stage >= 6 && <span className="pointer-events-none absolute left-1/2 top-[-4%] -translate-x-1/2 text-[clamp(1rem,18%,3rem)] drop-shadow">👑</span>}
+      {mood === 'sad' && <span className="pointer-events-none absolute left-[18%] top-[20%] text-[clamp(.8rem,10%,1.6rem)]">💧</span>}
+    </span>
+  );
+}
+
 function MascotThumb({ cls, onOpen, rank }) {
   const m = useMascot(cls.id);
   const st = mascotStage(m.xp);
   const next = MASCOT_STAGES[st + 1];
   const pct = next ? ((m.xp - MASCOT_STAGES[st].at) / (next.at - MASCOT_STAGES[st].at)) * 100 : 100;
   return (
-    <button onClick={() => onOpen(cls)} className="dp-sticker dp-sticker-hover group relative rounded-2xl bg-paper p-3 text-left">
+    <button onClick={() => onOpen(cls)} className="dp-sticker dp-sticker-hover group relative w-40 shrink-0 rounded-2xl bg-paper p-3 text-left">
       {rank != null && rank < 3 && m.xp > 0 && <span className="absolute left-2 top-2 text-xl">{['🥇', '🥈', '🥉'][rank]}</span>}
-      <div className="flex justify-center"><MascotArt stage={st} color={m.color} wear={mascotWorn(m)} size={92} className="transition group-hover:scale-110" /></div>
+      <div className="flex justify-center"><MascotArt stage={st} color={m.color} kind={m.kind} wear={mascotWorn(m)} size={92} className="transition group-hover:scale-110" /></div>
       <div className="mt-1 truncate text-base font-black text-ink">{classLabel(cls)} • {m.name}</div>
-      <div className="truncate text-xs font-bold text-slate-500">{MASCOT_STAGES[st].n}</div>
+      <div className="truncate text-xs font-bold text-slate-500">{mascotStageInfo(m, st).n}</div>
       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-amber-400" style={{ width: `${pct}%` }} /></div>
       <div className="mt-1 text-xs font-black text-amber-700">⭐ {m.xp}</div>
     </button>
@@ -24615,10 +24675,12 @@ function MascotThumb({ cls, onOpen, rank }) {
 function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
   const m = useMascot(cls.id);
   const st = mascotStage(m.xp);
-  const cur = MASCOT_STAGES[st];
-  const next = MASCOT_STAGES[st + 1];
+  const cur = mascotStageInfo(m, st);
+  const next = MASCOT_STAGES[st + 1] && mascotStageInfo(m, st + 1);
   const pct = next ? ((m.xp - cur.at) / (next.at - cur.at)) * 100 : 100;
   const worn = mascotWorn(m);
+  const isImg = mascotIsImg(m);
+  const [pickKind, setPickKind] = useState(false);
   const [mood, setMood] = useState('idle');
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(m.name);
@@ -24654,7 +24716,7 @@ function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
       <div className="relative mx-auto flex min-h-full max-w-[1500px] flex-col px-4 py-4 md:px-6 lg:h-full">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400 text-2xl">🐺</span>
+            <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-amber-400 text-2xl">{isImg ? <MascotArt kind={m.kind} stage={3} size={44} /> : '🐺'}</span>
             <div>
               <div className="text-2xl font-black">{classLabel(cls)} sinf maskoti</div>
               <div className="text-sm font-semibold text-blue-100">To‘g‘ri javob • tinchlik • rag‘bat → yulduz → yangi daraja va milliy kiyimlar</div>
@@ -24672,7 +24734,7 @@ function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
                 {ranking.map(({ c, m: mm }, i) => (
                   <li key={c.id} className={`flex items-center gap-2 rounded-xl px-2 py-1.5 ${c.id === cls.id ? 'bg-amber-400/25 ring-1 ring-amber-300/50' : 'bg-white/5'}`}>
                     <span className="w-7 text-center text-lg font-black">{i < 3 && mm.xp > 0 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>
-                    <MascotArt stage={mascotStage(mm.xp)} color={mm.color} wear={mascotWorn(mm)} size={38} />
+                    <MascotArt stage={mascotStage(mm.xp)} color={mm.color} kind={mm.kind} wear={mascotWorn(mm)} size={38} />
                     <span className="min-w-0 flex-1 truncate text-sm font-black">{classLabel(c)} • {mm.name}</span>
                     <span className="text-sm font-black text-amber-300">⭐{mm.xp}</span>
                   </li>
@@ -24697,7 +24759,7 @@ function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
           {/* O‘rta: bo‘ri */}
           <div className="order-1 flex min-h-0 flex-col items-center justify-center lg:order-2">
             <button onClick={pet} aria-label="Maskotni erkalash" title="Bosing — Bek quvonadi" className="flex min-h-0 w-full flex-1 items-center justify-center">
-              <MascotArt stage={st} color={m.color} mood={mood} wear={worn} size={null} className="h-auto w-[min(100%,52vh,460px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.35)]" />
+              <MascotArt stage={st} color={m.color} kind={m.kind} mood={mood} wear={worn} size={null} className="h-auto w-[min(100%,52vh,460px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.35)]" />
             </button>
             <div className="mt-1 flex items-center gap-3">
               {editing ? (
@@ -24739,31 +24801,53 @@ function MascotStage({ cls, classes = [], onClose, canEdit = true }) {
             </div>
 
             <div className={`${panel} min-h-0 flex-1 overflow-y-auto`}>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div>
+                  <div className="dp-kicker text-amber-300">Maskot turi</div>
+                  <div className="text-lg font-black">{mascotKind(m.kind).name} <span className="text-sm font-semibold text-blue-200">• {mascotKind(m.kind).sub}</span></div>
+                </div>
+                {canEdit && <button onClick={() => setPickKind((v) => !v)} className="shrink-0 rounded-xl bg-amber-400 px-3 py-2 text-sm font-black text-ink hover:bg-amber-300">{pickKind ? 'Yopish' : 'Almashtirish'}</button>}
+              </div>
+              {pickKind && canEdit && (
+                <div className="dp-pop mb-4 grid grid-cols-4 gap-2">
+                  {MASCOT_KIND_IDS.map((k) => (
+                    <button key={k} onClick={() => {
+                      const prev = mascotKind(m.kind);
+                      const patch = { kind: k };
+                      if (!m.name || m.name === prev.def || m.name === MASCOT_DEFAULT_NAME) { patch.name = MASCOT_KINDS[k].def; setName(MASCOT_KINDS[k].def); }
+                      mascotUpdate(cls.id, patch); setPickKind(false); joy(1200);
+                    }} className={`flex flex-col items-center rounded-xl p-1 text-center transition ${m.kind === k ? 'bg-amber-400 text-ink' : 'bg-white/10 hover:bg-white/20'}`}>
+                      <MascotArt kind={k} stage={3} color="kokbori" wear={[]} size={58} />
+                      <span className="mt-0.5 text-[11px] font-black leading-tight">{MASCOT_KINDS[k].name}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="flex items-center justify-between">
-                <div className="dp-kicker text-amber-300">Milliy kiyimlar</div>
-                <div className="text-xs font-bold text-blue-200">{canEdit ? 'Ochilganini bosib kiydiring/yeching' : 'Faqat ko‘rish'}</div>
+                <div className="dp-kicker text-amber-300">{isImg ? 'Sovg‘alar kolleksiyasi' : 'Milliy kiyimlar'}</div>
+                <div className="text-xs font-bold text-blue-200">{isImg ? 'Yulduz yig‘ib oching' : canEdit ? 'Ochilganini bosib kiydiring/yeching' : 'Faqat ko‘rish'}</div>
               </div>
               <div className="mt-3 grid grid-cols-4 gap-2">
                 {MASCOT_ITEMS.map((it) => {
                   const open = m.xp >= it.at;
                   const on = worn.includes(it.id);
                   return (
-                    <button key={it.id} disabled={!open || !canEdit} onClick={() => toggleWear(it.id)} aria-pressed={on}
+                    <button key={it.id} disabled={!open || !canEdit || isImg} onClick={() => toggleWear(it.id)} aria-pressed={on}
                       className={`flex flex-col items-center rounded-xl p-1.5 text-center transition ${open ? (on ? 'bg-amber-400 text-ink ring-2 ring-amber-200' : 'bg-white/15 text-white hover:bg-white/25') : 'bg-white/5 text-blue-200 ring-1 ring-white/10'}`}>
                       <span className={open ? '' : 'opacity-30 grayscale'}><MascotItemIcon id={it.id} /></span>
                       <span className="mt-0.5 text-[11px] font-black leading-tight">{it.n}</span>
-                      <span className="text-[10px] font-bold">{open ? (on ? 'kiyilgan' : 'yechilgan') : <><Lock size={10} className="inline" /> {it.at} ⭐</>}</span>
+                      <span className="text-[10px] font-bold">{open ? (isImg ? 'ochilgan' : on ? 'kiyilgan' : 'yechilgan') : <><Lock size={10} className="inline" /> {it.at} ⭐</>}</span>
                     </button>
                   );
                 })}
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              {!isImg && <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="text-sm font-bold text-blue-100">Rangi:</span>
                 {Object.entries(MASCOT_COLORS).filter(([k]) => canEdit || k === m.color).map(([k, v]) => (
                   <button key={k} aria-label={v.name} data-tip={v.name} disabled={!canEdit} onClick={() => canEdit && mascotUpdate(cls.id, { color: k })}
                     className={`h-9 w-9 rounded-full ring-offset-2 ring-offset-ink transition ${m.color === k ? 'ring-4 ring-amber-300' : 'ring-1 ring-white/30'}`} style={{ background: v.body }} />
                 ))}
-              </div>
+              </div>}
             </div>
           </div>
         </div>
@@ -24802,7 +24886,7 @@ function MascotCorner({ cls, total = 0, onOpen }) {
     return (
       <button onClick={() => hide(false)} aria-label={`${m.name}ni ko‘rsatish`} data-tip={`${m.name}ni ko‘rsatish`}
         className="fixed bottom-4 left-4 z-[60] flex h-14 w-14 items-center justify-center rounded-2xl bg-ink shadow-xl ring-1 ring-white/10">
-        <MascotArt stage={st} color={m.color} wear={mascotWorn(m)} size={46} />
+        <MascotArt stage={st} color={m.color} kind={m.kind} wear={mascotWorn(m)} size={46} />
       </button>
     );
   }
@@ -24813,7 +24897,7 @@ function MascotCorner({ cls, total = 0, onOpen }) {
       )}
       <div className="pointer-events-auto relative">
         <button onClick={() => onOpen?.(cls)} aria-label={`${m.name} — maskot sahnasini ochish`} title="Bosing — maskot sahnasi">
-          <MascotArt stage={st} color={m.color} mood={mood} wear={mascotWorn(m)} size={[150, 138, 128, 120, 114, 110, 110, 110][st]} className="drop-shadow-[0_14px_18px_rgba(27,36,64,.35)]" />
+          <MascotArt stage={st} color={m.color} kind={m.kind} mood={mood} wear={mascotWorn(m)} size={[150, 138, 128, 120, 114, 110, 110, 110][st]} className="drop-shadow-[0_14px_18px_rgba(27,36,64,.35)]" />
         </button>
         <button onClick={() => hide(true)} aria-label="Yashirish" data-tip="Yashirish" className="absolute -right-3 bottom-6 flex h-7 w-7 items-center justify-center rounded-full bg-ink/80 text-white ring-1 ring-white/20 hover:bg-ink"><X size={14} /></button>
         <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 py-0.5 text-xs font-black text-amber-300 ring-1 ring-white/10">
@@ -24844,7 +24928,7 @@ function MascotToastHost({ onOpen }) {
     <>
       {toast && (
         <div className="dp-pop fixed bottom-5 left-5 z-[85] flex items-center gap-3 rounded-[1.6rem] bg-ink py-2 pl-2 pr-5 text-white shadow-2xl ring-1 ring-white/10">
-          <MascotArt stage={toast.stage} color={toast.color} wear={toast.wear} mood="happy" size={76} />
+          <MascotArt stage={toast.stage} color={toast.color} kind={toast.kind} wear={toast.wear} mood="happy" size={76} />
           <div>
             <div className="text-2xl font-black text-amber-300">+{toast.n} ⭐</div>
             <div className="text-sm font-bold text-blue-100">{toast.name} — {toast.reason}</div>
@@ -24859,14 +24943,14 @@ function MascotToastHost({ onOpen }) {
               <div className="dp-rays pointer-events-none absolute left-1/2 top-1/2 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 opacity-40" />
               <div className="relative">
                 <div className="dp-kicker text-amber-300">Yangi daraja!</div>
-                <MascotArt stage={level.stage} color={level.color} wear={level.wear} mood="happy" size={300} className="mx-auto" />
-                <div className="text-5xl font-black">{level.name} — {MASCOT_STAGES[level.stage].n}</div>
+                <MascotArt stage={level.stage} color={level.color} kind={level.kind} wear={level.wear} mood="happy" size={300} className="mx-auto" />
+                <div className="text-5xl font-black">{level.name} — {mascotStageInfo(level, level.stage).n}</div>
                 {level.newItems?.length > 0 && (
                   <div className="mt-3 flex items-center justify-center gap-2 text-2xl font-black text-amber-300">
                     Yangi sovg‘a: {level.newItems.map((it) => <span key={it.id} className="inline-flex items-center gap-1"><MascotItemIcon id={it.id} size={36} /> {it.n}</span>)}
                   </div>
                 )}
-                <p className="mx-auto mt-2 max-w-md text-lg font-semibold text-blue-100">{MASCOT_STAGES[level.stage].hint}</p>
+                <p className="mx-auto mt-2 max-w-md text-lg font-semibold text-blue-100">{mascotStageInfo(level, level.stage).hint}</p>
                 <button onClick={() => setLevel(null)} className="dp-btn mt-6 rounded-2xl bg-amber-400 px-10 py-4 text-2xl font-black text-ink hover:bg-amber-300">Zo‘r! 🎉</button>
               </div>
               <Confetti count={90} />
@@ -26406,11 +26490,12 @@ function LoginScreen({ onLogin, onGuest }) {
 
 /* ---------- Admin paneli ---------- */
 function StatCard({ icon: I, label, value }) {
+  const v = useCountUp(Number(value) || 0, 900);
   return (
-    <div className="dp-sticker-soft flex items-center gap-4 rounded-3xl bg-white p-5">
-      <div className="flex h-14 w-14  items-center justify-center rounded-2xl border border-line bg-amber-300 text-ink"><I size={28} /></div>
+    <div className="dp-sticker dp-spot flex items-center gap-4 rounded-[1.6rem] bg-white p-5">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-amber-300"><I size={28} /></div>
       <div>
-        <div className="text-3xl font-black text-ink tabular-nums">{value}</div>
+        <div className="text-3xl font-black text-ink tabular-nums">{typeof value === 'number' ? v : value}</div>
         <div className="text-base font-semibold text-slate-500">{label}</div>
       </div>
     </div>
@@ -28112,6 +28197,11 @@ function loadRecent() {
 }
 function pushRecent(item) {
   try {
+    const pr = loadProgress();
+    pr[`${item.classId}|${item.subjectId}`] = { topicId: item.topicId, at: Date.now() };
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(pr));
+  } catch { /* */ }
+  try {
     const list = loadRecent().filter((r) => !(r.topicId === item.topicId && r.classId === item.classId));
     localStorage.setItem(RECENT_KEY, JSON.stringify([{ ...item, at: Date.now() }, ...list].slice(0, 8)));
   } catch { /* localStorage yopiq bo‘lishi mumkin */ }
@@ -28232,7 +28322,496 @@ function SubscriptionsPanel({ teacher }) {
   );
 }
 
-function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses = [], onClassResults, onRating, onQuick, onResume, onGuide, onBoard, onMascot }) {
+/* ============================================================
+   DARS JADVALI, ESLATMALAR, HAFTA YULDUZLARI (2026-12)
+   ============================================================ */
+const PROGRESS_KEY = 'darsplay_progress_v1';
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch { return {}; }
+}
+/** Sinf + fan bo‘yicha oxirgi ochilgan mavzu va keyingisi */
+function nextTopicFor(subjectId, grade, classId) {
+  const list = (CONTENT[subjectId]?.[grade] || []).filter((t) => !t.extra);
+  if (!list.length) return null;
+  const p = loadProgress()[`${classId}|${subjectId}`];
+  const idx = p ? list.findIndex((t) => t.id === p.topicId) : -1;
+  if (idx < 0) return { topic: list[0], n: 1, last: null };
+  const nx = list[Math.min(idx + 1, list.length - 1)];
+  return { topic: nx, n: list.indexOf(nx) + 1, last: list[idx], lastN: idx + 1, done: idx === list.length - 1 };
+}
+
+const TT_KEY = (tid) => `darsplay_timetable_v1_${tid}`;
+function useTimetable(teacherId) {
+  const [tt, setTt] = useState(emptyTimetable());
+  useEffect(() => {
+    if (!teacherId) { setTt(emptyTimetable()); return undefined; }
+    let alive = true;
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(TT_KEY(teacherId)) || 'null'); } catch { /* */ }
+    setTt(normTimetable(local));
+    if (REMOTE) {
+      supabase.from('teacher_settings').select('timetable').eq('teacher_id', teacherId).maybeSingle().then(({ data, error }) => {
+        if (!alive || error || !data?.timetable) return;
+        const n = normTimetable(data.timetable);
+        if (ttCount(n) || !ttCount(normTimetable(local))) {
+          setTt(n);
+          try { localStorage.setItem(TT_KEY(teacherId), JSON.stringify(n)); } catch { /* */ }
+        }
+      });
+    }
+    return () => { alive = false; };
+  }, [teacherId]);
+  const save = useCallback((next) => {
+    const n = normTimetable(next);
+    setTt(n);
+    if (!teacherId) return;
+    try { localStorage.setItem(TT_KEY(teacherId), JSON.stringify(n)); } catch { /* */ }
+    if (REMOTE) {
+      supabase.from('teacher_settings').upsert({ teacher_id: teacherId, timetable: n, updated_at: new Date().toISOString() })
+        .then(({ error }) => { if (error) console.warn('Jadval saqlash:', errText(error)); });
+    }
+  }, [teacherId]);
+  return [tt, save];
+}
+
+const subjName = (sid) => SUBJECTS.find((s) => s.id === sid)?.name || '';
+
+/** Dars jadvali muharriri — qo‘ng‘iroqlar jadvali asosida */
+function TimetableModal({ tt, onSave, onClose, schoolClasses = [], access = {} }) {
+  const today = new Date().getDay();
+  const [day, setDay] = useState(today >= 1 && today <= 6 ? today : 1);
+  const [edit, setEdit] = useState(null); // { shift, slot }
+  const [perm, setPerm] = useState(() => (typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'));
+  const myGrades = new Set(Object.values(access).flat());
+  const shifts = [1, 2].filter((sh) => [...myGrades].some((g) => shiftOf(g) === sh));
+  const list = lessonsOfDay(tt, day);
+  const at = (sh, sl) => list.find((x) => x.shift === sh && x.slot === sl);
+  const clsOf = (id) => schoolClasses.find((c) => c.id === id);
+  const choices = (sh) => schoolClasses
+    .filter((c) => shiftOf(c.grade) === sh && myGrades.has(c.grade))
+    .sort((a, b) => a.grade - b.grade || a.letter.localeCompare(b.letter));
+  const subjectsFor = (g) => SUBJECTS.filter((s) => (access[s.id] || []).includes(g));
+  const put = (sh, sl, entry) => { onSave(setSlot(tt, day, sh, sl, entry)); setEdit(null); };
+  const copyDay = (to) => { const src = (tt.days || {})[day] || []; const n = normTimetable(tt); n.days[to] = src.map((x) => ({ ...x })); if (!src.length) delete n.days[to]; onSave(n); };
+  const askNotify = async () => {
+    if (typeof Notification === 'undefined') return;
+    const r = await Notification.requestPermission();
+    setPerm(r);
+    onSave({ ...tt, notify: r === 'granted' });
+  };
+  useEffect(() => {
+    const h = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', h);
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', h); document.body.style.overflow = prev; };
+  }, [onClose]);
+  const now = minutesNow();
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Dars jadvali" className="fixed inset-0 z-[82] overflow-y-auto bg-ganch">
+      <div className="relative overflow-hidden bg-ink text-white">
+        <div className="absolute inset-0"><ShaderBackdrop quality={0.35} /></div>
+        <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
+        <div className="relative mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-5 md:px-8">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400 text-ink"><CalendarDays size={30} /></span>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-3xl font-black md:text-4xl">Dars jadvali</h2>
+            <p className="text-base font-semibold text-blue-100">Qo‘ng‘iroqlar jadvali bo‘yicha: 1-smena — 8–11-sinflar, 2-smena — 5–7-sinflar. Darsdan {REMIND_MIN} daqiqa oldin eslatma chiqadi.</p>
+          </div>
+          <button onClick={onClose} aria-label="Yopish" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 hover:bg-white/20"><X size={26} /></button>
+        </div>
+        <div className="relative mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 pb-4 md:px-8">
+          {WEEK_DAYS.map(([d, name, short]) => {
+            const n = lessonsOfDay(tt, d).length;
+            return (
+              <button key={d} onClick={() => { setDay(d); setEdit(null); }}
+                className={`shrink-0 rounded-2xl px-4 py-2.5 text-left transition ${day === d ? 'bg-amber-400 text-ink' : 'bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/20'}`}>
+                <span className="block text-lg font-black leading-tight"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{name}</span>{d === today && <span className="ml-1.5 align-middle text-xs font-black">• bugun</span>}</span>
+                <span className={`block text-xs font-bold ${day === d ? 'text-ink/70' : 'text-blue-200'}`}>{n ? `${n} ta dars` : 'bo‘sh'}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          {perm === 'granted' && tt.notify ? (
+            <span className="inline-flex items-center gap-2 rounded-2xl bg-firuza-50 px-4 py-2.5 text-base font-black text-firuza-700 ring-1 ring-firuza-300"><Bell size={18} /> Brauzer bildirishnomasi yoqilgan</span>
+          ) : perm !== 'unsupported' && perm !== 'denied' ? (
+            <button onClick={askNotify} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-ink px-4 py-2.5 text-base font-black text-white hover:bg-blue-900"><Bell size={18} className="text-amber-300" /> Brauzer bildirishnomasini yoqish</button>
+          ) : perm === 'denied' ? (
+            <span className="rounded-2xl bg-anor-100 px-4 py-2.5 text-sm font-bold text-anor-600">Brauzer bildirishnomasi bloklangan — eslatma faqat sayt ichida chiqadi.</span>
+          ) : null}
+          <span className="text-sm font-semibold text-slate-500">Eslatma sayt ochiq turganda ishlaydi (kompyuter yoki proyektorda).</span>
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <span className="text-sm font-bold text-slate-500">Shu kunni nusxalash:</span>
+            {WEEK_DAYS.filter(([d]) => d !== day).map(([d, , short]) => (
+              <button key={d} onClick={() => copyDay(d)} className="rounded-xl bg-white px-3 py-1.5 text-sm font-black text-ink ring-1 ring-line hover:bg-amber-50">{short}</button>
+            ))}
+          </div>
+        </div>
+
+        {!shifts.length && <EmptyBox text="Obunangizda sinf yo‘q — jadval tuzish uchun avval fan va sinf biriktirilishi kerak." />}
+        <div className={`grid gap-6 ${shifts.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'}`}>
+          {shifts.map((sh) => {
+            const opts = choices(sh);
+            return (
+              <section key={sh} className="dp-sticker overflow-hidden rounded-[1.75rem] bg-white">
+                <div className="flex items-center justify-between gap-3 border-b border-line bg-paper px-5 py-4">
+                  <div>
+                    <div className="text-xl font-black text-ink">{SHIFT_NAMES[sh]}</div>
+                    <div className="text-sm font-bold text-slate-500">{SHIFT_GRADES[sh]} • {BELLS[sh][0][0]}–{BELLS[sh][BELLS[sh].length - 1][1]}</div>
+                  </div>
+                  <span className={`rounded-full px-3 py-1 text-sm font-black ${sh === 1 ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}`}>{sh === 1 ? '☀️ ertalab' : '🌤 tushdan keyin'}</span>
+                </div>
+                <ol>
+                  {BELLS[sh].map(([a, b], k) => {
+                    const sl = k + 1;
+                    const x = at(sh, sl);
+                    const c = x && clsOf(x.classId);
+                    const isEdit = edit && edit.shift === sh && edit.slot === sl;
+                    const live = day === today && x && lessonState(x, now) === 'now';
+                    return (
+                      <li key={sl} className={`border-t border-line/70 first:border-t-0 ${live ? 'bg-firuza-50' : ''}`}>
+                        <div className="flex items-center gap-3 px-4 py-3">
+                          <span className="flex w-14 shrink-0 flex-col items-center rounded-xl bg-ganch py-1.5 leading-none">
+                            <span className="text-xl font-black text-ink">{sl}</span>
+                            <span className="text-[10px] font-bold text-slate-500">dars</span>
+                          </span>
+                          <span className="w-32 shrink-0 whitespace-nowrap text-lg font-black tabular-nums text-ink">{a}<span className="text-slate-400">–</span>{b}</span>
+                          {x ? (
+                            <span className="flex min-w-0 flex-1 items-center gap-2">
+                              <span className={`inline-flex min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-base font-black text-white ${SUBJECTS.find((s) => s.id === x.subjectId)?.color || 'bg-blue-600'}`}>
+                                <span className="truncate">{c ? classLabel(c) : '—'} • {subjName(x.subjectId)}</span>
+                              </span>
+                              {live && <span className="rounded-full bg-firuza-500 px-2 py-0.5 text-xs font-black text-white">hozir</span>}
+                              <button onClick={() => put(sh, sl, null)} aria-label="O‘chirish" className="ml-auto rounded-lg p-2 text-slate-400 hover:bg-anor-100 hover:text-anor-600"><Trash2 size={18} /></button>
+                              <button onClick={() => setEdit(isEdit ? null : { shift: sh, slot: sl })} aria-label="O‘zgartirish" className="rounded-lg p-2 text-slate-400 hover:bg-amber-100 hover:text-ink"><Pencil size={18} /></button>
+                            </span>
+                          ) : (
+                            <button onClick={() => setEdit(isEdit ? null : { shift: sh, slot: sl })} className="flex flex-1 items-center gap-2 rounded-xl border border-dashed border-line px-3 py-2 text-base font-bold text-slate-400 transition hover:border-amber-400 hover:bg-amber-50 hover:text-ink">
+                              <Plus size={18} /> Dars qo‘shish
+                            </button>
+                          )}
+                        </div>
+                        {isEdit && (
+                          <div className="dp-pop border-t border-dashed border-line bg-paper px-4 py-3">
+                            {opts.length ? (
+                              <div className="flex flex-wrap gap-2">
+                                {opts.flatMap((cl) => subjectsFor(cl.grade).map((sj) => (
+                                  <button key={cl.id + sj.id} onClick={() => put(sh, sl, { classId: cl.id, subjectId: sj.id })}
+                                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-base font-black ring-1 transition ${x && x.classId === cl.id && x.subjectId === sj.id ? 'bg-amber-400 text-ink ring-amber-500' : 'bg-white text-ink ring-line hover:bg-amber-50'}`}>
+                                    <sj.icon size={16} className="text-blue-700" /> {classLabel(cl)} • {sj.name}
+                                  </button>
+                                )))}
+                              </div>
+                            ) : (
+                              <p className="text-base font-semibold text-slate-500">{SHIFT_GRADES[sh]} uchun sinf guruhi hali yo‘q. Birinchi darsda «Darslarim» orqali sinf guruhini yarating — keyin shu yerda tanlaysiz.</p>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Darsdan 5 daqiqa oldin chiqadigan katta eslatma */
+function LessonReminder({ r, onOpen, onClose }) {
+  const now = useNow(1000);
+  if (!r) return null;
+  const left = now ? r.s - minutesNow(now) : REMIND_MIN;
+  const c = r.cls;
+  return (
+    <div role="alert" className="dp-pop fixed left-1/2 top-3 z-[96] w-[min(94vw,640px)] -translate-x-1/2 overflow-hidden rounded-[1.75rem] bg-ink text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-2 ring-amber-300">
+      <div className="absolute inset-0 opacity-70"><ShaderBackdrop quality={0.3} speed={1.6} /></div>
+      <div className="relative flex items-center gap-4 p-4 md:p-5">
+        <span className="dp-bell flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-ink"><Bell size={34} /></span>
+        <div className="min-w-0 flex-1">
+          <div className="text-sm font-black uppercase tracking-wider text-amber-300">{left > 0 ? `${fmtLeft(left)}dan keyin dars` : 'Dars boshlandi'}</div>
+          <div className="truncate text-2xl font-black">{r.slot}-dars • {r.start} • {c ? classLabel(c) : ''} {subjName(r.subjectId)}</div>
+          {r.next && <div className="truncate text-base font-semibold text-blue-100">Keyingi mavzu: {r.next.n}. {r.next.topic.title}</div>}
+        </div>
+        <div className="flex shrink-0 flex-col gap-2">
+          {c && <button onClick={onOpen} className="dp-btn rounded-xl bg-amber-400 px-4 py-2.5 text-base font-black text-ink hover:bg-amber-300">Darsni ochish</button>}
+          <button onClick={onClose} className="rounded-xl bg-white/10 px-4 py-2 text-sm font-black ring-1 ring-white/20 hover:bg-white/20">Yopish</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Hafta va oy yulduzlari (faqat o‘z maktabi ichida ko‘rinadi) ---------- */
+const startOfWeek = (d = new Date()) => { const x = new Date(d); const k = (x.getDay() + 6) % 7; x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - k); return x; };
+const startOfMonth = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), 1);
+const daysSince = (t) => (Date.now() - t.getTime()) / 864e5;
+const fmtShortDay = (d) => `${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
+
+function calcStars(results, schoolClasses) {
+  const cmap = new Map(schoolClasses.map((c) => [c.id, c]));
+  const byClass = new Map();
+  (results || []).forEach((r) => { if (!cmap.has(r.classId)) return; if (!byClass.has(r.classId)) byClass.set(r.classId, []); byClass.get(r.classId).push(r); });
+  const students = [...byClass.entries()]
+    .flatMap(([cid, list]) => computeRating(list, []).map((s) => ({ ...s, cls: cmap.get(cid) })))
+    .filter((s) => s.total > 0)
+    .sort((a, b) => b.total - a.total || b.wins - a.wins);
+  const classes = [...byClass.entries()]
+    .map(([cid, list]) => ({ cls: cmap.get(cid), points: list.reduce((a, r) => a + teamPoints(r), 0), games: list.length }))
+    .filter((x) => x.points > 0)
+    .sort((a, b) => b.points - a.points);
+  return { students, classes };
+}
+
+function useSchoolStars(loadSchoolResults, schoolClasses, mode) {
+  const ids = schoolClasses.map((c) => c.id).sort().join(',');
+  const from = mode === 'month' ? startOfMonth() : startOfWeek();
+  const { data, err } = useAsync(() => (schoolClasses.length ? loadSchoolResults(schoolClasses.map((c) => c.id), daysSince(from)) : Promise.resolve([])), [ids, mode]);
+  const stars = useMemo(() => (data ? calcStars(data, schoolClasses) : null), [data, schoolClasses]);
+  return { stars, err, from };
+}
+
+const PLACE_STYLE = [
+  { ring: 'ring-amber-300', bg: 'from-amber-300 to-amber-500', medal: '🥇', h: 'h-40 md:h-52' },
+  { ring: 'ring-slate-200', bg: 'from-slate-200 to-slate-400', medal: '🥈', h: 'h-28 md:h-40' },
+  { ring: 'ring-[#E9A06B]', bg: 'from-[#F3C29B] to-[#D98A4F]', medal: '🥉', h: 'h-24 md:h-32' },
+];
+
+/** Ekranga chiqariladigan tantanali e’lon: hafta/oy yulduzlari */
+function StarsCeremony({ loadSchoolResults, schoolClasses, school, initialMode = 'week', onClose }) {
+  const [mode, setMode] = useState(initialMode);
+  const { stars, err, from } = useSchoolStars(loadSchoolResults, schoolClasses, mode);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    setShown(0);
+    if (!stars) return undefined;
+    const ts = [setTimeout(() => setShown(1), 500), setTimeout(() => setShown(2), 1300), setTimeout(() => { setShown(3); playSound('win'); }, 2200)];
+    return () => ts.forEach(clearTimeout);
+  }, [stars]);
+  useEffect(() => {
+    const h = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [onClose]);
+  const top = stars?.students.slice(0, 3) || [];
+  const bestCls = stars?.classes[0];
+  const bm = bestCls ? mascotOf(bestCls.cls.id) : null;
+  const order = [1, 0, 2].filter((i) => top[i]);
+  const reveal = { 0: 3, 1: 2, 2: 1 };
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Yulduzlar e’loni" className="fixed inset-0 z-[90] overflow-y-auto bg-ink text-white">
+      <div className="fixed inset-0"><ShaderBackdrop quality={0.45} colors={['#2A4C9A', '#775C9E', '#E8C673']} bg="#0F1733" /></div>
+      <div className="dp-girih pointer-events-none fixed inset-0 opacity-20" />
+      <div className="relative mx-auto flex min-h-full max-w-6xl flex-col px-4 py-6 md:px-8">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex rounded-2xl bg-white/10 p-1 ring-1 ring-white/15">
+            {[['week', 'Hafta'], ['month', 'Oy']].map(([id, l]) => (
+              <button key={id} onClick={() => setMode(id)} className={`rounded-xl px-5 py-2 text-lg font-black ${mode === id ? 'bg-amber-400 text-ink' : 'text-white hover:bg-white/10'}`}>{l}</button>
+            ))}
+          </div>
+          <span className="text-base font-bold text-blue-100">{school} • {fmtShortDay(from)} — bugun</span>
+          <button onClick={onClose} aria-label="Yopish" className="ml-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 hover:bg-white/20"><X size={26} /></button>
+        </div>
+        <div className="mt-6 text-center">
+          <div className="dp-kicker text-amber-300">Maktab e’loni</div>
+          <h2 className="mt-1 text-5xl font-black tracking-tight md:text-7xl"><ShinyText>{mode === 'week' ? 'Haftaning yulduzlari' : 'Oyning yulduzlari'}</ShinyText></h2>
+        </div>
+        {err && <p className="mt-10 text-center text-xl font-bold text-anor-100">Natijalarni yuklab bo‘lmadi: {err}</p>}
+        {!stars && !err && <div className="mt-20 flex justify-center"><GirihLoader size={64} /></div>}
+        {stars && !top.length && (
+          <p className="mx-auto mt-16 max-w-xl text-center text-2xl font-bold text-blue-100">Bu {mode === 'week' ? 'haftada' : 'oyda'} hali ballar o‘quvchilarga bog‘lanmagan. Jamoalarga bo‘lib yoki «O‘quvchi tanlash» bilan o‘ynang — ismlar shu yerda chiqadi.</p>
+        )}
+        {top.length > 0 && (
+          <div className="mt-8 flex flex-1 items-end justify-center gap-3 md:gap-6">
+            {order.map((i) => {
+              const s = top[i]; const st = PLACE_STYLE[i]; const on = shown >= reveal[i];
+              return (
+                <div key={s.name + s.cls?.id} className={`flex w-[30%] max-w-[260px] flex-col items-center transition-all duration-700 ${on ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+                  <div className="text-5xl md:text-6xl">{st.medal}</div>
+                  <div className={`mt-2 w-full rounded-2xl bg-white/10 px-3 py-3 text-center ring-2 ${st.ring} backdrop-blur`}>
+                    <div className="text-xl font-black leading-tight md:text-3xl">{s.name}</div>
+                    <div className="text-base font-bold text-amber-200">{classLabel(s.cls)} sinf • {s.total} ball</div>
+                  </div>
+                  <div className={`mt-3 w-full rounded-t-2xl bg-gradient-to-b ${st.bg} ${st.h} flex items-start justify-center pt-3 text-5xl font-black text-ink/80`}>{i + 1}</div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {bestCls && shown >= 3 && (
+          <div className="dp-pop mx-auto mt-8 flex items-center gap-4 rounded-[1.75rem] bg-white/10 px-5 py-3 ring-1 ring-white/20 backdrop-blur">
+            <MascotArt stage={mascotStage(bm.xp)} color={bm.color} kind={bm.kind} wear={mascotWorn(bm)} mood="happy" size={90} />
+            <div>
+              <div className="text-sm font-black uppercase tracking-wider text-amber-300">{mode === 'week' ? 'Haftaning' : 'Oyning'} eng kuchli sinfi</div>
+              <div className="text-3xl font-black">{classLabel(bestCls.cls)} sinf <span className="text-xl text-blue-100">• {bestCls.points} ball • {bestCls.games} o‘yin</span></div>
+            </div>
+          </div>
+        )}
+        {shown >= 3 && top.length > 0 && <Confetti count={110} />}
+      </div>
+    </div>
+  );
+}
+
+/** Bosh sahifadagi kichik «yulduzlar» kartasi */
+function StarsCard({ loadSchoolResults, schoolClasses, onCeremony }) {
+  const [mode, setMode] = useState('week');
+  const { stars, err } = useSchoolStars(loadSchoolResults, schoolClasses, mode);
+  const top = stars?.students.slice(0, 5) || [];
+  return (
+    <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
+      <div className="relative overflow-hidden bg-ink px-5 py-4 text-white">
+        <div className="absolute inset-0 opacity-80"><ShaderBackdrop quality={0.3} colors={['#2A4C9A', '#775C9E', '#E8C673']} bg="#101B3D" /></div>
+        <div className="relative flex items-center gap-2">
+          <Medal size={24} className="text-amber-300" />
+          <h2 className="flex-1 text-xl font-black">{mode === 'week' ? 'Haftaning' : 'Oyning'} yulduzlari</h2>
+          <div className="inline-flex rounded-xl bg-white/10 p-0.5 ring-1 ring-white/15">
+            {[['week', 'Hafta'], ['month', 'Oy']].map(([id, l]) => (
+              <button key={id} onClick={() => setMode(id)} className={`rounded-lg px-2.5 py-1 text-sm font-black ${mode === id ? 'bg-amber-400 text-ink' : 'text-white'}`}>{l}</button>
+            ))}
+          </div>
+        </div>
+        <p className="relative mt-1 text-xs font-semibold text-blue-100">Faqat sizning maktabingiz ichida ko‘rinadi</p>
+      </div>
+      <div className="p-4">
+        {err ? <p className="text-base font-semibold text-anor-600">Yuklab bo‘lmadi</p>
+          : !stars ? <div className="flex justify-center py-6"><GirihLoader size={36} /></div>
+            : !top.length ? <p className="py-3 text-base font-semibold text-slate-500">Hali ball to‘planmagan. Jamoalarga bo‘lib o‘ynang — eng faol o‘quvchilar shu yerda chiqadi.</p>
+              : (
+                <ol className="space-y-1.5">
+                  {top.map((s, k) => (
+                    <li key={s.name + s.cls?.id} className={`flex items-center gap-3 rounded-xl px-2.5 py-2 ${k === 0 ? 'bg-amber-50 ring-1 ring-amber-200' : ''}`}>
+                      <span className="w-7 text-center text-xl">{['🥇', '🥈', '🥉'][k] || <span className="text-base font-black text-slate-400">{k + 1}</span>}</span>
+                      <span className="min-w-0 flex-1 truncate text-lg font-black text-ink">{s.name}</span>
+                      <span className="rounded-md bg-ganch px-2 py-0.5 text-sm font-black text-slate-600">{classLabel(s.cls)}</span>
+                      <span className="w-12 text-right text-lg font-black tabular-nums text-blue-700">{s.total}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+        <button onClick={() => onCeremony(mode)} className="dp-btn mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-4 py-3 text-lg font-black text-ink hover:bg-amber-300">
+          <Projector size={20} /> Ekranga e’lon qilish
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** Bugungi darslar — qo‘ng‘iroqlar jadvali bo‘yicha */
+function TodayPanel({ tt, schoolClasses, onOpenLesson, onOpenClass, onEdit }) {
+  const now = useNow(15000);
+  const d = now || new Date();
+  const day = d.getDay();
+  const nowM = minutesNow(d);
+  const list = lessonsOfDay(tt, day).map((x) => ({ ...x, cls: schoolClasses.find((c) => c.id === x.classId) })).filter((x) => x.cls);
+  const total = ttCount(tt);
+  const nextIdx = list.findIndex((x) => lessonState(x, nowM) !== 'done');
+  return (
+    <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-amber-300"><CalendarDays size={22} /></span>
+        <div className="flex-1">
+          <h2 className="text-2xl font-black text-ink">Bugungi darslar</h2>
+          <p className="text-sm font-semibold text-slate-500">{UZ_WEEKDAYS[day]} • qo‘ng‘iroqlar jadvali bo‘yicha</p>
+        </div>
+        <button onClick={onEdit} className="dp-btn inline-flex items-center gap-2 rounded-xl bg-ganch px-4 py-2.5 text-base font-black text-ink hover:bg-amber-100"><Pencil size={18} /> {total ? 'Jadvalni tahrirlash' : 'Jadval tuzish'}</button>
+      </div>
+      {!total ? (
+        <div className="mt-5 grid items-center gap-4 rounded-2xl bg-paper p-5 ring-1 ring-line md:grid-cols-[1fr_auto]">
+          <div>
+            <div className="text-lg font-black text-ink">Haftalik jadvalingizni bir marta kiriting</div>
+            <p className="mt-1 text-base font-semibold text-slate-600">Shunda har kuni bu yerda bugungi darslar, keyingi mavzu va «Darsni ochish» tugmasi chiqadi, darsdan {REMIND_MIN} daqiqa oldin eslatma keladi.</p>
+          </div>
+          <button onClick={onEdit} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300"><Plus size={20} /> Jadval tuzish</button>
+        </div>
+      ) : !list.length ? (
+        <p className="mt-5 rounded-2xl bg-paper p-5 text-lg font-semibold text-slate-600 ring-1 ring-line">Bugun jadvalingizda dars yo‘q. Dam olish yoki tayyorgarlik kuni! 🌿</p>
+      ) : (
+        <ol className="relative mt-5 space-y-2.5">
+          {list.map((x, k) => {
+            const st = lessonState(x, nowM);
+            const nt = nextTopicFor(x.subjectId, x.cls.grade, x.classId);
+            const isNext = k === nextIdx;
+            const pct = st === 'now' ? Math.min(100, ((nowM - x.s) / (x.e - x.s)) * 100) : st === 'done' ? 100 : 0;
+            return (
+              <li key={`${x.shift}-${x.slot}`} className={`relative overflow-hidden rounded-2xl ring-1 transition ${st === 'now' ? 'bg-firuza-50 ring-2 ring-firuza-500' : isNext ? 'bg-amber-50 ring-2 ring-amber-300' : st === 'done' ? 'bg-white opacity-60 ring-line' : 'bg-white ring-line'}`}>
+                {st === 'now' && <span className="absolute inset-y-0 left-0 bg-firuza-300/30" style={{ width: `${pct}%` }} />}
+                <div className="relative flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+                  <span className="flex w-16 shrink-0 flex-col items-center leading-none">
+                    <span className="text-lg font-black tabular-nums text-ink">{x.start}</span>
+                    <span className="mt-1 text-xs font-bold text-slate-500">{x.slot}-dars</span>
+                  </span>
+                  <div className="min-w-0 flex-1 basis-48">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xl font-black text-ink">{classLabel(x.cls)}</span>
+                      <span className={`rounded-full px-2.5 py-0.5 text-sm font-black text-white ${SUBJECTS.find((s) => s.id === x.subjectId)?.color || 'bg-blue-600'}`}>{subjName(x.subjectId)}</span>
+                      {st === 'now' && <span className="inline-flex items-center gap-1 rounded-full bg-firuza-500 px-2.5 py-0.5 text-xs font-black text-white"><span className="dp-blink h-1.5 w-1.5 rounded-full bg-white" /> hozir • {fmtLeft(x.e - nowM)} qoldi</span>}
+                      {st !== 'now' && isNext && <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-black text-ink">{fmtLeft(x.s - nowM)}dan keyin</span>}
+                      {st === 'done' && <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-black text-slate-500">o‘tdi</span>}
+                    </div>
+                    {nt && <div className="mt-0.5 truncate text-sm font-semibold text-slate-600">{nt.last ? 'Keyingi mavzu' : 'Birinchi mavzu'}: <b className="text-ink">{nt.n}. {nt.topic.title}</b></div>}
+                  </div>
+                  <div className="flex shrink-0 gap-2">
+                    {nt && st !== 'done' && <button onClick={() => onOpenLesson(x.subjectId, x.cls, nt.topic.id)} className="dp-btn inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2.5 text-base font-black text-white hover:bg-blue-700"><Presentation size={18} /> Darsni ochish</button>}
+                    <button onClick={() => onOpenClass(x.subjectId, x.cls)} className="rounded-xl bg-white px-3 py-2.5 text-base font-black text-ink ring-1 ring-line hover:bg-amber-50">Mavzular</button>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+/** Bosh sahifa yuqorisidagi «hozir / keyingi dars» kartasi */
+function NowCard({ tt, schoolClasses, onOpenLesson, onEdit }) {
+  const now = useNow(15000);
+  const d = now || new Date();
+  const nowM = minutesNow(d);
+  const list = lessonsOfDay(tt, d.getDay()).map((x) => ({ ...x, cls: schoolClasses.find((c) => c.id === x.classId) })).filter((x) => x.cls);
+  const cur = list.find((x) => lessonState(x, nowM) === 'now');
+  const nx = list.find((x) => x.s > nowM);
+  const x = cur || nx;
+  const nt = x ? nextTopicFor(x.subjectId, x.cls.grade, x.classId) : null;
+  return (
+    <div className="relative overflow-hidden rounded-[1.6rem] bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur-md">
+      <div className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-amber-300">
+        <Clock size={16} /> {cur ? 'Hozir darsdasiz' : nx ? 'Keyingi dars' : 'Bugun'}
+        <span className="ml-auto font-black tabular-nums text-white">{now ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''}</span>
+      </div>
+      {x ? (
+        <>
+          <div className="mt-2 text-3xl font-black leading-tight">{classLabel(x.cls)} • {subjName(x.subjectId)}</div>
+          <div className="mt-1 text-base font-bold text-blue-100">{x.slot}-dars • {x.start}–{x.end} • {cur ? `tugashiga ${fmtLeft(x.e - nowM)}` : `${fmtLeft(x.s - nowM)}dan keyin`}</div>
+          {cur && <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-gradient-to-r from-firuza-300 to-amber-300" style={{ width: `${Math.min(100, ((nowM - x.s) / (x.e - x.s)) * 100)}%` }} /></div>}
+          {nt && (
+            <button onClick={() => onOpenLesson(x.subjectId, x.cls, nt.topic.id)} className="dp-btn mt-4 flex w-full items-center gap-3 rounded-2xl bg-amber-400 px-4 py-3 text-left text-ink hover:bg-amber-300">
+              <Presentation size={24} className="shrink-0" />
+              <span className="min-w-0 flex-1"><span className="block text-xs font-black uppercase tracking-wider text-ink/70">{nt.last ? 'Keyingi mavzu' : 'Birinchi mavzu'}</span><span className="block truncate text-lg font-black">{nt.n}. {nt.topic.title}</span></span>
+              <ArrowRight size={22} className="shrink-0" />
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          <div className="mt-2 text-2xl font-black leading-tight">{ttCount(tt) ? 'Bugungi darslar tugadi' : 'Dars jadvalingizni kiriting'}</div>
+          <p className="mt-1 text-base font-semibold text-blue-100">{ttCount(tt) ? 'Ertangi darslarni oldindan ko‘rib chiqishingiz mumkin.' : `Bugungi darslar, keyingi mavzu va ${REMIND_MIN} daqiqa oldin eslatma — avtomatik.`}</p>
+          <button onClick={onEdit} className="dp-btn mt-4 inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-4 py-3 text-lg font-black text-ink hover:bg-amber-300"><CalendarDays size={20} /> {ttCount(tt) ? 'Jadvalni ochish' : 'Jadval tuzish'}</button>
+        </>
+      )}
+    </div>
+  );
+}
+
+function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses = [], onClassResults, onRating, onQuick, onResume, onGuide, onBoard, onMascot, tt, onTimetable, onOpenLesson, onOpenClass, loadSchoolResults, onCeremony }) {
   const now = new Date();
   const h = now.getHours();
   const greet = h < 11 ? 'Xayrli tong' : h < 17 ? 'Xayrli kun' : 'Xayrli kech';
@@ -28242,83 +28821,79 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
   const tip = HOME_TIPS[now.getDate() % HOME_TIPS.length];
   const books = readyBooks(allowed, access);
   const classes = [...schoolClasses].sort((a, b) => a.grade - b.grade || a.letter.localeCompare(b.letter));
-  const totalStudents = schoolClasses.reduce((a, c) => a + c.students.length, 0);
+  const myGrades = new Set(Object.values(access).flat());
+  const mine = classes.filter((c) => myGrades.has(c.grade));
+  const mascotList = [...(mine.length ? mine : classes)].sort((a, b) => mascotOf(b.id).xp - mascotOf(a.id).xp);
+  const quick = [
+    [Play, 'Darsni boshlash', onStart, 'bg-amber-400 text-ink hover:bg-amber-300', !allowed.length],
+    [CalendarDays, 'Dars jadvali', onTimetable, 'bg-white text-ink hover:bg-paper'],
+    [PenLine, 'Doska', onBoard, 'bg-white text-ink hover:bg-paper'],
+    [Trophy, 'Reyting', () => onRating?.('school'), 'bg-white text-ink hover:bg-paper'],
+    [CircleHelp, 'Qo‘llanma', onGuide, 'bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25'],
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-      {/* Salomlashish — koshin uslubidagi bosh panel */}
-      <div className="dp-sticker relative overflow-hidden rounded-[2rem] bg-blue-700 p-6 text-white md:px-10 md:py-7">
-        <div className="dp-girih pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-900/70 via-transparent to-firuza-700/50" />
-        <Rosette size={280} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow absolute -bottom-32 -right-24" opacity={0.6} />
-        <Doodle kind="sparkle" size={46} color="#FFD45C" className="dp-float pointer-events-none absolute right-[38%] top-8 hidden lg:block" />
-        <Doodle kind="loop" size={70} color="#6BDDD3" className="pointer-events-none absolute bottom-6 left-[44%] hidden lg:block" />
-        <div className="relative grid items-center gap-6 lg:grid-cols-[1.5fr_1fr]">
+      {/* Bosh panel: jonli shader fon */}
+      <div className="dp-sticker relative overflow-hidden rounded-[2rem] bg-ink text-white">
+        <div className="absolute inset-0"><ShaderBackdrop quality={0.45} /></div>
+        <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
+        <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -bottom-36 -left-24" opacity={0.35} />
+        <div className="relative grid items-center gap-6 p-6 md:px-10 md:py-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-1 text-sm font-extrabold text-ink"><CalendarDays size={16} /> {dateStr}</span>
-            <h1 className="mt-3 text-4xl md:text-5xl font-black leading-[1.05] tracking-tight">{greet}, <span className="text-amber-300">{teacher?.name || 'Ustoz'}</span>!</h1>
-            <p className="mt-2 text-lg font-semibold text-blue-50">{teacher?.school} • <span className="dp-hand text-2xl text-amber-200">bugungi darsni o‘yinga aylantiramiz!</span></p>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-extrabold ring-1 ring-white/20"><CalendarDays size={16} /> {dateStr}</span>
+            <h1 className="mt-3 text-4xl font-black leading-[1.05] tracking-tight md:text-5xl">{greet},<br /><ShinyText className="text-amber-300">{teacher?.name || 'Ustoz'}</ShinyText>!</h1>
+            <p className="mt-2 text-lg font-semibold text-blue-100">{teacher?.school}</p>
             {allowed.length ? (
               <div className="mt-3 flex flex-wrap gap-2">
                 {SUBJECTS.filter((sj) => access[sj.id]).map((sj) => (
-                  <span key={sj.id} className="inline-flex items-center gap-2 rounded-lg border border-line bg-firuza-500 px-3 py-1 text-base font-extrabold text-white"><sj.icon size={18} /> {sj.name}: {gradesLabel(access[sj.id])}</span>
+                  <span key={sj.id} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-base font-extrabold ring-1 ring-white/20"><sj.icon size={17} className="text-amber-300" /> {sj.name}: {gradesLabel(access[sj.id])}</span>
                 ))}
-                {exp.tone !== 'none' && <span className="inline-flex items-center gap-2 rounded-lg border border-line bg-white/15 px-3 py-1 text-base font-bold text-white"><CalendarDays size={18} /> Obuna: {exp.text}</span>}
+                {exp.tone !== 'none' && <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-base font-bold ring-1 ${exp.tone === 'soon' ? 'bg-amber-300 text-ink ring-amber-200' : 'bg-white/10 ring-white/20'}`}><CalendarDays size={17} /> Obuna: {exp.text}</span>}
               </div>
-            ) : exp.tone === 'expired' ? (
-              <p className="mt-4 rounded-2xl border border-line bg-anor-500 px-4 py-3 text-lg font-bold text-white">
-                Obunangiz muddati tugagan ({fmtDay(expiresAtMs(teacher))}). Uzaytirish uchun Telegram: <a href={telegramLink(`Assalomu alaykum! Dars play obunamni uzaytirmoqchiman. Login: ${teacher?.login || ''}`)} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">@{TELEGRAM_USER}</a>
-              </p>
             ) : (
-              <p className="mt-4 rounded-2xl border border-line bg-anor-500 px-4 py-3 text-lg font-bold text-white">
-                Hisobingizga hali fan biriktirilmagan. Telegram: <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">@{TELEGRAM_USER}</a>
+              <p className="mt-4 rounded-2xl bg-anor-500 px-4 py-3 text-lg font-bold">
+                {exp.tone === 'expired' ? `Obunangiz muddati tugagan (${fmtDay(expiresAtMs(teacher))}).` : 'Hisobingizga hali fan biriktirilmagan.'} Telegram: <a href={telegramLink(`Assalomu alaykum! Dars play. Login: ${teacher?.login || ''}`)} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">@{TELEGRAM_USER}</a>
               </p>
             )}
             {exp.tone === 'soon' && allowed.length > 0 && (
               <a href={telegramLink(`Assalomu alaykum! Dars play obunamni uzaytirmoqchiman. Login: ${teacher?.login || ''}`)} target="_blank" rel="noopener noreferrer"
-                className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-amber-300 px-4 py-3 text-lg font-bold text-ink hover:bg-amber-200">
-                <CalendarDays size={22} className="shrink-0" /> {daysLeft(teacher) === 0 ? 'Obuna bugun tugaydi.' : `Obuna tugashiga ${daysLeft(teacher)} kun qoldi.`} Uzaytirish uchun bosing — @{TELEGRAM_USER}
+                className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-amber-300 px-4 py-2.5 text-base font-black text-ink hover:bg-amber-200">
+                {daysLeft(teacher) === 0 ? 'Obuna bugun tugaydi' : `Obuna tugashiga ${daysLeft(teacher)} kun`} — uzaytirish
               </a>
             )}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button onClick={onStart} disabled={!allowed.length} className="dp-btn dp-aura disabled:pointer-events-none disabled:opacity-40 inline-flex items-center gap-3 rounded-2xl bg-amber-400 px-7 py-3.5 text-2xl font-black text-ink hover:bg-amber-300">
-                <Play size={28} className="fill-ink" /> Darsni boshlash
-              </button>
-              <button onClick={onBoard} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-xl font-black text-ink hover:bg-paper"><PenLine size={24} /> Doska</button>
-              <button onClick={onGuide} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-firuza-500 px-5 py-3.5 text-lg font-black text-white hover:bg-firuza-600"><CircleHelp size={22} /> Qo‘llanma</button>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {quick.map(([I, l, fn, cls, dis], k) => (
+                <button key={l} onClick={fn} disabled={!!dis} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black disabled:pointer-events-none disabled:opacity-40 ${k === 0 ? 'dp-aura text-xl' : ''} ${cls}`}>
+                  <I size={k === 0 ? 24 : 20} className={k === 0 ? 'fill-ink' : ''} /> {l}
+                </button>
+              ))}
             </div>
           </div>
-          <div className="relative grid grid-cols-3 gap-4 lg:pb-3">
-            {[[School, schoolClasses.length, 'sinf', 'bg-paper', ''], [Users, totalStudents, 'o‘quvchi', 'bg-amber-200', ' translate-y-3'], [BookOpen, books.reduce((a, b) => a + b.n, 0), 'mavzu', 'bg-firuza-100', '']].map(([I, v, l, bg, tilt], i) => (
-              <div key={l} className={`dp-tape ${i === 1 ? 'dp-tape-anor' : ''} rounded-xl border border-line ${bg} ${tilt} p-4 pt-6 text-center text-ink shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)]`}>
-                <I size={26} className="mx-auto text-blue-700" />
-                <div className="mt-1 text-3xl md:text-4xl font-black tabular-nums">{v}</div>
-                <div className="dp-hand text-2xl leading-none text-slate-700">{l}</div>
-              </div>
-            ))}
-          </div>
+          <NowCard tt={tt} schoolClasses={schoolClasses} onOpenLesson={onOpenLesson} onEdit={onTimetable} />
         </div>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        {/* Chap: davom ettirish + tezkor */}
-        <div className="space-y-8 lg:col-span-2">
+      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <TodayPanel tt={tt} schoolClasses={schoolClasses} onOpenLesson={onOpenLesson} onOpenClass={onOpenClass} onEdit={onTimetable} />
+
           {recent.length > 0 && (
-            <section className="dp-sticker-soft relative rounded-[2rem] bg-white p-6">
-              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><History size={26} className="text-firuza-500" /> <span className="dp-marker-firuza">Davom ettirish</span></h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
+              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><History size={24} className="text-firuza-500" /> Davom ettirish</h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {recent.map((r) => {
                   const subj = SUBJECTS.find((s) => s.id === r.subjectId);
                   const cls = schoolClasses.find((c) => c.id === r.classId);
                   const I = subj?.icon || BookOpen;
                   return (
-                    <button key={r.topicId + r.classId} onClick={() => onResume(r)} className="dp-sticker dp-sticker-hover group flex items-center gap-4 rounded-2xl bg-paper p-4 text-left">
-                      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line ${subj?.color || 'bg-blue-600'} text-white`}><I size={28} /></span>
+                    <button key={r.topicId + r.classId} onClick={() => onResume(r)} className="group flex items-center gap-3 rounded-2xl bg-paper p-3.5 text-left ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-amber-300">
+                      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${subj?.color || 'bg-blue-600'} text-white`}><I size={24} /></span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-lg font-extrabold text-ink">{r.title}</span>
+                        <span className="block truncate text-lg font-black text-ink">{r.title}</span>
                         <span className="block text-sm font-semibold text-slate-500">{subj?.name} • {classLabel(cls)} • {timeAgo(r.at)}</span>
                       </span>
-                      <ArrowRight size={24} strokeWidth={3} className="shrink-0 text-ink transition group-hover:translate-x-1" />
+                      <ArrowRight size={22} className="shrink-0 text-ink transition group-hover:translate-x-1" />
                     </button>
                   );
                 })}
@@ -28326,78 +28901,60 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
             </section>
           )}
 
-          <section className="dp-sticker-soft relative rounded-[2rem] bg-white p-6">
-            <Doodle kind="arrow" size={64} color="#E2463F" className="absolute -top-9 right-10 hidden rotate-12 md:block" />
-            <span className="dp-hand absolute -top-9 right-28 hidden  text-3xl text-anor-500 md:block">bir bosishda!</span>
-            <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Zap size={26} className="fill-amber-400 text-ink" /> <span className="dp-marker">Tayyor darsliklar</span></h2>
-            <p className="mt-2 text-base font-semibold text-slate-500">Kerakli sinfga to‘g‘ridan-to‘g‘ri o‘ting — fan va sinfni qayta tanlash shart emas.</p>
-            <div className="dp-reveal dp-reveal-stagger mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {books.map(({ s, g, n }, i) => (
-                <button key={s.id + g} onClick={() => onQuick(s.id, g)} className={`dp-sticker dp-sticker-hover group relative overflow-hidden rounded-2xl p-4 text-left ${['bg-paper', 'bg-firuza-50', 'bg-amber-50'][i % 3]}`}>
-                  <span className="dp-girih-ink pointer-events-none absolute inset-y-0 right-0 w-24 opacity-80" />
-                  <span className="pointer-events-none absolute -right-3 -top-3 text-7xl font-black text-ink/10">{g}</span>
-                  <span className={`relative inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-line ${s.color} text-white`}><s.icon size={26} /></span>
-                  <span className="relative mt-2 block text-xl font-black text-ink">{s.name} • {g}-sinf</span>
-                  <span className="relative mt-2 inline-flex items-center gap-1 rounded-md border border-line bg-white px-2 py-0.5 text-sm font-extrabold text-firuza-700"><Check size={14} strokeWidth={3} /> {n} ta mavzu</span>
-                </button>
-              ))}
-              <button onClick={onStart} disabled={!allowed.length} className="disabled:hidden flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line/40 p-5 text-ink transition hover:border-line hover:bg-amber-50">
-                <LayoutGrid size={28} />
-                <span className="text-lg font-black">Barcha darslarim</span>
-              </button>
-            </div>
-          </section>
-
-          {classes.length > 0 && onMascot && (
-            <section className="dp-sticker-soft rounded-[2rem] bg-white p-6">
-              <div className="flex flex-wrap items-end justify-between gap-2">
+          {mascotList.length > 0 && onMascot && (
+            <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
+              <div className="flex flex-wrap items-end justify-between gap-2 px-5 pt-5 md:px-6">
                 <div>
-                  <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><span className="text-2xl">🐺</span> <span className="dp-marker">Sinf maskotlari</span></h2>
-                  <p className="mt-1 text-sm font-semibold text-slate-500">Har sinfning «Bek» bo‘risi: to‘g‘ri javob va tinchlik bilan o‘sadi, milliy kiyimlar ochiladi.</p>
+                  <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Sparkles size={24} className="text-amber-500" /> Sinf maskotlari poygasi</h2>
+                  <p className="mt-1 text-sm font-semibold text-slate-500">To‘g‘ri javob va sinf tinchligi bilan o‘sadi. Maskotni bosing — turini tanlash, yulduz berish.</p>
                 </div>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-                {[...classes].sort((a, b) => mascotOf(b.id).xp - mascotOf(a.id).xp).map((c, i) => <MascotThumb key={c.id} cls={c} onOpen={onMascot} rank={i} />)}
+              <div className="mt-2 flex gap-3 overflow-x-auto px-5 pb-5 pt-2 md:px-6">
+                {mascotList.map((c, i) => <MascotThumb key={c.id} cls={c} onOpen={onMascot} rank={i} />)}
               </div>
             </section>
           )}
         </div>
 
-        {/* O‘ng: sinflar va reyting, maslahat, obunalar */}
-        <div className="space-y-8">
-          <section className="dp-sticker-soft rounded-[2rem] bg-white p-6">
-            <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><School size={26} className="text-blue-600" /> <span className="dp-marker">Sinflar va reyting</span></h2>
+        <div className="space-y-6">
+          {schoolClasses.length > 0 && loadSchoolResults && <StarsCard loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} onCeremony={onCeremony} />}
+
+          <section className="dp-sticker rounded-[1.75rem] bg-white p-5">
+            <h2 className="flex items-center gap-2 text-xl font-black text-ink"><Trophy size={22} className="text-amber-500" /> Reyting</h2>
             {classes.length ? (
-              <>
-                <p className="mt-1 text-sm font-semibold text-slate-500">Sinfni bosing — natijalar va reyting.</p>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {classes.map((c, i) => (
-                    <button key={c.id} onClick={() => onClassResults?.(c)} className={`dp-sticker dp-sticker-hover rounded-xl px-2 py-2 text-center ${['bg-blue-100', 'bg-firuza-100', 'bg-amber-100', 'bg-anor-100'][i % 4]}`}>
-                      <span className="block text-xl font-black text-ink">{classLabel(c)}</span>
-                      <span className="flex items-center justify-center gap-1 text-xs font-bold text-slate-600"><Users size={12} /> {c.students.length}</span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <p className="mt-2 text-lg text-slate-500">Hali sinf yo‘q. Birinchi darsda sinf va o‘quvchilar ro‘yxatini kiritasiz.</p>
-            )}
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <button onClick={() => onRating?.('school')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-2xl bg-amber-400 px-2 py-3 text-[15px] font-black text-ink hover:bg-amber-300"><Trophy size={20} className="shrink-0" /> <span className="whitespace-nowrap">Maktab reytingi</span></button>
-              <button onClick={() => onRating?.('global')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white px-2 py-3 text-[15px] font-black text-ink hover:bg-amber-50"><Building2 size={20} /> Maktablararo</button>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {classes.map((c) => (
+                  <button key={c.id} onClick={() => onClassResults?.(c)} className="rounded-xl bg-ganch px-3 py-1.5 text-base font-black text-ink transition hover:bg-amber-100">{classLabel(c)}</button>
+                ))}
+              </div>
+            ) : <p className="mt-2 text-base text-slate-500">Hali sinf yo‘q.</p>}
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button onClick={() => onRating?.('school')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-2 py-2.5 text-base font-black text-ink hover:bg-amber-300"><School size={18} /> Maktab</button>
+              <button onClick={() => onRating?.('global')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-2.5 text-base font-black text-ink ring-1 ring-line hover:bg-amber-50"><Building2 size={18} /> Maktablararo</button>
             </div>
           </section>
 
-          {/* Kun maslahati — yopishtirilgan qog‘oz */}
-          <section className="dp-tape dp-tape-gold relative  rounded-sm bg-amber-200 p-6 pt-8 shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)]">
-            <Doodle kind="pencil" size={52} className="absolute -bottom-5 -right-4 -rotate-12" />
-            <h2 className="flex items-center gap-2 text-xl font-black text-ink"><Lightbulb size={24} className="fill-amber-50" /> Kun maslahati: {tip[0]}</h2>
-            <p className="dp-hand mt-2 text-[1.5rem] leading-snug text-ink/85">{tip[1]}</p>
+          {books.length > 0 && (
+            <section className="dp-sticker rounded-[1.75rem] bg-white p-5">
+              <h2 className="flex items-center gap-2 text-xl font-black text-ink"><BookOpen size={22} className="text-blue-600" /> Darslarim</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {books.map(({ s, g, n }) => (
+                  <button key={s.id + g} onClick={() => onQuick(s.id, g)} className="inline-flex items-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-base font-black text-ink ring-1 ring-line transition hover:bg-amber-50 hover:ring-amber-300">
+                    <s.icon size={16} className="text-blue-700" /> {s.name} {g} <span className="text-xs font-bold text-slate-400">{n}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
+            <h2 className="flex items-center gap-2 text-lg font-black text-ink"><Lightbulb size={22} className="text-amber-600" /> Kun maslahati: {tip[0]}</h2>
+            <p className="mt-1.5 text-base font-semibold leading-snug text-ink/80">{tip[1]}</p>
           </section>
 
-          <SubscriptionsPanel teacher={teacher} />
         </div>
       </div>
+      <div className="mt-6"><SubscriptionsPanel teacher={teacher} /></div>
     </div>
   );
 }
@@ -28600,21 +29157,45 @@ function TopicRow({ t, i, onPick, onEditSet, onDeleteSet, locked, free, onLocked
   );
 }
 
+/** Mavzular choraklarga: manbada «I chorak» bo‘lsa o‘shandan, aks holda CHSB (chorak summativ) darslari bo‘yicha,
+    ular bo‘lmasa o‘quv yili haftalari ulushida (9 / 7 / 10 / 8 hafta). */
+const ROMAN_Q = { I: 1, II: 2, III: 3, IV: 4 };
+function chorakOf(list) {
+  const parsed = list.map((t) => { const m = (t.source || '').match(/^(IV|I{1,3})\s*chorak/i); return m ? ROMAN_Q[m[1].toUpperCase()] : null; });
+  if (parsed.length && parsed.every(Boolean)) return { q: parsed, native: true };
+  const isChsb = (t) => /chsb/i.test(t?.id || '') || /summativ/i.test(t?.title || '');
+  const ends = list.map((t, i) => isChsb(t) && !isChsb(list[i + 1]));
+  if (ends.filter(Boolean).length >= 3) {
+    let q = 1;
+    return { q: list.map((t, i) => { const r = Math.min(4, q); if (ends[i]) q += 1; return r; }), native: false };
+  }
+  const n = list.length;
+  const cut = [9, 16, 26].map((w) => Math.round((n * w) / 34));
+  return { q: list.map((_, i) => (i < cut[0] ? 1 : i < cut[1] ? 2 : i < cut[2] ? 3 : 4)), native: false };
+}
+const Q_NAMES = { 1: 'I chorak', 2: 'II chorak', 3: 'III chorak', 4: 'IV chorak' };
+
 function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, classInfo, onResults, onNewSet, onEditSet, onDeleteSet, freeIds = null, onLocked, guestNote }) {
   const storeKey = `darsplay_topic_part_${subject?.id}_${grade}`;
   const [query, setQuery] = useState('');
+  const regular = useMemo(() => topics.filter((t) => !t.custom && !t.extra), [topics]);
+  const qInfo = useMemo(() => chorakOf(regular), [regular]);
+  const [groupBy, setGroupBy] = useState(() => { try { return localStorage.getItem('darsplay_topic_groupby') || 'bob'; } catch { return 'bob'; } });
+  const byQ = groupBy === 'chorak' && !qInfo.native;
+  const chooseGroupBy = (v) => { setGroupBy(v); try { localStorage.setItem('darsplay_topic_groupby', v); } catch { /* */ } };
   const groups = useMemo(() => {
     const list = [];
     const customN = topics.filter((x) => x.custom).length;
+    const qMap = new Map(regular.map((t, k) => [t.id, qInfo.q[k]]));
     topics.forEach((t, i) => {
       if (t.extra) return;
-      const name = t.custom ? 'Mening savollarim' : t.source ? t.source.split(' • ')[0] : 'Takrorlash';
+      const name = t.custom ? 'Mening savollarim' : byQ ? Q_NAMES[qMap.get(t.id)] || 'Takrorlash' : t.source ? t.source.split(' • ')[0] : 'Takrorlash';
       let g = list.find((x) => x.name === name);
       if (!g) { g = { name, items: [], custom: !!t.custom }; list.push(g); }
       g.items.push({ t, i: t.custom ? -1 : i - customN });
     });
     return list;
-  }, [topics]);
+  }, [topics, byQ, regular, qInfo]);
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   const [part, setPart] = useState(() => {
     const withLast = groups.find((g) => g.items.some(({ t }) => t.id === lastTopicId));
@@ -28623,6 +29204,11 @@ function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, clas
     return groups.find((g) => !g.custom)?.name || groups[0]?.name;
   });
   const choose = (name) => { setPart(name); try { localStorage.setItem(storeKey, name); } catch { /* */ } };
+  useEffect(() => {
+    if (groups.some((g) => g.name === part)) return;
+    const withLast = groups.find((g) => g.items.some(({ t }) => t.id === lastTopicId));
+    setPart((withLast || groups.find((g) => !g.custom) || groups[0])?.name);
+  }, [groups]); // eslint-disable-line react-hooks/exhaustive-deps
   const cur = groups.find((g) => g.name === part) || groups[0];
   const q = query.trim().toLowerCase();
   const found = q ? flat.filter(({ t }) => `${t.title} ${t.short || ''}`.toLowerCase().includes(q)) : null;
@@ -28675,6 +29261,14 @@ function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, clas
             className="w-full rounded-2xl border border-line bg-white py-3.5 pl-12 pr-12 text-lg font-semibold outline-none focus:border-amber-400" />
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Tozalash" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X size={20} /></button>}
         </div>
+        {!qInfo.native && regular.length > 4 && (
+          <div className="inline-flex rounded-2xl bg-white p-1 ring-1 ring-line" role="tablist" aria-label="Guruhlash">
+            {[['bob', 'Bob bo‘yicha'], ['chorak', 'Chorak bo‘yicha']].map(([id, l]) => (
+              <button key={id} type="button" role="tab" aria-selected={groupBy === id} onClick={() => chooseGroupBy(id)}
+                className={`rounded-xl px-4 py-2.5 text-base font-black transition ${groupBy === id ? 'bg-ink text-amber-300' : 'text-slate-600 hover:bg-ganch'}`}>{l}</button>
+            ))}
+          </div>
+        )}
         {onNewSet && (
           <button type="button" onClick={onNewSet} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-lg font-black text-violet-700 hover:bg-violet-50">
             <ListPlus size={22} /> O‘z savollarim
@@ -28979,8 +29573,12 @@ const fmtDate = (ms) => {
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 
-const PERIODS = [['all', 'Hammasi', null], ['month', '30 kun', 30], ['week', '7 kun', 7]];
-const periodDays = (p) => (PERIODS.find((x) => x[0] === p) || PERIODS[0])[2];
+const PERIODS = [['week', 'Bu hafta'], ['month', 'Bu oy'], ['all', 'Hammasi']];
+const periodDays = (p) => {
+  if (p === 'week') { const d = new Date(); const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((d.getDay() + 6) % 7)); return (Date.now() - x.getTime()) / 864e5; }
+  if (p === 'month') { const d = new Date(); return (Date.now() - new Date(d.getFullYear(), d.getMonth(), 1).getTime()) / 864e5; }
+  return null;
+};
 const teamPoints = (r) => (r.teams || []).reduce((a, t) => a + (Number(t.score) || 0), 0);
 const MEDAL = ['border-2 border-line bg-amber-400 text-ink', 'border-2 border-line bg-slate-300 text-ink', 'border-2 border-line bg-[#E9A06B] text-ink'];
 
@@ -29019,7 +29617,7 @@ function Podium({ items, unit = 'ball', title, icon: TitleIcon = Trophy }) {
               <div className="dp-drop relative flex w-full flex-col items-center text-center" style={{ animationDelay: `${p.delay + 450}ms` }}>
                 {i === 0 && <Crown size={46} className="dp-wiggle -mb-2 fill-amber-300 text-ink" strokeWidth={2} />}
                 <div className={`relative flex items-center justify-center rounded-full border border-line ${p.avatar} font-black text-ink shadow-[0_14px_30px_-16px_rgba(27,36,64,.35)] ${i === 0 ? 'h-24 w-24 text-3xl md:h-28 md:w-28 md:text-4xl' : 'h-16 w-16 text-xl md:h-20 md:w-20 md:text-2xl'}`}>
-                  {it.badge || initials(it.name)}
+                  {it.art ? <span className="absolute inset-x-[-18%] bottom-[-6%] top-[-30%] flex items-end justify-center">{it.art}</span> : (it.badge || initials(it.name))}
                   <span className={`absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full border border-line ${p.block} text-base font-black text-ink`}>{p.place}</span>
                 </div>
                 <div className={`mt-3 line-clamp-2 w-full px-1 font-black leading-tight md:line-clamp-none md:truncate ${i === 0 ? 'text-2xl md:text-3xl text-amber-300' : 'text-lg md:text-2xl'}`} title={it.name}>{it.name}</div>
@@ -29123,7 +29721,7 @@ function ClassRatingPanel({ cls, period, loadResults }) {
           {rating.map((s, k) => (
             <div key={s.name} className={`grid grid-cols-[2.5rem_1fr_4.5rem] items-center gap-2 border-t border-dashed border-line/15 px-4 py-3 md:grid-cols-[4rem_1fr_repeat(4,7rem)] ${k < 3 && s.total > 0 ? 'bg-amber-50' : k % 2 ? 'bg-paper/60' : ''}`}>
               <RankBadge k={k} active={s.total > 0} />
-              <span className="truncate text-xl font-bold text-ink">{s.name}</span>
+              <span className="min-w-0"><span className="block truncate text-xl font-bold text-ink">{s.name}</span><ScoreBar value={s.total} max={rating[0]?.total || 0} tone="from-firuza-300 to-blue-500" /></span>
               <span className="text-right text-2xl font-black text-blue-700 tabular-nums">{s.total}</span>
               <span className="hidden text-right text-lg text-slate-600 tabular-nums md:block">{s.team}</span>
               <span className="hidden text-right text-lg text-slate-600 tabular-nums md:block">{s.solo}</span>
@@ -29203,19 +29801,20 @@ function SchoolRatingPanel({ school, schoolClasses, period, loadSchoolResults })
       </div>
       {totalGames === 0 ? <EmptyBox text="Maktabda bu davrda hali o‘yin o‘ynalmagan" /> : (
         <>
-        <Podium title="Maktabning eng kuchli sinflari" icon={School} items={byClass.filter((e) => e.points > 0).map((e) => ({ id: e.cls.id, name: `${classLabel(e.cls)} sinf`, badge: classLabel(e.cls), sub: `${e.games} o‘yin • ${e.cls.students.length} o‘quvchi`, value: e.points }))} />
+        <Podium title="Maktabning eng kuchli sinflari" icon={School} items={byClass.filter((e) => e.points > 0).map((e) => ({ id: e.cls.id, name: `${classLabel(e.cls)} sinf`, badge: classLabel(e.cls), art: (() => { const mm = mascotOf(e.cls.id); return <MascotArt stage={Math.max(2, mascotStage(mm.xp))} color={mm.color} kind={mm.kind} wear={mascotWorn(mm)} mood="happy" size={null} className="h-full" />; })(), sub: `${e.games} o‘yin • ${e.cls.students.length} o‘quvchi`, value: e.points }))} />
         {topStudents.length > 0 && <Podium title="Maktab yulduzlari" icon={Medal} items={topStudents.map((s) => ({ id: `${s.label}-${s.name}`, name: s.name, sub: `${s.label} sinf`, value: s.total }))} />}
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="dp-sticker-soft overflow-hidden rounded-3xl bg-white">
             <h3 className="flex items-center gap-2 border-b border-line bg-amber-100 px-5 py-3 text-xl font-black text-ink"><School size={22} /> Sinflar reytingi</h3>
-            {byClass.map((e, k) => (
+            {byClass.map((e, k) => { const mm = mascotOf(e.cls.id); return (
               <div key={e.cls.id} className={`flex items-center gap-3 border-t border-dashed border-line/15 px-5 py-3 ${k < 3 && e.points > 0 ? 'bg-amber-50' : ''}`}>
                 <RankBadge k={k} active={e.points > 0} />
-                <span className="flex-1 text-xl font-black text-ink">{classLabel(e.cls)} <span className="text-base font-semibold text-slate-400">• {e.cls.students.length} o‘quvchi</span></span>
+                <MascotArt stage={mascotStage(mm.xp)} color={mm.color} kind={mm.kind} wear={mascotWorn(mm)} size={44} />
+                <span className="min-w-0 flex-1"><span className="block text-xl font-black text-ink">{classLabel(e.cls)} <span className="text-base font-semibold text-slate-400">• {e.cls.students.length} o‘quvchi</span></span><ScoreBar value={e.points} max={byClass[0]?.points || 0} /></span>
                 <span className="text-base text-slate-500">{e.games} o‘yin</span>
                 <span className="w-20 text-right text-2xl font-black text-blue-700 tabular-nums">{e.points}</span>
               </div>
-            ))}
+            ); })}
           </div>
           <div className="dp-sticker-soft overflow-hidden rounded-3xl bg-white">
             <h3 className="flex items-center gap-2 border-b border-line bg-firuza-100 px-5 py-3 text-xl font-black text-ink"><Medal size={22} /> Maktabning eng faol o‘quvchilari</h3>
@@ -29270,6 +29869,7 @@ function GlobalRatingPanel({ mySchool, period, loadGlobal }) {
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-xl font-black text-ink">{s.school}{isMine && <span className="ml-2 rounded-md border border-line bg-firuza-500 px-2 py-0.5 text-sm text-white">Sizning maktab</span>}</div>
                     <div className="text-base text-slate-500">{s.games} o‘yin • {s.classes} sinf • {s.teachers} o‘qituvchi • o‘rtacha {s.avg}</div>
+                    <ScoreBar value={sortBy === 'avg' ? s.avg : s.points} max={sortBy === 'avg' ? schools[0]?.avg : schools[0]?.points} />
                   </div>
                   <span className="text-2xl font-black text-blue-700 tabular-nums">{sortBy === 'avg' ? s.avg : s.points}</span>
                 </div>
@@ -29284,6 +29884,7 @@ function GlobalRatingPanel({ mySchool, period, loadGlobal }) {
                 <div className="min-w-0 flex-1">
                   <div className="text-xl font-black text-ink">{c.grade}-{c.letter}</div>
                   <div className="truncate text-base text-slate-500">{c.school} • {c.games} o‘yin</div>
+                  <ScoreBar value={c.points} max={data.classes[0]?.points || 0} tone="from-firuza-300 to-blue-500" />
                 </div>
                 <span className="text-2xl font-black text-blue-700 tabular-nums">{c.points}</span>
               </div>
@@ -29296,7 +29897,12 @@ function GlobalRatingPanel({ mySchool, period, loadGlobal }) {
   );
 }
 
-function RatingScreen({ cls, school, schoolClasses, initialScope, loadResults, loadSchoolResults, loadGlobal, onBack }) {
+function ScoreBar({ value, max, tone = 'from-amber-300 to-amber-500' }) {
+  const pct = max > 0 ? Math.max(3, (value / max) * 100) : 0;
+  return <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-ganch"><span className={`block h-full rounded-full bg-gradient-to-r ${tone} transition-[width] duration-700`} style={{ width: `${pct}%` }} /></span>;
+}
+
+function RatingScreen({ cls, school, schoolClasses, initialScope, loadResults, loadSchoolResults, loadGlobal, onBack, onCeremony }) {
   const scopes = [
     cls && ['class', `${classLabel(cls)} sinf`, Users],
     school && ['school', 'Butun maktab', School],
@@ -29304,26 +29910,44 @@ function RatingScreen({ cls, school, schoolClasses, initialScope, loadResults, l
   ].filter(Boolean);
   const [scope, setScope] = useState(initialScope && scopes.some((s) => s[0] === initialScope) ? initialScope : scopes[0][0]);
   const [period, setPeriod] = useState('all');
+  const sub = scope === 'global' ? 'Barcha maktablar • o‘quvchi ismlari ko‘rsatilmaydi' : scope === 'school' ? `${school} • faqat sizning maktabingiz ko‘radi` : `${school || ''} • ${classLabel(cls)} sinf`;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-      <PageTitle title="Natijalar va reyting" subtitle={school || 'Barcha maktablar'} onBack={onBack} />
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div className="inline-flex flex-wrap gap-2">
-          {scopes.map(([id, label, I]) => (
-            <button key={id} onClick={() => setScope(id)} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black ${scope === id ? 'bg-blue-600 text-white' : 'bg-white text-ink hover:bg-amber-50'}`}>
-              <I size={22} /> {label}
-            </button>
-          ))}
-        </div>
-        <div className="ml-auto inline-flex rounded-2xl border border-line bg-white p-1">
-          {PERIODS.map(([id, label]) => (
-            <button key={id} onClick={() => setPeriod(id)} className={`rounded-xl px-4 py-2 text-base font-black ${period === id ? 'bg-amber-400 text-ink' : 'text-ink/70 hover:bg-amber-50'}`}>{label}</button>
-          ))}
+    <div className="mx-auto max-w-6xl px-4 py-6 md:px-8">
+      <div className="dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-ink text-white">
+        <div className="absolute inset-0"><ShaderBackdrop quality={0.4} colors={['#2A4C9A', '#775C9E', '#E8C673']} bg="#101B3D" /></div>
+        <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
+        <div className="relative p-5 md:p-7">
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={onBack} className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-lg font-black ring-1 ring-white/20 hover:bg-white/20"><ArrowLeft size={20} /> Orqaga</button>
+            <div className="min-w-0 flex-1">
+              <h1 className="flex items-center gap-2 text-3xl font-black md:text-4xl"><Trophy size={32} className="text-amber-300" /> <ShinyText>Natijalar va reyting</ShinyText></h1>
+              <p className="text-base font-semibold text-blue-100">{sub}</p>
+            </div>
+            {scope !== 'global' && school && onCeremony && (
+              <button onClick={() => onCeremony(period === 'month' ? 'month' : 'week')} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300"><Projector size={22} /> Yulduzlarni e’lon qilish</button>
+            )}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-white/10 p-1.5 ring-1 ring-white/15">
+              {scopes.map(([id, label, I]) => (
+                <button key={id} onClick={() => setScope(id)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-lg font-black transition ${scope === id ? 'bg-white text-ink' : 'text-white hover:bg-white/10'}`}>
+                  <I size={20} /> {label}
+                </button>
+              ))}
+            </div>
+            <div className="ml-auto inline-flex rounded-2xl bg-white/10 p-1.5 ring-1 ring-white/15">
+              {PERIODS.map(([id, label]) => (
+                <button key={id} onClick={() => setPeriod(id)} className={`rounded-xl px-4 py-2.5 text-base font-black transition ${period === id ? 'bg-amber-400 text-ink' : 'text-white hover:bg-white/10'}`}>{label}</button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-      {scope === 'class' && cls && <ClassRatingPanel cls={cls} period={period} loadResults={loadResults} />}
-      {scope === 'school' && <SchoolRatingPanel school={school} schoolClasses={schoolClasses} period={period} loadSchoolResults={loadSchoolResults} />}
-      {scope === 'global' && <GlobalRatingPanel mySchool={school} period={period} loadGlobal={loadGlobal} />}
+      <div key={scope + period} className="dp-pop">
+        {scope === 'class' && cls && <ClassRatingPanel cls={cls} period={period} loadResults={loadResults} />}
+        {scope === 'school' && <SchoolRatingPanel school={school} schoolClasses={schoolClasses} period={period} loadSchoolResults={loadSchoolResults} />}
+        {scope === 'global' && <GlobalRatingPanel mySchool={school} period={period} loadGlobal={loadGlobal} />}
+      </div>
     </div>
   );
 }
@@ -29762,19 +30386,47 @@ function SlideExtras({ s }) {
   );
 }
 
+/** Qoida kartasi: oltin hoshiya, «Yodlab oldik» belgisi */
+function RuleCard({ label, text }) {
+  const [got, setGot] = useState(false);
+  return (
+    <div className={`relative mt-6 overflow-hidden rounded-[1.6rem] p-5 ring-2 transition md:p-6 ${got ? 'bg-firuza-50 ring-firuza-300' : 'bg-gradient-to-br from-amber-50 to-paper ring-amber-300'}`}>
+      <div className="dp-girih-ink pointer-events-none absolute inset-y-0 right-0 w-40 opacity-40" />
+      <div className="relative mb-2 flex flex-wrap items-center gap-2">
+        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1 text-sm font-black uppercase tracking-wide text-amber-300"><Lightbulb size={16} /> {label || 'Qoida'}</span>
+        <button type="button" onClick={() => { setGot((v) => !v); if (!got) playSound('correct'); }}
+          className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-black ring-1 transition ${got ? 'bg-firuza-500 text-white ring-firuza-600' : 'bg-white text-slate-600 ring-line hover:bg-firuza-50'}`}>
+          <Check size={15} strokeWidth={3} /> {got ? 'Yodlab oldik!' : 'Yodladikmi?'}
+        </button>
+      </div>
+      <p className="relative text-xl font-semibold leading-relaxed text-ink md:text-2xl">{text}</p>
+    </div>
+  );
+}
+
+function ExampleChips({ items }) {
+  const [on, setOn] = useState(() => new Set());
+  return (
+    <div className="flex flex-wrap gap-3">
+      {items.map((ex, k) => {
+        const a = on.has(k);
+        return (
+          <button type="button" key={k} onClick={() => setOn((p) => { const n = new Set(p); if (n.has(k)) n.delete(k); else n.add(k); return n; })}
+            className={`rounded-2xl px-4 py-2 text-left text-lg font-bold ring-2 transition md:text-xl ${a ? 'scale-[1.03] bg-amber-400 text-ink ring-amber-500 shadow-[0_10px_24px_-12px_rgba(200,150,47,.9)]' : 'bg-white text-ink ring-line hover:ring-amber-300'}`}>
+            {ex}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function SlideBody({ s }) {
   return (
     <>
       {s.text && <p className="mt-5 text-xl md:text-2xl leading-relaxed text-slate-700">{s.text}</p>}
 
-      {s.rule && (
-        <div className="mt-6 rounded-2xl border-l-8 border-blue-600 bg-blue-50 p-5 md:p-6">
-          <div className="mb-1 flex items-center gap-2 text-base font-extrabold uppercase tracking-wide text-blue-700">
-            <Lightbulb size={20} /> {s.ruleLabel || 'Qoida'}
-          </div>
-          <p className="text-xl md:text-2xl font-semibold leading-relaxed text-blue-950">{s.rule}</p>
-        </div>
-      )}
+      {s.rule && <RuleCard label={s.ruleLabel} text={s.rule} />}
 
       {s.poem?.lines?.length > 0 && (
         <figure className="mt-6 rounded-2xl border-l-8 border-violet-500 bg-violet-50 p-5 md:p-6">
@@ -29788,8 +30440,8 @@ function SlideBody({ s }) {
       {s.list?.length > 0 && (
         <ul className="mt-6 space-y-3">
           {s.list.map((item, k) => (
-            <li key={k} className="flex gap-3 text-xl md:text-2xl leading-relaxed text-slate-800">
-              <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base font-extrabold text-white">{k + 1}</span>
+            <li key={k} className="flex gap-3 rounded-2xl px-2 py-1 text-xl md:text-2xl leading-relaxed text-slate-800 transition hover:bg-ganch">
+              <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink text-base font-extrabold text-amber-300">{k + 1}</span>
               <span>{item}</span>
             </li>
           ))}
@@ -29797,20 +30449,20 @@ function SlideBody({ s }) {
       )}
 
       {s.table && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border-2 border-blue-100">
+        <div className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-line">
           <table className="w-full border-collapse text-left text-lg md:text-xl">
             {s.table.head.some(Boolean) && (
               <thead>
-                <tr className="bg-blue-900 text-white">
+                <tr className="bg-ink text-white">
                   {s.table.head.map((h, k) => <th key={k} className="px-4 py-3 font-extrabold">{h}</th>)}
                 </tr>
               </thead>
             )}
             <tbody>
               {s.table.rows.map((row, r) => (
-                <tr key={r} className={r % 2 ? 'bg-blue-50/60' : 'bg-white'}>
+                <tr key={r} className={`transition hover:bg-amber-50 ${r % 2 ? 'bg-paper' : 'bg-white'}`}>
                   {row.map((cell, c) => (
-                    <td key={c} className={`border-t border-blue-100 px-4 py-3 align-top ${c === 0 ? 'font-bold text-blue-950' : 'text-slate-700'}`}>{cell}</td>
+                    <td key={c} className={`border-t border-line px-4 py-3 align-top ${c === 0 ? 'font-bold text-ink' : 'text-slate-700'}`}>{cell}</td>
                   ))}
                 </tr>
               ))}
@@ -29821,19 +30473,15 @@ function SlideBody({ s }) {
 
       {s.examples?.length > 0 && (
         <div className="mt-6">
-          <div className="mb-3 text-base font-bold uppercase tracking-wide text-slate-400">Misollar</div>
-          <div className="flex flex-wrap gap-3">
-            {s.examples.map((ex) => (
-              <span key={ex} className="rounded-2xl border-2 border-blue-200 bg-white px-4 py-2 text-lg md:text-xl font-bold text-blue-900">{ex}</span>
-            ))}
-          </div>
+          <div className="mb-3 flex items-center gap-2 text-base font-bold uppercase tracking-wide text-slate-400"><Sparkles size={16} className="text-amber-500" /> Misollar <span className="normal-case tracking-normal text-slate-400">— bosib belgilang</span></div>
+          <ExampleChips items={s.examples} />
         </div>
       )}
 
       <SlideExtras s={s} />
 
       {s.note && (
-        <div className="mt-6 flex gap-3 rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 text-lg md:text-xl leading-relaxed text-amber-900">
+        <div className="mt-6 flex gap-3 rounded-2xl bg-amber-50 p-5 text-lg md:text-xl leading-relaxed text-amber-900 ring-1 ring-amber-200">
           <BookOpen size={26} className="mt-0.5 shrink-0" />
           <p>{s.note}</p>
         </div>
@@ -29842,22 +30490,84 @@ function SlideBody({ s }) {
   );
 }
 
-function LessonScreen({ topic, onBack, onGames }) {
+const LESSON_CHEERS = ['Zo‘r ketyapmiz!', 'Diqqat — muhim joy!', 'Savolingiz bormi?', 'Yana bir qadam!', 'Ajoyib sinf!', 'Fikrlaymiz, topamiz!'];
+function lessonTip(s, i, n) {
+  if (i === 0) return 'Yangi mavzu! Diqqat bilan tinglaymiz.';
+  if (i === n - 1) return 'Barakalla! Endi o‘yinda mustahkamlaymiz.';
+  if (s.rule) return 'Bu qoidani daftarga yozib oling!';
+  if (s.reveal?.length) return 'Avval o‘ylang, keyin oching!';
+  if (s.vs) return 'Qaysi tomondasiz? Qo‘l ko‘taring!';
+  if (s.mission) return 'Topshiriq vaqti! Taymerni boshlang.';
+  if (s.poem) return 'Ifodali o‘qiymiz — ovoz chiqarib!';
+  if (s.audio) return 'Diqqat bilan tinglaymiz!';
+  if (s.table) return 'Jadvalni birga ko‘rib chiqamiz.';
+  if (s.examples?.length) return 'Misollarga o‘xshash gap tuzing!';
+  if (s.quote) return 'Bu so‘zlar haqida o‘ylab ko‘ring.';
+  return LESSON_CHEERS[i % LESSON_CHEERS.length];
+}
+
+/** Dars davomida pastki chiziqda yuradigan sinf maskoti */
+function LessonWalker({ cls, i, n, s, onJump }) {
+  const m = useMascot(cls?.id || '__none');
+  const st = cls ? mascotStage(m.xp) : 3;
+  const kind = cls ? m.kind : 'bori';
+  const [walking, setWalking] = useState(false);
+  const [mood, setMood] = useState('idle');
+  const [say, setSay] = useState(() => lessonTip(s, i, n));
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return undefined; }
+    setWalking(true);
+    setSay(lessonTip(s, i, n));
+    const t = setTimeout(() => setWalking(false), 750);
+    return () => clearTimeout(t);
+  }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  const poke = () => {
+    setMood('happy'); playSound('flip');
+    setSay(LESSON_CHEERS[Math.floor(Math.random() * LESSON_CHEERS.length)]);
+    setTimeout(() => setMood('idle'), 1200);
+  };
+  const pct = n > 1 ? (i / (n - 1)) * 100 : 0;
+  return (
+    <div className="relative mx-3 h-[78px] md:mx-5">
+      <div className="absolute inset-x-0 bottom-2 h-2 rounded-full bg-ganch ring-1 ring-line" />
+      <div className="absolute bottom-2 left-0 h-2 rounded-full bg-gradient-to-r from-firuza-300 via-amber-300 to-amber-500 transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
+      {Array.from({ length: n }).map((_, k) => (
+        <button key={k} type="button" onClick={() => onJump(k)} aria-label={`${k + 1}-slayd`}
+          className={`absolute bottom-[3px] h-4 w-4 -translate-x-1/2 rounded-full ring-2 transition ${k === i ? 'scale-125 bg-amber-400 ring-white' : k < i ? 'bg-firuza-500 ring-white' : 'bg-white ring-line hover:bg-amber-100'}`}
+          style={{ left: `${n > 1 ? (k / (n - 1)) * 100 : 0}%` }} />
+      ))}
+      <div className="absolute bottom-3 z-10 -translate-x-1/2 transition-[left] duration-700 ease-out" style={{ left: `${pct}%` }}>
+        {say && (
+          <div key={say} className={`dp-pop absolute bottom-full mb-1 w-max max-w-[13rem] rounded-2xl px-3 py-1.5 text-sm font-black leading-tight shadow-lg ring-1 md:max-w-none md:whitespace-nowrap md:text-base ${pct > 70 ? 'right-1/2 rounded-br-sm' : 'left-1/2 rounded-bl-sm'} ${mood === 'happy' ? 'bg-amber-400 text-ink ring-amber-500' : 'bg-white text-ink ring-line'}`}>{say}</div>
+        )}
+        <button type="button" onClick={poke} aria-label="Maskot" className={walking ? 'dp-walk block' : 'block'}>
+          <MascotArt kind={kind} stage={st} color={cls ? m.color : 'kokbori'} wear={cls ? mascotWorn(m) : []} mood={walking ? 'idle' : mood} size={64} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function LessonScreen({ topic, onBack, onGames, mascotCls = null }) {
   const [i, setI] = useState(0);
   const slides = topic.lesson;
   const s = slides[i];
   const last = i === slides.length - 1;
   const topRef = useRef(null);
   const [draw, setDraw] = useState(false);
+  const [focus, setFocus] = useState(false);
   const notes = useRef({});
   const labIdx = slides.findIndex((sl) => sl.lab);
+  const th = topic.theme || { grad: 'from-blue-700 via-blue-600 to-firuza-500', emoji: '📘', tag: 'Dars' };
 
   useEffect(() => {
     const onKey = (e) => {
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
-      if (e.key === 'ArrowRight') setI((x) => Math.min(x + 1, slides.length - 1));
-      if (e.key === 'ArrowLeft') setI((x) => Math.max(x - 1, 0));
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') setI((x) => Math.min(x + 1, slides.length - 1));
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') setI((x) => Math.max(x - 1, 0));
+      if (e.key === 'f' || e.key === 'F') setFocus((v) => !v);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -29869,96 +30579,82 @@ function LessonScreen({ topic, onBack, onGames }) {
     }
   }, [i]);
 
-  return (
-    <div data-cursor="laser" className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-      <PageTitle
-        title={topic.title}
-        subtitle={topic.source ? `Dars tushuntirish • ${topic.source}` : 'Dars tushuntirish'}
-        onBack={onBack}
-        right={<div className="flex flex-wrap gap-2">
-          {labIdx >= 0 && (
-            <button onClick={() => setI(labIdx)} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-ink px-5 py-3 text-lg font-black text-white hover:bg-blue-900">
-              <FlaskConical size={22} /> Laboratoriya
-            </button>
-          )}
-          <button onClick={() => setDraw(true)} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-firuza-500 px-5 py-3 text-lg font-black text-white hover:bg-firuza-600">
-            <PenLine size={22} /> Chizish
-          </button>
-          <button onClick={onGames} className="dp-btn rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300">
-            O‘yinlarga o‘tish
-          </button>
-        </div>}
-      />
-      <div ref={topRef} className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <aside className="dp-sticker-soft dp-tape hidden h-fit rounded-3xl bg-white p-3 pt-5 lg:block">
-          <div className="dp-hand px-3 py-1 text-3xl text-anor-500">Dars rejasi</div>
-          <ol className="space-y-1">
-            {slides.map((sl, k) => (
-              <li key={k}>
-                <button
-                  onClick={() => setI(k)}
-                  className={`flex w-full items-start gap-2 rounded-xl px-3 py-2 text-left text-base font-semibold transition ${k === i ? 'border border-line bg-amber-300 font-extrabold text-ink' : k < i ? 'text-ink hover:bg-amber-50' : 'text-slate-500 hover:bg-amber-50'}`}
-                >
-                  <span className="w-6 shrink-0 font-extrabold">{k + 1}.</span>
-                  <span>{sl.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </aside>
+  const kinds = [s.rule && 'Qoida', s.table && 'Jadval', s.examples?.length && 'Misollar', s.poem && 'She’r', s.audio && 'Audio', s.video && 'Video', s.reveal?.length && 'Savol', s.vs && 'Bahs', s.mission && 'Topshiriq'].filter(Boolean);
 
-        <div>
-          <div className="mb-4 flex gap-1.5 lg:hidden">
-            {slides.map((_, k) => (
-              <button key={k} onClick={() => setI(k)} className={`h-3 flex-1 rounded-full transition ${k <= i ? 'bg-blue-600' : 'bg-blue-100'}`} aria-label={`${k + 1}-slayd`} />
-            ))}
+  return (
+    <div data-cursor="laser" className="mx-auto max-w-7xl px-4 py-6 md:px-8">
+      {/* Dars sarlavhasi */}
+      <div className={`dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-r text-white ${th.grad}`}>
+        <div className="dp-girih pointer-events-none absolute inset-0 opacity-50" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/20 to-transparent" />
+        <span className="pointer-events-none absolute -right-6 -top-10 select-none text-[11rem] leading-none opacity-20">{th.emoji}</span>
+        <div className="relative flex flex-wrap items-center gap-4 p-5 md:p-6">
+          <button onClick={onBack} className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-2.5 text-lg font-black ring-1 ring-white/25 backdrop-blur hover:bg-white/25"><ArrowLeft size={20} /> Orqaga</button>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-extrabold uppercase tracking-widest text-white/80">{th.tag}{topic.source ? ` • ${topic.source}` : ''}</div>
+            <h1 className="text-2xl font-black leading-tight md:text-4xl">{topic.title}</h1>
           </div>
-          {topic.theme ? (
-            <div key={i} className="dp-pop dp-sticker min-h-[460px] overflow-hidden rounded-[2rem] bg-white">
-              <div className={`relative flex items-center gap-4 overflow-hidden border-b border-line bg-gradient-to-r px-6 py-4 text-white md:px-10 ${topic.theme.grad}`}>
-                <div className="dp-girih pointer-events-none absolute inset-0 opacity-70" />
-                <span className="pointer-events-none absolute -right-4 -top-6 select-none text-[8rem] leading-none opacity-20">{s.emoji || topic.theme.emoji}</span>
-                <span className="relative flex h-16 w-16 shrink-0  items-center justify-center rounded-2xl border border-line bg-paper text-4xl">{s.emoji || topic.theme.emoji}</span>
-                <div className="relative min-w-0">
-                  <div className="truncate text-sm font-extrabold uppercase tracking-widest text-white/80">{topic.theme.tag}</div>
-                  <div className="text-lg font-bold">{i + 1}-slayd / {slides.length}</div>
-                </div>
-              </div>
-              <div className="dp-floatwrap flow-root p-6 md:p-10">
-                {i === 0 && !s.art && <ArtFigure id={artOf(topic)} title={topic.title} />}
-                <h2 className="text-3xl md:text-4xl font-black text-ink"><span className="dp-marker">{s.title}</span></h2>
-                <SlideBody s={s} />
-              </div>
-            </div>
-          ) : (
-            <div key={i} className="dp-pop dp-sticker dp-floatwrap flow-root min-h-[460px] rounded-[2rem] bg-white p-6 md:p-10">
-            {i === 0 && !s.art && <ArtFigure id={artOf(topic)} title={topic.title} />}
-            <div className="flex items-center gap-3 text-blue-600">
-              <Lightbulb size={28} />
-              <span className="text-lg font-bold">{i + 1} / {slides.length}</span>
-            </div>
-            <h2 className="mt-3 text-3xl md:text-4xl font-black text-ink"><span className="dp-marker">{s.title}</span></h2>
-            <SlideBody s={s} />
-          </div>
-          )}
-          <div className="dp-sticker-soft sticky bottom-3 z-10 mt-6 flex items-center justify-between gap-4 rounded-3xl bg-paper/95 p-3 backdrop-blur">
-            <button
-              onClick={() => setI((x) => Math.max(x - 1, 0))}
-              disabled={i === 0}
-              className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-xl font-black text-ink hover:bg-amber-50 disabled:opacity-40"
-            >
-              <ChevronLeft size={28} /> Oldingi
-            </button>
-            <div className="hidden flex-1 items-center justify-center gap-1.5 sm:flex">
-              {slides.map((_, k) => (
-                <button key={k} aria-label={`${k + 1}-slayd`} onClick={() => setI(k)} className={`h-3 rounded-full transition-all ${k === i ? 'w-10 border border-line bg-amber-400' : k < i ? 'w-3 bg-firuza-500' : 'w-3 bg-slate-300 hover:bg-firuza-300'}`} />
-              ))}
-            </div>
-            {last ? (
-              <PrimaryButton onClick={onGames} icon={Play}>O‘yinlarni tanlash</PrimaryButton>
-            ) : (
-              <PrimaryButton onClick={() => setI((x) => x + 1)} icon={ChevronRight}>Keyingi</PrimaryButton>
+          <div className="flex flex-wrap gap-2">
+            {labIdx >= 0 && (
+              <button onClick={() => setI(labIdx)} className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-2.5 text-base font-black ring-1 ring-white/25 hover:bg-white/25"><FlaskConical size={20} /> Laboratoriya</button>
             )}
+            <button onClick={() => setFocus((v) => !v)} data-tip="F tugmasi" className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-2.5 text-base font-black ring-1 ring-white/25 hover:bg-white/25">{focus ? <Minimize size={20} /> : <Maximize size={20} />} {focus ? 'Reja' : 'Fokus'}</button>
+            <button onClick={() => setDraw(true)} className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-base font-black text-ink hover:bg-paper"><PenLine size={20} /> Chizish</button>
+            <button onClick={onGames} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-4 py-2.5 text-base font-black text-ink hover:bg-amber-300"><Play size={20} /> O‘yinlar</button>
+          </div>
+        </div>
+      </div>
+
+      <div ref={topRef} className={`grid gap-6 ${focus ? '' : 'lg:grid-cols-[270px_1fr]'}`}>
+        {!focus && (
+          <aside className="dp-sticker hidden h-fit overflow-hidden rounded-[1.75rem] bg-white lg:sticky lg:top-24 lg:block">
+            <div className="flex items-center justify-between border-b border-line bg-paper px-4 py-3">
+              <span className="text-lg font-black text-ink">Dars rejasi</span>
+              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-black text-amber-300">{i + 1}/{slides.length}</span>
+            </div>
+            <ol className="max-h-[calc(100vh-12rem)] space-y-0.5 overflow-y-auto p-2">
+              {slides.map((sl, k) => (
+                <li key={k}>
+                  <button onClick={() => setI(k)}
+                    className={`flex w-full items-start gap-2.5 rounded-xl px-3 py-2 text-left text-[15px] font-bold leading-snug transition ${k === i ? 'bg-ink text-white' : k < i ? 'text-ink hover:bg-ganch' : 'text-slate-500 hover:bg-ganch'}`}>
+                    <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black ${k === i ? 'bg-amber-400 text-ink' : k < i ? 'bg-firuza-500 text-white' : 'bg-ganch text-slate-500'}`}>{k < i ? <Check size={13} strokeWidth={3} /> : k + 1}</span>
+                    <span>{sl.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
+
+        <div className="min-w-0">
+          <div key={i} className="dp-pop dp-sticker overflow-hidden rounded-[2rem] bg-white">
+            <div className="flex flex-wrap items-center gap-3 border-b border-line bg-paper px-6 py-3 md:px-10">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl ring-1 ring-line">{s.emoji || th.emoji}</span>
+              <span className="text-base font-black text-slate-500">{i + 1}-slayd / {slides.length}</span>
+              <div className="ml-auto flex flex-wrap gap-1.5">
+                {kinds.map((k) => <span key={k} className="rounded-full bg-white px-2.5 py-0.5 text-xs font-black text-slate-600 ring-1 ring-line">{k}</span>)}
+              </div>
+            </div>
+            <div className="dp-floatwrap dp-stagger flow-root min-h-[400px] p-6 md:p-10">
+              {i === 0 && !s.art && <ArtFigure id={artOf(topic)} title={topic.title} />}
+              <h2 className="text-3xl font-black leading-tight text-ink md:text-[2.6rem]"><span className="dp-marker">{s.title}</span></h2>
+              <SlideBody s={s} />
+            </div>
+          </div>
+
+          <div className="dp-sticker sticky bottom-3 z-10 mt-6 flex items-end gap-2 rounded-[1.75rem] bg-paper/95 p-2.5 backdrop-blur md:gap-3">
+            <button onClick={() => setI((x) => Math.max(x - 1, 0))} disabled={i === 0} aria-label="Oldingi"
+              className="dp-btn inline-flex shrink-0 items-center gap-2 rounded-2xl bg-white px-4 py-4 text-xl font-black text-ink hover:bg-amber-50 disabled:opacity-40 md:px-6">
+              <ChevronLeft size={28} /> <span className="hidden md:inline">Oldingi</span>
+            </button>
+            <div className="min-w-0 flex-1"><LessonWalker cls={mascotCls} i={i} n={slides.length} s={s} onJump={setI} /></div>
+            <div className="shrink-0">
+              {last ? (
+                <PrimaryButton onClick={onGames} icon={Play}>O‘yinlar</PrimaryButton>
+              ) : (
+                <PrimaryButton onClick={() => setI((x) => x + 1)} icon={ChevronRight}>Keyingi</PrimaryButton>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -34580,6 +35276,10 @@ export default function DarsPlayApp() {
     setTimeout(() => scrollToId('kirish'), 150);
   };
   const access = useMemo(() => teacherAccess(teacher), [teacher]);
+  const [tt, saveTt] = useTimetable(!isGuest && teacher ? teacher.id : null);
+  const [ttOpen, setTtOpen] = useState(false);
+  const [ceremony, setCeremony] = useState(null);
+  const [remind, setRemind] = useState(null);
   const allowed = useMemo(() => Object.keys(access), [access]);
   const gradesOf = (sid) => access[sid] || [];
   // «Darslarim» ekrani (SubjectScreen) — faqat obunadagi fan va sinflar, sinf guruhlari bilan
@@ -34809,8 +35509,8 @@ export default function DarsPlayApp() {
   const loadGlobal = useCallback(async (days) => {
     if (REMOTE) {
       const [a, b] = await Promise.all([
-        supabase.rpc('school_leaderboard', { p_days: days }),
-        supabase.rpc('class_leaderboard', { p_days: days }),
+        supabase.rpc('school_leaderboard', { p_days: days ? Math.max(1, Math.ceil(days)) : null }),
+        supabase.rpc('class_leaderboard', { p_days: days ? Math.max(1, Math.ceil(days)) : null }),
       ]);
       if (a.error) throw a.error;
       if (b.error) throw b.error;
@@ -35001,6 +35701,52 @@ export default function DarsPlayApp() {
     setSubjectId(sid); setGrade(g);
     if (isGuest) { setClassId(GUEST_CLASS_ID); resetTo([...flowStart, 'grade', 'topic']); } else resetTo([...flowStart, 'grade', 'class']);
   };
+  // Darsdan 5 daqiqa oldin eslatma (sayt ochiq bo‘lsa). Bir dars uchun bir marta.
+  useEffect(() => {
+    if (!teacher || isGuest || !ttCount(tt)) return undefined;
+    const KEY = 'darsplay_reminded_v1';
+    let fired = [];
+    try { fired = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch { /* */ }
+    const check = () => {
+      const d = new Date();
+      const nowM = minutesNow(d);
+      lessonsOfDay(tt, d.getDay()).forEach((x) => {
+        const key = `${d.toDateString()}|${x.shift}|${x.slot}`;
+        if (nowM >= x.s - REMIND_MIN && nowM < x.s && !fired.includes(key)) {
+          fired = [...fired, key].slice(-40);
+          try { sessionStorage.setItem(KEY, JSON.stringify(fired)); } catch { /* */ }
+          const cls = schoolClasses.find((c) => c.id === x.classId);
+          const next = cls ? nextTopicFor(x.subjectId, cls.grade, cls.id) : null;
+          setRemind({ ...x, cls, next });
+          playSound('bell');
+          if (tt.notify && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            try { new Notification(`${REMIND_MIN} daqiqadan keyin dars`, { body: `${x.slot}-dars • ${x.start} • ${cls ? classLabel(cls) : ''} ${SUBJECTS.find((sj) => sj.id === x.subjectId)?.name || ''}`, tag: key, icon: '/icon.svg' }); } catch { /* */ }
+          }
+        }
+      });
+    };
+    check();
+    const t = setInterval(check, 15000);
+    return () => clearInterval(t);
+  }, [tt, teacher?.id, isGuest, schoolClasses]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Dars boshlanib 3 daqiqa o‘tgach eslatma o‘zi yopiladi
+  useEffect(() => {
+    if (!remind) return undefined;
+    const t = setInterval(() => { if (minutesNow() > remind.s + 3) setRemind(null); }, 20000);
+    return () => clearInterval(t);
+  }, [remind]);
+
+  /** Jadvaldan: sinf + fan + mavzu darsini to‘g‘ridan to‘g‘ri ochish */
+  const openLessonFor = (sid, cls, tid) => {
+    if (!cls || !gradesOf(sid).includes(Number(cls.grade))) return;
+    if (cls.id !== classId) setGroups(null);
+    setSubjectId(sid); setGrade(cls.grade); setClassId(cls.id); setTopicId(tid);
+    const tp = (CONTENT[sid]?.[cls.grade] || []).find((x) => x.id === tid);
+    if (tp) pushRecent({ subjectId: sid, grade: cls.grade, classId: cls.id, topicId: tid, title: tp.title });
+    setRemind(null);
+    resetTo([...flowStart, 'grade', 'class', 'topic', 'lesson']);
+  };
+  const openClassFor = (sid, cls) => { setRemind(null); quickOpenClass(sid, cls.grade, cls.id); };
   const quickOpenClass = (sid, g, cid) => {
     if (!gradesOf(sid).includes(Number(g))) return;
     if (cid !== classId) setGroups(null);
@@ -35030,6 +35776,10 @@ export default function DarsPlayApp() {
       {safeStep === 'play' && !isGuest && selectedClass && !finished && <MascotCorner cls={selectedClass} total={teams.reduce((a, t) => a + (t.score || 0), 0)} onOpen={(c) => setMascotCls(c)} />}
       {!isGuest && teacher && <MascotToastHost onOpen={(id) => { const c = schoolClasses.find((x) => x.id === id); if (c) setMascotCls(c); }} />}
       {mascotCls && <MascotStage cls={mascotCls} classes={schoolClasses} canEdit={teachesClass(mascotCls)} onClose={() => setMascotCls(null)} />}
+      {ttOpen && teacher && !isGuest && <TimetableModal tt={tt} onSave={saveTt} onClose={() => setTtOpen(false)} schoolClasses={schoolClasses} access={access} />}
+      {ceremony && teacher && !isGuest && <StarsCeremony loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} school={teacher.school} initialMode={ceremony} onClose={() => setCeremony(null)} />}
+      {remind && teacher && !isGuest && <LessonReminder r={remind} onClose={() => setRemind(null)} onOpen={() => { if (remind.next && remind.cls) openLessonFor(remind.subjectId, remind.cls, remind.next.topic.id); else if (remind.cls) openClassFor(remind.subjectId, remind.cls); }} />}
+      <ClickSparks />
       <style>{`
         @keyframes dpPop { from { opacity: 0; transform: scale(.96) translateY(6px); } to { opacity: 1; transform: none; } }
         @keyframes dpShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
@@ -35108,6 +35858,12 @@ export default function DarsPlayApp() {
             onResume={resumeRecent}
             onGuide={() => { markGuideSeen(); go('guide'); }}
             onBoard={() => setBoardOpen(true)}
+            tt={tt}
+            onTimetable={() => setTtOpen(true)}
+            onOpenLesson={openLessonFor}
+            onOpenClass={openClassFor}
+            loadSchoolResults={loadSchoolResults}
+            onCeremony={(m) => setCeremony(m || 'week')}
           />
         )}
 
@@ -35130,6 +35886,7 @@ export default function DarsPlayApp() {
             loadSchoolResults={loadSchoolResults}
             loadGlobal={loadGlobal}
             onBack={back}
+            onCeremony={teacher && !isGuest ? (m) => setCeremony(m) : null}
           />
         )}
 
@@ -35191,7 +35948,7 @@ export default function DarsPlayApp() {
         )}
 
         {safeStep === 'lesson' && topic && (
-          <LessonScreen topic={topic} onBack={back} onGames={() => go('game')} />
+          <LessonScreen topic={topic} onBack={back} onGames={() => go('game')} mascotCls={!isGuest ? selectedClass : null} />
         )}
 
         {safeStep === 'game' && topic && (
