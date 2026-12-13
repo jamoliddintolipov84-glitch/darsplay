@@ -23,8 +23,7 @@ import {
   Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost, Grid3x3, Hexagon, Rows3, Waypoints,
   Bell,
 } from 'lucide-react';
-import { BELLS, SHIFT_NAMES, SHIFT_GRADES, shiftOf, WEEK_DAYS, REMIND_MIN, slotTimes, emptyTimetable, normTimetable, lessonsOfDay, setSlot, ttCount, lessonState, minutesNow, fmtLeft } from './school';
-import { ShaderBackdrop, ClickSparks, ShinyText } from './fx';
+import { ShaderBackdrop, ClickSparks, ShinyText, Tilt3D, Hero3D } from './fx';
 import { FizCalc, FizSim, FizLab, FizExperiment } from './fizika/lab';
 import { GrammarBlocks } from './ona-tili/grammar';
 import { ONA_TILI_8_ALL } from './ona-tili/ot8';
@@ -26222,7 +26221,7 @@ function LoginScreen({ onLogin, onGuest }) {
       <section className="relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]">
         <div className="pointer-events-none absolute -right-40 -top-32 h-[40rem] w-[40rem] rounded-full bg-firuza-300/25 blur-3xl" />
         <div className="pointer-events-none absolute -left-48 top-56 h-[34rem] w-[34rem] rounded-full bg-amber-300/30 blur-3xl" />
-        <Rosette size={620} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -right-56 top-16 hidden lg:block" opacity={0.16} />
+        <div className="pointer-events-none absolute -right-48 -top-10 hidden h-[720px] w-[720px] opacity-90 lg:block"><Hero3D className="h-full w-full" /></div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-20 lg:pt-14">
           <div>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-extrabold text-ink shadow-[0_6px_16px_-12px_rgba(27,36,64,.4)] sm:text-base">
@@ -28323,231 +28322,12 @@ function SubscriptionsPanel({ teacher }) {
 }
 
 /* ============================================================
-   DARS JADVALI, ESLATMALAR, HAFTA YULDUZLARI (2026-12)
+   HAFTA YULDUZLARI (2026-12)
    ============================================================ */
 const PROGRESS_KEY = 'darsplay_progress_v1';
 function loadProgress() {
   try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch { return {}; }
 }
-/** Sinf + fan bo‘yicha oxirgi ochilgan mavzu va keyingisi */
-function nextTopicFor(subjectId, grade, classId) {
-  const list = (CONTENT[subjectId]?.[grade] || []).filter((t) => !t.extra);
-  if (!list.length) return null;
-  const p = loadProgress()[`${classId}|${subjectId}`];
-  const idx = p ? list.findIndex((t) => t.id === p.topicId) : -1;
-  if (idx < 0) return { topic: list[0], n: 1, last: null };
-  const nx = list[Math.min(idx + 1, list.length - 1)];
-  return { topic: nx, n: list.indexOf(nx) + 1, last: list[idx], lastN: idx + 1, done: idx === list.length - 1 };
-}
-
-const TT_KEY = (tid) => `darsplay_timetable_v1_${tid}`;
-function useTimetable(teacherId) {
-  const [tt, setTt] = useState(emptyTimetable());
-  useEffect(() => {
-    if (!teacherId) { setTt(emptyTimetable()); return undefined; }
-    let alive = true;
-    let local = null;
-    try { local = JSON.parse(localStorage.getItem(TT_KEY(teacherId)) || 'null'); } catch { /* */ }
-    setTt(normTimetable(local));
-    if (REMOTE) {
-      supabase.from('teacher_settings').select('timetable').eq('teacher_id', teacherId).maybeSingle().then(({ data, error }) => {
-        if (!alive || error || !data?.timetable) return;
-        const n = normTimetable(data.timetable);
-        if (ttCount(n) || !ttCount(normTimetable(local))) {
-          setTt(n);
-          try { localStorage.setItem(TT_KEY(teacherId), JSON.stringify(n)); } catch { /* */ }
-        }
-      });
-    }
-    return () => { alive = false; };
-  }, [teacherId]);
-  const save = useCallback((next) => {
-    const n = normTimetable(next);
-    setTt(n);
-    if (!teacherId) return;
-    try { localStorage.setItem(TT_KEY(teacherId), JSON.stringify(n)); } catch { /* */ }
-    if (REMOTE) {
-      supabase.from('teacher_settings').upsert({ teacher_id: teacherId, timetable: n, updated_at: new Date().toISOString() })
-        .then(({ error }) => { if (error) console.warn('Jadval saqlash:', errText(error)); });
-    }
-  }, [teacherId]);
-  return [tt, save];
-}
-
-const subjName = (sid) => SUBJECTS.find((s) => s.id === sid)?.name || '';
-
-/** Dars jadvali muharriri — qo‘ng‘iroqlar jadvali asosida */
-function TimetableModal({ tt, onSave, onClose, schoolClasses = [], access = {} }) {
-  const today = new Date().getDay();
-  const [day, setDay] = useState(today >= 1 && today <= 6 ? today : 1);
-  const [edit, setEdit] = useState(null); // { shift, slot }
-  const [perm, setPerm] = useState(() => (typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'));
-  const myGrades = new Set(Object.values(access).flat());
-  const shifts = [1, 2].filter((sh) => [...myGrades].some((g) => shiftOf(g) === sh));
-  const list = lessonsOfDay(tt, day);
-  const at = (sh, sl) => list.find((x) => x.shift === sh && x.slot === sl);
-  const clsOf = (id) => schoolClasses.find((c) => c.id === id);
-  const choices = (sh) => schoolClasses
-    .filter((c) => shiftOf(c.grade) === sh && myGrades.has(c.grade))
-    .sort((a, b) => a.grade - b.grade || a.letter.localeCompare(b.letter));
-  const subjectsFor = (g) => SUBJECTS.filter((s) => (access[s.id] || []).includes(g));
-  const put = (sh, sl, entry) => { onSave(setSlot(tt, day, sh, sl, entry)); setEdit(null); };
-  const copyDay = (to) => { const src = (tt.days || {})[day] || []; const n = normTimetable(tt); n.days[to] = src.map((x) => ({ ...x })); if (!src.length) delete n.days[to]; onSave(n); };
-  const askNotify = async () => {
-    if (typeof Notification === 'undefined') return;
-    const r = await Notification.requestPermission();
-    setPerm(r);
-    onSave({ ...tt, notify: r === 'granted' });
-  };
-  useEffect(() => {
-    const h = (e) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', h);
-    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', h); document.body.style.overflow = prev; };
-  }, [onClose]);
-  const now = minutesNow();
-  return (
-    <div role="dialog" aria-modal="true" aria-label="Dars jadvali" className="fixed inset-0 z-[82] overflow-y-auto bg-ganch">
-      <div className="relative overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0"><ShaderBackdrop quality={0.35} /></div>
-        <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
-        <div className="relative mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-5 md:px-8">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400 text-ink"><CalendarDays size={30} /></span>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-3xl font-black md:text-4xl">Dars jadvali</h2>
-            <p className="text-base font-semibold text-blue-100">Qo‘ng‘iroqlar jadvali bo‘yicha: 1-smena — 8–11-sinflar, 2-smena — 5–7-sinflar. Darsdan {REMIND_MIN} daqiqa oldin eslatma chiqadi.</p>
-          </div>
-          <button onClick={onClose} aria-label="Yopish" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 hover:bg-white/20"><X size={26} /></button>
-        </div>
-        <div className="relative mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 pb-4 md:px-8">
-          {WEEK_DAYS.map(([d, name, short]) => {
-            const n = lessonsOfDay(tt, d).length;
-            return (
-              <button key={d} onClick={() => { setDay(d); setEdit(null); }}
-                className={`shrink-0 rounded-2xl px-4 py-2.5 text-left transition ${day === d ? 'bg-amber-400 text-ink' : 'bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/20'}`}>
-                <span className="block text-lg font-black leading-tight"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{name}</span>{d === today && <span className="ml-1.5 align-middle text-xs font-black">• bugun</span>}</span>
-                <span className={`block text-xs font-bold ${day === d ? 'text-ink/70' : 'text-blue-200'}`}>{n ? `${n} ta dars` : 'bo‘sh'}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-        <div className="mb-5 flex flex-wrap items-center gap-3">
-          {perm === 'granted' && tt.notify ? (
-            <span className="inline-flex items-center gap-2 rounded-2xl bg-firuza-50 px-4 py-2.5 text-base font-black text-firuza-700 ring-1 ring-firuza-300"><Bell size={18} /> Brauzer bildirishnomasi yoqilgan</span>
-          ) : perm !== 'unsupported' && perm !== 'denied' ? (
-            <button onClick={askNotify} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-ink px-4 py-2.5 text-base font-black text-white hover:bg-blue-900"><Bell size={18} className="text-amber-300" /> Brauzer bildirishnomasini yoqish</button>
-          ) : perm === 'denied' ? (
-            <span className="rounded-2xl bg-anor-100 px-4 py-2.5 text-sm font-bold text-anor-600">Brauzer bildirishnomasi bloklangan — eslatma faqat sayt ichida chiqadi.</span>
-          ) : null}
-          <span className="text-sm font-semibold text-slate-500">Eslatma sayt ochiq turganda ishlaydi (kompyuter yoki proyektorda).</span>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            <span className="text-sm font-bold text-slate-500">Shu kunni nusxalash:</span>
-            {WEEK_DAYS.filter(([d]) => d !== day).map(([d, , short]) => (
-              <button key={d} onClick={() => copyDay(d)} className="rounded-xl bg-white px-3 py-1.5 text-sm font-black text-ink ring-1 ring-line hover:bg-amber-50">{short}</button>
-            ))}
-          </div>
-        </div>
-
-        {!shifts.length && <EmptyBox text="Obunangizda sinf yo‘q — jadval tuzish uchun avval fan va sinf biriktirilishi kerak." />}
-        <div className={`grid gap-6 ${shifts.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'}`}>
-          {shifts.map((sh) => {
-            const opts = choices(sh);
-            return (
-              <section key={sh} className="dp-sticker overflow-hidden rounded-[1.75rem] bg-white">
-                <div className="flex items-center justify-between gap-3 border-b border-line bg-paper px-5 py-4">
-                  <div>
-                    <div className="text-xl font-black text-ink">{SHIFT_NAMES[sh]}</div>
-                    <div className="text-sm font-bold text-slate-500">{SHIFT_GRADES[sh]} • {BELLS[sh][0][0]}–{BELLS[sh][BELLS[sh].length - 1][1]}</div>
-                  </div>
-                  <span className={`rounded-full px-3 py-1 text-sm font-black ${sh === 1 ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}`}>{sh === 1 ? '☀️ ertalab' : '🌤 tushdan keyin'}</span>
-                </div>
-                <ol>
-                  {BELLS[sh].map(([a, b], k) => {
-                    const sl = k + 1;
-                    const x = at(sh, sl);
-                    const c = x && clsOf(x.classId);
-                    const isEdit = edit && edit.shift === sh && edit.slot === sl;
-                    const live = day === today && x && lessonState(x, now) === 'now';
-                    return (
-                      <li key={sl} className={`border-t border-line/70 first:border-t-0 ${live ? 'bg-firuza-50' : ''}`}>
-                        <div className="flex items-center gap-3 px-4 py-3">
-                          <span className="flex w-14 shrink-0 flex-col items-center rounded-xl bg-ganch py-1.5 leading-none">
-                            <span className="text-xl font-black text-ink">{sl}</span>
-                            <span className="text-[10px] font-bold text-slate-500">dars</span>
-                          </span>
-                          <span className="w-32 shrink-0 whitespace-nowrap text-lg font-black tabular-nums text-ink">{a}<span className="text-slate-400">–</span>{b}</span>
-                          {x ? (
-                            <span className="flex min-w-0 flex-1 items-center gap-2">
-                              <span className={`inline-flex min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-base font-black text-white ${SUBJECTS.find((s) => s.id === x.subjectId)?.color || 'bg-blue-600'}`}>
-                                <span className="truncate">{c ? classLabel(c) : '—'} • {subjName(x.subjectId)}</span>
-                              </span>
-                              {live && <span className="rounded-full bg-firuza-500 px-2 py-0.5 text-xs font-black text-white">hozir</span>}
-                              <button onClick={() => put(sh, sl, null)} aria-label="O‘chirish" className="ml-auto rounded-lg p-2 text-slate-400 hover:bg-anor-100 hover:text-anor-600"><Trash2 size={18} /></button>
-                              <button onClick={() => setEdit(isEdit ? null : { shift: sh, slot: sl })} aria-label="O‘zgartirish" className="rounded-lg p-2 text-slate-400 hover:bg-amber-100 hover:text-ink"><Pencil size={18} /></button>
-                            </span>
-                          ) : (
-                            <button onClick={() => setEdit(isEdit ? null : { shift: sh, slot: sl })} className="flex flex-1 items-center gap-2 rounded-xl border border-dashed border-line px-3 py-2 text-base font-bold text-slate-400 transition hover:border-amber-400 hover:bg-amber-50 hover:text-ink">
-                              <Plus size={18} /> Dars qo‘shish
-                            </button>
-                          )}
-                        </div>
-                        {isEdit && (
-                          <div className="dp-pop border-t border-dashed border-line bg-paper px-4 py-3">
-                            {opts.length ? (
-                              <div className="flex flex-wrap gap-2">
-                                {opts.flatMap((cl) => subjectsFor(cl.grade).map((sj) => (
-                                  <button key={cl.id + sj.id} onClick={() => put(sh, sl, { classId: cl.id, subjectId: sj.id })}
-                                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-base font-black ring-1 transition ${x && x.classId === cl.id && x.subjectId === sj.id ? 'bg-amber-400 text-ink ring-amber-500' : 'bg-white text-ink ring-line hover:bg-amber-50'}`}>
-                                    <sj.icon size={16} className="text-blue-700" /> {classLabel(cl)} • {sj.name}
-                                  </button>
-                                )))}
-                              </div>
-                            ) : (
-                              <p className="text-base font-semibold text-slate-500">{SHIFT_GRADES[sh]} uchun sinf guruhi hali yo‘q. Birinchi darsda «Darslarim» orqali sinf guruhini yarating — keyin shu yerda tanlaysiz.</p>
-                            )}
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </section>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Darsdan 5 daqiqa oldin chiqadigan katta eslatma */
-function LessonReminder({ r, onOpen, onClose }) {
-  const now = useNow(1000);
-  if (!r) return null;
-  const left = now ? r.s - minutesNow(now) : REMIND_MIN;
-  const c = r.cls;
-  return (
-    <div role="alert" className="dp-pop fixed left-1/2 top-3 z-[96] w-[min(94vw,640px)] -translate-x-1/2 overflow-hidden rounded-[1.75rem] bg-ink text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-2 ring-amber-300">
-      <div className="absolute inset-0 opacity-70"><ShaderBackdrop quality={0.3} speed={1.6} /></div>
-      <div className="relative flex items-center gap-4 p-4 md:p-5">
-        <span className="dp-bell flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-ink"><Bell size={34} /></span>
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-black uppercase tracking-wider text-amber-300">{left > 0 ? `${fmtLeft(left)}dan keyin dars` : 'Dars boshlandi'}</div>
-          <div className="truncate text-2xl font-black">{r.slot}-dars • {r.start} • {c ? classLabel(c) : ''} {subjName(r.subjectId)}</div>
-          {r.next && <div className="truncate text-base font-semibold text-blue-100">Keyingi mavzu: {r.next.n}. {r.next.topic.title}</div>}
-        </div>
-        <div className="flex shrink-0 flex-col gap-2">
-          {c && <button onClick={onOpen} className="dp-btn rounded-xl bg-amber-400 px-4 py-2.5 text-base font-black text-ink hover:bg-amber-300">Darsni ochish</button>}
-          <button onClick={onClose} className="rounded-xl bg-white/10 px-4 py-2 text-sm font-black ring-1 ring-white/20 hover:bg-white/20">Yopish</button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ---------- Hafta va oy yulduzlari (faqat o‘z maktabi ichida ko‘rinadi) ---------- */
 const startOfWeek = (d = new Date()) => { const x = new Date(d); const k = (x.getDay() + 6) % 7; x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - k); return x; };
 const startOfMonth = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), 1);
@@ -28703,115 +28483,7 @@ function StarsCard({ loadSchoolResults, schoolClasses, onCeremony }) {
   );
 }
 
-/** Bugungi darslar — qo‘ng‘iroqlar jadvali bo‘yicha */
-function TodayPanel({ tt, schoolClasses, onOpenLesson, onOpenClass, onEdit }) {
-  const now = useNow(15000);
-  const d = now || new Date();
-  const day = d.getDay();
-  const nowM = minutesNow(d);
-  const list = lessonsOfDay(tt, day).map((x) => ({ ...x, cls: schoolClasses.find((c) => c.id === x.classId) })).filter((x) => x.cls);
-  const total = ttCount(tt);
-  const nextIdx = list.findIndex((x) => lessonState(x, nowM) !== 'done');
-  return (
-    <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-amber-300"><CalendarDays size={22} /></span>
-        <div className="flex-1">
-          <h2 className="text-2xl font-black text-ink">Bugungi darslar</h2>
-          <p className="text-sm font-semibold text-slate-500">{UZ_WEEKDAYS[day]} • qo‘ng‘iroqlar jadvali bo‘yicha</p>
-        </div>
-        <button onClick={onEdit} className="dp-btn inline-flex items-center gap-2 rounded-xl bg-ganch px-4 py-2.5 text-base font-black text-ink hover:bg-amber-100"><Pencil size={18} /> {total ? 'Jadvalni tahrirlash' : 'Jadval tuzish'}</button>
-      </div>
-      {!total ? (
-        <div className="mt-5 grid items-center gap-4 rounded-2xl bg-paper p-5 ring-1 ring-line md:grid-cols-[1fr_auto]">
-          <div>
-            <div className="text-lg font-black text-ink">Haftalik jadvalingizni bir marta kiriting</div>
-            <p className="mt-1 text-base font-semibold text-slate-600">Shunda har kuni bu yerda bugungi darslar, keyingi mavzu va «Darsni ochish» tugmasi chiqadi, darsdan {REMIND_MIN} daqiqa oldin eslatma keladi.</p>
-          </div>
-          <button onClick={onEdit} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300"><Plus size={20} /> Jadval tuzish</button>
-        </div>
-      ) : !list.length ? (
-        <p className="mt-5 rounded-2xl bg-paper p-5 text-lg font-semibold text-slate-600 ring-1 ring-line">Bugun jadvalingizda dars yo‘q. Dam olish yoki tayyorgarlik kuni! 🌿</p>
-      ) : (
-        <ol className="relative mt-5 space-y-2.5">
-          {list.map((x, k) => {
-            const st = lessonState(x, nowM);
-            const nt = nextTopicFor(x.subjectId, x.cls.grade, x.classId);
-            const isNext = k === nextIdx;
-            const pct = st === 'now' ? Math.min(100, ((nowM - x.s) / (x.e - x.s)) * 100) : st === 'done' ? 100 : 0;
-            return (
-              <li key={`${x.shift}-${x.slot}`} className={`relative overflow-hidden rounded-2xl ring-1 transition ${st === 'now' ? 'bg-firuza-50 ring-2 ring-firuza-500' : isNext ? 'bg-amber-50 ring-2 ring-amber-300' : st === 'done' ? 'bg-white opacity-60 ring-line' : 'bg-white ring-line'}`}>
-                {st === 'now' && <span className="absolute inset-y-0 left-0 bg-firuza-300/30" style={{ width: `${pct}%` }} />}
-                <div className="relative flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-                  <span className="flex w-16 shrink-0 flex-col items-center leading-none">
-                    <span className="text-lg font-black tabular-nums text-ink">{x.start}</span>
-                    <span className="mt-1 text-xs font-bold text-slate-500">{x.slot}-dars</span>
-                  </span>
-                  <div className="min-w-0 flex-1 basis-48">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xl font-black text-ink">{classLabel(x.cls)}</span>
-                      <span className={`rounded-full px-2.5 py-0.5 text-sm font-black text-white ${SUBJECTS.find((s) => s.id === x.subjectId)?.color || 'bg-blue-600'}`}>{subjName(x.subjectId)}</span>
-                      {st === 'now' && <span className="inline-flex items-center gap-1 rounded-full bg-firuza-500 px-2.5 py-0.5 text-xs font-black text-white"><span className="dp-blink h-1.5 w-1.5 rounded-full bg-white" /> hozir • {fmtLeft(x.e - nowM)} qoldi</span>}
-                      {st !== 'now' && isNext && <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-black text-ink">{fmtLeft(x.s - nowM)}dan keyin</span>}
-                      {st === 'done' && <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-black text-slate-500">o‘tdi</span>}
-                    </div>
-                    {nt && <div className="mt-0.5 truncate text-sm font-semibold text-slate-600">{nt.last ? 'Keyingi mavzu' : 'Birinchi mavzu'}: <b className="text-ink">{nt.n}. {nt.topic.title}</b></div>}
-                  </div>
-                  <div className="flex shrink-0 gap-2">
-                    {nt && st !== 'done' && <button onClick={() => onOpenLesson(x.subjectId, x.cls, nt.topic.id)} className="dp-btn inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2.5 text-base font-black text-white hover:bg-blue-700"><Presentation size={18} /> Darsni ochish</button>}
-                    <button onClick={() => onOpenClass(x.subjectId, x.cls)} className="rounded-xl bg-white px-3 py-2.5 text-base font-black text-ink ring-1 ring-line hover:bg-amber-50">Mavzular</button>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-    </section>
-  );
-}
-
-/** Bosh sahifa yuqorisidagi «hozir / keyingi dars» kartasi */
-function NowCard({ tt, schoolClasses, onOpenLesson, onEdit }) {
-  const now = useNow(15000);
-  const d = now || new Date();
-  const nowM = minutesNow(d);
-  const list = lessonsOfDay(tt, d.getDay()).map((x) => ({ ...x, cls: schoolClasses.find((c) => c.id === x.classId) })).filter((x) => x.cls);
-  const cur = list.find((x) => lessonState(x, nowM) === 'now');
-  const nx = list.find((x) => x.s > nowM);
-  const x = cur || nx;
-  const nt = x ? nextTopicFor(x.subjectId, x.cls.grade, x.classId) : null;
-  return (
-    <div className="relative overflow-hidden rounded-[1.6rem] bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur-md">
-      <div className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-amber-300">
-        <Clock size={16} /> {cur ? 'Hozir darsdasiz' : nx ? 'Keyingi dars' : 'Bugun'}
-        <span className="ml-auto font-black tabular-nums text-white">{now ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''}</span>
-      </div>
-      {x ? (
-        <>
-          <div className="mt-2 text-3xl font-black leading-tight">{classLabel(x.cls)} • {subjName(x.subjectId)}</div>
-          <div className="mt-1 text-base font-bold text-blue-100">{x.slot}-dars • {x.start}–{x.end} • {cur ? `tugashiga ${fmtLeft(x.e - nowM)}` : `${fmtLeft(x.s - nowM)}dan keyin`}</div>
-          {cur && <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-gradient-to-r from-firuza-300 to-amber-300" style={{ width: `${Math.min(100, ((nowM - x.s) / (x.e - x.s)) * 100)}%` }} /></div>}
-          {nt && (
-            <button onClick={() => onOpenLesson(x.subjectId, x.cls, nt.topic.id)} className="dp-btn mt-4 flex w-full items-center gap-3 rounded-2xl bg-amber-400 px-4 py-3 text-left text-ink hover:bg-amber-300">
-              <Presentation size={24} className="shrink-0" />
-              <span className="min-w-0 flex-1"><span className="block text-xs font-black uppercase tracking-wider text-ink/70">{nt.last ? 'Keyingi mavzu' : 'Birinchi mavzu'}</span><span className="block truncate text-lg font-black">{nt.n}. {nt.topic.title}</span></span>
-              <ArrowRight size={22} className="shrink-0" />
-            </button>
-          )}
-        </>
-      ) : (
-        <>
-          <div className="mt-2 text-2xl font-black leading-tight">{ttCount(tt) ? 'Bugungi darslar tugadi' : 'Dars jadvalingizni kiriting'}</div>
-          <p className="mt-1 text-base font-semibold text-blue-100">{ttCount(tt) ? 'Ertangi darslarni oldindan ko‘rib chiqishingiz mumkin.' : `Bugungi darslar, keyingi mavzu va ${REMIND_MIN} daqiqa oldin eslatma — avtomatik.`}</p>
-          <button onClick={onEdit} className="dp-btn mt-4 inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-4 py-3 text-lg font-black text-ink hover:bg-amber-300"><CalendarDays size={20} /> {ttCount(tt) ? 'Jadvalni ochish' : 'Jadval tuzish'}</button>
-        </>
-      )}
-    </div>
-  );
-}
-
-function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses = [], onClassResults, onRating, onQuick, onResume, onGuide, onBoard, onMascot, tt, onTimetable, onOpenLesson, onOpenClass, loadSchoolResults, onCeremony }) {
+function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses = [], onClassResults, onRating, onQuick, onResume, onGuide, onBoard, onMascot, loadSchoolResults, onCeremony }) {
   const now = new Date();
   const h = now.getHours();
   const greet = h < 11 ? 'Xayrli tong' : h < 17 ? 'Xayrli kun' : 'Xayrli kech';
@@ -28826,7 +28498,6 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
   const mascotList = [...(mine.length ? mine : classes)].sort((a, b) => mascotOf(b.id).xp - mascotOf(a.id).xp);
   const quick = [
     [Play, 'Darsni boshlash', onStart, 'bg-amber-400 text-ink hover:bg-amber-300', !allowed.length],
-    [CalendarDays, 'Dars jadvali', onTimetable, 'bg-white text-ink hover:bg-paper'],
     [PenLine, 'Doska', onBoard, 'bg-white text-ink hover:bg-paper'],
     [Trophy, 'Reyting', () => onRating?.('school'), 'bg-white text-ink hover:bg-paper'],
     [CircleHelp, 'Qo‘llanma', onGuide, 'bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25'],
@@ -28870,14 +28541,15 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
               ))}
             </div>
           </div>
-          <NowCard tt={tt} schoolClasses={schoolClasses} onOpenLesson={onOpenLesson} onEdit={onTimetable} />
+          <div className="relative -my-4 h-[300px] md:h-[340px]">
+            <Hero3D className="absolute inset-0" />
+            <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-blue-100 ring-1 ring-white/15">Sudrab aylantiring • bosing</div>
+          </div>
         </div>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <TodayPanel tt={tt} schoolClasses={schoolClasses} onOpenLesson={onOpenLesson} onOpenClass={onOpenClass} onEdit={onTimetable} />
-
           {recent.length > 0 && (
             <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
               <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><History size={24} className="text-firuza-500" /> Davom ettirish</h2>
@@ -29118,7 +28790,7 @@ function TopicRow({ t, i, onPick, onEditSet, onDeleteSet, locked, free, onLocked
     );
   }
   return (
-    <div className={`group rounded-2xl bg-white px-4 py-3 ring-1 transition hover:shadow-[0_14px_30px_-18px_rgba(27,36,64,.45)] ${current ? 'ring-2 ring-amber-400' : 'ring-line hover:ring-amber-300'}`}>
+    <div data-tilt className={`group relative rounded-2xl bg-white px-4 py-3 ring-1 transition hover:shadow-[0_14px_30px_-18px_rgba(27,36,64,.45)] ${current ? 'ring-2 ring-amber-400' : 'ring-line hover:ring-amber-300'}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black ${t.custom ? 'bg-violet-600 text-white' : current ? 'bg-amber-400 text-ink' : 'bg-ganch text-ink'}`}>{num}</span>
         <div className="min-w-0 flex-1 basis-56">
@@ -29916,6 +29588,7 @@ function RatingScreen({ cls, school, schoolClasses, initialScope, loadResults, l
       <div className="dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-ink text-white">
         <div className="absolute inset-0"><ShaderBackdrop quality={0.4} colors={['#2A4C9A', '#775C9E', '#E8C673']} bg="#101B3D" /></div>
         <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
+        <div className="pointer-events-none absolute -right-44 -top-24 hidden h-[380px] w-[480px] opacity-45 lg:block"><Hero3D variant="rating" className="h-full w-full" /></div>
         <div className="relative p-5 md:p-7">
           <div className="flex flex-wrap items-center gap-3">
             <button onClick={onBack} className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-lg font-black ring-1 ring-white/20 hover:bg-white/20"><ArrowLeft size={20} /> Orqaga</button>
@@ -30560,6 +30233,9 @@ function LessonScreen({ topic, onBack, onGames, mascotCls = null }) {
   const notes = useRef({});
   const labIdx = slides.findIndex((sl) => sl.lab);
   const th = topic.theme || { grad: 'from-blue-700 via-blue-600 to-firuza-500', emoji: '📘', tag: 'Dars' };
+  const prevI = useRef(i);
+  const slideDir = i >= prevI.current ? 'dp-slide-next' : 'dp-slide-prev';
+  useEffect(() => { prevI.current = i; }, [i]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -30627,7 +30303,7 @@ function LessonScreen({ topic, onBack, onGames, mascotCls = null }) {
         )}
 
         <div className="min-w-0">
-          <div key={i} className="dp-pop dp-sticker overflow-hidden rounded-[2rem] bg-white">
+          <div key={i} className={`${slideDir} dp-sticker overflow-hidden rounded-[2rem] bg-white`}>
             <div className="flex flex-wrap items-center gap-3 border-b border-line bg-paper px-6 py-3 md:px-10">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl ring-1 ring-line">{s.emoji || th.emoji}</span>
               <span className="text-base font-black text-slate-500">{i + 1}-slayd / {slides.length}</span>
@@ -30697,7 +30373,7 @@ const gameGrad = (g) => { const [a, b] = GAME_HEX[g.color] || ['#3D60B0', '#1D33
 function GameTile({ g, n, onPick, big = false, locked, onLocked }) {
   const I = g.icon;
   return (
-    <button type="button" onClick={() => (locked ? onLocked?.(g) : onPick(g.id))}
+    <button type="button" data-tilt onClick={() => (locked ? onLocked?.(g) : onPick(g.id))}
       className={`group relative flex flex-col overflow-hidden rounded-[1.6rem] bg-white text-left ring-1 ring-line transition hover:-translate-y-1 hover:shadow-[0_24px_44px_-22px_rgba(27,36,64,.55)] ${big ? '' : ''}`}>
       <div className={`relative flex items-center justify-between overflow-hidden ${big ? 'h-32 px-6' : 'h-24 px-5'}`} style={{ background: gameGrad(g) }}>
         <span className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
@@ -35276,10 +34952,7 @@ export default function DarsPlayApp() {
     setTimeout(() => scrollToId('kirish'), 150);
   };
   const access = useMemo(() => teacherAccess(teacher), [teacher]);
-  const [tt, saveTt] = useTimetable(!isGuest && teacher ? teacher.id : null);
-  const [ttOpen, setTtOpen] = useState(false);
   const [ceremony, setCeremony] = useState(null);
-  const [remind, setRemind] = useState(null);
   const allowed = useMemo(() => Object.keys(access), [access]);
   const gradesOf = (sid) => access[sid] || [];
   // «Darslarim» ekrani (SubjectScreen) — faqat obunadagi fan va sinflar, sinf guruhlari bilan
@@ -35701,52 +35374,6 @@ export default function DarsPlayApp() {
     setSubjectId(sid); setGrade(g);
     if (isGuest) { setClassId(GUEST_CLASS_ID); resetTo([...flowStart, 'grade', 'topic']); } else resetTo([...flowStart, 'grade', 'class']);
   };
-  // Darsdan 5 daqiqa oldin eslatma (sayt ochiq bo‘lsa). Bir dars uchun bir marta.
-  useEffect(() => {
-    if (!teacher || isGuest || !ttCount(tt)) return undefined;
-    const KEY = 'darsplay_reminded_v1';
-    let fired = [];
-    try { fired = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch { /* */ }
-    const check = () => {
-      const d = new Date();
-      const nowM = minutesNow(d);
-      lessonsOfDay(tt, d.getDay()).forEach((x) => {
-        const key = `${d.toDateString()}|${x.shift}|${x.slot}`;
-        if (nowM >= x.s - REMIND_MIN && nowM < x.s && !fired.includes(key)) {
-          fired = [...fired, key].slice(-40);
-          try { sessionStorage.setItem(KEY, JSON.stringify(fired)); } catch { /* */ }
-          const cls = schoolClasses.find((c) => c.id === x.classId);
-          const next = cls ? nextTopicFor(x.subjectId, cls.grade, cls.id) : null;
-          setRemind({ ...x, cls, next });
-          playSound('bell');
-          if (tt.notify && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-            try { new Notification(`${REMIND_MIN} daqiqadan keyin dars`, { body: `${x.slot}-dars • ${x.start} • ${cls ? classLabel(cls) : ''} ${SUBJECTS.find((sj) => sj.id === x.subjectId)?.name || ''}`, tag: key, icon: '/icon.svg' }); } catch { /* */ }
-          }
-        }
-      });
-    };
-    check();
-    const t = setInterval(check, 15000);
-    return () => clearInterval(t);
-  }, [tt, teacher?.id, isGuest, schoolClasses]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Dars boshlanib 3 daqiqa o‘tgach eslatma o‘zi yopiladi
-  useEffect(() => {
-    if (!remind) return undefined;
-    const t = setInterval(() => { if (minutesNow() > remind.s + 3) setRemind(null); }, 20000);
-    return () => clearInterval(t);
-  }, [remind]);
-
-  /** Jadvaldan: sinf + fan + mavzu darsini to‘g‘ridan to‘g‘ri ochish */
-  const openLessonFor = (sid, cls, tid) => {
-    if (!cls || !gradesOf(sid).includes(Number(cls.grade))) return;
-    if (cls.id !== classId) setGroups(null);
-    setSubjectId(sid); setGrade(cls.grade); setClassId(cls.id); setTopicId(tid);
-    const tp = (CONTENT[sid]?.[cls.grade] || []).find((x) => x.id === tid);
-    if (tp) pushRecent({ subjectId: sid, grade: cls.grade, classId: cls.id, topicId: tid, title: tp.title });
-    setRemind(null);
-    resetTo([...flowStart, 'grade', 'class', 'topic', 'lesson']);
-  };
-  const openClassFor = (sid, cls) => { setRemind(null); quickOpenClass(sid, cls.grade, cls.id); };
   const quickOpenClass = (sid, g, cid) => {
     if (!gradesOf(sid).includes(Number(g))) return;
     if (cid !== classId) setGroups(null);
@@ -35776,10 +35403,9 @@ export default function DarsPlayApp() {
       {safeStep === 'play' && !isGuest && selectedClass && !finished && <MascotCorner cls={selectedClass} total={teams.reduce((a, t) => a + (t.score || 0), 0)} onOpen={(c) => setMascotCls(c)} />}
       {!isGuest && teacher && <MascotToastHost onOpen={(id) => { const c = schoolClasses.find((x) => x.id === id); if (c) setMascotCls(c); }} />}
       {mascotCls && <MascotStage cls={mascotCls} classes={schoolClasses} canEdit={teachesClass(mascotCls)} onClose={() => setMascotCls(null)} />}
-      {ttOpen && teacher && !isGuest && <TimetableModal tt={tt} onSave={saveTt} onClose={() => setTtOpen(false)} schoolClasses={schoolClasses} access={access} />}
       {ceremony && teacher && !isGuest && <StarsCeremony loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} school={teacher.school} initialMode={ceremony} onClose={() => setCeremony(null)} />}
-      {remind && teacher && !isGuest && <LessonReminder r={remind} onClose={() => setRemind(null)} onOpen={() => { if (remind.next && remind.cls) openLessonFor(remind.subjectId, remind.cls, remind.next.topic.id); else if (remind.cls) openClassFor(remind.subjectId, remind.cls); }} />}
       <ClickSparks />
+      <Tilt3D />
       <style>{`
         @keyframes dpPop { from { opacity: 0; transform: scale(.96) translateY(6px); } to { opacity: 1; transform: none; } }
         @keyframes dpShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
@@ -35814,6 +35440,7 @@ export default function DarsPlayApp() {
       {boardOpen && <Whiteboard onClose={() => setBoardOpen(false)} />}
 
       <main className="pb-16">
+        <div key={safeStep} className="dp-screen3d">
         {FLOW.includes(safeStep) && (
           <StepBar
             current={FLOW.indexOf(safeStep)}
@@ -35858,10 +35485,6 @@ export default function DarsPlayApp() {
             onResume={resumeRecent}
             onGuide={() => { markGuideSeen(); go('guide'); }}
             onBoard={() => setBoardOpen(true)}
-            tt={tt}
-            onTimetable={() => setTtOpen(true)}
-            onOpenLesson={openLessonFor}
-            onOpenClass={openClassFor}
             loadSchoolResults={loadSchoolResults}
             onCeremony={(m) => setCeremony(m || 'week')}
           />
@@ -35996,6 +35619,7 @@ export default function DarsPlayApp() {
             onOpenPicker={() => setPickerTab('wheel')}
           />
         )}
+        </div>
       </main>
 
       {pickerTab && (
