@@ -18,6 +18,8 @@ export const TOPIC_ART = {
   'ot5-38': 'qalam',
   'ot5-41': 'kitob',
   'ot5-48': 'oila',
+  'ot5-53': 'tabiat',
+  'ot5-59': 'karvon',
   'ot6-1': 'til',
   'ot6-2': 'shahar',
   'ot6-3': 'sher',
