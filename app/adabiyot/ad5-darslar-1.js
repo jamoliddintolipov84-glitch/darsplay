@@ -121,7 +121,7 @@ export const AD5_D1 = {
     },
     {
       title: 'She’r nima haqida?',
-      emoji: '🇺🇿',
+      emoji: '🌄',
       text: 'Lirik qahramon o‘ziga o‘zi savol beradi: nega men O‘zbekistonni sevaman? Paxta boshqa yurtlarda ham o‘sadi, quyosh butun Osiyoda bor, tuproqni tabiat yer yuziga teng taqsimlagan. Unda nega uning tuprog‘ini ko‘zga surtadi, bog‘larini jannat deydi?',
       steps: [
         { e: '❓', t: 'Savol', d: 'Nega aynan shu yurtni sevaman?' },

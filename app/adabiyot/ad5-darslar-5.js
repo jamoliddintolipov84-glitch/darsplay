@@ -198,7 +198,7 @@ export const AD5_D5 = {
         branches: [
           { e: '🕰️', t: 'Xotira', d: '60 yillik hayot, o‘g‘illar shu yerda ulg‘aygan.' },
           { e: '🍞', t: 'Rizq', d: 'Issiq non — oila barakasi.' },
-          { e: '🇺🇿', t: 'An’ana', d: 'Ota-bobolardan qolgan milliy qadriyat.' },
+          { e: '🏺', t: 'An’ana', d: 'Ota-bobolardan qolgan milliy qadriyat.' },
           { e: '🤝', t: 'Qo‘shnichilik', d: 'Tongda har eshikka bir juft issiq non kiradi.' },
         ],
       },
@@ -232,7 +232,7 @@ export const AD5_D5 = {
           ['paqir', 'chelak'],
         ],
       },
-      memo: { e: '🇺🇿', d: 'She’rdagi o‘zbekona odatlar: hashar, qo‘shnilar yordami, non ulashish, qariyalarni hurmat qilish.' },
+      memo: { e: '🤝', d: 'She’rdagi o‘zbekona odatlar: hashar, qo‘shnilar yordami, non ulashish, qariyalarni hurmat qilish.' },
     },
   ],
 

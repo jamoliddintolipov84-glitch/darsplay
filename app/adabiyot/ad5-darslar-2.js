@@ -16,7 +16,7 @@ export const AD5_D2 = {
       title: 'Qaysi asar haqida yozamiz?',
       emoji: '📚',
       cards: [
-        { e: '🇺🇿', t: '«Men nechun sevaman O‘zbekistonni?»', d: 'A. Oripov' },
+        { e: '🌄', t: '«Men nechun sevaman O‘zbekistonni?»', d: 'A. Oripov' },
         { e: '🦅', t: '«Burgut» yoki «Tilla baliqcha»', d: 'A. Oripov' },
         { e: '🗡️', t: '«Uch og‘a-ini botirlar»', d: 'Xalq ertagi' },
         { e: '🌰', t: '«Girgitton buvi»ning yapon nevarasi', d: 'O‘. Hoshimov' },
