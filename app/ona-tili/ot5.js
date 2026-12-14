@@ -15,6 +15,13 @@ import { OT5_T12 } from './ot5-mavzular-12';
 import { OT5_T13 } from './ot5-mavzular-13';
 import { OT5_T14 } from './ot5-mavzular-14';
 import { tozalaDars } from './ot6-tozalash';
+import { OT5_CH, OT5_MEDIA } from './ot5-chuqur';
+
+function mediaQosh(id, lesson) {
+  const m = OT5_MEDIA[id];
+  if (!m) return lesson;
+  return lesson.map((sl, i) => (i === m.at && !sl.video ? { ...sl, video: m.video } : sl));
+}
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
@@ -23,7 +30,7 @@ function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 export const ONA_TILI_5_ALL = [...OT5_T1, ...OT5_T2, ...OT5_T3, ...OT5_T4, ...OT5_T5, ...OT5_T6, ...OT5_T7, ...OT5_T8, ...OT5_T9, ...OT5_T10, ...OT5_T11, ...OT5_T12, ...OT5_T13, ...OT5_T14].map((t) => ({
   ...t,
   // reveal/vs/mission ustoz talabiga ko‘ra jadval va eslatmaga almashtiriladi (ot6-tozalash.js)
-  lesson: tozalaDars(t.lesson || []),
+  lesson: [...mediaQosh(t.id, tozalaDars(t.lesson || [])), ...(OT5_CH[t.id] || [])],
   quiz: t.quiz.map(xQuiz),
   letters: t.letters.map(xLetter),
   spell: t.spell.map(xSpell),
