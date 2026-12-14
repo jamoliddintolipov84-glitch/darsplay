@@ -29521,11 +29521,13 @@ function computeRating(results, roster) {
     const teams = r.teams || [];
     const max = Math.max(0, ...teams.map((t) => t.score || 0));
     const winners = teams.length > 1 && max > 0 && teams.filter((t) => t.score === max).length === 1 ? teams.filter((t) => t.score === max) : [];
+    // 2026-12-14: jamoaviy o‘yinda ball faqat eng baland ball olgan jamoa(lar) a’zolariga yoziladi
+    const gets = (t) => teams.length <= 1 || (max > 0 && (t.score || 0) === max);
     const seen = new Set();
     teams.forEach((t) => {
       (t.members || []).forEach((m) => {
         const s = get(m);
-        s.team += t.score || 0;
+        if (gets(t)) s.team += t.score || 0;
         if (winners.includes(t)) s.wins += 1;
         seen.add(m);
       });
@@ -31662,7 +31664,17 @@ function BekPicker({ students, onPicked }) {
 
 /* ---------- Partalar xaritasi (2026-12-14): sinf o‘rindiqlari, tanlanganda parta yonadi, qatorlar bo‘yicha jamoa ---------- */
 const SEAT_KEY = (c, r, s) => `${c}-${r}-${s}`;
-const seatShort = (n) => { const p = String(n).trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[1][0]}.` : p[0]; };
+// Ro‘yxatlar ko‘pincha «Familiya Ism» tartibida: familiya qo‘shimchasidan qaysi so‘z ism ekanini aniqlaymiz
+const SURNAME_RE = /(ov|ova|ev|eva|yev|yeva|iy|iyev|iyeva|ovich|evich|ovna|evna|zoda)$/i;
+const personParts = (n) => {
+  const p = String(n).trim().split(/\s+/).filter(Boolean);
+  const clean = (w) => w.replace(/[‘’'`ʻʼ]/g, '');
+  if (p.length < 2) return { first: p[0] || '', last: '' };
+  if (SURNAME_RE.test(clean(p[0])) && !SURNAME_RE.test(clean(p[1]))) return { first: p[1], last: p[0] };
+  if (SURNAME_RE.test(clean(p[1]))) return { first: p[0], last: p[1] };
+  return { first: p[1], last: p[0] }; // sinf jurnallari odatda «Familiya Ism»
+};
+const seatShort = (n) => { const { first, last } = personParts(n); return last ? `${first} ${last[0]}.` : first; };
 function normSeating(seating, students) {
   const cols = Math.min(4, Math.max(2, Number(seating?.cols) || 3));
   const need = Math.ceil(students.length / (cols * 2));
@@ -31689,7 +31701,8 @@ const SEAT_VESTS = ['#1E3A8A', '#334155', '#1F5135', '#7A2430', '#3F3F46', '#3B2
 const seatHash = (s) => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const SEAT_GIRLS = new Set(['nilufar', 'sevinch', 'mohinur', 'gulnor', 'shahnoz', 'dildor', 'nigor', 'mehrinoz', 'dilfuza', 'oydin', 'ruxsor', 'gulsanam', 'sitora', 'charos', 'durdona', 'feruza', 'mohigul', 'nozima', 'zilola', 'shohsanam', 'marjona', 'sarvinoz', 'ruxshona', 'mehribon', 'dilorom', 'gulchehra']);
 function seatIsGirl(name) {
-  const p = String(name).trim().toLowerCase().replace(/[‘’'`ʻ]/g, '').split(/\s+/);
+  const pp = personParts(name);
+  const p = [pp.first, pp.last].map((w) => w.toLowerCase().replace(/[‘’'`ʻʼ]/g, ''));
   const sur = p[1] || '';
   if (/(ova|eva|yeva|ovna|evna)$/.test(sur)) return true;
   if (/(ov|ev|yev|ovich|evich)$/.test(sur)) return false;
@@ -31789,8 +31802,8 @@ function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colT
     return `${a.x},${a.b * f1} ${b.x},${b.b * f1} ${b.x},${b.b * f2} ${a.x},${a.b * f2}`;
   };
   const firsts = {};
-  Object.values(lay.seats).forEach((n) => { const f = String(n).trim().split(/\s+/)[0]; firsts[f] = (firsts[f] || 0) + 1; });
-  const tagOf = (n) => { const f = String(n).trim().split(/\s+/)[0]; return firsts[f] > 1 ? seatShort(n) : f; };
+  Object.values(lay.seats).forEach((n) => { const f = personParts(n).first; firsts[f] = (firsts[f] || 0) + 1; });
+  const tagOf = (n) => { const f = personParts(n).first; return firsts[f] > 1 ? seatShort(n) : f; };
   const cqw = (u) => `${u / 10}cqw`;
 
   return (
@@ -33819,6 +33832,15 @@ function ResultModal({ teams, onReplay, onOtherGame, onTopics, saveState }) {
         <p className="mt-2 text-2xl font-bold text-blue-600">
           {teams.length === 1 ? `Natija: ${top.score} ball` : tie ? 'Durang!' : `G‘olib: ${top.name}`}
         </p>
+        {teams.length > 1 && top.score > 0 && (() => {
+          const tops = sorted.filter((t) => t.score === top.score);
+          const n = tops.reduce((a, t) => a + (t.members || []).length, 0);
+          return n > 0 ? (
+            <p className="mx-auto mt-3 max-w-md rounded-2xl bg-amber-50 px-4 py-2 text-lg font-bold text-amber-800 ring-1 ring-amber-200">
+              {tie ? 'Teng kelgan jamoalarning' : `«${top.name}»ning`} har bir a’zosiga <b>+{top.score} ball</b> ({n} o‘quvchi). Qolgan jamoalarga ball yozilmaydi.
+            </p>
+          ) : null;
+        })()}
       </div>
       {teams.length > 1 && (
         <div className="mt-6 space-y-3">
