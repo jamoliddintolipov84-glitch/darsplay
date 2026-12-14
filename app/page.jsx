@@ -25,6 +25,7 @@ import {
   Bell,
 } from 'lucide-react';
 import { ShaderBackdrop, ClickSparks, ShinyText, Tilt3D, Hero3D } from './fx';
+import { SITE_NEWS, NewsBoard, NewsTicker, NewsCard, NewsModal, useNewsSeen, newsAgo, NEWS_CHANNEL_URL, NEWS_CHANNEL } from './news';
 import { FizCalc, FizSim, FizLab, FizExperiment } from './fizika/lab';
 import { GrammarBlocks } from './ona-tili/grammar';
 import { ONA_TILI_8_BANKED as ONA_TILI_8_ALL } from './ona-tili/ot8-bank';
@@ -26274,6 +26275,11 @@ function readyText() {
   }).filter(Boolean).join('; ');
 }
 
+/** Fan × sinf bo‘yicha tayyor darslar soni (yangiliklar xaritasi uchun). */
+function readinessRows() {
+  return SUBJECTS.map((sj) => ({ id: sj.id, name: sj.name, counts: Object.fromEntries(Object.entries(CONTENT[sj.id] || {}).map(([g, arr]) => [g, arr.length])) }));
+}
+
 const LANDING_FAQ = [
   ['O‘quvchilarga telefon kerakmi?', 'Yo‘q. Hamma narsa o‘qituvchi kompyuteri va proyektor (yoki interaktiv doska) orqali ishlaydi. O‘quvchilar jamoa bo‘lib doskaga chiqib javob beradi.'],
   ['Qaysi fan va sinflar tayyor?', `Hozir tayyor: ${readyText()}. Darslar darslik va taqvim-mavzu reja asosida tuzilgan. Boshqa sinflar va fanlar bosqichma-bosqich qo‘shiladi. O‘qituvchi o‘z savollarini ham qo‘sha oladi.`],
@@ -26477,8 +26483,9 @@ function LoginScreen({ onLogin, onGuest }) {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef(null);
-  const nav = [['imkoniyatlar', 'Imkoniyatlar'], ['mundarija', 'Mundarija'], ['qanday', 'Qanday ishlaydi'], ['farqi', 'Farqi'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
+  const nav = [['yangiliklar', 'Yangiliklar'], ['imkoniyatlar', 'Imkoniyatlar'], ['mundarija', 'Mundarija'], ['qanday', 'Qanday ishlaydi'], ['farqi', 'Farqi'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
   const go = (id) => { setMenu(false); scrollToId(id); };
+  const readiness = useMemo(() => readinessRows(), []);
 
   useEffect(() => {
     let raf = 0;
@@ -26515,7 +26522,7 @@ function LoginScreen({ onLogin, onGuest }) {
           <div className="flex h-16 items-center gap-3 px-3 sm:px-4">
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Yuqoriga" className="shrink-0"><Logo size={38} textClass="text-xl" /></button>
             <nav className="ml-4 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
-              {nav.map(([id, t]) => (
+              {nav.filter(([id]) => id !== 'farqi' && id !== 'qanday').map(([id, t]) => (
                 <button key={id} onClick={() => go(id)} className="whitespace-nowrap rounded-xl px-3.5 py-2 text-[15px] font-bold text-slate-600 transition hover:bg-white hover:text-ink">{t}</button>
               ))}
             </nav>
@@ -26545,7 +26552,8 @@ function LoginScreen({ onLogin, onGuest }) {
         <div className="pointer-events-none absolute -left-48 top-56 h-[34rem] w-[34rem] rounded-full bg-amber-300/30 blur-3xl" />
         <div className="pointer-events-none absolute -right-48 -top-10 hidden h-[720px] w-[720px] opacity-90 lg:block"><Hero3D className="h-full w-full" /></div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-20 lg:pt-14">
-          <div>
+          <div className="min-w-0">
+            <div className="mb-4"><NewsTicker onOpen={() => go('yangiliklar')} /></div>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-extrabold text-ink shadow-[0_6px_16px_-12px_rgba(27,36,64,.4)] sm:text-base">
               <span className="relative flex h-2.5 w-2.5"><span className="dp-ping absolute inset-0 rounded-full bg-firuza-500" /><span className="relative h-2.5 w-2.5 rounded-full bg-firuza-500" /></span>
               Ona tili va adabiyot • {readyGradeSpan()}
@@ -26582,6 +26590,15 @@ function LoginScreen({ onLogin, onGuest }) {
         <div className="relative border-y border-line bg-paper/70 py-6">
           <div className="mb-4 text-center text-sm font-black uppercase tracking-[0.2em] text-slate-400">Darslikdagi har bir mavzu — tayyor dars</div>
           <TopicMarquee />
+        </div>
+      </section>
+
+      {/* Yangiliklar */}
+      <section id="yangiliklar" className="scroll-mt-24 relative overflow-hidden px-4 py-20 md:px-8 md:py-28">
+        <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-blue-300/15 blur-3xl" />
+        <div className="relative">
+          <SectionHead kicker="Yangiliklar" title="Dars play har hafta o‘sib boryapti" sub="Yangi darslar, o‘yinlar va imkoniyatlar — barchasi obunangizga qo‘shimcha to‘lovsiz qo‘shiladi." />
+          <NewsBoard readiness={readiness} onGuest={onGuest} />
         </div>
       </section>
 
@@ -26782,6 +26799,14 @@ function LoginScreen({ onLogin, onGuest }) {
                 <BookOpen size={22} /> Avval kirmasdan ko‘rish <ArrowRight size={20} />
               </button>
             )}
+            <div className="mt-8 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+              <div className="flex items-center justify-between gap-2 text-sm font-black uppercase tracking-wider text-amber-300"><span>So‘nggi yangiliklar</span><button type="button" onClick={() => go('yangiliklar')} className="normal-case tracking-normal text-blue-100 underline-offset-4 hover:underline">hammasi</button></div>
+              <ul className="mt-2 space-y-1.5">
+                {SITE_NEWS.slice(0, 3).map((n) => (
+                  <li key={n.id} className="flex items-baseline gap-2 text-base font-bold text-white"><span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-amber-300" /><span className="min-w-0 flex-1">{n.title}</span><span className="shrink-0 text-xs font-semibold text-blue-200">{newsAgo(n.date)}</span></li>
+                ))}
+              </ul>
+            </div>
           </div>
           <LoginCard onLogin={onLogin} />
         </div>
@@ -26800,6 +26825,7 @@ function LoginScreen({ onLogin, onGuest }) {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-base font-semibold">
             {nav.map(([id, t]) => <button key={id} onClick={() => go(id)} className="hover:text-white">{t}</button>)}
+            <a href={NEWS_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-sky-500/20 px-3 py-1.5 font-bold text-white hover:bg-sky-500/30"><Send size={16} /> Kanal: @{NEWS_CHANNEL}</a>
             <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3 py-1.5 font-bold text-white hover:bg-white/20"><Send size={16} /> @{TELEGRAM_USER}</a>
           </div>
         </div>
@@ -28545,8 +28571,26 @@ const HOME_TIPS = [
   ['Tasodifiy o‘yin', 'O‘yinni tanlashga vaqt yo‘qmi? «Tasodifiy o‘yin» tugmasi mavzuga mosini o‘zi tanlaydi.'],
   ['O‘z savollaringiz', 'Mavzular sahifasidagi «O‘z savollarim» orqali o‘z testingizni qo‘shing — u barcha o‘yinlarda ishlaydi.'],
   ['Reyting', 'Har darsdan keyin natijalar saqlanadi. Sinf reytingini oy oxirida o‘quvchilarga ko‘rsating — bu katta rag‘bat.'],
-  ['Imlo o‘yinlari', '9-sinf ona tilida «Qaysi harf?» va «Imlo bellashuvi» bor — dars boshida 5 daqiqalik isinish uchun ideal.'],
+  ['Imlo o‘yinlari', 'Ona tili darslarida «Qaysi harf?» va «Imlo bellashuvi» bor — qiyin so‘zlar banki bilan. Dars boshida 5 daqiqalik isinish uchun ideal.'],
+  ['Partalar', 'O‘quvchilarni bir marta partalarga joylashtirib qo‘ying — keyin tanlashda o‘sha partadagi o‘quvchi qo‘l ko‘taradi, jamoalar qatorlar bo‘yicha tuziladi.'],
+  ['Ballar doskasi', 'Chorak oxiridagi takrorlash darsini «Ballar doskasi» bilan o‘tkazing: jamoalar 10 dan 50 ballgacha savollarni o‘zi tanlaydi.'],
+  ['So‘z o‘yinlari', 'Krossvord, So‘ztop, Yettilik, Guruhlar va Tugunlar — mavzu so‘zlari bilan. Darsning oxirgi 7 daqiqasi uchun qulay.'],
+  ['Sinf tinchligi', 'Guruh ishida quloq tugmasi bilan shovqin o‘lchagichini yoqing — 30 soniya jimlik sinf maskotiga yulduz beradi.'],
+  ['Katta soat', 'Sarlavhadagi soatni bosing — katta siferblat va taymer chiqadi. Mustaqil ish vaqtini proyektorda ko‘rsating.'],
 ];
+
+function HomeStat({ icon: I, value, suffix = '', label, tone }) {
+  const v = useCountUp(typeof value === 'number' ? value : 0, 1100);
+  return (
+    <div data-tilt className="dp-sticker flex items-center gap-3 rounded-[1.4rem] bg-white p-4">
+      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tone}`}><I size={24} /></span>
+      <span className="min-w-0">
+        <span className="block text-2xl font-black leading-none tabular-nums text-ink md:text-3xl">{typeof value === 'number' ? v : value}{suffix}</span>
+        <span className="mt-1 block truncate text-sm font-bold text-slate-500">{label}</span>
+      </span>
+    </div>
+  );
+}
 
 function readyBooks(allowed, access = null) {
   const out = [];
@@ -28813,12 +28857,19 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
   const dateStr = `${now.getDate()}-${UZ_MONTHS[now.getMonth()]}, ${UZ_DAYS[now.getDay()]}`;
   const [recent] = useState(() => loadRecent().filter((r) => (access[r.subjectId] || []).includes(Number(r.grade)) && schoolClasses.some((c) => c.id === r.classId)).slice(0, 4));
   const exp = expiryInfo(teacher);
-  const tip = HOME_TIPS[now.getDate() % HOME_TIPS.length];
+  const [tipIdx, setTipIdx] = useState(() => now.getDate() % HOME_TIPS.length);
+  const tip = HOME_TIPS[tipIdx];
+  const [newsOpen, setNewsOpen] = useState(null);
+  const { unread: unreadNews } = useNewsSeen();
+  const readiness = useMemo(() => readinessRows(), []);
   const books = readyBooks(allowed, access);
   const classes = [...schoolClasses].sort((a, b) => a.grade - b.grade || a.letter.localeCompare(b.letter));
   const myGrades = new Set(Object.values(access).flat());
   const mine = classes.filter((c) => myGrades.has(c.grade));
   const mascotList = [...(mine.length ? mine : classes)].sort((a, b) => mascotOf(b.id).xp - mascotOf(a.id).xp);
+  const lessonTotal = books.reduce((a, b) => a + b.n, 0);
+  const studentTotal = mine.reduce((a, c) => a + (c.students?.length || 0), 0);
+  const left = daysLeft(teacher);
   const quick = [
     [Play, 'Darsni boshlash', onStart, 'bg-amber-400 text-ink hover:bg-amber-300', !allowed.length],
     [PenLine, 'Doska', onBoard, 'bg-white text-ink hover:bg-paper'],
@@ -28856,6 +28907,13 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
                 {daysLeft(teacher) === 0 ? 'Obuna bugun tugaydi' : `Obuna tugashiga ${daysLeft(teacher)} kun`} — uzaytirish
               </a>
             )}
+            {unreadNews.length > 0 && (
+              <button type="button" onClick={() => setNewsOpen(true)} className="group mt-4 flex max-w-full items-center gap-2 rounded-2xl bg-white/10 py-1.5 pl-1.5 pr-3 text-left ring-1 ring-white/20 transition hover:bg-white/20">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-anor-500 px-2.5 py-1 text-sm font-black"><Bell size={15} /> {unreadNews.length} yangilik</span>
+                <span className="min-w-0 truncate text-base font-bold text-blue-50">{unreadNews[0].title}</span>
+                <ArrowRight size={17} className="shrink-0 transition group-hover:translate-x-0.5" />
+              </button>
+            )}
             <div className="mt-6 flex flex-wrap gap-2.5">
               {quick.map(([I, l, fn, cls, dis], k) => (
                 <button key={l} onClick={fn} disabled={!!dis} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black disabled:pointer-events-none disabled:opacity-40 ${k === 0 ? 'dp-aura text-xl' : ''} ${cls}`}>
@@ -28871,8 +28929,32 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
         </div>
       </div>
 
+      {allowed.length > 0 && (
+        <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+          <HomeStat icon={BookOpen} value={lessonTotal} label="ochiq dars" tone="bg-blue-600 text-white" />
+          <HomeStat icon={Users} value={mine.length} label="sinf guruhi" tone="bg-firuza-500 text-white" />
+          <HomeStat icon={GraduationCap} value={studentTotal} label="o‘quvchi" tone="bg-amber-400 text-ink" />
+          <HomeStat icon={CalendarDays} value={left == null ? 'Muddatsiz' : left} suffix={left == null ? '' : ' kun'} label={left == null ? 'obuna' : 'obuna qoldi'} tone={left != null && left <= 14 ? 'bg-anor-500 text-white' : 'bg-ink text-amber-300'} />
+        </div>
+      )}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
+          {recent.length === 0 && books.length > 0 && (
+            <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
+              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Rocket size={24} className="text-anor-500" /> Birinchi darsni boshlang</h2>
+              <p className="mt-1 text-base font-semibold text-slate-500">Ochilgan darslaringiz shu yerda «Davom ettirish» ro‘yxati bo‘lib turadi.</p>
+              <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+                {[[BookOpen, 'Sinf va mavzuni tanlang', 'Darslik tartibida'], [Users, 'O‘quvchilar ro‘yxatini kiriting', 'Bir marta, nusxalab qo‘yish mumkin'], [Play, 'Dars va o‘yinni boshlang', 'Proyektorda to‘liq ekran']].map(([I, t, d], i) => (
+                  <li key={t} className="flex items-start gap-3 rounded-2xl bg-paper p-3.5 ring-1 ring-line">
+                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink text-amber-300"><I size={21} /><span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-xs font-black text-ink">{i + 1}</span></span>
+                    <span><span className="block text-base font-black leading-snug text-ink">{t}</span><span className="block text-sm font-semibold text-slate-500">{d}</span></span>
+                  </li>
+                ))}
+              </ol>
+              <button type="button" onClick={onStart} className="dp-btn mt-4 inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300"><Play size={20} className="fill-ink" /> Darsni boshlash</button>
+            </section>
+          )}
           {recent.length > 0 && (
             <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
               <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><History size={24} className="text-firuza-500" /> Davom ettirish</h2>
@@ -28912,6 +28994,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
         </div>
 
         <div className="space-y-6">
+          <NewsCard access={access} onAll={(id) => setNewsOpen(id || true)} />
           {schoolClasses.length > 0 && loadSchoolResults && <StarsCard loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} onCeremony={onCeremony} />}
 
           <section className="dp-sticker rounded-[1.75rem] bg-white p-5">
@@ -28943,13 +29026,21 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           )}
 
           <section className="relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
-            <h2 className="flex items-center gap-2 text-lg font-black text-ink"><Lightbulb size={22} className="text-amber-600" /> Kun maslahati: {tip[0]}</h2>
-            <p className="mt-1.5 text-base font-semibold leading-snug text-ink/80">{tip[1]}</p>
+            <div className="flex items-start justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-lg font-black text-ink"><Lightbulb size={22} className="shrink-0 text-amber-600" /> Kun maslahati: {tip[0]}</h2>
+              <div className="flex shrink-0 gap-1">
+                <button type="button" aria-label="Oldingi maslahat" onClick={() => setTipIdx((i) => (i - 1 + HOME_TIPS.length) % HOME_TIPS.length)} className="rounded-lg p-1 text-ink/70 hover:bg-amber-200"><ChevronLeft size={20} /></button>
+                <button type="button" aria-label="Keyingi maslahat" onClick={() => setTipIdx((i) => (i + 1) % HOME_TIPS.length)} className="rounded-lg p-1 text-ink/70 hover:bg-amber-200"><ChevronRight size={20} /></button>
+              </div>
+            </div>
+            <p key={tipIdx} className="dp-rise mt-1.5 text-base font-semibold leading-snug text-ink/80">{tip[1]}</p>
+            <div className="mt-3 flex gap-1">{HOME_TIPS.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === tipIdx ? 'w-5 bg-amber-600' : 'w-1.5 bg-amber-300'}`} />)}</div>
           </section>
 
         </div>
       </div>
       <div className="mt-6"><SubscriptionsPanel teacher={teacher} /></div>
+      {newsOpen && <NewsModal access={access} readiness={readiness} focusId={typeof newsOpen === 'string' ? newsOpen : null} onClose={() => setNewsOpen(null)} />}
     </div>
   );
 }
