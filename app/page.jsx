@@ -23737,15 +23737,15 @@ function featuredGames(topic, index) {
 }
 
 const PICKERS = [
-  { id: 'wheel', name: 'Baraban', desc: 'Chiroqli koshin barabanni aylantiring', icon: Disc3, grad: 'from-amber-400 to-orange-500' },
-  { id: 'cards', name: 'Sehrli kartalar', desc: 'Kartalar aralashadi — o‘quvchi bittasini ochadi', icon: GalleryHorizontalEnd, grad: 'from-blue-500 to-indigo-700' },
+  { id: 'wheel', name: 'Baraban', desc: 'Chiroqli koshin barabanni aylantiring', icon: Disc3, grad: 'from-amber-400 to-amber-600' },
+  { id: 'cards', name: 'Sehrli kartalar', desc: 'Kartalar aralashadi — o‘quvchi bittasini ochadi', icon: GalleryHorizontalEnd, grad: 'from-blue-500 to-blue-800' },
   { id: 'orbit', name: 'Orbita', desc: 'Ismlar quyosh atrofida aylanadi, biri markazga tortiladi', icon: Orbit, grad: 'from-firuza-500 to-blue-700' },
-  { id: 'list', name: 'Ro‘yxat', desc: 'Nur ismlar ustida yuguradi • guruhlarga bo‘lish', icon: List, grad: 'from-violet-500 to-fuchsia-600' },
-  { id: 'camera', name: 'Kamera', desc: 'Kamera orqali sinfdan tasodifiy tanlash', icon: Camera, grad: 'from-anor-500 to-rose-700' },
-  { id: 'race', name: 'Ot poygasi', desc: 'O‘quvchilar yo‘lakda chopadi — birinchi kelgan javob beradi', icon: Flag, grad: 'from-emerald-500 to-firuza-700', fresh: true },
-  { id: 'lottery', name: 'Lotereya', desc: 'Sharlar barabanda aralashadi, bittasi chiqib keladi', icon: Dices, grad: 'from-rose-500 to-anor-600', fresh: true },
-  { id: 'bek', name: 'Bek sakraydi', desc: 'Sinf maskoti ismlar ustida sakrab, bittasida to‘xtaydi', icon: Star, grad: 'from-amber-400 to-amber-600', fresh: true },
-  { id: 'seats', name: 'Partalar', desc: 'Sinf xaritasi: tanlangan o‘quvchining partasi yonadi • qatorlar bo‘yicha jamoa', icon: Grid3x3, grad: 'from-amber-700 to-orange-900', fresh: true },
+  { id: 'list', name: 'Ro‘yxat', desc: 'Nur ismlar ustida yuguradi • guruhlarga bo‘lish', icon: List, grad: 'from-blue-800 to-blue-950' },
+  { id: 'camera', name: 'Kamera', desc: 'Kamera orqali sinfdan tasodifiy tanlash', icon: Camera, grad: 'from-anor-400 to-anor-600' },
+  { id: 'race', name: 'Ot poygasi', desc: 'O‘quvchilar yo‘lakda chopadi — birinchi kelgan javob beradi', icon: Flag, grad: 'from-firuza-500 to-firuza-700', fresh: true },
+  { id: 'lottery', name: 'Lotereya', desc: 'Sharlar barabanda aralashadi, bittasi chiqib keladi', icon: Dices, grad: 'from-anor-500 to-amber-600', fresh: true },
+  { id: 'bek', name: 'Bek sakraydi', desc: 'Sinf maskoti ismlar ustida sakrab, bittasida to‘xtaydi', icon: Star, grad: 'from-amber-400 to-anor-500', fresh: true },
+  { id: 'seats', name: 'Partalar', desc: 'Sinf xaritasi: tanlangan o‘quvchining partasi yonadi • qatorlar bo‘yicha jamoa', icon: Grid3x3, grad: 'from-amber-600 to-amber-800', fresh: true },
 ];
 
 const TEAM_STYLES = [
@@ -28987,18 +28987,38 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           <NewsCard access={access} onAll={(id) => setNewsOpen(id || true)} />
           {schoolClasses.length > 0 && loadSchoolResults && <StarsCard loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} onCeremony={onCeremony} />}
 
-          <section className="dp-sticker rounded-[1.75rem] bg-white p-5">
-            <h2 className="flex items-center gap-2 text-xl font-black text-ink"><Trophy size={22} className="text-amber-500" /> Reyting</h2>
-            {classes.length ? (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {classes.map((c) => (
-                  <button key={c.id} onClick={() => onClassResults?.(c)} className="rounded-xl bg-ganch px-3 py-1.5 text-base font-black text-ink transition hover:bg-amber-100">{classLabel(c)}</button>
-                ))}
+          <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
+            <div className="dp-banner px-5 pb-5 pt-4">
+              <h2 className="flex items-center gap-2 text-xl font-black"><Trophy size={22} className="text-amber-300" /> Sinflar reytingi</h2>
+              <p className="mt-0.5 text-sm font-semibold text-blue-100">Maskot yulduzlari bo‘yicha • sinfni bosing — natijalar tarixi</p>
+            </div>
+            <div className="p-5 pt-4">
+              {classes.length ? (() => {
+                const ranked = [...classes].map((c) => ({ c, xp: mascotOf(c.id).xp || 0 })).sort((a, b) => b.xp - a.xp || a.c.grade - b.c.grade);
+                const top = Math.max(1, ranked[0].xp);
+                const medal = ['bg-amber-400 text-ink', 'bg-slate-300 text-ink', 'bg-anor-400 text-white'];
+                return (
+                  <ol className="space-y-2">
+                    {ranked.slice(0, 5).map(({ c, xp }, n) => (
+                      <li key={c.id}>
+                        <button type="button" onClick={() => onClassResults?.(c)} className="group flex w-full items-center gap-3 rounded-2xl bg-paper px-3 py-2.5 text-left ring-1 ring-line transition hover:ring-amber-300">
+                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${medal[n] || 'bg-ganch text-slate-500'}`}>{n + 1}</span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-baseline justify-between gap-2"><span className="truncate text-base font-black text-ink">{classLabel(c)} sinf</span><span className="shrink-0 text-sm font-black tabular-nums text-slate-600">{xp} ⭐</span></span>
+                            <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-ganch"><span className="block h-full rounded-full bg-gradient-to-r from-firuza-500 to-amber-400 transition-all" style={{ width: `${Math.max(4, (xp / top) * 100)}%` }} /></span>
+                          </span>
+                          <ChevronRight size={18} className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5" />
+                        </button>
+                      </li>
+                    ))}
+                    {ranked.every((r) => !r.xp) && <li className="px-1 pt-1 text-sm font-semibold text-slate-500">Hali yulduz yo‘q — o‘yin o‘ynang yoki sinf tinchligini yoqing.</li>}
+                  </ol>
+                );
+              })() : <p className="text-base text-slate-500">Hali sinf yo‘q.</p>}
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button onClick={() => onRating?.('school')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-2 py-2.5 text-base font-black text-ink hover:bg-amber-300"><School size={18} /> Maktab</button>
+                <button onClick={() => onRating?.('global')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-2.5 text-base font-black text-ink ring-1 ring-line hover:bg-amber-50"><Building2 size={18} /> Maktablararo</button>
               </div>
-            ) : <p className="mt-2 text-base text-slate-500">Hali sinf yo‘q.</p>}
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <button onClick={() => onRating?.('school')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-2 py-2.5 text-base font-black text-ink hover:bg-amber-300"><School size={18} /> Maktab</button>
-              <button onClick={() => onRating?.('global')} className="dp-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-2.5 text-base font-black text-ink ring-1 ring-line hover:bg-amber-50"><Building2 size={18} /> Maktablararo</button>
             </div>
           </section>
 
