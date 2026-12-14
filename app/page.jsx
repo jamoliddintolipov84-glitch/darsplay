@@ -24271,15 +24271,21 @@ function BackButton({ onClick, label = 'Orqaga' }) {
   );
 }
 
-function PageTitle({ title, subtitle, onBack, right }) {
+function PageTitle({ title, subtitle, onBack, right, kicker }) {
   return (
-    <div className="mb-8 flex flex-wrap items-center gap-4">
-      {onBack && <BackButton onClick={onBack} />}
-      <div className="min-w-0 flex-1 basis-72">
-        <h1 className="text-3xl md:text-4xl font-black text-ink"><span className="dp-squiggle">{title}</span></h1>
-        {subtitle && <p className="mt-5 text-lg md:text-xl font-semibold text-slate-600">{subtitle}</p>}
+    <div className="dp-banner dp-rise mb-8 rounded-[2rem] px-5 pb-7 pt-5 md:px-7 md:pb-8 md:pt-6">
+      <Rosette size={210} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -right-16 -top-20 hidden sm:block" opacity={0.28} />
+      <div className="relative flex flex-wrap items-center gap-4">
+        {onBack && (
+          <button type="button" onClick={onBack} className="dp-banner-btn text-lg"><ArrowLeft size={22} /> Orqaga</button>
+        )}
+        <div className="min-w-0 flex-1 basis-72">
+          {kicker && <div className="mb-1 text-sm font-extrabold uppercase tracking-[0.18em] text-amber-300">{kicker}</div>}
+          <h1 className="text-3xl font-black leading-tight tracking-tight md:text-4xl">{title}</h1>
+          {subtitle && <p className="mt-1.5 text-lg font-semibold text-blue-100 md:text-xl">{subtitle}</p>}
+        </div>
+        {right}
       </div>
-      {right}
     </div>
   );
 }
@@ -25549,7 +25555,7 @@ function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onB
         </button>
 
         {crumbs.length > 0 && (
-          <nav aria-label="Joylashuv" className="ml-2 hidden min-w-0 flex-1 items-center border-l border-line pl-4 lg:flex">
+          <nav aria-label="Joylashuv" className="ml-2 hidden min-w-0 flex-1 items-center border-l border-line pl-4 2xl:flex">
             <ol className="flex min-w-0 items-center gap-1.5 text-base">
               {crumbs.map((c, i) => {
                 const last = i === crumbs.length - 1;
@@ -26143,12 +26149,12 @@ function SlidesTile() {
           <button key={s.id} type="button" onClick={() => setCur(n)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-black transition ${cur === n ? 'bg-ink text-amber-300' : 'bg-ganch text-slate-600 hover:bg-amber-100'}`}><s.icon size={15} /> {s.t}</button>
         ))}
       </div>
-      <div className="relative mt-5 mb-3 flex flex-1 flex-col">
-        <div className="absolute inset-x-6 -bottom-3 h-full rounded-[1.4rem] border border-line bg-paper/70" aria-hidden="true" />
-        <div className="absolute inset-x-3 -bottom-1.5 h-full rounded-[1.4rem] border border-line bg-paper" aria-hidden="true" />
-        <div className="relative min-h-[17rem] flex-1 overflow-hidden rounded-[1.4rem] border border-line bg-white">
+      <div className="relative mt-5 flex flex-1 flex-col">
+        <div className="dp-girih-ink relative flex min-h-[17rem] flex-1 flex-col overflow-hidden rounded-[1.4rem] border border-line bg-paper">
           <div className="dp-atlas-thin" aria-hidden="true" />
-          <div key={cur} className="dp-reel-in"><SlideSample id={SLIDE_KINDS[cur].id} /></div>
+          <div className="flex flex-1 items-center p-3 md:p-5">
+            <div key={cur} className="dp-reel-in w-full overflow-hidden rounded-2xl bg-white shadow-[0_18px_36px_-24px_rgba(27,36,64,.55)] ring-1 ring-line"><SlideSample id={SLIDE_KINDS[cur].id} /></div>
+          </div>
         </div>
       </div>
     </div>
@@ -26343,10 +26349,10 @@ function PricingSection() {
     : 'Assalomu alaykum! Dars play obunasi haqida bilmoqchiman.';
   const perGrade = (t) => (t.all ? null : Math.round(t.price / t.n));
   return (
-    <section id="tariflar" className="scroll-mt-24 border-t border-line px-4 py-20 md:px-8 md:py-28">
+    <section id="tariflar" className="scroll-mt-24 border-t border-line px-4 py-14 md:px-8 md:py-20">
       <SectionHead kicker="Tariflar" title="Faqat kerakli sinflaringiz uchun to‘lang" sub={`Narx — 1 fan uchun, 1 yilga (${SUBSCRIPTION_MONTHS} oy). Ona tili va Adabiyot — alohida fanlar.`} />
 
-      <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      <div className="dp-reveal dp-reveal-stagger mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {PRICE_TIERS.map((t, i) => (
           <div key={t.n} className={`${i === PRICE_TIERS.length - 1 ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] lg:col-span-1 lg:mx-0 lg:w-auto' : ''} dp-arch dp-arch-line dp-sticker relative flex flex-col items-center overflow-hidden px-3 pb-6 pt-12 text-center sm:px-6 sm:pb-7 sm:pt-14 ${t.all ? 'bg-blue-700 text-white' : 'bg-white text-ink'}`}>
             {t.all && <span className="dp-girih pointer-events-none absolute inset-0 opacity-70" />}
@@ -26487,7 +26493,7 @@ function LoginScreen({ onLogin, onGuest }) {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef(null);
-  const nav = [['yangiliklar', 'Yangiliklar'], ['imkoniyatlar', 'Imkoniyatlar'], ['mundarija', 'Mundarija'], ['qanday', 'Qanday ishlaydi'], ['farqi', 'Farqi'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
+  const nav = [['yangiliklar', 'Yangiliklar'], ['imkoniyatlar', 'Imkoniyatlar'], ['mundarija', 'Mundarija'], ['qanday', 'Qanday ishlaydi'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
   const go = (id) => { setMenu(false); scrollToId(id); };
   const readiness = useMemo(() => readinessRows(), []);
 
@@ -26526,7 +26532,7 @@ function LoginScreen({ onLogin, onGuest }) {
           <div className="flex h-16 items-center gap-3 px-3 sm:px-4">
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Yuqoriga" className="shrink-0"><Logo size={38} textClass="text-xl" /></button>
             <nav className="ml-4 hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
-              {nav.filter(([id]) => id !== 'farqi' && id !== 'qanday').map(([id, t]) => (
+              {nav.filter(([id]) => id !== 'qanday').map(([id, t]) => (
                 <button key={id} onClick={() => go(id)} className="whitespace-nowrap rounded-xl px-3.5 py-2 text-[15px] font-bold text-slate-600 transition hover:bg-white hover:text-ink">{t}</button>
               ))}
             </nav>
@@ -26557,11 +26563,7 @@ function LoginScreen({ onLogin, onGuest }) {
         <div className="pointer-events-none absolute -right-48 -top-10 hidden h-[720px] w-[720px] opacity-90 lg:block"><Hero3D className="h-full w-full" /></div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-20 lg:pt-14">
           <div className="min-w-0">
-            <div className="mb-4"><NewsTicker onOpen={() => go('yangiliklar')} /></div>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/80 px-4 py-1.5 text-sm font-extrabold text-ink shadow-[0_6px_16px_-12px_rgba(27,36,64,.4)] sm:text-base">
-              <span className="relative flex h-2.5 w-2.5"><span className="dp-ping absolute inset-0 rounded-full bg-firuza-500" /><span className="relative h-2.5 w-2.5 rounded-full bg-firuza-500" /></span>
-              Ona tili va adabiyot • {readyGradeSpan()}
-            </span>
+            <div className="mb-2"><NewsTicker onOpen={() => go('yangiliklar')} /></div>
             <h1 className="mt-6 text-[2.7rem] font-black leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-[4.6rem]">
               Butun dars —<br />
               <span className="dp-hand relative inline-block pb-2 italic text-blue-700">
@@ -26597,19 +26599,10 @@ function LoginScreen({ onLogin, onGuest }) {
         </div>
       </section>
 
-      {/* Yangiliklar */}
-      <section id="yangiliklar" className="scroll-mt-24 relative overflow-hidden px-4 py-20 md:px-8 md:py-28">
-        <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-blue-300/15 blur-3xl" />
-        <div className="relative">
-          <SectionHead kicker="Yangiliklar" title="Dars play har hafta o‘sib boryapti" sub="Yangi darslar, o‘yinlar va imkoniyatlar — barchasi obunangizga qo‘shimcha to‘lovsiz qo‘shiladi." />
-          <NewsBoard readiness={readiness} onGuest={onGuest} />
-        </div>
-      </section>
-
       {/* Imkoniyatlar — bento */}
-      <section id="imkoniyatlar" className="scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+      <section id="imkoniyatlar" className="scroll-mt-24 px-4 py-14 md:px-8 md:py-20">
         <SectionHead kicker="Bir dars ichida" title="Faqat o‘yin emas — butun dars uchun" sub="Mavzuni tushuntirishdan tortib baholashgacha hamma narsa tayyor. O‘qituvchi tayyorgarlikka vaqt sarflamaydi." />
-        <div className="dp-reveal dp-reveal-stagger mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="dp-reveal dp-reveal-stagger mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-6">
           <BentoTile className="md:col-span-2 lg:col-span-4 lg:row-span-2" icon={Presentation} kicker="Tushuntirish" title="Darslik asosidagi slaydlar"
             text="Har mavzu qoida, jadval, misollar, audiomatn va topshiriqlarga bo‘lingan. Illyustratsiyalar, bosib ochiladigan javoblar, taymerli topshiriqlar bilan.">
             <SlidesTile />
@@ -26708,8 +26701,17 @@ function LoginScreen({ onLogin, onGuest }) {
         </div>
       </section>
 
+      {/* Yangiliklar */}
+      <section id="yangiliklar" className="scroll-mt-24 relative overflow-hidden px-4 py-14 md:px-8 md:py-20">
+        <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-blue-300/15 blur-3xl" />
+        <div className="relative">
+          <SectionHead kicker="Yangiliklar" title="Dars play har hafta o‘sib boryapti" sub="Yangi darslar, o‘yinlar va imkoniyatlar — barchasi obunangizga qo‘shimcha to‘lovsiz qo‘shiladi." />
+          <NewsBoard compact readiness={readiness} onGuest={onGuest} />
+        </div>
+      </section>
+
       {/* Mundarija */}
-      <section id="mundarija" className="scroll-mt-24 relative overflow-hidden border-y border-line bg-paper px-4 py-20 md:px-8 md:py-28">
+      <section id="mundarija" className="scroll-mt-24 relative overflow-hidden border-y border-line bg-paper px-4 py-14 md:px-8 md:py-20">
         <div className="dp-girih-ink pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <div className="relative">
           <SectionHead kicker="Mundarija" title="Darslikning har bir mavzusi — tayyor" sub="Sinfni tanlang va qaysi darslar borligini o‘zingiz ko‘ring. Kontentsiz sinflar «tez orada» deb belgilangan." />
@@ -26718,9 +26720,9 @@ function LoginScreen({ onLogin, onGuest }) {
       </section>
 
       {/* Qanday ishlaydi */}
-      <section id="qanday" className="scroll-mt-24 px-4 py-20 md:px-8 md:py-28">
+      <section id="qanday" className="scroll-mt-24 px-4 py-14 md:px-8 md:py-20">
         <SectionHead kicker="Qanday ishlaydi" title="Darsga tayyorlanish — 1 daqiqa" sub="Qolgan vaqt — o‘quvchilar bilan." />
-        <div className="relative mx-auto mt-16 max-w-6xl">
+        <div className="relative mx-auto mt-12 max-w-6xl">
           <svg className="pointer-events-none absolute left-[16%] right-[16%] top-11 hidden h-6 w-[68%] md:block" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
             <path className="dp-dash-flow" d="M0 12 C 150 -6, 300 30, 600 12" stroke="#CDBB98" strokeWidth="2.5" strokeDasharray="8 10" fill="none" />
           </svg>
@@ -26740,40 +26742,11 @@ function LoginScreen({ onLogin, onGuest }) {
         </div>
       </section>
 
-      {/* Farqi */}
-      <section id="farqi" className="scroll-mt-24 relative overflow-hidden bg-ink px-4 py-20 md:px-8 md:py-28">
-        <div className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
-        <div className="pointer-events-none absolute -right-40 top-0 h-[28rem] w-[28rem] rounded-full bg-firuza-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-amber-400/15 blur-3xl" />
-        <div className="relative">
-          <SectionHead light kicker="Farqi nimada" title="O‘quvchi ham o‘rganadi, ham o‘ynaydi" sub="Oddiy o‘yin to‘plami faqat savol beradi. Dars play esa avval mavzuni tushuntiradi, keyin mustahkamlaydi." />
-          <div className="dp-reveal mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-[1fr_1.15fr]">
-            <div className="rounded-[2rem] bg-white/5 p-6 ring-1 ring-white/10 md:p-8">
-              <div className="text-lg font-black text-slate-300">Oddiy o‘yin to‘plami</div>
-              <ul className="mt-5 space-y-4">
-                {LANDING_COMPARE.map(([a]) => (
-                  <li key={a} className="flex items-start gap-3 text-base font-semibold text-slate-300"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10"><X size={14} strokeWidth={3} /></span>{a}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative overflow-hidden rounded-[2rem] bg-paper p-6 text-ink ring-2 ring-amber-300 md:p-8">
-              <div className="dp-atlas absolute inset-x-0 top-0" aria-hidden="true" />
-              <div className="flex items-center gap-2 pt-2"><Logo size={30} showText={false} /><span className="text-lg font-black">Dars play</span></div>
-              <ul className="mt-5 space-y-4">
-                {LANDING_COMPARE.map(([a, b]) => (
-                  <li key={a} className="flex items-start gap-3 text-base font-bold"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-firuza-500 text-white"><Check size={14} strokeWidth={3} /></span>{b}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Tariflar */}
       <PricingSection />
 
       {/* Savollar */}
-      <section id="savollar" className="scroll-mt-24 border-t border-line bg-paper/60 px-4 py-20 md:px-8 md:py-28">
+      <section id="savollar" className="scroll-mt-24 border-t border-line bg-paper/60 px-4 py-14 md:px-8 md:py-20">
         <SectionHead kicker="Savol-javob" title="Ko‘p beriladigan savollar" />
         <div className="mx-auto mt-12 grid max-w-5xl items-start gap-3 lg:grid-cols-2">
           {[0, 1].map((col) => (
@@ -26785,7 +26758,7 @@ function LoginScreen({ onLogin, onGuest }) {
       </section>
 
       {/* Kirish */}
-      <section id="kirish" className="scroll-mt-24 relative overflow-hidden border-t border-line bg-blue-800 px-4 py-20 md:px-8 md:py-28">
+      <section id="kirish" className="scroll-mt-24 relative overflow-hidden border-t border-line bg-blue-800 px-4 py-14 md:px-8 md:py-20">
         <div className="dp-girih pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-950/80 via-transparent to-firuza-700/40" />
         <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow absolute -bottom-36 -left-28" opacity={0.5} />
@@ -26803,14 +26776,6 @@ function LoginScreen({ onLogin, onGuest }) {
                 <BookOpen size={22} /> Avval kirmasdan ko‘rish <ArrowRight size={20} />
               </button>
             )}
-            <div className="mt-8 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-              <div className="flex items-center justify-between gap-2 text-sm font-black uppercase tracking-wider text-amber-300"><span>So‘nggi yangiliklar</span><button type="button" onClick={() => go('yangiliklar')} className="normal-case tracking-normal text-blue-100 underline-offset-4 hover:underline">hammasi</button></div>
-              <ul className="mt-2 space-y-1.5">
-                {SITE_NEWS.slice(0, 3).map((n) => (
-                  <li key={n.id} className="flex items-baseline gap-2 text-base font-bold text-white"><span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-amber-300" /><span className="min-w-0 flex-1">{n.title}</span><span className="shrink-0 text-xs font-semibold text-blue-200">{newsAgo(n.date)}</span></li>
-                ))}
-              </ul>
-            </div>
           </div>
           <LoginCard onLogin={onLogin} />
         </div>
@@ -28590,7 +28555,7 @@ function HomeStat({ icon: I, value, suffix = '', label, tone }) {
     <div data-tilt className="dp-sticker flex items-center gap-3 rounded-[1.4rem] bg-white p-4">
       <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tone}`}><I size={24} /></span>
       <span className="min-w-0">
-        <span className="block text-2xl font-black leading-none tabular-nums text-ink md:text-3xl">{typeof value === 'number' ? v : value}{suffix}</span>
+        <span className={`block font-black leading-none tabular-nums text-ink ${typeof value === 'number' ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>{typeof value === 'number' ? v : value}{suffix}</span>
         <span className="mt-1 block truncate text-sm font-bold text-slate-500">{label}</span>
       </span>
     </div>
@@ -28818,8 +28783,7 @@ function StarsCard({ loadSchoolResults, schoolClasses, onCeremony }) {
   const top = stars?.students.slice(0, 5) || [];
   return (
     <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
-      <div className="relative overflow-hidden bg-ink px-5 py-4 text-white">
-        <div className="absolute inset-0 opacity-80"><ShaderBackdrop quality={0.3} colors={['#2A4C9A', '#775C9E', '#E8C673']} bg="#101B3D" /></div>
+      <div className="dp-banner px-5 pb-6 pt-4">
         <div className="relative flex items-center gap-2">
           <Medal size={24} className="text-amber-300" />
           <h2 className="flex-1 text-xl font-black">{mode === 'week' ? 'Haftaning' : 'Oyning'} yulduzlari</h2>
@@ -28879,20 +28843,17 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
     [Play, 'Darsni boshlash', onStart, 'bg-amber-400 text-ink hover:bg-amber-300', !allowed.length],
     [PenLine, 'Doska', onBoard, 'bg-white text-ink hover:bg-paper'],
     [Trophy, 'Reyting', () => onRating?.('school'), 'bg-white text-ink hover:bg-paper'],
-    [CircleHelp, 'Qo‘llanma', onGuide, 'bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25'],
   ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       {/* Bosh panel: jonli shader fon */}
-      <div className="dp-sticker relative overflow-hidden rounded-[2rem] bg-ink text-white">
-        <div className="absolute inset-0"><ShaderBackdrop quality={0.45} /></div>
-        <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
-        <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -bottom-36 -left-24" opacity={0.35} />
-        <div className="relative grid items-center gap-6 p-6 md:px-10 md:py-8 lg:grid-cols-[1.4fr_1fr]">
-          <div>
+      <div className="dp-banner rounded-[2rem]">
+        <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -bottom-36 -left-24" opacity={0.3} />
+        <div className="relative grid items-center gap-6 p-5 pb-8 md:px-10 md:py-8 md:pb-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-extrabold ring-1 ring-white/20"><CalendarDays size={16} /> {dateStr}</span>
-            <h1 className="mt-3 text-4xl font-black leading-[1.05] tracking-tight md:text-5xl">{greet},<br /><ShinyText className="text-amber-300">{teacher?.name || 'Ustoz'}</ShinyText>!</h1>
+            <h1 className="mt-3 text-[2rem] font-black leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">{greet},<br /><ShinyText className="text-amber-300">{teacher?.name || 'Ustoz'}</ShinyText>!</h1>
             <p className="mt-2 text-lg font-semibold text-blue-100">{teacher?.school}</p>
             {allowed.length ? (
               <div className="mt-3 flex flex-wrap gap-2">
@@ -28921,13 +28882,14 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
             )}
             <div className="mt-6 flex flex-wrap gap-2.5">
               {quick.map(([I, l, fn, cls, dis], k) => (
-                <button key={l} onClick={fn} disabled={!!dis} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black disabled:pointer-events-none disabled:opacity-40 ${k === 0 ? 'dp-aura text-xl' : ''} ${cls}`}>
+                <button key={l} onClick={fn} disabled={!!dis} className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-base font-black sm:px-5 sm:py-3 sm:text-lg disabled:pointer-events-none disabled:opacity-40 ${k === 0 ? 'dp-aura sm:text-xl' : ''} ${cls}`}>
                   <I size={k === 0 ? 24 : 20} className={k === 0 ? 'fill-ink' : ''} /> {l}
                 </button>
               ))}
             </div>
+            {onGuide && <button type="button" onClick={onGuide} className="mt-3 inline-flex items-center gap-1.5 text-base font-bold text-blue-100 underline-offset-4 hover:text-white hover:underline"><CircleHelp size={17} /> Qo‘llanma: Dars play qanday ishlaydi</button>}
           </div>
-          <div className="relative -my-4 h-[300px] md:h-[340px]">
+          <div className="relative -my-4 hidden h-[300px] md:block md:h-[340px]">
             <Hero3D className="absolute inset-0" />
             <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-blue-100 ring-1 ring-white/15">Sudrab aylantiring • bosing</div>
           </div>
@@ -28983,6 +28945,29 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
             </section>
           )}
 
+          {books.length > 0 && (
+            <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
+              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><BookOpen size={24} className="text-blue-600" /> Darslarim</h2>
+              <p className="mt-1 text-sm font-semibold text-slate-500">Sinfni bosing — mavzular ochiladi. Raqam ostida tayyor darslar soni.</p>
+              <div className="mt-4 space-y-4">
+                {SUBJECTS.filter((sj) => books.some((b) => b.s.id === sj.id)).map((sj) => (
+                  <div key={sj.id} className="flex flex-wrap items-center gap-3">
+                    <span className="flex w-32 shrink-0 items-center gap-2 text-base font-black text-ink"><span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${sj.color}`}><sj.icon size={18} /></span>{sj.name}</span>
+                    <div className="flex flex-1 flex-wrap gap-2">
+                      {books.filter((b) => b.s.id === sj.id).map(({ s: bs, g, n }) => (
+                        <button key={bs.id + g} type="button" onClick={() => onQuick(bs.id, g)}
+                          className="dp-arch-sm group flex w-16 flex-col items-center bg-paper pb-2 pt-3 ring-1 ring-line transition hover:-translate-y-0.5 hover:bg-amber-50 hover:ring-amber-300">
+                          <span className="text-2xl font-black leading-none text-ink">{g}</span>
+                          <span className="mt-1 text-[11px] font-bold text-slate-400">{n} dars</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {mascotList.length > 0 && onMascot && (
             <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
               <div className="flex flex-wrap items-end justify-between gap-2 px-5 pt-5 md:px-6">
@@ -29017,18 +29002,6 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
             </div>
           </section>
 
-          {books.length > 0 && (
-            <section className="dp-sticker rounded-[1.75rem] bg-white p-5">
-              <h2 className="flex items-center gap-2 text-xl font-black text-ink"><BookOpen size={22} className="text-blue-600" /> Darslarim</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {books.map(({ s, g, n }) => (
-                  <button key={s.id + g} onClick={() => onQuick(s.id, g)} className="inline-flex items-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-base font-black text-ink ring-1 ring-line transition hover:bg-amber-50 hover:ring-amber-300">
-                    <s.icon size={16} className="text-blue-700" /> {s.name} {g} <span className="text-xs font-bold text-slate-400">{n}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
 
           <section className="relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
             <div className="flex items-start justify-between gap-2">
@@ -29044,7 +29017,6 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
 
         </div>
       </div>
-      <div className="mt-6"><SubscriptionsPanel teacher={teacher} /></div>
       {newsOpen && <NewsModal access={access} readiness={readiness} focusId={typeof newsOpen === 'string' ? newsOpen : null} onClose={() => setNewsOpen(null)} />}
     </div>
   );
@@ -30006,8 +29978,7 @@ function RatingScreen({ cls, school, schoolClasses, initialScope, loadResults, l
   const sub = scope === 'global' ? 'Barcha maktablar • o‘quvchi ismlari ko‘rsatilmaydi' : scope === 'school' ? `${school} • faqat sizning maktabingiz ko‘radi` : `${school || ''} • ${classLabel(cls)} sinf`;
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 md:px-8">
-      <div className="dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-ink text-white">
-        <div className="absolute inset-0"><ShaderBackdrop quality={0.4} colors={['#2A4C9A', '#775C9E', '#E8C673']} bg="#101B3D" /></div>
+      <div className="dp-banner relative mb-6 rounded-[2rem] pb-2">
         <div className="dp-girih pointer-events-none absolute inset-0 opacity-25" />
         <div className="pointer-events-none absolute -right-44 -top-24 hidden h-[380px] w-[480px] opacity-45 lg:block"><Hero3D variant="rating" className="h-full w-full" /></div>
         <div className="relative p-5 md:p-7">
@@ -30681,14 +30652,12 @@ function LessonScreen({ topic, onBack, onGames, mascotCls = null }) {
   return (
     <div data-cursor="laser" className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       {/* Dars sarlavhasi */}
-      <div className={`dp-sticker relative mb-6 overflow-hidden rounded-[2rem] bg-gradient-to-r text-white ${th.grad}`}>
-        <div className="dp-girih pointer-events-none absolute inset-0 opacity-50" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/20 to-transparent" />
-        <span className="pointer-events-none absolute -right-6 -top-10 select-none text-[11rem] leading-none opacity-20">{th.emoji}</span>
-        <div className="relative flex flex-wrap items-center gap-4 p-5 md:p-6">
+      <div className="dp-banner relative mb-6 rounded-[2rem]">
+        <span className="pointer-events-none absolute -right-4 -top-10 select-none text-[10rem] leading-none opacity-15">{th.emoji}</span>
+        <div className="relative flex flex-wrap items-center gap-4 p-5 pb-7 md:p-6 md:pb-8">
           <button onClick={onBack} className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-2.5 text-lg font-black ring-1 ring-white/25 backdrop-blur hover:bg-white/25"><ArrowLeft size={20} /> Orqaga</button>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-extrabold uppercase tracking-widest text-white/80">{th.tag}{topic.source ? ` • ${topic.source}` : ''}</div>
+            <div className="truncate text-sm font-extrabold uppercase tracking-widest text-amber-300">{th.tag}{topic.source ? ` • ${topic.source}` : ''}</div>
             <h1 className="text-2xl font-black leading-tight md:text-4xl">{topic.title}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -30789,7 +30758,13 @@ const GAME_HEX = {
   'bg-cyan-700': ['#1C6672', '#0F3D45'], 'bg-blue-700': ['#233F84', '#101C3B'], 'bg-firuza-600': ['#23827A', '#1E6964'], 'bg-fuchsia-700': ['#82335A', '#55203A'],
   'bg-anor-500': ['#C4503F', '#A63E30'],
 };
-const gameGrad = (g) => { const [a, b] = GAME_HEX[g.color] || ['#3D60B0', '#1D336C']; return `linear-gradient(135deg, ${a}, ${b})`; };
+/* O‘yin rangi = o‘yin turi (2026-12-14): faqat koshin palitrasi, tasodifiy kamalak emas */
+const GAME_FAMILY = {
+  team: ['#D0604E', '#8E2F22'], know: ['#3D60B0', '#1D336C'], word: ['#2A9D8F', '#1E5F5A'], spell: ['#2A9D8F', '#1E5F5A'],
+  think: ['#DCAE4A', '#9A6E1C'], puzzle: ['#3A4677', '#1B2440'], fiz: ['#3D60B0', '#1D336C'],
+};
+const gameFamily = (g) => (g.id === 'board' ? 'team' : (GAME_CATS.find((c) => c.ids?.includes(g.id))?.id || 'know'));
+const gameGrad = (g) => { const [a, b] = GAME_FAMILY[gameFamily(g)] || GAME_FAMILY.know; return `linear-gradient(135deg, ${a}, ${b})`; };
 
 function GameTile({ g, n, onPick, big = false, locked, onLocked }) {
   const I = g.icon;
@@ -30835,8 +30810,8 @@ function GameSelectScreen({ topic, topicIndex, onPick, onBack, freeLimit = null,
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       <PageTitle title="O‘yinni tanlang" subtitle={topic?.title} onBack={onBack}
         right={(
-          <button type="button" onClick={random} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-ink px-5 py-3 text-lg font-black text-white hover:bg-blue-900">
-            <Dices size={22} className="text-amber-300" /> Tasodifiy o‘yin
+          <button type="button" onClick={random} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-lg font-black text-ink hover:bg-amber-300">
+            <Dices size={22} /> Tasodifiy o‘yin
           </button>
         )} />
       {freeIds && (
@@ -30858,7 +30833,7 @@ function GameSelectScreen({ topic, topicIndex, onPick, onBack, freeLimit = null,
             <h2 className="mr-2 text-2xl font-black text-ink">Boshqa o‘yinlar</h2>
             <div className="flex flex-wrap gap-1.5 rounded-2xl bg-white p-1.5 ring-1 ring-line">
               {cats.map((c) => (
-                <button key={c.id} type="button" onClick={() => setCat(c.id)} className={`rounded-xl px-3.5 py-2 text-base font-black transition ${cat === c.id ? 'bg-ink text-amber-300' : 'text-slate-600 hover:bg-ganch'}`}>{c.name}</button>
+                <button key={c.id} type="button" onClick={() => setCat(c.id)} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-base font-black transition ${cat === c.id ? 'bg-ink text-amber-300' : 'text-slate-600 hover:bg-ganch'}`}>{GAME_FAMILY[c.id] && <span className="h-2.5 w-2.5 rounded-full" style={{ background: GAME_FAMILY[c.id][0] }} />}{c.name}</button>
               ))}
             </div>
           </div>
@@ -36513,7 +36488,7 @@ export default function DarsPlayApp() {
       {guestWall && <GuestWall what={guestWall} onClose={() => setGuestWall(null)} onLogin={guestToLogin} />}
       {boardOpen && <Whiteboard onClose={() => setBoardOpen(false)} />}
 
-      <main className="pb-16">
+      <main className="min-h-[calc(100vh-9rem)] pb-16">
         <div key={safeStep} className="dp-screen3d">
         {FLOW.includes(safeStep) && (
           <StepBar

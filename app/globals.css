@@ -511,3 +511,25 @@ html.dp-cursor-lg {
 .dp-kid-arm { animation: dp-kid-wave .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 100%; }
 @keyframes dp-kid-wave { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .dp-kid, .dp-kid-eyes, .dp-kid-win, .dp-kid-arm { animation: none !important; } }
+
+/* ===== Yagona «Ravoq» banneri (2026-12-14): barcha ichki sahifalar sarlavhasi ===== */
+.dp-banner {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(42,157,143,.38), transparent 60%),
+    radial-gradient(50% 110% at 0% 100%, rgba(220,174,74,.22), transparent 60%),
+    linear-gradient(120deg, #141D38 0%, #1D336C 55%, #233F84 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 22px 40px -26px rgba(16,28,59,.75);
+}
+.dp-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M71.5 32.3 L73.4 46.6 L87.7 48.5 L79.0 60.0 L87.7 71.5 L73.4 73.4 L71.5 87.7 L60.0 79.0 L48.5 87.7 L46.6 73.4 L32.3 71.5 L41.0 60.0 L32.3 48.5 L46.6 46.6 L48.5 32.3 L60.0 41.0Z M60.0 30.0 L60.0 0 M60.0 90.0 L60.0 120 M30.0 60.0 L0 60.0 M90.0 60.0 L120 60.0'/%3E%3Ccircle cx='60.0' cy='60.0' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
+.dp-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Crect width='48' height='10' fill='%231D336C'/%3E%3Cpath d='M0 5 L6 0 L12 5 L6 10 Z M24 5 L30 0 L36 5 L30 10 Z' fill='%232A9D8F'/%3E%3Cpath d='M12 5 L18 1 L24 5 L18 9 Z M36 5 L42 1 L48 5 L42 9 Z' fill='%23284A9E'/%3E%3Ccircle cx='18' cy='5' r='1.6' fill='%23DCAE4A'/%3E%3Ccircle cx='42' cy='5' r='1.6' fill='%23DCAE4A'/%3E%3Cpath d='M6 3 L8 5 L6 7 L4 5 Z M30 3 L32 5 L30 7 L28 5 Z' fill='%23F5EFE3'/%3E%3C/svg%3E");
+  background-size: 34px 7px; background-repeat: repeat-x; }
+.dp-banner-btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 1rem; padding: .625rem 1rem; font-weight: 900;
+  background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); color: #fff; transition: background .15s; }
+.dp-banner-btn:hover { background: rgba(255,255,255,.22); }
+/* Sarlavhalarda yolg‘iz so‘z qolmasin */
+h1, h2, h3 { text-wrap: balance; }

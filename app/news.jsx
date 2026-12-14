@@ -167,7 +167,7 @@ export function NewsTicker({ onOpen, items = SITE_NEWS }) {
 export function ReadinessGrid({ rows, grades = [5, 6, 7, 8, 9, 10, 11], mine = null }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-separate border-spacing-1.5 text-center">
+      <table className="w-full border-separate border-spacing-1 text-center sm:border-spacing-1.5">
         <thead>
           <tr>
             <th className="text-left text-xs font-black uppercase tracking-wider text-slate-400">Fan</th>
@@ -177,13 +177,13 @@ export function ReadinessGrid({ rows, grades = [5, 6, 7, 8, 9, 10, 11], mine = n
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
-              <td className="whitespace-nowrap pr-2 text-left text-base font-black text-ink">{r.name}</td>
+              <td className="whitespace-nowrap pr-1 text-left text-sm font-black text-ink sm:pr-2 sm:text-base">{r.name}</td>
               {grades.map((g) => {
                 const n = r.counts[g] || 0;
                 const my = mine && (mine[r.id] || []).includes(g);
                 return (
                   <td key={g} title={n ? `${r.name}, ${g}-sinf: ${n} dars` : `${g}-sinf — tez orada`}
-                    className={`h-11 min-w-[2.6rem] rounded-xl text-sm font-black tabular-nums ${n ? (my ? 'bg-amber-400 text-ink ring-2 ring-amber-200' : 'bg-firuza-500 text-white') : 'bg-ganch text-slate-400'}`}>
+                    className={`h-10 min-w-[1.9rem] rounded-lg text-xs sm:h-11 sm:min-w-[2.6rem] sm:rounded-xl sm:text-sm font-black tabular-nums ${n ? (my ? 'bg-amber-400 text-ink ring-2 ring-amber-200' : 'bg-firuza-500 text-white') : 'bg-ganch text-slate-400'}`}>
                     {n || '…'}
                   </td>
                 );
@@ -236,19 +236,19 @@ function NewsRow({ n, fresh, mine, onClick, hl }) {
 }
 
 /** Landing: «Yangiliklar» bo‘limining tanasi (sarlavhani page.jsx qo‘yadi). */
-export function NewsBoard({ readiness, onGuest, items = SITE_NEWS }) {
+export function NewsBoard({ readiness, onGuest, items = SITE_NEWS, compact = false }) {
   const [cat, setCat] = useState('all');
   const [more, setMore] = useState(false);
   const feat = items.find((n) => n.top) || items[0];
   const rest = items.filter((n) => n.id !== feat.id && (cat === 'all' || n.cat === cat));
-  const shown = more ? rest : rest.slice(0, 5);
+  const shown = compact ? rest.slice(0, 3) : more ? rest : rest.slice(0, 5);
   const counts = useMemo(() => Object.fromEntries(Object.keys(NEWS_CATS).map((k) => [k, items.filter((n) => n.cat === k).length])), [items]);
   const fc = NEWS_CATS[feat.cat];
   const week = items.filter((n) => isFreshNews(n, 7)).length;
   const month = items.filter((n) => isFreshNews(n, 30)).length;
 
   return (
-    <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
+    <div className={`mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr] ${compact ? 'mt-10' : 'mt-14'}`}>
       <div className="min-w-0 space-y-6">
         {/* Asosiy yangilik */}
         <article data-tilt className="dp-sticker relative overflow-hidden rounded-[2rem] bg-ink p-7 text-white md:p-9">
@@ -276,19 +276,21 @@ export function NewsBoard({ readiness, onGuest, items = SITE_NEWS }) {
             <h3 className="flex items-center gap-2 text-2xl font-black text-ink"><Newspaper size={24} className="text-blue-600" /> Yangiliklar lentasi</h3>
             {week > 0 && <span className="rounded-full bg-anor-100 px-3 py-1 text-sm font-black text-anor-600">Shu haftada: {week} ta{month > week ? ` • oyda: ${month}` : ''}</span>}
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          {!compact && <div className="mt-4 flex flex-wrap gap-2">
             {[['all', 'Hammasi', items.length - 1], ...Object.entries(NEWS_CATS).map(([k, v]) => [k, v.label, counts[k] - (feat.cat === k ? 1 : 0)])].map(([k, l, n]) => (
               <button key={k} type="button" onClick={() => { setCat(k); setMore(false); }}
                 className={`rounded-xl px-3.5 py-2 text-base font-black transition ${cat === k ? 'bg-ink text-white' : 'bg-ganch text-ink hover:bg-amber-100'}`}>
                 {l} <span className={`ml-1 text-xs ${cat === k ? 'text-amber-300' : 'text-slate-400'}`}>{n}</span>
               </button>
             ))}
-          </div>
+          </div>}
           <ol className="relative mt-5 space-y-1 before:absolute before:bottom-3 before:left-[13px] before:top-3 before:w-0.5 before:rounded before:bg-line">
             {shown.map((n) => <NewsRow key={n.id} n={n} fresh={isFreshNews(n, 3)} />)}
             {!shown.length && <li className="pl-8 text-base font-semibold text-slate-500">Bu bo‘limda hali yangilik yo‘q.</li>}
           </ol>
-          {rest.length > 5 && (
+          {compact ? (
+            <a href={NEWS_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-black text-blue-700 hover:bg-blue-50">Barcha yangiliklar — Telegram kanalda <ArrowRight size={18} /></a>
+          ) : rest.length > 5 && (
             <button type="button" onClick={() => setMore((m) => !m)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-black text-blue-700 hover:bg-blue-50">
               {more ? 'Kamroq ko‘rsatish' : `Yana ${rest.length - 5} ta yangilik`} <ChevronDown size={18} className={more ? 'rotate-180' : ''} />
             </button>
@@ -305,14 +307,14 @@ export function NewsBoard({ readiness, onGuest, items = SITE_NEWS }) {
           </div>
         )}
         <ChannelCard dark />
-        <div className="dp-sticker rounded-[2rem] bg-paper p-5 md:p-6">
+        {!compact && <div className="dp-sticker rounded-[2rem] bg-paper p-5 md:p-6">
           <h3 className="flex items-center gap-2 text-xl font-black text-ink"><Bell size={22} className="text-amber-600" /> Yaqinda</h3>
           <ul className="mt-3 space-y-2.5 text-base font-semibold text-slate-700">
             {['Ona tili 5-sinf — qolgan darslar', '11-sinf Ona tili va Adabiyot', 'Chorak yakunida o‘quvchilarga diplomlar'].map((t) => (
               <li key={t} className="flex items-start gap-2.5"><span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-amber-500" />{t}</li>
             ))}
           </ul>
-        </div>
+        </div>}
       </div>
     </div>
   );
