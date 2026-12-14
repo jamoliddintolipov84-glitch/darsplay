@@ -24513,6 +24513,86 @@ function PrimaryButton({ children, onClick, disabled, className = '', icon: Icon
   );
 }
 
+/* ============================================================
+   DAVOMAT (2026-12-14): kim kelmagan — shu kun uchun, sinf bo‘yicha.
+   Kelmaganlar baraban, kartalar, partalar va jamoalarga tushmaydi.
+   Saqlanadi: localStorage `darsplay_attendance_v1` = { [classId]: { 'YYYY-MM-DD': [ism, ...] } } (120 kun)
+   ============================================================ */
+const ATTEND_KEY = 'darsplay_attendance_v1';
+function dayKey(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function readAttendance() {
+  try { return JSON.parse(localStorage.getItem(ATTEND_KEY) || '{}') || {}; } catch { return {}; }
+}
+function loadAbsent(classId) {
+  if (!classId) return [];
+  const r = readAttendance()[classId];
+  return (r && Array.isArray(r[dayKey()])) ? r[dayKey()] : [];
+}
+function saveAbsent(classId, names) {
+  if (!classId) return;
+  try {
+    const all = readAttendance();
+    const rec = { ...(all[classId] || {}), [dayKey()]: names };
+    const cut = dayKey(new Date(Date.now() - 120 * 864e5));
+    Object.keys(rec).forEach((k) => { if (k < cut) delete rec[k]; });
+    all[classId] = rec;
+    localStorage.setItem(ATTEND_KEY, JSON.stringify(all));
+  } catch { /* xotira to‘lgan yoki taqiqlangan */ }
+}
+
+function AttendanceModal({ classInfo, students, absent, onSave, onClose }) {
+  const [off, setOff] = useState(() => new Set(absent));
+  const toggle = (n) => setOff((s0) => { const s1 = new Set(s0); if (s1.has(n)) s1.delete(n); else s1.add(n); return s1; });
+  const here = students.length - off.size;
+  const d = new Date();
+  return (
+    <Modal wide onClose={onClose}>
+      <div className="flex flex-wrap items-end justify-between gap-3 pr-10">
+        <div>
+          <div className="text-sm font-black uppercase tracking-widest text-firuza-600">Davomat • {d.getDate()}-{UZ_MONTHS[d.getMonth()]}</div>
+          <h2 className="mt-1 text-3xl font-black text-ink">{classInfo} sinf: kim kelmadi?</h2>
+          <p className="mt-1 text-base font-semibold text-slate-500">Kelmagan o‘quvchini bosing. U bugun baraban, kartalar, partalar va jamoalarga tushmaydi.</p>
+        </div>
+        <div className="flex gap-2">
+          <span className="rounded-2xl bg-firuza-50 px-4 py-2 text-center ring-1 ring-firuza-300"><b className="block text-3xl font-black leading-none text-firuza-700">{here}</b><span className="text-xs font-black text-firuza-700">keldi</span></span>
+          <span className="rounded-2xl bg-anor-100 px-4 py-2 text-center ring-1 ring-anor-400/40"><b className="block text-3xl font-black leading-none text-anor-600">{off.size}</b><span className="text-xs font-black text-anor-600">yo‘q</span></span>
+        </div>
+      </div>
+      <div className="mt-5 grid max-h-[55vh] grid-cols-2 gap-2 overflow-y-auto p-1 sm:grid-cols-3 lg:grid-cols-4">
+        {students.map((n, i) => {
+          const no = off.has(n);
+          return (
+            <button key={n + i} type="button" onClick={() => toggle(n)} aria-pressed={no}
+              className={`flex items-center gap-2.5 rounded-2xl px-3 py-3 text-left text-base font-black ring-1 transition active:scale-[.98] ${no ? 'bg-anor-100 text-anor-600 ring-anor-400/50' : 'bg-white text-ink ring-line hover:bg-firuza-50 hover:ring-firuza-300'}`}>
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm ${no ? 'bg-anor-500 text-white' : 'bg-firuza-500 text-white'}`}>{no ? <X size={16} /> : <Check size={16} />}</span>
+              <span className={`min-w-0 flex-1 truncate ${no ? 'line-through decoration-2' : ''}`}>{n}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onClick={() => setOff(new Set())} className="inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-lg font-black text-firuza-700 hover:bg-firuza-50"><UserCheck size={20} /> Hamma keldi</button>
+        <button type="button" onClick={() => { onSave(students.filter((n) => off.has(n))); onClose(); }} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-6 py-3 text-lg font-black text-ink hover:bg-amber-300"><Save size={20} /> Saqlash</button>
+      </div>
+    </Modal>
+  );
+}
+
+/** Kichik davomat tugmasi — sarlavha va sozlama ekranlarida */
+function AttendanceButton({ absentCount, total, onClick, tone = 'light' }) {
+  return (
+    <button type="button" onClick={onClick}
+      className={`dp-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-lg font-black ${tone === 'light' ? 'bg-white text-ink hover:bg-firuza-50' : 'bg-firuza-500 text-white hover:bg-firuza-600'}`}>
+      <UserCheck size={22} className={tone === 'light' ? 'text-firuza-600' : ''} /> Davomat
+      <span className={`rounded-full px-2 py-0.5 text-sm font-black ${absentCount ? 'bg-anor-500 text-white' : tone === 'light' ? 'bg-firuza-100 text-firuza-700' : 'bg-white/20 text-white'}`}>
+        {absentCount ? `${absentCount} yo‘q` : `${total}/${total}`}
+      </span>
+    </button>
+  );
+}
+
 function Modal({ children, onClose, wide = false }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose && onClose();
@@ -27692,6 +27772,7 @@ const GUIDE_STEPS = [
 ];
 
 const GUIDE_FAQ = [
+  ['Bugun kelmagan o‘quvchilarni qanday belgilayman?', 'Mavzular sahifasida yoki o‘yin oldidagi «O‘quvchilar va jamoalar» sahifasida «Davomat» tugmasini bosing va kelmaganlarni belgilang. Ular shu kuni baraban, kartalar, partalar va jamoalarga tushmaydi. Ertasi kuni ro‘yxat yana to‘liq bo‘ladi.'],
   ['Krossvord, So‘ztop va boshqa so‘z o‘yinlari qayerda?', 'Har bir darsning «O‘yinlar» oynasida («Boshqa o‘yinlar» ichida ham). So‘zlar va izohlar shu darsning test, juftlik va guruhlash materialidan avtomatik olinadi; yetmasa, shu sinfning yaqin darslaridan qo‘shiladi. Yettilikda lug‘atda yo‘q so‘zni ustoz «Ha, qabul» tugmasi bilan qabul qiladi.'],
   ['Parolimni unutdim', `Telegram'da @${TELEGRAM_USER} ga yozing — yangi parol yuboriladi.`],
   ['Sinf ro‘yxatini o‘zgartirmoqchiman', 'O‘yin oldidagi «Jamoalar va o‘quvchilar» sahifasida ro‘yxatni tahrirlab, saqlang. O‘zgarish maktabingizdagi barcha o‘qituvchilarda ko‘rinadi.'],
@@ -29480,7 +29561,7 @@ function chorakOf(list) {
 }
 const Q_NAMES = { 1: 'I chorak', 2: 'II chorak', 3: 'III chorak', 4: 'IV chorak' };
 
-function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, classInfo, onResults, onNewSet, onEditSet, onDeleteSet, freeIds = null, onLocked, guestNote }) {
+function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, classInfo, onResults, onNewSet, onEditSet, onDeleteSet, freeIds = null, onLocked, guestNote, attendance = null }) {
   const storeKey = `darsplay_topic_part_${subject?.id}_${grade}`;
   const [query, setQuery] = useState('');
   const regular = useMemo(() => topics.filter((t) => !t.custom && !t.extra), [topics]);
@@ -29533,10 +29614,15 @@ function TopicScreen({ subject, grade, topics, onPick, onBack, lastTopicId, clas
         title={`${subject?.name || ''} • ${grade}-sinf`}
         subtitle={`${classInfo ? `${classInfo} sinf • ` : ''}${regularCount} ta mavzu`}
         onBack={onBack}
-        right={onResults && (
-          <button type="button" onClick={onResults} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-lg font-black text-ink hover:bg-amber-50">
-            <Trophy size={22} className="text-amber-500" /> Natijalar
-          </button>
+        right={(onResults || attendance) && (
+          <div className="flex flex-wrap gap-2">
+            {attendance && <AttendanceButton {...attendance} />}
+            {onResults && (
+              <button type="button" onClick={onResults} className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-lg font-black text-ink hover:bg-amber-50">
+                <Trophy size={22} className="text-amber-500" /> Natijalar
+              </button>
+            )}
+          </div>
         )}
       />
       {guestNote}
@@ -32115,7 +32201,7 @@ function SeatKid({ cx, name, state, vest }) {
   );
 }
 
-function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colTeam, onSeatClick, onDropName }) {
+function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colTeam, onSeatClick, onDropName, absent = [] }) {
   const { cols, rows } = lay;
   const unitW = Math.min(240, 900 / (cols * 1.12));
   const sp = unitW * 1.12;
@@ -32239,7 +32325,7 @@ function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colT
                 const key = SEAT_KEY(c, r, st); const n = lay.seats[key]; const cx = st ? 148 : 52;
                 const isHi = mode === 'pick' && hi === key;
                 const isWin = isHi && winner && n === winner;
-                const done = mode === 'pick' && noRepeat && n && used.includes(n) && !isWin;
+                const done = mode === 'pick' && n && ((noRepeat && used.includes(n)) || absent.includes(n)) && !isWin;
                 const t = teamsView ? colTeam(c) : -1;
                 return (
                   <g key={st}>
@@ -32264,7 +32350,7 @@ function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colT
               const key = SEAT_KEY(c, r, st); const n = lay.seats[key];
               const isHi = mode === 'pick' && hi === key;
               const isWin = isHi && winner && n === winner;
-              const done = mode === 'pick' && noRepeat && n && used.includes(n) && !isWin;
+              const done = mode === 'pick' && n && ((noRepeat && used.includes(n)) || absent.includes(n)) && !isWin;
               const isSel = mode === 'edit' && sel && n === sel;
               const t = teamsView ? colTeam(c) : -1;
               return (
@@ -32294,7 +32380,7 @@ function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colT
   );
 }
 
-function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked }) {
+function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked, absent = [] }) {
   const [lay, setLay] = useState(() => {
     const n = normSeating(seating, students);
     return Object.keys(n.seats).length ? n : autoSeat(n, [...students].sort((a, b) => a.localeCompare(b)));
@@ -32344,12 +32430,12 @@ function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked 
   const groups = useMemo(() => {
     if (teamCount < 2) return null;
     const g = Array.from({ length: teamCount }, () => []);
-    for (let c = 0; c < lay.cols; c++) for (let r = 0; r < lay.rows; r++) for (let s = 0; s < 2; s++) { const n = lay.seats[SEAT_KEY(c, r, s)]; if (n) g[colTeam(c)].push(n); }
-    unplaced.forEach((n, i) => { g[i % teamCount].push(n); });
+    for (let c = 0; c < lay.cols; c++) for (let r = 0; r < lay.rows; r++) for (let s = 0; s < 2; s++) { const n = lay.seats[SEAT_KEY(c, r, s)]; if (n && !absent.includes(n)) g[colTeam(c)].push(n); }
+    unplaced.filter((n) => !absent.includes(n)).forEach((n, i) => { g[i % teamCount].push(n); });
     return g;
-  }, [lay, teamCount]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [lay, teamCount, absent]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const occupied = Object.keys(lay.seats).filter((k) => !noRepeat || !used.includes(lay.seats[k]));
+  const occupied = Object.keys(lay.seats).filter((k) => !absent.includes(lay.seats[k]) && (!noRepeat || !used.includes(lay.seats[k])));
   const pick = () => {
     if (running || !occupied.length) return;
     setRunning(true); setWinner(null); setTeamsView(false);
@@ -32380,7 +32466,7 @@ function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked 
               className={`rounded-xl px-4 py-2 text-base font-black ${mode === id ? 'bg-amber-400 text-ink' : 'text-blue-100 hover:bg-white/10'}`}>{l}</button>
           ))}
         </div>
-        <SeatsRoom lay={lay} mode={mode} hi={hi} winner={winner} sel={sel} used={used} noRepeat={noRepeat} teamsView={teamsView} colTeam={colTeam}
+        <SeatsRoom lay={lay} mode={mode} hi={hi} winner={winner} sel={sel} used={used} noRepeat={noRepeat} absent={absent} teamsView={teamsView} colTeam={colTeam}
           onSeatClick={clickSeat} onDropName={(key, name) => { putAt(key, name); setSel(null); }} />
       </div>
 
@@ -32452,7 +32538,7 @@ function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked 
 }
 
 /* ---------- Sahna (modal) ---------- */
-function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onContinue, context, seating = null, onSaveSeating }) {
+function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onContinue, context, seating = null, onSaveSeating, allStudents = null, absent = [] }) {
   const [tab, setTab] = useState(initialTab || 'wheel');
   const [picked, setPicked] = useState(null);
   const continueLabel = context === 'play' ? 'O‘yinga qaytish' : 'O‘yinni boshlash';
@@ -32506,7 +32592,7 @@ function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onCon
           {tab === 'race' && <RacePicker students={students} onPicked={setPicked} />}
           {tab === 'lottery' && <LotteryPicker students={students} onPicked={setPicked} />}
           {tab === 'bek' && <BekPicker students={students} onPicked={setPicked} />}
-          {tab === 'seats' && <SeatsPicker students={students} seating={seating} onSave={onSaveSeating} teamCount={teamCount} onGroups={onGroups} onPicked={setPicked} />}
+          {tab === 'seats' && <SeatsPicker students={allStudents || students} absent={absent} seating={seating} onSave={onSaveSeating} teamCount={teamCount} onGroups={onGroups} onPicked={setPicked} />}
         </div>
       </div>
 
@@ -32520,7 +32606,7 @@ function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onCon
   );
 }
 
-function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, teamCount, setTeamCount, groups, onOpenPicker, onStart, onBack }) {
+function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, teamCount, setTeamCount, groups, onOpenPicker, onStart, onBack, attendance = null }) {
   const [showRoster, setShowRoster] = useState(false);
   const [draft, setDraft] = useState(students.join('\n'));
   const [saved, setSaved] = useState(false);
@@ -32533,7 +32619,7 @@ function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, t
   ];
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-      <PageTitle title="O‘quvchilar va jamoalar" subtitle={`${game?.name} • ${topic?.title}`} onBack={onBack} />
+      <PageTitle title="O‘quvchilar va jamoalar" subtitle={`${game?.name} • ${topic?.title}`} onBack={onBack} right={attendance && <AttendanceButton {...attendance} />} />
 
       <section className="rounded-3xl border-2 border-blue-100 bg-white p-6">
         <h2 className="text-2xl font-extrabold text-blue-950">O‘yin rejimi</h2>
@@ -36288,6 +36374,14 @@ export default function DarsPlayApp() {
   };
 
   const students = useMemo(() => selectedClass?.students || [], [selectedClass]);
+  /* Davomat: bugun kelmaganlar (sinf bo‘yicha, shu kun) */
+  const [absentRaw, setAbsentRaw] = useState([]);
+  const [attendOpen, setAttendOpen] = useState(false);
+  useEffect(() => { setAbsentRaw(isGuest ? [] : loadAbsent(selectedClass?.id)); }, [selectedClass?.id, isGuest]);
+  const absent = useMemo(() => absentRaw.filter((n) => students.includes(n)), [absentRaw, students]);
+  const presentStudents = useMemo(() => students.filter((n) => !absent.includes(n)), [students, absent]);
+  const saveAttendance = (names) => { setAbsentRaw(names); if (!isGuest) saveAbsent(selectedClass?.id, names); };
+  const attendance = selectedClass && students.length ? { absentCount: absent.length, total: students.length, onClick: () => setAttendOpen(true) } : null;
 
   const subject = SUBJECTS.find((s) => s.id === subjectId);
   const customTopics = useMemo(() => {
@@ -36332,7 +36426,7 @@ export default function DarsPlayApp() {
     Array.from({ length: teamCount }, (_, i) => ({
       name: teamLabel(teamCount, i),
       score: 0,
-      members: (groups && groups.length === teamCount && groups[i]) || [],
+      members: ((groups && groups.length === teamCount && groups[i]) || []).filter((n) => !absent.includes(n)),
     }));
 
   const startGame = (name = null) => {
@@ -36845,6 +36939,7 @@ export default function DarsPlayApp() {
             topics={topics}
             lastTopicId={topicId}
             classInfo={isGuest ? null : classLabel(selectedClass)}
+            attendance={isGuest ? null : attendance}
             onBack={back}
             onPick={(id, mode) => {
               if (guestFree && !guestFree.includes(id)) { setGuestWall('Bu dars'); return; }
@@ -36884,6 +36979,7 @@ export default function DarsPlayApp() {
             topic={topic}
             classInfo={classLabel(selectedClass)}
             students={students}
+            attendance={attendance}
             onSaveStudents={saveStudents}
             teamCount={teamCount}
             setTeamCount={setTeamCount}
@@ -36914,10 +37010,15 @@ export default function DarsPlayApp() {
         </div>
       </main>
 
+      {attendOpen && selectedClass && (
+        <AttendanceModal classInfo={classLabel(selectedClass)} students={students} absent={absent} onSave={saveAttendance} onClose={() => setAttendOpen(false)} />
+      )}
       {pickerTab && (
         <PickerModal
           initialTab={pickerTab}
-          students={students}
+          students={presentStudents}
+          allStudents={students}
+          absent={absent}
           teamCount={teamCount}
           seating={selectedClass?.seating || null}
           onSaveSeating={saveSeating}
