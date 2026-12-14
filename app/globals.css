@@ -500,3 +500,14 @@ html.dp-cursor-lg {
 @keyframes dpCape { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-2.5deg); } }
 .dp-cape { transform-box: fill-box; transform-origin: 50% 0; animation: dpCape 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .dp-item-in, .dp-cape { animation: none !important; } }
+
+/* Partalar sinfxonasi — odamchalar (2026-12-14) */
+.dp-kid { animation: dp-kid-bob 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes dp-kid-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+.dp-kid-eyes { animation: dp-kid-blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes dp-kid-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
+.dp-kid-win { animation: dp-kid-jump .55s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes dp-kid-jump { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.dp-kid-arm { animation: dp-kid-wave .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 100%; }
+@keyframes dp-kid-wave { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .dp-kid, .dp-kid-eyes, .dp-kid-win, .dp-kid-arm { animation: none !important; } }

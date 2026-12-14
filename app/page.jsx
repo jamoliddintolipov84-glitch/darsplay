@@ -7,7 +7,7 @@
  * Ma’lumotlar hozircha mock (Supabase keyingi bosqichda ulanadi).
  */
 
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { Fragment, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { createClient } from '@supabase/supabase-js';
 import {
@@ -31682,6 +31682,266 @@ function autoSeat(lay, list) {
   return { ...lay, seats };
 }
 
+/* Sinfxona sahnasi (2026-12-14): o‘qituvchi ko‘zi bilan — har o‘rinda kichik odamcha, tepasida ismi */
+const SEAT_SKINS = ['#F3CDA6', '#E9B98D', '#D7A274', '#C68E62'];
+const SEAT_HAIRS = ['#2A1B12', '#3B2618', '#1A1310', '#5B3A21', '#4A2E1C'];
+const SEAT_VESTS = ['#1E3A8A', '#334155', '#1F5135', '#7A2430', '#3F3F46', '#3B2F6B'];
+const seatHash = (s) => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const SEAT_GIRLS = new Set(['nilufar', 'sevinch', 'mohinur', 'gulnor', 'shahnoz', 'dildor', 'nigor', 'mehrinoz', 'dilfuza', 'oydin', 'ruxsor', 'gulsanam', 'sitora', 'charos', 'durdona', 'feruza', 'mohigul', 'nozima', 'zilola', 'shohsanam', 'marjona', 'sarvinoz', 'ruxshona', 'mehribon', 'dilorom', 'gulchehra']);
+function seatIsGirl(name) {
+  const p = String(name).trim().toLowerCase().replace(/[‘’'`ʻ]/g, '').split(/\s+/);
+  const sur = p[1] || '';
+  if (/(ova|eva|yeva|ovna|evna)$/.test(sur)) return true;
+  if (/(ov|ev|yev|ovich|evich)$/.test(sur)) return false;
+  const f = p[0] || '';
+  return SEAT_GIRLS.has(f) || /(a|oy|gul|xon|bonu|niso|noz|zod[a])$/.test(f);
+}
+
+function SeatKid({ cx, name, state, vest }) {
+  const h = seatHash(name);
+  const girl = seatIsGirl(name);
+  const skin = SEAT_SKINS[h % 4];
+  const hair = SEAT_HAIRS[(h >> 3) % 5];
+  const v = vest || SEAT_VESTS[(h >> 6) % 6];
+  const alt = (h >> 9) % 2;
+  const win = state === 'win';
+  const lit = state === 'hi' || win;
+  const delay = `${-((h % 3000) / 1000)}s`;
+  return (
+    <g opacity={state === 'done' ? 0.42 : 1} style={state === 'done' ? { filter: 'grayscale(1)' } : undefined}>
+      {lit && <ellipse cx={cx} cy={86} rx={48} ry={58} fill="url(#dpSeatGlow)" />}
+      <g className={win ? 'dp-kid-win' : 'dp-kid'} style={win ? undefined : { animationDelay: delay }}>
+        {/* orqa sochlar */}
+        {girl && !alt && <path d={`M${cx - 24} 58 C${cx - 28} 27 ${cx + 28} 27 ${cx + 24} 58 L${cx + 26} 98 C${cx + 18} 102 ${cx + 13} 95 ${cx + 13} 82 L${cx - 13} 82 C${cx - 13} 95 ${cx - 18} 102 ${cx - 26} 98 Z`} fill={hair} />}
+        {girl && alt === 1 && <><circle cx={cx - 27} cy={66} r={9} fill={hair} /><circle cx={cx + 27} cy={66} r={9} fill={hair} /></>}
+        {!girl && <><circle cx={cx - 21.5} cy={61} r={4.5} fill={skin} /><circle cx={cx + 21.5} cy={61} r={4.5} fill={skin} /></>}
+        {/* tana: oq ko‘ylak + maktab nimchasi */}
+        <path d={`M${cx - 25} 134 C${cx - 27} 97 ${cx - 20} 85 ${cx} 84 C${cx + 20} 85 ${cx + 27} 97 ${cx + 25} 134 Z`} fill={v} />
+        <path d={`M${cx - 10} 85 L${cx} 101 L${cx + 10} 85 Z`} fill="#F8FAFC" />
+        {girl
+          ? <path d={`M${cx - 10} 86 q5 5 10 0 q5 5 10 0`} fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+          : <path d={`M${cx - 2.5} 89 h5 l1.5 10 l-4 4 l-4 -4 Z`} fill="#9F1D2B" />}
+        <rect x={cx - 5} y={75} width={10} height={11} rx={3} fill={skin} />
+        {/* bosh */}
+        <circle cx={cx} cy={58} r={22} fill={skin} />
+        {/* old sochlar */}
+        {girl
+          ? <path d={`M${cx - 22.5} 57 C${cx - 23} 31 ${cx + 23} 31 ${cx + 22.5} 57 C${cx + 15} 44 ${cx + 5} 42 ${cx} 46 C${cx - 6} 42 ${cx - 16} 44 ${cx - 22.5} 57 Z`} fill={hair} />
+          : alt
+            ? <path d={`M${cx - 22} 56 L${cx - 21} 38 L${cx - 13} 41 L${cx - 7} 32 L${cx} 39 L${cx + 7} 31 L${cx + 12} 40 L${cx + 20} 37 L${cx + 22} 56 C${cx + 16} 46 ${cx - 14} 46 ${cx - 22} 56 Z`} fill={hair} />
+            : <path d={`M${cx - 22} 58 C${cx - 25} 30 ${cx + 25} 30 ${cx + 22} 58 C${cx + 20} 48 ${cx + 12} 42 ${cx + 2} 46 C${cx - 6} 40 ${cx - 16} 44 ${cx - 22} 58 Z`} fill={hair} />}
+        {girl && (alt
+          ? <g fill="#fff" stroke="#E5E7EB" strokeWidth={1}><path d={`M${cx - 27} 55 l-8 -6 v12 z M${cx - 27} 55 l8 -6 v12 z`} /><path d={`M${cx + 27} 55 l-8 -6 v12 z M${cx + 27} 55 l8 -6 v12 z`} /></g>
+          : <g fill="#fff" stroke="#E5E7EB" strokeWidth={1}><path d={`M${cx + 13} 37 l-10 -7 v14 z M${cx + 13} 37 l10 -7 v14 z`} /><circle cx={cx + 13} cy={37} r={3} /></g>)}
+        {/* yuz */}
+        <g className="dp-kid-eyes">
+          <ellipse cx={cx - 7.5} cy={61} rx={2.7} ry={3.1} fill="#2A1D15" />
+          <ellipse cx={cx + 7.5} cy={61} rx={2.7} ry={3.1} fill="#2A1D15" />
+          <circle cx={cx - 6.6} cy={59.8} r={0.9} fill="#fff" /><circle cx={cx + 8.4} cy={59.8} r={0.9} fill="#fff" />
+        </g>
+        <ellipse cx={cx - 12.5} cy={68} rx={3.6} ry={2.2} fill="#F28B82" opacity={0.5} />
+        <ellipse cx={cx + 12.5} cy={68} rx={3.6} ry={2.2} fill="#F28B82" opacity={0.5} />
+        {lit
+          ? <path d={`M${cx - 5.5} 69 Q${cx} 77 ${cx + 5.5} 69 Z`} fill="#8B2E2E" />
+          : <path d={`M${cx - 4} 70 Q${cx} 73.5 ${cx + 4} 70`} fill="none" stroke="#7A3B2E" strokeWidth={1.8} strokeLinecap="round" />}
+        {/* qo‘llar */}
+        <path d={`M${cx - 21} 95 Q${cx - 27} 113 ${cx - 15} 127`} fill="none" stroke="#F1F5F9" strokeWidth={9} strokeLinecap="round" />
+        <circle cx={cx - 13} cy={128} r={5.5} fill={skin} />
+        {win ? (
+          <g className="dp-kid-arm">
+            <path d={`M${cx + 20} 93 Q${cx + 31} 72 ${cx + 29} 47`} fill="none" stroke="#F1F5F9" strokeWidth={9} strokeLinecap="round" />
+            <circle cx={cx + 29} cy={41} r={6.5} fill={skin} />
+          </g>
+        ) : (
+          <>
+            <path d={`M${cx + 21} 95 Q${cx + 27} 113 ${cx + 15} 127`} fill="none" stroke="#F1F5F9" strokeWidth={9} strokeLinecap="round" />
+            <circle cx={cx + 13} cy={128} r={5.5} fill={skin} />
+          </>
+        )}
+      </g>
+    </g>
+  );
+}
+
+function SeatsRoom({ lay, mode, hi, winner, sel, used, noRepeat, teamsView, colTeam, onSeatClick, onDropName }) {
+  const { cols, rows } = lay;
+  const unitW = Math.min(240, 900 / (cols * 1.12));
+  const sp = unitW * 1.12;
+  const sc = (k) => (rows <= 1 ? 1 : 0.68 + (0.32 * k) / (rows - 1)); // k=0 — eng orqa
+  const xOf = (c, s) => 500 + (c - (cols - 1) / 2) * sp * s;
+  const wallH = 150;
+  const units = [];
+  let y = wallH - unitW * sc(0) * 0.32;
+  for (let k = 0; k < rows; k++) {
+    const s = sc(k); const w = unitW * s;
+    units.push({ k, r: rows - 1 - k, s, w, y });
+    y += unitW * ((sc(k) + sc(Math.min(rows - 1, k + 1))) / 2) * 0.5;
+  }
+  const last = units[units.length - 1];
+  const labelsY = last.y + last.w + 28;
+  const H = Math.round(labelsY + 140);
+  const s0 = sc(0);
+  const bL = xOf(0, s0) - unitW * s0 * 0.85;
+  const bR = xOf(cols - 1, s0) + unitW * s0 * 0.85;
+  const sideAt = (t, left) => ({ x: left ? bL + (-260 - bL) * t : bR + (1260 - bR) * t, b: wallH + (H - wallH) * t });
+  const winQuad = (t1, t2, left, f1 = 0.16, f2 = 0.56) => {
+    const a = sideAt(t1, left); const b = sideAt(t2, left);
+    return `${a.x},${a.b * f1} ${b.x},${b.b * f1} ${b.x},${b.b * f2} ${a.x},${a.b * f2}`;
+  };
+  const firsts = {};
+  Object.values(lay.seats).forEach((n) => { const f = String(n).trim().split(/\s+/)[0]; firsts[f] = (firsts[f] || 0) + 1; });
+  const tagOf = (n) => { const f = String(n).trim().split(/\s+/)[0]; return firsts[f] > 1 ? seatShort(n) : f; };
+  const cqw = (u) => `${u / 10}cqw`;
+
+  return (
+    <div className="relative mx-auto overflow-hidden rounded-[2rem] ring-1 ring-white/15 shadow-[0_30px_80px_-30px_rgba(0,0,0,.8)]"
+      style={{ containerType: 'inline-size', aspectRatio: `1000 / ${H}`, width: `min(100%, calc((100dvh - 250px) * ${(1000 / H).toFixed(3)}))`, minWidth: 'min(100%, 560px)' }}>
+      {/* Xona: devorlar, derazalar, pol */}
+      <svg viewBox={`0 0 1000 ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <linearGradient id="dpRoomFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B87A35" /><stop offset="1" stopColor="#D69A4E" /></linearGradient>
+          <linearGradient id="dpRoomSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8DB8E8" /><stop offset="1" stopColor="#DCEBFA" /></linearGradient>
+          <radialGradient id="dpRoomShine" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stopColor="#fff" stopOpacity=".22" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+        </defs>
+        <rect width="1000" height={H} fill="#EEE9DF" />
+        {/* yon devorlar */}
+        <polygon points={`-260,0 ${bL},0 ${bL},${wallH} -260,${H}`} fill="#E6E0D3" />
+        <polygon points={`${bL},${wallH * 0.62} ${bL},${wallH} -260,${H} -260,${H * 0.6}`} fill="#E3D3AF" />
+        <polygon points={`1260,0 ${bR},0 ${bR},${wallH} 1260,${H}`} fill="#ECE6DA" />
+        <polygon points={`${bR},${wallH * 0.62} ${bR},${wallH} 1260,${H} 1260,${H * 0.6}`} fill="#E8D8B5" />
+        {/* chap devordagi derazalar */}
+        {[[0.12, 0.3], [0.45, 0.68]].map(([a, b], i) => {
+          const p1 = sideAt(a, true); const p2 = sideAt(b, true); const pm = sideAt((a + b) / 2, true);
+          return (
+            <g key={i}>
+              <polygon points={winQuad(a, b, true)} fill="url(#dpRoomSky)" stroke="#fff" strokeWidth={7} strokeLinejoin="round" />
+              <line x1={pm.x} y1={pm.b * 0.16} x2={pm.x} y2={pm.b * 0.56} stroke="#fff" strokeWidth={5} />
+              <polygon points={winQuad(b - (b - a) * 0.28, b, true, 0.14, 0.6)} fill="#fff" opacity=".55" />
+              <polygon points={`${p1.x},${p1.b * 0.58} ${p2.x},${p2.b * 0.58} ${p2.x},${p2.b * 0.6} ${p1.x},${p1.b * 0.6}`} fill="#fff" />
+            </g>
+          );
+        })}
+        {/* o‘ng devor: «Sinf burchagi» */}
+        <polygon points={winQuad(0.14, 0.34, false, 0.2, 0.5)} fill="#F4FBF2" stroke="#3F8F4A" strokeWidth={6} />
+        <polygon points={winQuad(0.5, 0.62, false, 0.24, 0.46)} fill="#fff" stroke="#C9A227" strokeWidth={4} />
+        {/* orqa devor */}
+        <rect x={bL} y={0} width={bR - bL} height={wallH} fill="#F7F4EE" />
+        <rect x={bL} y={wallH * 0.62} width={bR - bL} height={wallH * 0.38} fill="#EDDFC2" />
+        {/* shkaf, globus, bayroqlar */}
+        <rect x={bL + 14} y={wallH * 0.2} width={Math.min(96, (bR - bL) * 0.22)} height={wallH * 0.8} rx={3} fill="#D7AE78" stroke="#B48850" strokeWidth={2} />
+        {[0.42, 0.62, 0.82].map((f) => <line key={f} x1={bL + 18} x2={bL + 10 + Math.min(96, (bR - bL) * 0.22)} y1={wallH * f} y2={wallH * f} stroke="#B48850" strokeWidth={2} />)}
+        <rect x={bL + 22} y={wallH * 0.45} width={12} height={wallH * 0.15} fill="#3B82F6" /><rect x={bL + 36} y={wallH * 0.47} width={10} height={wallH * 0.13} fill="#EF4444" /><rect x={bL + 48} y={wallH * 0.44} width={9} height={wallH * 0.16} fill="#10B981" />
+        <circle cx={bL + 40} cy={wallH * 0.12} r={14} fill="#60A5FA" stroke="#C49A5A" strokeWidth={3} /><path d={`M${bL + 30} ${wallH * 0.1} q6 -6 12 0 q4 6 10 2`} fill="none" stroke="#34D399" strokeWidth={4} />
+        <g transform={`translate(${bL + 70} ${wallH * 0.05})`}><line x1="0" y1="0" x2="0" y2="26" stroke="#8B6A45" strokeWidth="2" /><rect x="1" y="0" width="18" height="4" fill="#0EA5E9" /><rect x="1" y="4" width="18" height="4" fill="#fff" /><rect x="1" y="8" width="18" height="4" fill="#16A34A" /></g>
+        {/* dunyo xaritasi */}
+        <rect x={500 - 70} y={wallH * 0.28} width={140} height={wallH * 0.5} rx={3} fill="#7CC0E8" stroke="#E7D9B8" strokeWidth={5} />
+        <path d={`M${445} ${wallH * 0.42} q12 -10 24 0 t20 6 l-6 14 q-18 4 -30 -6 Z M${500} ${wallH * 0.4} q14 -6 30 2 l6 18 q-20 8 -30 -4 Z M${540} ${wallH * 0.55} q10 -4 18 4 l-4 10 q-12 -2 -14 -14 Z`} fill="#86C27A" />
+        {/* soat */}
+        <circle cx={bR - 60} cy={wallH * 0.24} r={18} fill="#fff" stroke="#334155" strokeWidth={3} /><line x1={bR - 60} y1={wallH * 0.24} x2={bR - 60} y2={wallH * 0.24 - 11} stroke="#334155" strokeWidth={2.5} strokeLinecap="round" /><line x1={bR - 60} y1={wallH * 0.24} x2={bR - 52} y2={wallH * 0.24 + 4} stroke="#334155" strokeWidth={2.5} strokeLinecap="round" />
+        {/* gul */}
+        <path d={`M${bR - 26} ${wallH} l-6 -22 h24 l-6 22 Z`} fill="#C2410C" /><path d={`M${bR - 26} ${wallH - 22} q-16 -22 -6 -40 M${bR - 26} ${wallH - 22} q4 -30 16 -36 M${bR - 26} ${wallH - 22} q-2 -26 2 -46`} fill="none" stroke="#3F8F4A" strokeWidth={5} strokeLinecap="round" />
+        {/* pol (parket) */}
+        <polygon points={`${bL},${wallH} ${bR},${wallH} 1260,${H} -260,${H}`} fill="url(#dpRoomFloor)" />
+        {Array.from({ length: 23 }).map((_, i) => {
+          const t = i / 22;
+          return <line key={i} x1={bL + (bR - bL) * t} y1={wallH} x2={-260 + 1520 * t} y2={H} stroke="#8A5A24" strokeOpacity=".28" strokeWidth={2} />;
+        })}
+        {[0.12, 0.3, 0.52, 0.78].map((f) => { const yy = wallH + (H - wallH) * f * f; return <line key={f} x1={0} x2={1000} y1={yy} y2={yy} stroke="#8A5A24" strokeOpacity=".12" strokeWidth={1.5} />; })}
+        <ellipse cx={500} cy={wallH + (H - wallH) * 0.45} rx={420} ry={(H - wallH) * 0.35} fill="url(#dpRoomShine)" />
+        {/* jamoa gilamchalari */}
+        {teamsView && Array.from({ length: cols }).map((_, c) => {
+          const t = colTeam(c); if (t < 0) return null;
+          const a = units[0]; const z = last;
+          const xa = xOf(c, a.s); const xz = xOf(c, z.s);
+          return <polygon key={c} points={`${xa - a.w * 0.52},${a.y + a.w * 0.62} ${xa + a.w * 0.52},${a.y + a.w * 0.62} ${xz + z.w * 0.55},${z.y + z.w + 8} ${xz - z.w * 0.55},${z.y + z.w + 8}`} fill={STAGE_COLORS[t]} opacity=".38" />;
+        })}
+        {/* qator nomlari */}
+        {Array.from({ length: cols }).map((_, c) => {
+          const t = teamsView ? colTeam(c) : -1;
+          return <text key={c} x={xOf(c, last.s)} y={labelsY} textAnchor="middle" fontWeight="900" fill={t >= 0 ? STAGE_COLORS[t] : '#6B4A24'} stroke="#FFF8EC" strokeWidth={t >= 0 ? 6 : 0} strokeLinejoin="round" style={{ letterSpacing: '.06em', paintOrder: 'stroke' }}><tspan fontSize="24">{`${c + 1}-QATOR`}</tspan>{t >= 0 && <tspan x={xOf(c, last.s)} dy="26" fontSize="20">{`${t + 1}-JAMOA`}</tspan>}</text>;
+        })}
+        {/* ustoz stoli */}
+        <polygon points={`330,${H - 70} 670,${H - 70} 700,${H - 40} 300,${H - 40}`} fill="#C9965A" />
+        <rect x={300} y={H - 40} width={400} height={44} fill="#A97A43" />
+        <rect x={420} y={H - 96} width={70} height={30} rx={3} fill="#334155" /><rect x={410} y={H - 68} width={90} height={6} rx={2} fill="#64748B" />
+        <rect x={560} y={H - 80} width={44} height={10} rx={2} fill="#2563EB" /><rect x={564} y={H - 90} width={40} height={10} rx={2} fill="#DC2626" />
+        <text x={500} y={H - 12} textAnchor="middle" fontSize="20" fontWeight="900" fill="#FCE7C3" style={{ letterSpacing: '.08em' }}>USTOZ STOLI • DOSKA SHU TOMONDA</text>
+      </svg>
+
+      {/* Partalar va o‘quvchilar */}
+      {units.map(({ k, r, s, w, y: uy }) => Array.from({ length: cols }).map((_, c) => {
+        const x = xOf(c, s) - w / 2;
+        return (
+          <div key={`${c}-${r}`} className="absolute" style={{ left: cqw(x), top: cqw(uy), width: cqw(w), height: cqw(w), zIndex: 10 + k }}>
+            <svg viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+              <defs>
+                <radialGradient id="dpSeatGlow"><stop offset="0" stopColor="#FCD34D" stopOpacity=".95" /><stop offset=".6" stopColor="#FBBF24" stopOpacity=".35" /><stop offset="1" stopColor="#FBBF24" stopOpacity="0" /></radialGradient>
+                <linearGradient id="dpSeatCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FEF3C7" stopOpacity="0" /><stop offset="1" stopColor="#FDE68A" stopOpacity=".55" /></linearGradient>
+              </defs>
+              {[0, 1].map((st) => {
+                const key = SEAT_KEY(c, r, st); const n = lay.seats[key]; const cx = st ? 148 : 52;
+                const isWin = mode === 'pick' && hi === key && winner && n === winner;
+                return isWin ? <polygon key={`cone${st}`} points={`${cx - 14},-600 ${cx + 14},-600 ${cx + 56},138 ${cx - 56},138`} fill="url(#dpSeatCone)" /> : null;
+              })}
+              {[0, 1].map((st) => {
+                const key = SEAT_KEY(c, r, st); const n = lay.seats[key]; const cx = st ? 148 : 52;
+                const isHi = mode === 'pick' && hi === key;
+                const isWin = isHi && winner && n === winner;
+                const done = mode === 'pick' && noRepeat && n && used.includes(n) && !isWin;
+                const t = teamsView ? colTeam(c) : -1;
+                return (
+                  <g key={st}>
+                    <rect x={cx - 29} y={68} width={5} height={66} rx={2} fill="#2E6B3C" /><rect x={cx + 24} y={68} width={5} height={66} rx={2} fill="#2E6B3C" />
+                    <rect x={cx - 27} y={70} width={54} height={34} rx={7} fill="#C9965A" stroke="#8B6232" strokeWidth={2} />
+                    {n
+                      ? <SeatKid cx={cx} name={n} vest={t >= 0 ? STAGE_COLORS[t] : null} state={isWin ? 'win' : isHi ? 'hi' : done ? 'done' : 'idle'} />
+                      : mode === 'edit' && <g><circle cx={cx} cy={92} r={17} fill="rgba(255,255,255,.35)" stroke="#fff" strokeWidth={2.5} strokeDasharray="5 4" /><path d={`M${cx - 7} 92 h14 M${cx} 85 v14`} stroke="#fff" strokeWidth={3.5} strokeLinecap="round" /></g>}
+                    {mode === 'edit' && sel && n === sel && <ellipse cx={cx} cy={84} rx={34} ry={50} fill="none" stroke="#2DD4BF" strokeWidth={4} strokeDasharray="8 6" />}
+                  </g>
+                );
+              })}
+              {/* parta */}
+              <path d="M5 124 H195 L200 138 H0 Z" fill="#E8B77D" />
+              <path d="M8 126 H120" stroke="#fff" strokeOpacity=".35" strokeWidth={2} strokeLinecap="round" />
+              <rect x={0} y={138} width={200} height={6} fill="#AE7B44" />
+              <rect x={14} y={144} width={172} height={30} rx={2} fill="#D59C60" />
+              <rect x={8} y={140} width={7} height={56} fill="#2E6B3C" /><rect x={185} y={140} width={7} height={56} fill="#2E6B3C" />
+              <rect x={2} y={193} width={20} height={6} rx={2} fill="#24552F" /><rect x={178} y={193} width={20} height={6} rx={2} fill="#24552F" />
+            </svg>
+            {[0, 1].map((st) => {
+              const key = SEAT_KEY(c, r, st); const n = lay.seats[key];
+              const isHi = mode === 'pick' && hi === key;
+              const isWin = isHi && winner && n === winner;
+              const done = mode === 'pick' && noRepeat && n && used.includes(n) && !isWin;
+              const isSel = mode === 'edit' && sel && n === sel;
+              const t = teamsView ? colTeam(c) : -1;
+              return (
+                <Fragment key={st}>
+                  {n && (
+                    <span className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-full px-[.55em] py-[.12em] font-black leading-tight shadow-[0_3px_8px_rgba(0,0,0,.35)] transition-transform duration-200 ${
+                      isWin ? 'bg-amber-400 text-ink ring-2 ring-white' : isHi ? 'bg-amber-200 text-ink' : isSel ? 'bg-teal-300 text-ink' : t >= 0 ? 'text-white' : 'bg-white text-ink'
+                    } ${done ? 'opacity-50' : ''}`}
+                      style={{ left: st ? '74%' : '26%', bottom: '83%', fontSize: cqw(w * 0.082), transform: `translateX(-50%) scale(${isWin ? 1.4 : isHi ? 1.18 : 1})`, transformOrigin: '50% 100%', background: t >= 0 && !isHi && !isSel ? STAGE_COLORS[t] : undefined }}>
+                      {tagOf(n)}
+                    </span>
+                  )}
+                  <button type="button" title={n || (mode === 'edit' ? 'Bo‘sh o‘rin' : undefined)} aria-label={n || 'Bo‘sh o‘rin'}
+                    onClick={() => onSeatClick(key)}
+                    onDragOver={(e) => { if (mode === 'edit') e.preventDefault(); }}
+                    onDrop={(e) => { e.preventDefault(); const name = e.dataTransfer.getData('text/plain'); if (name) onDropName(key, name); }}
+                    draggable={mode === 'edit' && !!n} onDragStart={(e) => n && e.dataTransfer.setData('text/plain', n)}
+                    className={`absolute z-30 rounded-2xl bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${mode === 'edit' ? 'cursor-pointer hover:bg-white/10' : 'cursor-default'}`}
+                    style={{ left: st ? '50%' : '0%', top: '10%', width: '50%', height: '58%' }} />
+                </Fragment>
+              );
+            })}
+          </div>
+        );
+      }))}
+    </div>
+  );
+}
+
 function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked }) {
   const [lay, setLay] = useState(() => {
     const n = normSeating(seating, students);
@@ -31759,31 +32019,6 @@ function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked 
     }
   };
 
-  const seatBox = (c, r, s) => {
-    const key = SEAT_KEY(c, r, s);
-    const n = lay.seats[key];
-    const isHi = hi === key && mode === 'pick';
-    const isWin = isHi && winner && lay.seats[key] === winner;
-    const isSel = mode === 'edit' && sel && n === sel;
-    const done = mode === 'pick' && noRepeat && n && used.includes(n) && !isWin;
-    const t = teamsView ? colTeam(c) : -1;
-    return (
-      <button key={key} type="button" onClick={() => clickSeat(key)}
-        onDragOver={(e) => { if (mode === 'edit') e.preventDefault(); }}
-        onDrop={(e) => { e.preventDefault(); const name = e.dataTransfer.getData('text/plain'); if (name) { putAt(key, name); setSel(null); } }}
-        draggable={mode === 'edit' && !!n} onDragStart={(e) => n && e.dataTransfer.setData('text/plain', n)}
-        className={`relative flex h-14 min-w-0 flex-1 items-center justify-center rounded-lg px-1 text-center text-sm font-black leading-tight transition md:h-16 md:text-base ${
-          isWin ? 'z-10 scale-110 bg-amber-300 text-ink shadow-[0_0_40px_6px_rgba(232,198,115,.8)]'
-            : isHi ? 'bg-amber-200 text-ink'
-              : isSel ? 'bg-firuza-300 text-ink ring-2 ring-white'
-                : n ? (t >= 0 ? 'text-white' : 'bg-white/90 text-ink') : 'border border-dashed border-white/25 bg-transparent text-white/30'
-        } ${done ? 'opacity-35' : ''} ${mode === 'edit' ? 'cursor-pointer hover:ring-2 hover:ring-amber-300' : ''}`}
-        style={t >= 0 && n && !isHi ? { background: STAGE_COLORS[t] } : undefined}>
-        <span className="line-clamp-2">{n ? seatShort(n) : mode === 'edit' ? '+' : ''}</span>
-      </button>
-    );
-  };
-
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px]">
       <div>
@@ -31793,27 +32028,8 @@ function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked 
               className={`rounded-xl px-4 py-2 text-base font-black ${mode === id ? 'bg-amber-400 text-ink' : 'text-blue-100 hover:bg-white/10'}`}>{l}</button>
           ))}
         </div>
-        {/* Sinf xonasi — biroz 3D pol */}
-        <div style={{ perspective: '1400px' }}>
-          <div className="rounded-[2rem] bg-gradient-to-b from-[#3B2F25] to-[#2A2119] p-4 ring-1 ring-white/10 md:p-6" style={{ transform: 'rotateX(10deg)', transformOrigin: '50% 0' }}>
-            <div className="mx-auto mb-5 flex max-w-xl items-center justify-center rounded-xl bg-[#1F4A3F] py-2.5 text-lg font-black text-white/90 ring-4 ring-[#8B6A45]">Doska</div>
-            <div className="mb-5 flex justify-end"><span className="rounded-lg bg-[#8B6A45] px-5 py-2 text-sm font-black text-amber-100 shadow-lg">Ustoz stoli</span></div>
-            <div className="grid gap-4 md:gap-6" style={{ gridTemplateColumns: `repeat(${lay.cols}, minmax(0, 1fr))` }}>
-              {Array.from({ length: lay.cols }).map((_, c) => (
-                <div key={c} className="space-y-2.5">
-                  <div className="text-center text-sm font-black uppercase tracking-wider" style={{ color: teamsView && colTeam(c) >= 0 ? STAGE_COLORS[colTeam(c)] : 'rgba(255,255,255,.6)' }}>
-                    {c + 1}-qator{teamsView && colTeam(c) >= 0 ? ` • ${colTeam(c) + 1}-jamoa` : ''}
-                  </div>
-                  {Array.from({ length: lay.rows }).map((__, r) => (
-                    <div key={r} className="flex gap-1.5 rounded-xl bg-[#B98B57] p-1.5 shadow-[0_8px_0_-2px_#6E4F2E,0_14px_20px_-10px_rgba(0,0,0,.6)]">
-                      {seatBox(c, r, 0)}{seatBox(c, r, 1)}
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <SeatsRoom lay={lay} mode={mode} hi={hi} winner={winner} sel={sel} used={used} noRepeat={noRepeat} teamsView={teamsView} colTeam={colTeam}
+          onSeatClick={clickSeat} onDropName={(key, name) => { putAt(key, name); setSel(null); }} />
       </div>
 
       <div className="space-y-4">
