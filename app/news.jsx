@@ -22,8 +22,8 @@ export const NEWS_CHANNEL_URL = `https://t.me/${NEWS_CHANNEL}`;
 
 export const SITE_NEWS = [
   { id: 'ot5-120', date: '2026-12-14', cat: 'dars', subj: 'ona-tili', grades: [5],
-    title: 'Ona tili 5-sinf: 120 dars tayyor',
-    text: '61–120-darslar qo‘shildi: «Milliy qadriyatlar», «San’at», «Bolalar o‘yinlari» va «Orzu va imkon» bo‘limlari, BSB va CHSB darslari tahlili bilan.' },
+    title: 'Ona tili 5-sinf — 136 dars, yil to‘liq',
+    text: '5-sinf Ona tili kursi yakunlandi: 61–136-darslar qo‘shildi — «Milliy qadriyatlar», «San’at», «Bolalar o‘yinlari», «Orzu va imkon», «Kitob – bilim bulog‘i» bo‘limlari, BSB va CHSB darslari tahlili bilan.' },
   { id: 'milliy-bezak', date: '2026-12-14', cat: 'imkoniyat',
     title: 'Do‘ppi naqshi, karnay-surnay va bayram tasmalari',
     text: 'Sayt bezagi sokinlashdi — yagona milliy motiv Chust do‘ppisi qalampiri. O‘yin oxirida karnay-surnay chalinadi va «Barakalla» muhri bosiladi, bayram kunlari sahifada bayram tasmasi chiqadi.' },

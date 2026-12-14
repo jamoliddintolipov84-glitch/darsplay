@@ -14,7 +14,7 @@
   min-height: 100vh;
   font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
 }
-.gz-display { font-family: 'Playfair Display', 'PT Serif', Georgia, serif; }
+.gz-display { font-family: 'Playfair Display', 'PT Serif', Georgia, serif; font-variant-numeric: lining-nums; }
 .gz-sans { font-family: 'Nunito Variable', system-ui, sans-serif; }
 .gz-rule-b { border-bottom: 1px solid var(--gz-rule); }
 .gz-rule-t { border-top: 1px solid var(--gz-rule); }

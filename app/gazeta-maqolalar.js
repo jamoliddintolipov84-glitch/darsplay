@@ -19,12 +19,12 @@ export const NEWS_ARTICLES = {
   },
   'ot5-120': {
     kicker: 'Ona tili • 5-sinf',
-    deck: 'Bir kunda 60 ta yangi dars: «So‘zlar tilsimi»dan «Orzu va imkon»gacha.',
+    deck: 'Butun o‘quv yili tayyor: 136 dars, birinchi darsdan yakuniy nazoratgacha.',
     body: [
-      '5-sinf Ona tili darslari 120-darsgacha yetdi. Har bir dars rasmiy taqvim-mavzu rejasi tartibida: avval qoida slaydlari, keyin misollar, oxirida darsga mos o‘yinlar.',
-      'Yangi bo‘limlarda «Milliy qadriyatlar», «San’at», «Bolalar o‘yinlari» va «Orzu va imkon» mavzulari bor. Ularda gap turlari, shakldosh va eskirgan so‘zlar, sifat va olmoshlar, bo‘g‘in ko‘chirish, F/V, Q/G‘, Z/S imlosi o‘tiladi. BSB va CHSB darslari tahlili bilan berilgan.',
+      '5-sinf Ona tili kursi to‘liq yakunlandi. Bir kunda 61-darsdan 136-darsgacha qo‘shildi. Har bir dars rasmiy taqvim-mavzu rejasi tartibida: avval qoida slaydlari, keyin misollar, oxirida darsga mos o‘yinlar.',
+      'Yangi bo‘limlar: «Milliy qadriyatlar», «San’at», «Bolalar o‘yinlari», «Orzu va imkon» va «Kitob – bilim bulog‘i». Ularda gap turlari, shakldosh va eskirgan so‘zlar, sifat va olmoshlar, ko‘chirma gap, taqlid so‘zlar, bo‘g‘in ko‘chirish va imlo mavzulari bor. BSB va CHSB darslari tahlili bilan berilgan.',
     ],
-    box: { title: 'Yangi darslardan', items: ['«Hayitlik», «Pahlavonning beshigi»', '«Bastakor», «Bizning teatr»', '«Tangalik bolalar», «Zakovat» va son', '«Bola Alisher», «Qanot qoqqan orzular»'] },
+    box: { title: 'Yangi darslardan', items: ['«Hayitlik», «Pahlavonning beshigi»', '«Bastakor», «Bizning teatr»', '«Bola Alisher», «Qanot qoqqan orzular»', '«Zukko kitobxon»'] },
   },
   gaplab: {
     kicker: 'Yangi o‘yin',

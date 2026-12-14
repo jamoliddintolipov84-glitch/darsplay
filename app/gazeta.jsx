@@ -6,17 +6,18 @@
  * Har bir sana — gazetaning bitta soni. Eng so‘nggi son — bosh sahifa.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Printer, Send, Scissors } from 'lucide-react';
+import { ArrowLeft, Printer, Send, ChevronDown } from 'lucide-react';
 import { SITE_NEWS, NEWS_CATS, NEWS_CHANNEL, NEWS_CHANNEL_URL, newsDate, isFreshNews, useNewsSeen } from './news';
 import { NEWS_ARTICLES } from './gazeta-maqolalar';
 
 const WEEKDAYS = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
 const SUBJ = { 'ona-tili': 'Ona tili', adabiyot: 'Adabiyot' };
-const RUBRICS = [['all', 'Bosh sahifa'], ['dars', 'Darslar'], ['imkoniyat', 'Imkoniyatlar'], ['oyin', 'O‘yinlar'], ['elon', 'E’lonlar'], ['arxiv', 'Arxiv']];
-const RUBRIC_TITLE = { dars: 'Yangi darslar', imkoniyat: 'Imkoniyatlar', oyin: 'O‘yinlar', elon: 'E’lonlar' };
+const RUBRICS = [['all', 'Hammasi'], ['dars', 'Yangi darslar'], ['oyin', 'O‘yinlar'], ['imkoniyat', 'Imkoniyatlar'], ['elon', 'E’lonlar']];
 
 const weekday = (iso) => { const [y, m, d] = iso.split('-').map(Number); return WEEKDAYS[new Date(y, m - 1, d).getDay()]; };
 const fullDate = (iso) => `${iso.slice(0, 4)}-yil ${newsDate(iso)}, ${weekday(iso)}`;
+const dayTitle = (iso) => { const t = new Date(); t.setHours(0, 0, 0, 0); const [y, m, d] = iso.split('-').map(Number); const n = Math.round((t - new Date(y, m - 1, d)) / 864e5); return n === 0 ? 'Bugun' : n === 1 ? 'Kecha' : `${newsDate(iso)}`; };
+const CAT_COLOR = { dars: '#1d4ed8', oyin: '#b45309', imkoniyat: '#0f766e', elon: '#9b2c1f' };
 const gradeSpan = (g) => (!g || !g.length ? '' : g.length === 1 ? `${g[0]}-sinf` : `${Math.min(...g)}–${Math.max(...g)}-sinflar`);
 const forWhom = (n) => [SUBJ[n.subj], gradeSpan(n.grades)].filter(Boolean).join(' • ');
 const art = (n) => NEWS_ARTICLES[n.id] || {};
@@ -103,47 +104,44 @@ function Engraving({ cat, id }) {
 }
 
 /* ---------- Maqola ---------- */
-function Story({ n, size = 'md', hl, figure }) {
+function Story({ n, lead, open, onToggle, hl }) {
   const a = art(n);
-  const body = a.body || [n.text];
   const c = NEWS_CATS[n.cat] || NEWS_CATS.elon;
   const who = forWhom(n);
-  const H = size === 'lead' ? 'text-[2.4rem] leading-[1.04] md:text-[3.6rem]' : size === 'md' ? 'text-[1.7rem] leading-[1.1] md:text-[2rem]' : 'text-[1.35rem] leading-[1.15]';
+  const color = CAT_COLOR[n.cat] || CAT_COLOR.elon;
+  const hasMore = !!a.body;
   return (
-    <article id={`news-${n.id}`} className={`gz-avoid scroll-mt-24 ${hl ? 'gz-hl' : ''} ${size === 'sm' ? 'mb-7 pb-6 gz-rule-b' : ''}`}>
-      <div className="gz-kicker flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] md:text-xs">
-        <span>{a.kicker || c.label}</span>
-        {isFreshNews(n, 3) && <span className="rounded-sm bg-[var(--gz-red)] px-1.5 py-px text-[10px] tracking-[.12em] text-[#f3ecdc]">Yangi</span>}
+    <article id={`news-${n.id}`} className={`scroll-mt-20 ${hl ? 'gz-hl' : ''} ${lead ? '' : 'gz-rule-b py-7'}`}>
+      <div className="gz-sans flex flex-wrap items-center gap-2 text-sm font-black">
+        <span className="rounded-full px-2.5 py-0.5 text-white" style={{ background: color }}>{c.label}</span>
+        {who && <span className="rounded-full border border-[var(--gz-rule)] bg-[#fbf7ec] px-2.5 py-0.5 text-[var(--gz-ink)]">{who}</span>}
+        {isFreshNews(n, 3) && <span className="gz-red uppercase tracking-wider">• Yangi</span>}
       </div>
-      <h2 className={`gz-display mt-2 font-black ${H}`}>{n.title}</h2>
-      {(a.deck || (size !== 'sm' && !a.body)) && (
-        <p className={`mt-3 italic gz-soft ${size === 'lead' ? 'text-xl md:text-2xl leading-snug' : 'text-lg leading-snug'}`}>{a.deck || ''}</p>
+      <h2 className={`gz-display mt-3 font-black ${lead ? 'text-[2.3rem] leading-[1.08] md:text-[3.2rem]' : 'text-[1.7rem] leading-[1.15] md:text-[2rem]'}`}>{n.title}</h2>
+      <p className={`mt-3 ${lead ? 'text-xl md:text-[1.4rem]' : 'text-lg md:text-[1.2rem]'} leading-relaxed`}>{n.text}</p>
+      {lead && (
+        <figure className="gz-fig mt-6"><Engraving cat={n.cat} id={n.id} /></figure>
       )}
-      <div className="gz-sans mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider gz-soft">
-        <span>Muharririyat</span><span aria-hidden="true">•</span><span>{newsDate(n.date)}</span>
-        {who && <><span aria-hidden="true">•</span><span className="text-[var(--gz-ink)]">{who}</span></>}
-      </div>
-      {figure && (
-        <figure className="gz-fig mt-4">
-          <Engraving cat={n.cat} id={n.id} />
-          <figcaption className="mt-1.5 text-sm italic gz-soft">{RUBRIC_TITLE[n.cat] || 'Yangilik'} — Dars play muharririyati chizgan rasm.</figcaption>
-        </figure>
-      )}
-      <div className={`gz-body mt-4 ${size === 'lead' ? 'gz-justify gz-cols-2 text-[1.1rem]' : size === 'md' ? 'text-[1.05rem]' : 'text-[1rem]'}`}>
-        {body.map((p, i) => {
-          if (i || size === 'sm') return <p key={i}>{p}</p>;
-          const m = p.match(/^([«"“]?)([0-9A-Za-zА-Яа-яЎўҚқҒғҲҳ])(.*)$/s);
-          if (!m) return <p key={i}>{p}</p>;
-          return <p key={i}><span className="gz-cap">{m[1] && <span className="gz-cap-q">{m[1]}</span>}{m[2]}</span>{m[3]}</p>;
-        })}
-      </div>
-      {a.box && (
-        <aside className="gz-box gz-avoid mt-4 p-4">
-          <div className="gz-kicker text-[11px]">{a.box.title}</div>
-          <ul className="mt-2 space-y-1.5 text-[1rem]">
-            {a.box.items.map((t) => <li key={t} className="flex gap-2"><span className="gz-red font-black">■</span>{t}</li>)}
-          </ul>
-        </aside>
+      {hasMore && (
+        <>
+          {open && (
+            <div className="gz-body mt-5 border-l-4 pl-5 text-[1.12rem]" style={{ borderColor: color }}>
+              {a.body.map((p, i) => <p key={i}>{p}</p>)}
+              {a.box && (
+                <div className="mt-4 rounded-xl bg-[#fbf7ec] p-4 ring-1 ring-[var(--gz-rule)]">
+                  <div className="gz-sans text-sm font-black uppercase tracking-wider" style={{ color }}>{a.box.title}</div>
+                  <ul className="mt-2 space-y-1.5">
+                    {a.box.items.map((t) => <li key={t} className="flex gap-2"><span style={{ color }}>●</span>{t}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+          <button type="button" onClick={onToggle} aria-expanded={open}
+            className="gz-sans gz-noprint mt-4 inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--gz-ink)] px-4 py-1.5 text-base font-black hover:bg-[var(--gz-ink)] hover:text-[#f3ecdc]">
+            {open ? 'Qisqartirish' : 'To‘liq o‘qish'} <ChevronDown size={18} className={open ? 'rotate-180' : ''} />
+          </button>
+        </>
       )}
     </article>
   );
@@ -151,207 +149,84 @@ function Story({ n, size = 'md', hl, figure }) {
 
 /* ---------- Sahifa ---------- */
 export default function GazetaPage() {
-  const issues = useMemo(() => {
-    const m = new Map();
-    SITE_NEWS.forEach((n) => { if (!m.has(n.date)) m.set(n.date, []); m.get(n.date).push(n); });
-    const arr = [...m.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([date, items]) => ({ date, items }));
-    return arr.map((x, i) => ({ ...x, no: arr.length - i }));
-  }, []);
   const [rub, setRub] = useState('all');
   const [hl, setHl] = useState(null);
+  const [open, setOpen] = useState(() => new Set());
   const { markAll, ready } = useNewsSeen();
   useEffect(() => { if (ready) markAll(); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const id = decodeURIComponent((window.location.hash || '').replace(/^#news-/, '').replace(/^#/, ''));
     if (!id || !SITE_NEWS.some((n) => n.id === id)) return undefined;
-    setHl(id);
+    setHl(id); setOpen(new Set([id]));
     const t = setTimeout(() => document.getElementById(`news-${id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250);
     return () => clearTimeout(t);
   }, []);
+  const toggle = (id) => setOpen((s) => { const x = new Set(s); if (x.has(id)) x.delete(id); else x.add(id); return x; });
 
-  const latest = issues[0];
-  const lead = latest.items.find((n) => n.top) || latest.items[0];
-  const second = latest.items.filter((n) => n.id !== lead.id);
-  const older = issues.slice(1);
-  const week = SITE_NEWS.filter((n) => isFreshNews(n, 7)).length;
-  const month = SITE_NEWS.filter((n) => isFreshNews(n, 31)).length;
+  const list = SITE_NEWS.filter((n) => rub === 'all' || n.cat === rub);
+  const lead = rub === 'all' ? (SITE_NEWS.find((n) => n.top && n.date === SITE_NEWS[0].date) || SITE_NEWS[0]) : null;
+  const groups = useMemo(() => {
+    const m = new Map();
+    list.filter((n) => n !== lead).forEach((n) => { if (!m.has(n.date)) m.set(n.date, []); m.get(n.date).push(n); });
+    return [...m.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1));
+  }, [list, lead]);
   const counts = Object.fromEntries(Object.keys(NEWS_CATS).map((k) => [k, SITE_NEWS.filter((n) => n.cat === k).length]));
-  const pick = (k) => { setRub(k); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const today = SITE_NEWS[0].date;
 
   return (
     <div className="gz-paper">
-      {/* Saytga qaytish */}
       <div className="gz-noprint gz-sans sticky top-0 z-30 border-b border-[var(--gz-rule)] bg-[#f3ecdc]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 md:px-8">
-          <a href="/" className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-base font-black hover:bg-[#e8dcc2]"><ArrowLeft size={18} /> Dars play’ga qaytish</a>
-          <div className="flex items-center gap-2">
-            <a href={NEWS_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full px-3 py-1.5 text-base font-black hover:bg-[#e8dcc2] sm:inline-flex"><Send size={17} /> @{NEWS_CHANNEL}</a>
-            <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--gz-ink)] px-3.5 py-1.5 text-base font-black hover:bg-[var(--gz-ink)] hover:text-[#f3ecdc]"><Printer size={17} /> Chop etish</button>
-          </div>
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-2.5">
+          <a href="/" className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-base font-black hover:bg-[#e8dcc2]"><ArrowLeft size={18} /> Saytga qaytish</a>
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-base font-black hover:bg-[#e8dcc2]"><Printer size={17} /> Chop etish</button>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-6 md:px-8 md:pt-8">
-        {/* Gazeta bosh qismi */}
-        <header>
-          <div className="gz-sans flex flex-wrap items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[.14em] md:text-xs">
-            <span>№ {latest.no} • {fullDate(latest.date)}</span>
-            <span className="hidden md:inline">O‘qituvchilar uchun nashr • 2026-yildan beri</span>
-            <span>Narxi: bepul</span>
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 md:pt-10">
+        <header className="text-center">
+          <h1 className="gz-display text-[3rem] font-black leading-none md:text-[4.6rem]">Dars play gazetasi</h1>
+          <div className="gz-double mt-4 py-2 gz-sans text-sm font-bold uppercase tracking-[.12em]">
+            {fullDate(today)} • {SITE_NEWS.length} ta yangilik
           </div>
-          <div className="mt-3 grid grid-cols-1 items-center gap-4 gz-double py-4 md:grid-cols-[180px_1fr_180px] md:py-5">
-            <div className="gz-box hidden p-3 text-center md:block">
-              <div className="gz-kicker text-[10px]">Bu sonda</div>
-              <div className="gz-display mt-1 text-4xl font-black">{latest.items.length}</div>
-              <div className="text-sm italic gz-soft">ta yangilik</div>
-            </div>
-            <div className="text-center">
-              <h1 className="gz-display text-[3.4rem] font-black leading-[.9] tracking-tight sm:text-[5rem] md:text-[6.6rem] lg:text-[7.6rem]">Dars play</h1>
-              <div className="gz-sans mt-4 text-xs font-black uppercase tracking-[.5em] md:mt-6 md:text-sm">Gazetasi</div>
-              <p className="mt-2 text-lg italic gz-soft md:text-xl">«Butun dars — bitta ekranda»</p>
-            </div>
-            <div className="gz-box hidden p-3 text-center md:block">
-              <div className="gz-kicker text-[10px]">Telegram</div>
-              <div className="gz-display mt-1 text-xl font-black leading-tight">@{NEWS_CHANNEL}</div>
-              <div className="text-sm italic gz-soft">birinchi bo‘lib biling</div>
-            </div>
-          </div>
-          <nav className="gz-noprint gz-sans gz-rule-b flex flex-wrap justify-center gap-x-1 gap-y-0 py-1 text-sm font-black uppercase tracking-[.12em] md:gap-x-4">
-            {RUBRICS.map(([k, l]) => (
-              <button key={k} type="button" aria-pressed={rub === k} onClick={() => pick(k)} className="gz-tab px-2 py-2.5 hover:text-[var(--gz-red)]">
-                {l}{counts[k] ? <span className="ml-1 text-[10px] gz-soft">{counts[k]}</span> : null}
-              </button>
-            ))}
-          </nav>
+          <p className="mt-4 text-xl leading-relaxed gz-soft">Saytga nima qo‘shildi va nima o‘zgardi — qisqa va tushunarli. Batafsil bilish uchun «To‘liq o‘qish»ni bosing.</p>
         </header>
 
-        {rub === 'all' && (
-          <>
-            {/* Bosh sahifa */}
-            <section className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
-              <div className="min-w-0">
-                <Story n={lead} size="lead" figure hl={hl === lead.id} />
-              </div>
-              <aside className="min-w-0 space-y-7 lg:border-l lg:border-[var(--gz-rule)] lg:pl-8">
-                <div>
-                  <div className="gz-kicker text-xs">Bu sonda</div>
-                  <ol className="mt-3 space-y-3">
-                    {latest.items.map((n, i) => (
-                      <li key={n.id} className="flex gap-3 gz-rule-b pb-3">
-                        <span className="gz-display text-2xl font-black gz-red">{i + 1}</span>
-                        <a href={`#news-${n.id}`} className="gz-display text-lg font-bold leading-snug hover:text-[var(--gz-red)]">{n.title}</a>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-                <div className="gz-box p-4">
-                  <div className="gz-kicker text-xs">Raqamlarda</div>
-                  <dl className="mt-3 grid grid-cols-2 gap-3 text-center">
-                    {[[week, 'shu haftada'], [month, 'shu oyda'], [counts.dars, 'dars xabari'], [counts.oyin, 'o‘yin xabari']].map(([v, l]) => (
-                      <div key={l}><dt className="gz-display text-4xl font-black">{v}</dt><dd className="text-sm italic gz-soft">{l}</dd></div>
-                    ))}
-                  </dl>
-                </div>
-                <div className="border-y-2 border-[var(--gz-ink)] py-4">
-                  <div className="gz-kicker text-xs">Sinf ob-havosi</div>
-                  <p className="mt-2 text-[1.02rem] leading-relaxed">Bugun darsda — <b>quyoshli</b>. Bilim shamoli shimoldan, o‘yinlar ehtimoli — <b>100%</b>. Uy vazifasi: mo‘tadil, kechga tomon tarqaladi.</p>
-                </div>
-                <div>
-                  <div className="gz-kicker text-xs">Yaqinda</div>
-                  <ul className="mt-2 space-y-2 text-[1.02rem]">
-                    {['Ona tili 5-sinf — qolgan darslar', '11-sinf Ona tili va Adabiyot', 'Chorak yakunida o‘quvchilarga diplomlar'].map((t) => (
-                      <li key={t} className="flex gap-2"><span className="gz-red">—</span>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-                <a href={NEWS_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="gz-coupon relative block p-4 hover:bg-[#ebe1c9]">
-                  <Scissors size={18} className="absolute -top-3 left-4 bg-[var(--gz-bg)] px-0.5" />
-                  <div className="gz-kicker text-xs">Obuna kuponi</div>
-                  <div className="gz-display mt-1 text-xl font-black leading-tight">Yangiliklarni Telegramda oling</div>
-                  <p className="mt-1 text-sm italic gz-soft">Kanal: @{NEWS_CHANNEL} — bepul, har hafta.</p>
-                </a>
-              </aside>
-            </section>
+        <nav className="gz-noprint gz-sans mt-6 flex flex-wrap justify-center gap-2" aria-label="Bo‘limlar">
+          {RUBRICS.map(([k, l]) => {
+            const on = rub === k;
+            return (
+              <button key={k} type="button" aria-pressed={on} onClick={() => setRub(k)}
+                className={`rounded-full px-4 py-2 text-base font-black transition ${on ? 'bg-[var(--gz-ink)] text-[#f3ecdc]' : 'bg-[#fbf7ec] ring-1 ring-[var(--gz-rule)] hover:bg-[#e8dcc2]'}`}>
+                {l} <span className={`ml-0.5 text-sm ${on ? 'text-amber-300' : 'gz-soft'}`}>{k === 'all' ? SITE_NEWS.length : counts[k]}</span>
+              </button>
+            );
+          })}
+        </nav>
 
-            {second.length > 0 && (
-              <section className="mt-10 gz-thick pt-6">
-                <div className="gz-kicker mb-5 text-xs">Shu sonda yana</div>
-                <div className="gz-cols-3">
-                  {second.map((n, i) => (
-                    <div key={n.id} className="gz-avoid mb-8 gz-rule-b pb-7">
-                      <Story n={n} size="md" figure={i === 0} hl={hl === n.id} />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {older.length > 0 && (
-              <section className="mt-12">
-                <div className="gz-double py-2 text-center">
-                  <h2 className="gz-display text-3xl font-black md:text-4xl">Oldingi sonlar</h2>
-                </div>
-                {older.map((iss) => (
-                  <div key={iss.date} className="mt-8">
-                    <div className="gz-sans mb-5 flex items-center gap-3 text-xs font-black uppercase tracking-[.14em]">
-                      <span className="whitespace-nowrap">№ {iss.no} • {fullDate(iss.date)}</span>
-                      <span className="h-px flex-1 bg-[var(--gz-rule)]" />
-                    </div>
-                    <div className="gz-cols-3">
-                      {iss.items.map((n) => <Story key={n.id} n={n} size="sm" hl={hl === n.id} />)}
-                    </div>
-                  </div>
-                ))}
-              </section>
-            )}
-          </>
-        )}
-
-        {RUBRIC_TITLE[rub] && (
-          <section className="mt-8">
-            <div className="text-center">
-              <div className="gz-kicker text-xs">Rubrika</div>
-              <h2 className="gz-display mt-1 text-4xl font-black md:text-5xl">{RUBRIC_TITLE[rub]}</h2>
-              <p className="mt-1 italic gz-soft">{counts[rub]} ta maqola, eng yangisi birinchi</p>
-            </div>
-            <div className="gz-cols-3 mt-8">
-              {SITE_NEWS.filter((n) => n.cat === rub).map((n) => <Story key={n.id} n={n} size="sm" hl={hl === n.id} />)}
-            </div>
+        {lead && (
+          <section className="mt-10">
+            <div className="gz-sans mb-3 text-sm font-black uppercase tracking-[.16em] gz-red">Bosh yangilik</div>
+            <Story n={lead} lead open={open.has(lead.id)} onToggle={() => toggle(lead.id)} hl={hl === lead.id} />
           </section>
         )}
 
-        {rub === 'arxiv' && (
-          <section className="mt-8">
-            <h2 className="gz-display text-center text-4xl font-black md:text-5xl">Sonlar arxivi</h2>
-            <div className="mx-auto mt-8 max-w-3xl">
-              {issues.map((iss) => (
-                <div key={iss.date} className="gz-rule-b grid grid-cols-[84px_1fr] gap-4 py-4">
-                  <div className="text-center">
-                    <div className="gz-display text-4xl font-black gz-red">№ {iss.no}</div>
-                    <div className="gz-sans text-[11px] font-black uppercase tracking-wider gz-soft">{newsDate(iss.date)}</div>
-                  </div>
-                  <ul className="space-y-1.5">
-                    {iss.items.map((n) => (
-                      <li key={n.id}>
-                        <button type="button" className="gz-link gz-display text-left text-lg font-bold leading-snug"
-                          onClick={() => { setRub('all'); setHl(n.id); setTimeout(() => document.getElementById(`news-${n.id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 80); }}>
-                          {n.title}
-                        </button>
-                        <span className="gz-sans ml-2 text-[11px] font-black uppercase tracking-wider gz-soft">{(NEWS_CATS[n.cat] || NEWS_CATS.elon).label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+        {groups.map(([date, items]) => (
+          <section key={date} className="mt-12">
+            <div className="gz-thick flex items-baseline justify-between gap-3 pt-3">
+              <h2 className="gz-display text-3xl font-black">{dayTitle(date)}</h2>
+              <span className="gz-sans text-sm font-bold uppercase tracking-wider gz-soft">{newsDate(date)}, {weekday(date)} • {items.length} ta</span>
             </div>
+            {items.map((n) => <Story key={n.id} n={n} open={open.has(n.id)} onToggle={() => toggle(n.id)} hl={hl === n.id} />)}
           </section>
-        )}
+        ))}
 
-        <footer className="mt-14 gz-double py-4 text-center">
-          <div className="gz-display text-2xl font-black">Dars play gazetasi</div>
-          <p className="mt-1 text-sm italic gz-soft">O‘zbekiston maktablari o‘qituvchilari uchun • darsplay.netlify.app • Telegram: @{NEWS_CHANNEL}</p>
-          <p className="gz-sans mt-2 text-[11px] font-black uppercase tracking-[.14em] gz-soft">Tahririyat • © {latest.date.slice(0, 4)}</p>
-        </footer>
+        <a href={NEWS_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="gz-noprint gz-sans mt-12 flex items-center gap-4 rounded-2xl bg-[var(--gz-ink)] p-5 text-[#f3ecdc] hover:opacity-95">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white"><Send size={24} /></span>
+          <span className="min-w-0">
+            <span className="block text-lg font-black">Yangiliklarni Telegramda oling</span>
+            <span className="block text-sm font-semibold opacity-80">@{NEWS_CHANNEL} — yangi dars va o‘yinlar haqida birinchi bo‘lib biling</span>
+          </span>
+        </a>
       </div>
     </div>
   );
