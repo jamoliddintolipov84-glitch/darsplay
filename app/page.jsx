@@ -23692,6 +23692,7 @@ const PICKERS = [
   { id: 'race', name: 'Ot poygasi', desc: 'O‘quvchilar yo‘lakda chopadi — birinchi kelgan javob beradi', icon: Flag, grad: 'from-emerald-500 to-firuza-700', fresh: true },
   { id: 'lottery', name: 'Lotereya', desc: 'Sharlar barabanda aralashadi, bittasi chiqib keladi', icon: Dices, grad: 'from-rose-500 to-anor-600', fresh: true },
   { id: 'bek', name: 'Bek sakraydi', desc: 'Sinf maskoti ismlar ustida sakrab, bittasida to‘xtaydi', icon: Star, grad: 'from-amber-400 to-amber-600', fresh: true },
+  { id: 'seats', name: 'Partalar', desc: 'Sinf xaritasi: tanlangan o‘quvchining partasi yonadi • qatorlar bo‘yicha jamoa', icon: Grid3x3, grad: 'from-amber-700 to-orange-900', fresh: true },
 ];
 
 const TEAM_STYLES = [
@@ -25680,7 +25681,7 @@ const mapTeacherRow = (r) => ({
   role: r.role, createdAt: Date.parse(r.created_at) || 0,
 });
 const mapClassRow = (r) => ({
-  id: r.id, school: r.school, grade: r.grade, letter: r.letter, students: r.students || [],
+  id: r.id, school: r.school, grade: r.grade, letter: r.letter, students: r.students || [], seating: r.seating || null,
   createdBy: r.created_by, createdByName: r.created_by_name, updatedAt: Date.parse(r.updated_at) || 0,
 });
 
@@ -27388,6 +27389,7 @@ const GUIDE_STEPS = [
     tips: [
       '«Sehrli kartalar»da kartalar aralashadi va o‘quvchining o‘zi bittasini ochadi. «Orbita»da ismlar aylanib, biri markazga tortiladi.',
       '«Ot poygasi»da 8 tagacha o‘quvchi yo‘lakda chopadi, «Lotereya»da sharlar barabandan chiqadi, «Bek sakraydi»da sinf maskoti ismlar ustida sakrab yuradi.',
+      '«Partalar»da sinf xaritasini bir marta tuzasiz: tanlangan o‘quvchining partasi yonadi, jamoalar esa qatorlar bo‘yicha bo‘linadi.',
       '«Takrorlanmasin» yoqilsa, bir marta chiqqan o‘quvchi qayta chiqmaydi.',
       'Kamera faqat Chrome yoki Edge’da, ruxsat berilganda ishlaydi. Ishlamasa, «Kamerasiz tanlash» tugmasi bor.',
       'Tanlangan o‘quvchi topgan ball uning «shaxsiy» baliga qo‘shiladi.',
@@ -31636,8 +31638,231 @@ function BekPicker({ students, onPicked }) {
   );
 }
 
+/* ---------- Partalar xaritasi (2026-12-14): sinf o‘rindiqlari, tanlanganda parta yonadi, qatorlar bo‘yicha jamoa ---------- */
+const SEAT_KEY = (c, r, s) => `${c}-${r}-${s}`;
+const seatShort = (n) => { const p = String(n).trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[1][0]}.` : p[0]; };
+function normSeating(seating, students) {
+  const cols = Math.min(4, Math.max(2, Number(seating?.cols) || 3));
+  const need = Math.ceil(students.length / (cols * 2));
+  const rows = Math.min(8, Math.max(2, Number(seating?.rows) || Math.max(4, need)));
+  const seats = {};
+  const seen = new Set();
+  Object.entries(seating?.seats || {}).forEach(([k, n]) => {
+    const [c, r, s] = k.split('-').map(Number);
+    if (c < cols && r < rows && s < 2 && students.includes(n) && !seen.has(n)) { seats[k] = n; seen.add(n); }
+  });
+  return { cols, rows, seats };
+}
+function autoSeat(lay, list) {
+  const seats = {};
+  let i = 0;
+  for (let r = 0; r < lay.rows; r++) for (let c = 0; c < lay.cols; c++) for (let s = 0; s < 2; s++) { if (i < list.length) seats[SEAT_KEY(c, r, s)] = list[i++]; }
+  return { ...lay, seats };
+}
+
+function SeatsPicker({ students, seating, onSave, teamCount, onGroups, onPicked }) {
+  const [lay, setLay] = useState(() => {
+    const n = normSeating(seating, students);
+    return Object.keys(n.seats).length ? n : autoSeat(n, [...students].sort((a, b) => a.localeCompare(b)));
+  });
+  const [mode, setMode] = useState(() => (seating && Object.keys(seating.seats || {}).length ? 'pick' : 'edit'));
+  const [sel, setSel] = useState(null); // tanlangan ism (joylash uchun)
+  const [dirty, setDirty] = useState(!(seating && Object.keys(seating.seats || {}).length));
+  const [hi, setHi] = useState(null);
+  const [winner, setWinner] = useState(null);
+  const [running, setRunning] = useState(false);
+  const [noRepeat, setNoRepeat] = useState(true);
+  const [used, setUsed] = useState([]);
+  const [teamsView, setTeamsView] = useState(false);
+  const [savedGroups, setSavedGroups] = useState(false);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const placed = new Set(Object.values(lay.seats));
+  const unplaced = students.filter((n) => !placed.has(n));
+  const update = (next) => { setLay(next); setDirty(true); setWinner(null); setTeamsView(false); };
+  const resize = (dc, dr) => update(normSeating({ ...lay, cols: lay.cols + dc, rows: lay.rows + dr }, students));
+  const putAt = (key, name) => {
+    const seats = { ...lay.seats };
+    const from = Object.keys(seats).find((k) => seats[k] === name);
+    const prev = seats[key];
+    if (from) delete seats[from];
+    if (prev && from) seats[from] = prev; // joy almashtirish
+    seats[key] = name;
+    update({ ...lay, seats });
+  };
+  const clickSeat = (key) => {
+    if (mode !== 'edit') return;
+    const who = lay.seats[key];
+    if (sel) { putAt(key, sel); setSel(null); return; }
+    if (who) setSel(who);
+  };
+  const removeSel = () => {
+    if (!sel) return;
+    const seats = { ...lay.seats };
+    Object.keys(seats).forEach((k) => { if (seats[k] === sel) delete seats[k]; });
+    update({ ...lay, seats }); setSel(null);
+  };
+  const save = () => { onSave?.({ cols: lay.cols, rows: lay.rows, seats: lay.seats }); setDirty(false); setMode('pick'); };
+
+  // Jamoa: har bir qator (ustun) bitta jamoaga
+  const colTeam = (c) => (teamCount >= 2 ? c % teamCount : -1);
+  const groups = useMemo(() => {
+    if (teamCount < 2) return null;
+    const g = Array.from({ length: teamCount }, () => []);
+    for (let c = 0; c < lay.cols; c++) for (let r = 0; r < lay.rows; r++) for (let s = 0; s < 2; s++) { const n = lay.seats[SEAT_KEY(c, r, s)]; if (n) g[colTeam(c)].push(n); }
+    unplaced.forEach((n, i) => { g[i % teamCount].push(n); });
+    return g;
+  }, [lay, teamCount]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const occupied = Object.keys(lay.seats).filter((k) => !noRepeat || !used.includes(lay.seats[k]));
+  const pick = () => {
+    if (running || !occupied.length) return;
+    setRunning(true); setWinner(null); setTeamsView(false);
+    const final = occupied[Math.floor(Math.random() * occupied.length)];
+    const steps = 20; let delay = 0;
+    for (let i = 0; i < steps; i++) {
+      delay += 60 + i * i * 1.1;
+      const last = i === steps - 1;
+      const k = last ? final : occupied[Math.floor(Math.random() * occupied.length)];
+      timers.current.push(setTimeout(() => {
+        setHi(k); playSound('tick');
+        if (last) {
+          const name = lay.seats[final];
+          setRunning(false); setWinner(name);
+          setUsed((u) => (u.includes(name) ? u : [...u, name]));
+          onPicked && onPicked(name);
+        }
+      }, delay));
+    }
+  };
+
+  const seatBox = (c, r, s) => {
+    const key = SEAT_KEY(c, r, s);
+    const n = lay.seats[key];
+    const isHi = hi === key && mode === 'pick';
+    const isWin = isHi && winner && lay.seats[key] === winner;
+    const isSel = mode === 'edit' && sel && n === sel;
+    const done = mode === 'pick' && noRepeat && n && used.includes(n) && !isWin;
+    const t = teamsView ? colTeam(c) : -1;
+    return (
+      <button key={key} type="button" onClick={() => clickSeat(key)}
+        onDragOver={(e) => { if (mode === 'edit') e.preventDefault(); }}
+        onDrop={(e) => { e.preventDefault(); const name = e.dataTransfer.getData('text/plain'); if (name) { putAt(key, name); setSel(null); } }}
+        draggable={mode === 'edit' && !!n} onDragStart={(e) => n && e.dataTransfer.setData('text/plain', n)}
+        className={`relative flex h-14 min-w-0 flex-1 items-center justify-center rounded-lg px-1 text-center text-sm font-black leading-tight transition md:h-16 md:text-base ${
+          isWin ? 'z-10 scale-110 bg-amber-300 text-ink shadow-[0_0_40px_6px_rgba(232,198,115,.8)]'
+            : isHi ? 'bg-amber-200 text-ink'
+              : isSel ? 'bg-firuza-300 text-ink ring-2 ring-white'
+                : n ? (t >= 0 ? 'text-white' : 'bg-white/90 text-ink') : 'border border-dashed border-white/25 bg-transparent text-white/30'
+        } ${done ? 'opacity-35' : ''} ${mode === 'edit' ? 'cursor-pointer hover:ring-2 hover:ring-amber-300' : ''}`}
+        style={t >= 0 && n && !isHi ? { background: STAGE_COLORS[t] } : undefined}>
+        <span className="line-clamp-2">{n ? seatShort(n) : mode === 'edit' ? '+' : ''}</span>
+      </button>
+    );
+  };
+
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px]">
+      <div>
+        <div className="mb-3 inline-flex rounded-2xl bg-white/[.07] p-1 ring-1 ring-white/10">
+          {[['pick', 'Tanlash va jamoa'], ['edit', 'Joylashtirish']].map(([id, l]) => (
+            <button key={id} type="button" onClick={() => { setMode(id); setSel(null); setHi(null); setWinner(null); }}
+              className={`rounded-xl px-4 py-2 text-base font-black ${mode === id ? 'bg-amber-400 text-ink' : 'text-blue-100 hover:bg-white/10'}`}>{l}</button>
+          ))}
+        </div>
+        {/* Sinf xonasi — biroz 3D pol */}
+        <div style={{ perspective: '1400px' }}>
+          <div className="rounded-[2rem] bg-gradient-to-b from-[#3B2F25] to-[#2A2119] p-4 ring-1 ring-white/10 md:p-6" style={{ transform: 'rotateX(10deg)', transformOrigin: '50% 0' }}>
+            <div className="mx-auto mb-5 flex max-w-xl items-center justify-center rounded-xl bg-[#1F4A3F] py-2.5 text-lg font-black text-white/90 ring-4 ring-[#8B6A45]">Doska</div>
+            <div className="mb-5 flex justify-end"><span className="rounded-lg bg-[#8B6A45] px-5 py-2 text-sm font-black text-amber-100 shadow-lg">Ustoz stoli</span></div>
+            <div className="grid gap-4 md:gap-6" style={{ gridTemplateColumns: `repeat(${lay.cols}, minmax(0, 1fr))` }}>
+              {Array.from({ length: lay.cols }).map((_, c) => (
+                <div key={c} className="space-y-2.5">
+                  <div className="text-center text-sm font-black uppercase tracking-wider" style={{ color: teamsView && colTeam(c) >= 0 ? STAGE_COLORS[colTeam(c)] : 'rgba(255,255,255,.6)' }}>
+                    {c + 1}-qator{teamsView && colTeam(c) >= 0 ? ` • ${colTeam(c) + 1}-jamoa` : ''}
+                  </div>
+                  {Array.from({ length: lay.rows }).map((__, r) => (
+                    <div key={r} className="flex gap-1.5 rounded-xl bg-[#B98B57] p-1.5 shadow-[0_8px_0_-2px_#6E4F2E,0_14px_20px_-10px_rgba(0,0,0,.6)]">
+                      {seatBox(c, r, 0)}{seatBox(c, r, 1)}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        {mode === 'pick' ? (
+          <>
+            <StageBtn icon={Shuffle} onClick={pick} disabled={running || !occupied.length} className="w-full py-5 text-2xl">{running ? 'Tanlanmoqda…' : 'Partadan tanlash'}</StageBtn>
+            <StageToggle checked={noRepeat} onChange={(v) => { setNoRepeat(v); setUsed([]); }}>Takrorlanmasin</StageToggle>
+            {winner && !running && <WinnerReveal name={winner} compact onAgain={pick} />}
+            {teamCount >= 2 ? (
+              <div className="rounded-2xl bg-white/[.07] p-4 ring-1 ring-white/10">
+                <div className="text-base font-black">Qatorlar bo‘yicha {teamCount} ta jamoa</div>
+                <p className="mt-1 text-sm font-semibold text-blue-200">{lay.cols === teamCount ? 'Har bir qator — bitta jamoa.' : `${lay.cols} ta qator ${teamCount} ta jamoaga navbat bilan bo‘linadi.`}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <StageBtn tone="glass" icon={Users} onClick={() => { setTeamsView((v) => !v); setSavedGroups(false); setHi(null); setWinner(null); }}>{teamsView ? 'Ranglarni yashirish' : 'Jamoalarni ko‘rsatish'}</StageBtn>
+                  {teamsView && groups && <StageBtn icon={savedGroups ? CheckCircle2 : Save} onClick={() => { onGroups(groups); setSavedGroups(true); }}>{savedGroups ? 'Saqlandi' : 'Jamoalarni saqlash'}</StageBtn>}
+                </div>
+                {teamsView && groups && (
+                  <div className="mt-3 space-y-1">
+                    {groups.map((g, i) => <div key={i} className="flex items-center gap-2 text-sm font-bold"><span className="h-3 w-3 rounded-full" style={{ background: STAGE_COLORS[i] }} />{i + 1}-jamoa: {g.length} o‘quvchi</div>)}
+                  </div>
+                )}
+              </div>
+            ) : <p className="text-sm font-semibold text-blue-200">Qatorlar bo‘yicha jamoaga bo‘lish uchun 2–4 jamoa rejimini tanlang.</p>}
+            {unplaced.length > 0 && <p className="rounded-2xl bg-amber-400/15 p-3 text-sm font-bold text-amber-200 ring-1 ring-amber-300/30">{unplaced.length} o‘quvchi partaga joylanmagan — «Joylashtirish»da qo‘ying.</p>}
+          </>
+        ) : (
+          <>
+            <div className="rounded-2xl bg-white/[.07] p-4 ring-1 ring-white/10">
+              <div className="flex items-center justify-between gap-2 text-base font-black">
+                <span>Qatorlar</span>
+                <span className="flex items-center gap-2"><button type="button" onClick={() => resize(-1, 0)} disabled={lay.cols <= 2} className="h-9 w-9 rounded-lg bg-white/10 text-xl disabled:opacity-30">−</button><span className="w-6 text-center tabular-nums">{lay.cols}</span><button type="button" onClick={() => resize(1, 0)} disabled={lay.cols >= 4} className="h-9 w-9 rounded-lg bg-white/10 text-xl disabled:opacity-30">+</button></span>
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-2 text-base font-black">
+                <span>Har qatorda parta</span>
+                <span className="flex items-center gap-2"><button type="button" onClick={() => resize(0, -1)} disabled={lay.rows <= 2} className="h-9 w-9 rounded-lg bg-white/10 text-xl disabled:opacity-30">−</button><span className="w-6 text-center tabular-nums">{lay.rows}</span><button type="button" onClick={() => resize(0, 1)} disabled={lay.rows >= 8} className="h-9 w-9 rounded-lg bg-white/10 text-xl disabled:opacity-30">+</button></span>
+              </div>
+              <div className="mt-1 text-xs font-semibold text-blue-200">{lay.cols * lay.rows * 2} o‘rin • {students.length} o‘quvchi</div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <StageBtn tone="glass" icon={List} onClick={() => update(autoSeat(lay, [...students].sort((a, b) => a.localeCompare(b))))}>Alifbo bo‘yicha</StageBtn>
+              <StageBtn tone="glass" icon={Shuffle} onClick={() => update(autoSeat(lay, shuffle(students)))}>Aralashtirib</StageBtn>
+              <StageBtn tone="glass" icon={Trash2} onClick={() => update({ ...lay, seats: {} })}>Tozalash</StageBtn>
+            </div>
+            <p className="text-sm font-semibold text-blue-200">Ismni partaga sudrang yoki avval ismni, keyin o‘rinni bosing. Band o‘ringa qo‘ysangiz — joy almashadi.</p>
+            {sel && (
+              <div className="flex items-center gap-2 rounded-2xl bg-firuza-500/20 p-3 text-sm font-bold ring-1 ring-firuza-300/40">
+                Tanlandi: <b className="text-firuza-100">{sel}</b>
+                <button type="button" onClick={removeSel} className="ml-auto rounded-lg bg-white/10 px-2 py-1 text-xs font-black hover:bg-white/20">Partadan olish</button>
+                <button type="button" onClick={() => setSel(null)} className="rounded-lg bg-white/10 px-2 py-1 text-xs font-black hover:bg-white/20">Bekor</button>
+              </div>
+            )}
+            <div>
+              <div className="mb-2 text-sm font-black uppercase tracking-wider text-blue-200">Joylanmagan ({unplaced.length})</div>
+              <div className="flex max-h-56 flex-wrap gap-1.5 overflow-y-auto">
+                {unplaced.map((n) => (
+                  <button key={n} type="button" draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', n)} onClick={() => setSel(sel === n ? null : n)}
+                    className={`rounded-lg px-2.5 py-1.5 text-sm font-black transition ${sel === n ? 'bg-firuza-300 text-ink' : 'bg-white/10 text-white hover:bg-white/20'}`}>{n}</button>
+                ))}
+                {!unplaced.length && <span className="text-sm font-semibold text-blue-200">Hammasi joyida ✓</span>}
+              </div>
+            </div>
+            <StageBtn icon={Save} onClick={save} className="w-full py-4 text-xl">{dirty ? 'Xaritani saqlash' : 'Saqlangan'}</StageBtn>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ---------- Sahna (modal) ---------- */
-function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onContinue, context }) {
+function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onContinue, context, seating = null, onSaveSeating }) {
   const [tab, setTab] = useState(initialTab || 'wheel');
   const [picked, setPicked] = useState(null);
   const continueLabel = context === 'play' ? 'O‘yinga qaytish' : 'O‘yinni boshlash';
@@ -31691,6 +31916,7 @@ function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onCon
           {tab === 'race' && <RacePicker students={students} onPicked={setPicked} />}
           {tab === 'lottery' && <LotteryPicker students={students} onPicked={setPicked} />}
           {tab === 'bek' && <BekPicker students={students} onPicked={setPicked} />}
+          {tab === 'seats' && <SeatsPicker students={students} seating={seating} onSave={onSaveSeating} teamCount={teamCount} onGroups={onGroups} onPicked={setPicked} />}
         </div>
       </div>
 
@@ -35565,6 +35791,15 @@ export default function DarsPlayApp() {
     return null;
   };
 
+  const saveSeating = async (seating) => {
+    if (!selectedClass || isGuest) return;
+    if (REMOTE) {
+      const { error } = await supabase.from('classes').update({ seating }).eq('id', selectedClass.id);
+      if (error) { setDataError('Partalar xaritasini saqlab bo‘lmadi: ' + errText(error)); return; }
+    }
+    updateDb((d) => ({ ...d, classes: d.classes.map((c) => (c.id === selectedClass.id ? { ...c, seating, updatedAt: Date.now() } : c)) }));
+  };
+
   const saveStudents = async (list) => {
     if (!selectedClass) return;
     if (isGuest) { setGuestRoster(list); setGroups(null); return; }
@@ -35900,6 +36135,8 @@ export default function DarsPlayApp() {
           initialTab={pickerTab}
           students={students}
           teamCount={teamCount}
+          seating={selectedClass?.seating || null}
+          onSaveSeating={saveSeating}
           onGroups={(g) => {
             setGroups(g);
             if (step === 'play') {
