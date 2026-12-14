@@ -47,6 +47,7 @@ import { AD7_EXTRA } from './adabiyot/ad7-extra';
 import { ADABIYOT_7_ALL } from './adabiyot/ad7';
 import { ADABIYOT_5_ALL } from './adabiyot/ad5';
 import { ADABIYOT_6_ALL } from './adabiyot/ad6';
+import { HARD_LETTERS, HARD_SPELL } from './ona-tili/imlo-bank';
 
 /* ============================================================
    1. MOCK MA’LUMOTLAR
@@ -23370,6 +23371,24 @@ Object.entries(TWIN_LESSONS).forEach(([sid, byGrade]) => Object.entries(byGrade)
    yetmasa — o‘sha sinf/fanning eng yaqin darslaridan olinadi. */
 const WG_PLACE = new WeakMap();
 Object.values(CONTENT).forEach((byGrade) => Object.values(byGrade).forEach((arr) => arr.forEach((t, i) => WG_PLACE.set(t, { arr, i }))));
+
+/* Qiyin imlo banki (2026-12-14): Ona tili darslarida «Qaysi harf?», «Imlo bellashuvi» va «Ballar doskasi»
+   darslikdagi bandlar bilan birga umumiy qiyin so‘zlardan ham foydalanadi. Takrorlanmaslik hisobi umumiy. */
+const ONA_GRADE = new WeakMap();
+Object.entries(CONTENT['ona-tili'] || {}).forEach(([g, arr]) => arr.forEach((t) => ONA_GRADE.set(t, Number(g))));
+const IMLO_BANK_TOPIC = { id: 'imlo-bank-umumiy', title: 'Imlo banki' };
+function hardPool(list, topic) {
+  const g = ONA_GRADE.get(topic) || 8;
+  // 5–6-sinf: 1–2-daraja; 7-sinfdan: asosan 2–3-daraja
+  const pool = list.filter((x) => (g <= 6 ? (x.lv || 1) <= 2 : (x.lv || 1) >= 2));
+  return pool.length >= 8 ? pool : list;
+}
+function mixImlo(topic, kind, own, hardList, n, keyOf) {
+  const ownN = Math.min((own || []).length, 3);
+  const mine = ownN ? drawItems(topic, kind, own, ownN, keyOf) : [];
+  const hard = drawItems(IMLO_BANK_TOPIC, kind, hardPool(hardList, topic), n - mine.length, keyOf);
+  return shuffle([...mine, ...hard]);
+}
 const WG_DATA_CACHE = new WeakMap();
 function wordGameData(topic) {
   if (!topic) return null;
@@ -23610,8 +23629,9 @@ function gameAvailable(gameId, topic) {
   if (gameId === 'odd') return (topic.odd || []).length >= 2;
   if (gameId === 'debate') return (topic.debate || []).length > 0;
   if (gameId === 'creative') return (topic.creative || []).length > 0;
-  if (gameId === 'letters') return (topic.letters || []).length >= 3;
-  if (gameId === 'spell') return (topic.spell || []).length >= 3;
+  if (gameId === 'letters') return (topic.letters || []).length >= 3 || ONA_GRADE.has(topic);
+  if (gameId === 'spell') return (topic.spell || []).length >= 3 || ONA_GRADE.has(topic);
+  if (gameId === 'board') return boardAvailable(topic);
   if (gameId === 'units') return (topic.units || []).length >= 3;
   if (gameId === 'twins') return (topic.twins || []).length >= 4;
   if (gameId === 'stations') return stationsReady(topic);
@@ -23620,6 +23640,7 @@ function gameAvailable(gameId, topic) {
 }
 
 const GAMES = [
+  { id: 'board', name: 'Ballar doskasi', desc: '5 bo‘lim × 10–50 ball: jamoalar katakni tanlaydi, qimmatroq savol — qiyinroq', icon: Presentation, color: 'bg-blue-700', hot: true },
   { id: 'stations', name: 'O‘yin bekatlari', desc: '4–8 xil bekat, baraban, blits — savollar takrorlanmaydi', icon: Signpost, color: 'bg-amber-600', hot: true },
   { id: 'match', name: 'Moslashtirish', desc: 'Atama va ta’rifni juftlang', icon: Shuffle, color: 'bg-blue-600' },
   { id: 'memory', name: 'Xotira', desc: 'Yashirin kartalardan juftlik toping', icon: Brain, color: 'bg-indigo-600' },
@@ -23652,6 +23673,7 @@ const FEATURED_COUNT = 5;
 /** O‘yin turlari: har darsda 2 ta bilim, 2 ta so‘z va 1 ta jamoaviy o‘yin chiqadi. */
 const GAME_GROUPS = [
   { ids: ['stations'], take: 1 },
+  { ids: ['board'], take: 1 },
   { ids: ['twins'], take: 1 },
   { ids: ['quiz', 'truefalse', 'millioner', 'qa'], take: 2 },
   { ids: ['match', 'anagram', 'memory', 'hangman', 'sort'], take: 2 },
@@ -33779,7 +33801,7 @@ function fillWord(w, a) {
   return w.replace('…', v);
 }
 function LetterGame({ topic, award, nextTurn, onFinish, teamName }) {
-  const cards = useMemo(() => drawItems(topic, 'letters', topic.letters, 8, (c) => c.w).map((c) => ({ ...c, opts: shuffle(c.opts) })), [topic]);
+  const cards = useMemo(() => mixImlo(topic, 'letters', topic.letters, HARD_LETTERS, 8, (c) => c.w).map((c) => ({ ...c, opts: shuffle(c.opts) })), [topic]);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState(null); // variant | 'time'
   const card = cards[idx];
@@ -33846,7 +33868,7 @@ function LetterGame({ topic, award, nextTurn, onFinish, teamName }) {
 const SPELL_LIMIT = 10;
 function SpellGame({ topic, award, nextTurn, onFinish, teamName }) {
   const cards = useMemo(
-    () => drawItems(topic, 'spell', topic.spell, 8, (c) => (c.opts || []).join('|')).map((c) => {
+    () => mixImlo(topic, 'spell', topic.spell, HARD_SPELL, 8, (c) => (c.opts || []).join('|')).map((c) => {
       const right = c.opts[c.a];
       return { right, opts: shuffle(c.opts) };
     }),
@@ -35274,6 +35296,188 @@ function TwinPairs({ topic, award, nextTurn, onFinish, teamName, pairs, back }) 
 const WG_GAME_VIEWS = { crossword: CrosswordGame, wordle: WordleGame, bee: BeeGame, groups: GroupsGame, strands: StrandsGame };
 const WG_KIT = { PrimaryButton, FeedbackBadge, playSound };
 
+/* 26) Ballar doskasi (2026-12-14) — «Jeopardy» uslubida: 5 bo‘lim × 5 katak (10–50 ball).
+   Qimmatroq katak — qiyinroq savol. Javob beradigan jamoa navbat bo‘yicha almashadi. */
+const BOARD_VALUES = [10, 20, 30, 40, 50];
+const BOARD_LIMIT = 30;
+const boardHard = (x) => (x.q || '').length + (x.options || []).reduce((n, o) => n + String(o || '').length, 0) * 1.5;
+function boardQ(x, extra = {}) {
+  return { q: x.q, options: x.options, answer: x.answer, rev: x.rev, ...extra };
+}
+function boardColumns(topic, dry = false) {
+  const bank = questionBank(topic);
+  const isOna = ONA_GRADE.has(topic);
+  const cols = [];
+  const pick = (list, n = 5) => (dry ? list.slice(0, n) : list);
+  const fromBank = (title, f) => {
+    const all = bank.filter(f);
+    if (all.length < 5) return;
+    if (dry) { cols.push({ title, cells: all.slice(0, 5) }); return; }
+    const got = drawOwnQuestions(topic, 5, { filter: f, noRev: true });
+    if (got.length < 5) return;
+    cols.push({ title, cells: got.sort((a, b) => boardHard(a) - boardHard(b)).map((x) => boardQ(x)) });
+  };
+  fromBank('Test', (x) => x.src === 'quiz');
+  if (isOna) {
+    const sp = pick(dry ? HARD_SPELL : drawItems(IMLO_BANK_TOPIC, 'spell', hardPool(HARD_SPELL, topic), 5, (c) => c.opts.join('|')));
+    cols.push({ title: 'Imlo', cells: sp.slice(0, 5).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map((c) => ({ q: 'Qaysi biri to‘g‘ri yozilgan?', options: c.opts, answer: c.a, big: true })) });
+    const le = pick(dry ? HARD_LETTERS : drawItems(IMLO_BANK_TOPIC, 'letters', hardPool(HARD_LETTERS, topic), 5, (c) => c.w));
+    cols.push({ title: 'Qaysi harf?', cells: le.slice(0, 5).sort((a, b) => (a.lv || 1) - (b.lv || 1)).map((c) => ({ q: 'Nuqtalar o‘rniga nima yoziladi?', word: c.w, options: c.opts, answer: c.opts.indexOf(c.a), fill: fillWord(c.w, c.a), big: true })) });
+  }
+  fromBank('Atamalar', (x) => x.src === 'pairs');
+  fromBank('Dars bo‘yicha', (x) => x.src !== 'quiz' && x.src !== 'pairs');
+  // Takrorlash — oldingi darslardan
+  const prev = prevTopics(topic, 8);
+  if (prev.length) {
+    if (dry) { if (prev.reduce((n, t) => n + questionBank(t).length, 0) >= 5) cols.push({ title: 'Takrorlash', cells: [1, 2, 3, 4, 5] }); }
+    else {
+      const out = [];
+      for (let r = 0; out.length < 5 && r < 3; r++) for (const t of prev) {
+        if (out.length >= 5) break;
+        const got = drawOwnQuestions(t, 1, { noRev: true, skip: (x) => out.some((y) => y.q === x.q) })[0];
+        if (got) out.push(boardQ(got, { rev: t.title }));
+      }
+      if (out.length >= 5) cols.push({ title: 'Takrorlash', cells: out.sort((a, b) => boardHard(a) - boardHard(b)) });
+    }
+  }
+  const qa = (topic.qa || []).filter((x) => x && x.q && x.a);
+  if (qa.length >= 5) cols.push({ title: 'Savol-javob', cells: (dry ? qa : shuffle(qa)).slice(0, 5).map((x) => ({ q: x.q, open: x.a })) });
+  if (dry) return cols.slice(0, 5);
+  // Variantlar aralashtiriladi (bankda to‘g‘ri javob ko‘pincha birinchi turadi)
+  return cols.slice(0, 5).map((col) => ({
+    ...col,
+    cells: col.cells.map((x) => {
+      if (!x.options) return x;
+      const opts = x.options.map((o, i) => ({ o, ok: i === x.answer })).filter((y) => y.o != null && y.o !== '');
+      const mixed = shuffle(opts);
+      return { ...x, options: mixed.map((y) => y.o), answer: mixed.findIndex((y) => y.ok) };
+    }),
+  }));
+}
+function boardAvailable(topic) {
+  try { return boardColumns(topic, true).length >= 3; } catch (e) { return false; }
+}
+
+function BoardGame({ topic, award, nextTurn, onFinish, teamName }) {
+  const cols = useMemo(() => boardColumns(topic), [topic]);
+  const [opened, setOpened] = useState({});
+  const [cur, setCur] = useState(null); // { c, r }
+  const [picked, setPicked] = useState(null); // index | 'time' | 'open'
+  const [shown, setShown] = useState(false);
+  const cell = cur ? cols[cur.c].cells[cur.r] : null;
+  const value = cur ? BOARD_VALUES[cur.r] : 0;
+  const answered = picked !== null;
+  const time = useCountdown(BOARD_LIMIT, !!cur && !answered && !shown, cur ? `${cur.c}-${cur.r}` : 'x', () => { setPicked('time'); setShown(true); playSound('wrong'); });
+  const total = cols.length * BOARD_VALUES.length;
+  const doneN = Object.keys(opened).length;
+  const open = (c, r) => { if (opened[`${c}-${r}`]) return; setCur({ c, r }); setPicked(null); setShown(false); playSound('flip'); };
+  const choose = (i) => {
+    if (answered) return;
+    setPicked(i);
+    setShown(true);
+    if (i === cell.answer) award(value);
+  };
+  const judge = (ok) => { setPicked(ok ? 'ok' : 'no'); if (ok) award(value); };
+  const back = () => {
+    const key = `${cur.c}-${cur.r}`;
+    const next = { ...opened, [key]: true };
+    setOpened(next);
+    setCur(null);
+    nextTurn();
+    if (Object.keys(next).length >= total) onFinish();
+  };
+  if (cols.length < 3) return <p className="text-xl text-slate-500">Bu mavzuda doska uchun savol yetarli emas.</p>;
+
+  if (cell) {
+    const ok = picked === cell.answer || picked === 'ok';
+    return (
+      <div data-noconv="1" className="mx-auto max-w-4xl">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <span className="rounded-2xl bg-blue-900 px-5 py-2 text-xl font-black text-white">{cols[cur.c].title} • {value} ball</span>
+          <span className="text-xl font-bold text-blue-600">Javob beradi: {teamName}</span>
+          {!answered && !shown && <TimerPill time={time} limit={BOARD_LIMIT} />}
+        </div>
+        <div className="rounded-[2rem] bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-center text-white shadow-xl md:p-8">
+          {cell.rev && <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1 text-base font-bold"><History size={18} /> Takrorlash: {cell.rev}</div>}
+          <div className="text-2xl font-extrabold leading-snug md:text-4xl">{cell.q}</div>
+          {cell.word && <div className="mt-4 select-none break-all text-5xl font-black tracking-wide md:text-7xl">{answered ? cell.fill : cell.word}</div>}
+        </div>
+        {cell.options ? (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {cell.options.map((o, i) => {
+              let cls = 'border-blue-200 bg-white text-blue-950 hover:border-blue-500 hover:bg-blue-50';
+              if (answered) {
+                if (i === cell.answer) cls = 'border-emerald-400 bg-emerald-50 text-emerald-700';
+                else if (i === picked) cls = 'border-rose-400 bg-rose-50 text-rose-600 line-through';
+                else cls = 'border-slate-200 bg-white text-slate-300';
+              }
+              return (
+                <button key={i} onClick={() => choose(i)} disabled={answered} className={`min-h-[96px] break-words rounded-3xl border-4 p-4 font-black transition active:scale-95 ${cell.big ? 'text-3xl md:text-5xl' : 'text-xl md:text-2xl'} ${cls}`}>
+                  {o === 'qo‘shib' ? 'qo‘shib (belgisiz)' : o}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="mt-6 rounded-3xl bg-slate-50 p-6 text-center">
+            {!shown ? (
+              <PrimaryButton onClick={() => setShown(true)} icon={Eye}>Javobni ko‘rsatish</PrimaryButton>
+            ) : (
+              <>
+                <p className="text-2xl font-bold text-slate-700">Javob: <span className="text-emerald-700">{cell.open}</span></p>
+                {picked === null && (
+                  <div className="mt-5 flex flex-wrap justify-center gap-4">
+                    <button onClick={() => judge(true)} className="dp-btn rounded-2xl bg-emerald-600 px-6 py-3 text-xl font-black text-white">To‘g‘ri aytdi (+{value})</button>
+                    <button onClick={() => judge(false)} className="dp-btn rounded-2xl bg-slate-500 px-6 py-3 text-xl font-black text-white">Aytolmadi</button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
+        {answered && (
+          <div className="dp-pop mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-slate-50 p-5">
+            <FeedbackBadge ok={ok} text={picked === 'time' ? 'Vaqt tugadi!' : ok ? `To‘g‘ri! +${value}` : 'Noto‘g‘ri'} />
+            <PrimaryButton onClick={back} icon={ArrowRight}>{doneN + 1 >= total ? 'Natijalar' : 'Doskaga qaytish'}</PrimaryButton>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div data-noconv="1">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xl font-bold text-blue-600">Katakni tanlaydi: {teamName}</span>
+        <span className="text-lg font-bold text-slate-500">{doneN} / {total} ochildi</span>
+      </div>
+      <div className="rounded-[2rem] bg-gradient-to-br from-sky-400 to-blue-500 p-3 md:p-5" style={{ backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(255,255,255,.18) 0 40px, transparent 41px), radial-gradient(circle at 75% 65%, rgba(255,255,255,.14) 0 55px, transparent 56px), linear-gradient(135deg, #38bdf8, #2563eb)' }}>
+        <div className="grid gap-2 md:gap-3" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
+          {cols.map((col) => (
+            <div key={col.title} className="flex min-h-[72px] items-center justify-center rounded-xl bg-slate-800/85 p-2 text-center text-base font-bold leading-tight text-white md:min-h-[88px] md:text-xl">{col.title}</div>
+          ))}
+          {BOARD_VALUES.map((v, r) => cols.map((col, c) => {
+            const done = opened[`${c}-${r}`];
+            return (
+              <button
+                key={`${c}-${r}`}
+                onClick={() => open(c, r)}
+                disabled={done}
+                className={`min-h-[64px] rounded-xl text-3xl font-black transition md:min-h-[84px] md:text-5xl ${done ? 'bg-blue-800/40 text-white/25' : 'bg-blue-600 text-white shadow-md hover:-translate-y-0.5 hover:bg-blue-500 active:scale-95'}`}
+              >
+                {v}
+              </button>
+            );
+          }))}
+        </div>
+      </div>
+      {doneN > 0 && doneN < total && (
+        <div className="mt-4 text-right"><button onClick={onFinish} className="text-lg font-bold text-slate-500 underline underline-offset-4">O‘yinni yakunlash</button></div>
+      )}
+    </div>
+  );
+}
+
 function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey, onFinish, onBack, onOpenPicker, pickedStudent, updateTeams }) {
   const props = { topic, award, nextTurn, onFinish };
   const GameIcon = game.icon;
@@ -35329,6 +35533,7 @@ function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey
         {game.id === 'twins' && <TwinGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
         {WG_GAME_VIEWS[game.id] && (() => { const View = WG_GAME_VIEWS[game.id]; return <View key={gameKey} {...props} data={wordGameData(topic)} teamName={teams[turn]?.name} kit={WG_KIT} />; })()}
         {game.id === 'stations' && <StationsGame key={gameKey} {...props} teams={teams} turn={turn} updateTeams={updateTeams} />}
+        {game.id === 'board' && <BoardGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
       </div>
     </div>
   );
