@@ -21,7 +21,7 @@ import {
   Volume2, VolumeX, History, Medal, CalendarDays, Star, ListPlus, NotebookPen, CircleHelp,
   ListOrdered, Shapes, Scale, Palette, Type, SpellCheck2, Projector, PhoneOff, Presentation, MousePointerClick, MousePointer2, Orbit, GalleryHorizontalEnd, Triangle, StickyNote, Stamp, ImagePlus, Clock, Hourglass, PaintBucket, Move, Ear, MicOff, ChevronsRight, Cloud, CloudOff,
   Highlighter, Wand2, MoveUpRight, Square, Circle, Eraser, Undo2, Redo2, FilePlus2, Download,
-  Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost, Grid3x3, Hexagon, Rows3, Waypoints,
+  Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost, Grid3x3, GitFork, Hexagon, Rows3, Waypoints,
   Bell,
 } from 'lucide-react';
 import { ShaderBackdrop, ClickSparks, ShinyText, Tilt3D, Hero3D } from './fx';
@@ -43,6 +43,7 @@ import { FIZIKA_9_P2 } from './fizika/fizika9b';
 import { Scene } from './art/scenes';
 import { CrosswordGame, WordleGame, BeeGame, GroupsGame, StrandsGame } from './games/wordgames';
 import { WG_IDS, wgData, wgAvailable } from './games/wordData';
+import { GapLabGame } from './games/gaplab';
 import { artOf } from './art/topicArt';
 import { AD9_MEDIA } from './adabiyot/ad9-media';
 import { AD8_MEDIA } from './adabiyot/ad8-media';
@@ -23659,6 +23660,7 @@ function gameAvailable(gameId, topic) {
   if (gameId === 'letters') return (topic.letters || []).length >= 3 || ONA_GRADE.has(topic);
   if (gameId === 'spell') return (topic.spell || []).length >= 3 || ONA_GRADE.has(topic);
   if (gameId === 'board') return boardAvailable(topic);
+  if (gameId === 'gaplab') return ONA_GRADE.has(topic);
   if (gameId === 'units') return (topic.units || []).length >= 3;
   if (gameId === 'twins') return (topic.twins || []).length >= 4;
   if (gameId === 'stations') return stationsReady(topic);
@@ -23668,6 +23670,7 @@ function gameAvailable(gameId, topic) {
 
 const GAMES = [
   { id: 'board', name: 'Ballar doskasi', desc: '5 bo‘lim × 10–50 ball: jamoalar katakni tanlaydi, qimmatroq savol — qiyinroq', icon: Presentation, color: 'bg-blue-700', hot: true },
+  { id: 'gaplab', name: 'Gap laboratoriyasi', desc: 'Uchib yurgan bloklardan gap quring, bo‘laklarni bo‘yang — gap daraxti o‘sib chiqadi', icon: GitFork, color: 'bg-indigo-700', hot: true },
   { id: 'stations', name: 'O‘yin bekatlari', desc: '4–8 xil bekat, baraban, blits — savollar takrorlanmaydi', icon: Signpost, color: 'bg-amber-600', hot: true },
   { id: 'match', name: 'Moslashtirish', desc: 'Atama va ta’rifni juftlang', icon: Shuffle, color: 'bg-blue-600' },
   { id: 'memory', name: 'Xotira', desc: 'Yashirin kartalardan juftlik toping', icon: Brain, color: 'bg-indigo-600' },
@@ -23701,6 +23704,7 @@ const FEATURED_COUNT = 5;
 const GAME_GROUPS = [
   { ids: ['stations'], take: 1 },
   { ids: ['board'], take: 1 },
+  { ids: ['gaplab'], take: 1 },
   { ids: ['twins'], take: 1 },
   { ids: ['quiz', 'truefalse', 'millioner', 'qa'], take: 2 },
   { ids: ['match', 'anagram', 'memory', 'hangman', 'sort'], take: 2 },
@@ -28576,6 +28580,7 @@ const HOME_TIPS = [
   ['Ballar doskasi', 'Chorak oxiridagi takrorlash darsini «Ballar doskasi» bilan o‘tkazing: jamoalar 10 dan 50 ballgacha savollarni o‘zi tanlaydi.'],
   ['So‘z o‘yinlari', 'Krossvord, So‘ztop, Yettilik, Guruhlar va Tugunlar — mavzu so‘zlari bilan. Darsning oxirgi 7 daqiqasi uchun qulay.'],
   ['Sinf tinchligi', 'Guruh ishida quloq tugmasi bilan shovqin o‘lchagichini yoqing — 30 soniya jimlik sinf maskotiga yulduz beradi.'],
+  ['Gap laboratoriyasi', 'Ona tili o‘yinlari ichida «Gap laboratoriyasi» bor: bloklardan gap tuzing yoki bo‘laklarni bo‘yang — oxirida gap daraxti va tagiga chizish belgilari chiqadi.'],
   ['Katta soat', 'Sarlavhadagi soatni bosing — katta siferblat va taymer chiqadi. Mustaqil ish vaqtini proyektorda ko‘rsating.'],
 ];
 
@@ -35889,6 +35894,7 @@ function PlayScreen({ game, topic, teams, turn, award, nextTurn, adjust, gameKey
         {WG_GAME_VIEWS[game.id] && (() => { const View = WG_GAME_VIEWS[game.id]; return <View key={gameKey} {...props} data={wordGameData(topic)} teamName={teams[turn]?.name} kit={WG_KIT} />; })()}
         {game.id === 'stations' && <StationsGame key={gameKey} {...props} teams={teams} turn={turn} updateTeams={updateTeams} />}
         {game.id === 'board' && <BoardGame key={gameKey} {...props} teamName={teams[turn]?.name} />}
+        {game.id === 'gaplab' && <GapLabGame key={gameKey} {...props} grade={ONA_GRADE.get(topic) || 8} teamName={teams[turn]?.name} kit={WG_KIT} />}
       </div>
     </div>
   );

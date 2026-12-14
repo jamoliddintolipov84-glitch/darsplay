@@ -21,7 +21,10 @@ export const NEWS_CHANNEL = 'dars_play';
 export const NEWS_CHANNEL_URL = `https://t.me/${NEWS_CHANNEL}`;
 
 export const SITE_NEWS = [
-  { id: 'ad5-full', date: '2026-12-14', cat: 'dars', subj: 'adabiyot', grades: [5], top: true,
+  { id: 'gaplab', date: '2026-12-14', cat: 'oyin', subj: 'ona-tili', grades: [5, 6, 7, 8, 9, 10], top: true,
+    title: '«Gap laboratoriyasi» — gap bo‘laklari ko‘z oldingizda',
+    text: 'Ona tilining barcha sinflarida yangi o‘yin: havoda suzib yurgan 3D bloklardan gap tuziladi yoki har bir so‘z o‘z bo‘lagi rangiga bo‘yaladi. To‘g‘ri javobdan keyin tagiga maktabdagi belgilar chiziladi va gap daraxti o‘sib chiqadi — kesimdan so‘roqlar beriladi.' },
+  { id: 'ad5-full', date: '2026-12-14', cat: 'dars', subj: 'adabiyot', grades: [5],
     title: 'Adabiyot 5-sinf — 68 dars, yil to‘liq',
     text: 'Yillik rejaning hamma darslari tayyor: xalq ertaklari, hadislar, Navoiy hikoyatlari, Bobur ruboiylari, Kipling, Rodari, masallar va komiks loyihasi. BSB va CHSB darslari ham bor.' },
   { id: 'partalar', date: '2026-12-14', cat: 'imkoniyat',
