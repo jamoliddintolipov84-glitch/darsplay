@@ -26593,7 +26593,9 @@ function LoginScreen({ onLogin, onGuest }) {
         </div>
 
         {/* Mavzular lentasi */}
-        <div className="relative border-y border-line bg-paper/70 py-6">
+        <div className="relative bg-paper/70 py-6">
+          <div className="dp-adras absolute inset-x-0 top-0" aria-hidden="true" />
+          <div className="dp-adras absolute inset-x-0 bottom-0" aria-hidden="true" />
           <div className="mb-4 text-center text-sm font-black uppercase tracking-[0.2em] text-slate-400">Darslikdagi har bir mavzu — tayyor dars</div>
           <TopicMarquee />
         </div>
@@ -26758,7 +26760,8 @@ function LoginScreen({ onLogin, onGuest }) {
       </section>
 
       {/* Kirish */}
-      <section id="kirish" className="scroll-mt-24 relative overflow-hidden border-t border-line bg-blue-800 px-4 py-14 md:px-8 md:py-20">
+      <section id="kirish" className="scroll-mt-24 relative overflow-hidden bg-blue-800 px-4 py-14 md:px-8 md:py-20">
+        <div className="dp-adras absolute inset-x-0 top-0 z-10" aria-hidden="true" />
         <div className="dp-girih pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-950/80 via-transparent to-firuza-700/40" />
         <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow absolute -bottom-36 -left-28" opacity={0.5} />
@@ -28783,7 +28786,7 @@ function StarsCard({ loadSchoolResults, schoolClasses, onCeremony }) {
   const top = stars?.students.slice(0, 5) || [];
   return (
     <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
-      <div className="dp-banner px-5 pb-6 pt-4">
+      <div className="dp-banner dp-banner-sm px-5 pb-6 pt-4">
         <div className="relative flex items-center gap-2">
           <Medal size={24} className="text-amber-300" />
           <h2 className="flex-1 text-xl font-black">{mode === 'week' ? 'Haftaning' : 'Oyning'} yulduzlari</h2>
@@ -28908,7 +28911,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {recent.length === 0 && books.length > 0 && (
-            <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
+            <section className="dp-sticker dp-stitch relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
               <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Rocket size={24} className="text-anor-500" /> Birinchi darsni boshlang</h2>
               <p className="mt-1 text-base font-semibold text-slate-500">Ochilgan darslaringiz shu yerda «Davom ettirish» ro‘yxati bo‘lib turadi.</p>
               <ol className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -28988,7 +28991,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           {schoolClasses.length > 0 && loadSchoolResults && <StarsCard loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} onCeremony={onCeremony} />}
 
           <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
-            <div className="dp-banner px-5 pb-5 pt-4">
+            <div className="dp-banner dp-banner-sm px-5 pb-5 pt-4">
               <h2 className="flex items-center gap-2 text-xl font-black"><Trophy size={22} className="text-amber-300" /> Sinflar reytingi</h2>
               <p className="mt-0.5 text-sm font-semibold text-blue-100">Maskot yulduzlari bo‘yicha • sinfni bosing — natijalar tarixi</p>
             </div>
@@ -28996,13 +28999,13 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
               {classes.length ? (() => {
                 const ranked = [...classes].map((c) => ({ c, xp: mascotOf(c.id).xp || 0 })).sort((a, b) => b.xp - a.xp || a.c.grade - b.c.grade);
                 const top = Math.max(1, ranked[0].xp);
-                const medal = ['bg-amber-400 text-ink', 'bg-slate-300 text-ink', 'bg-anor-400 text-white'];
+                const medal = ['dp-lagan text-ink [--lg-c:#E8C673] [--lg-r:#2E4FA0]', 'dp-lagan text-ink [--lg-c:#E2E6EE] [--lg-r:#1E7A6E]', 'dp-lagan text-white [--lg-c:#DC7468] [--lg-r:#B3263E]'];
                 return (
                   <ol className="space-y-2">
                     {ranked.slice(0, 5).map(({ c, xp }, n) => (
                       <li key={c.id}>
                         <button type="button" onClick={() => onClassResults?.(c)} className="group flex w-full items-center gap-3 rounded-2xl bg-paper px-3 py-2.5 text-left ring-1 ring-line transition hover:ring-amber-300">
-                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${medal[n] || 'bg-ganch text-slate-500'}`}>{n + 1}</span>
+                          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-black ${medal[n] || 'bg-ganch text-slate-500'}`}>{n + 1}</span>
                           <span className="min-w-0 flex-1">
                             <span className="flex items-baseline justify-between gap-2"><span className="truncate text-base font-black text-ink">{classLabel(c)} sinf</span><span className="shrink-0 text-sm font-black tabular-nums text-slate-600">{xp} ⭐</span></span>
                             <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-ganch"><span className="block h-full rounded-full bg-gradient-to-r from-firuza-500 to-amber-400 transition-all" style={{ width: `${Math.max(4, (xp / top) * 100)}%` }} /></span>
@@ -29023,7 +29026,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           </section>
 
 
-          <section className="relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
+          <section className="dp-stitch relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
             <div className="flex items-start justify-between gap-2">
               <h2 className="flex items-center gap-2 text-lg font-black text-ink"><Lightbulb size={22} className="shrink-0 text-amber-600" /> Kun maslahati: {tip[0]}</h2>
               <div className="flex shrink-0 gap-1">
@@ -30792,7 +30795,7 @@ function GameTile({ g, n, onPick, big = false, locked, onLocked }) {
     <button type="button" data-tilt onClick={() => (locked ? onLocked?.(g) : onPick(g.id))}
       className={`group relative flex flex-col overflow-hidden rounded-[1.6rem] bg-white text-left ring-1 ring-line transition hover:-translate-y-1 hover:shadow-[0_24px_44px_-22px_rgba(27,36,64,.55)] ${big ? '' : ''}`}>
       <div className={`relative flex items-center justify-between overflow-hidden ${big ? 'h-32 px-6' : 'h-24 px-5'}`} style={{ background: gameGrad(g) }}>
-        <span className="dp-girih pointer-events-none absolute inset-0 opacity-40" />
+        <span className="dp-ikat-soft pointer-events-none absolute inset-0" />
         <span className={`pointer-events-none absolute -right-6 -bottom-8 text-white/10 transition group-hover:scale-110`}><I size={big ? 150 : 110} /></span>
         <span className={`relative flex items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm transition group-hover:scale-110 ${big ? 'h-16 w-16' : 'h-12 w-12'}`}><I size={big ? 34 : 26} /></span>
         {n && <span className="dp-hand relative text-5xl leading-none text-white/80">{n}</span>}
@@ -36731,7 +36734,7 @@ export default function DarsPlayApp() {
         />
       )}
 
-      {safeStep !== 'login' && <footer className="relative bg-paper pb-5 pt-7 text-center text-base font-semibold text-slate-500"><div className="dp-atlas-thin absolute inset-x-0 top-0" aria-hidden="true" />
+      {safeStep !== 'login' && <footer className="relative bg-paper pb-5 pt-7 text-center text-base font-semibold text-slate-500"><div className="dp-adras absolute inset-x-0 top-0" aria-hidden="true" />
         <span className="inline-flex items-center gap-2"><School size={18} /> Dars play — O‘zbekiston maktablari uchun interaktiv darslar</span>
         <span className="mx-3">•</span>
         <span className="inline-flex items-center gap-2"><GraduationCap size={18} /> Ona tili va adabiyot • {readyGradeSpan()}</span>
