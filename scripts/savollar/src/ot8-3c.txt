@@ -1,0 +1,106 @@
+@suniy-tillar
+>slide Chuqurroq: til turlarini farqlaymiz | 🌍
+>text Bitta til bir vaqtda bir necha vazifani bajarishi mumkin. O'zbek tili o'zbeklar uchun — ona tili va milliy til, O'zbekistonda — davlat tili. Ingliz tili inglizlar uchun ona tili, biz uchun — chet tili, dunyo miqyosida — dunyo tili.
+>card 🏠 | Ona tili | Inson go'daklikdan o'rgangan, fikrlaydigan tili.
+>card 🏛️ | Davlat tili | Qonun bilan ish yuritish tili deb belgilangan.
+>card 🌐 | Dunyo tili | Xalqaro muloqotda keng qo'llanadi.
+>card 🛠️ | Sun'iy til | Ataylab yaratilgan yordamchi til: esperanto, volapyuk, solresol.
+>memo Nega sun'iy tillar ommalashmadi? :: Ularning ona tili sifatida gapiradigan xalqi, ming yillik tarixi, adabiyoti va qo'shiqlari yo'q.
+>list Esperanto — 1887-yil, L. Zamenhof; nomi «umidvor».;; Volapyuk — XIX asr oxiri, nemis ruhoniysi Yoxann Shleyer.;; Solresol — musiqa notalari asosida.
+Dunyoda taxminan nechta tirik til bor? | 7000 dan ortiq | 700 ga yaqin | 70 ga yaqin | 70 000 dan ortiq
+Sun'iy til loyihalari soni qancha? | 300 dan ortiq | 30 ga yaqin | 3000 dan ortiq | 3 ta
+Temur va Oydinoyning savoli qaysi? | Nima uchun insonlar bitta tilda gaplashishmaydi? | Tillar qachon paydo bo'lgan? | Eng qiyin til qaysi? | Ingliz tilini qanday o'rganish mumkin?
+Dunyoda tillar ko'p bo'lishining sabablaridan biri qaysi? | xalqlar bir-biridan uzoqda, alohida rivojlangan | hamma bir tilda gapirgan | tillar taqiqlangan | kitoblar kam
+Vaqt o'tishi bilan tilda nima yuz beradi? | bir tildan bir necha til paydo bo'lishi mumkin | til o'zgarmaydi | barcha tillar birlashadi | til yo'qoladi
+Sun'iy til nima? | odamlar tomonidan ataylab yaratilgan til | tabiiy shakllangan til | qadimgi til | sheva
+Sun'iy til yaratishga intilish nima sababdan kuchaygan? | globallashuv kuchaygani sababli | urushlar sababli | kitoblar ko'paygani sababli | tillar kamaygani sababli
+Solresol nimaga asoslangan? | musiqa notalariga | raqamlarga | ranglarga | lotin alifbosiga
+Solresolda qaysi bo'g'inlar ishlatiladi? | do, re, mi, fa, sol, lya, si | a, b, d, e | bir, ikki, uch | alfa, beta, gamma
+Volapyukka kim asos solgan? | Yoxann Shleyer | L. Zamenhof | Jan Fransua Sudr | Otto Yespersen
+Volapyuk qachon yaratilgan? | XIX asr oxirida | XVII asr boshida | XX asr oxirida | XVIII asr o'rtasida
+Yoxann Shleyer kim bo'lgan? | nemis ruhoniysi | polshalik shifokor | fransuz musiqachisi | ingliz olimi
+Esperanto qachon yaratilgan? | 1887-yilda | 1787-yilda | 1987-yilda | 1880-yilda
+Esperantoni kim yaratgan? | L. Zamenhof | Yoxann Shleyer | Jan Sudr | Eshqobil Shukur
+Zamenhof qaysi kasb egasi bo'lgan? | shifokor | ruhoniy | musiqachi | muhandis
+Zamenhof qayerlik bo'lgan? | polshalik | nemis | fransuz | ingliz
+«Esperanto» so'zi qanday ma'noni beradi? | umidvor | do'stlik | tinchlik | yagona
+Qaysi sun'iy til eng mashhur deb hisoblanadi? | esperanto | volapyuk | solresol | noval
+Solresol, volapyuk va esperantoning umumiy maqsadi nima? | xalqaro yordamchi til yaratish | yashirin til yaratish | she'riy til yaratish | qadimgi tilni tiklash
+Qaysi biri sun'iy til loyihasi emas? | o'zbek tili | interlingva | oksidental | noval
+Qaysi biri sun'iy til loyihasi? | universal glot | arab tili | ispan tili | xitoy tili
+Sun'iy tillarning keng tarqalmaganiga sabab qaysi? | madaniy merosi deyarli yo'q | o'rganish juda oson | alifbosi yo'q | ular taqiqlangan
+Tabiiy tilga xos belgi qaysi? | ming yillik tarixi bor | bir kishi yaratgan | madaniy merosi yo'q | ona tili sifatida hech kim gapirmaydi
+Sun'iy tilga xos belgi qaysi? | bir kishi yoki guruh yaratgan | millionlab ona tili sifatida gapiradi | ming yillik tarixi bor | adabiyoti boy
+Qaysi tilda millionlab odamlar ona tili sifatida gapiradi? | tabiiy tilda | sun'iy tilda | volapyukda | solresolda
+Sun'iy til ishlatilgan sari nima seziladi? | sun'iyligi | jonliligi | qadimiyligi | ohangdorligi
+Muayyan xalqning umumiy aloqa vositasi bo'lgan til qanday ataladi? | milliy til | sun'iy til | chet tili | dunyo tili
+Mamlakatda ish yuritish uchun rasmiy belgilangan til qanday ataladi? | davlat tili | milliy til | dunyo tili | sun'iy til
+Keng tarqalgan, xalqaro muloqot tili qanday ataladi? | dunyo tili | davlat tili | milliy til | ona tili
+Tabiiy tillar o'rnida qo'llanadigan yordamchi til qanday ataladi? | sun'iy til | chet tili | dunyo tili | milliy til
+Ona tili bo'lmagan, o'rganiladigan til qanday ataladi? | chet tili | milliy til | davlat tili | sun'iy til
+O'zbekiston Respublikasining davlat tili qaysi? | o'zbek tili | rus tili | ingliz tili | qoraqalpoq tili
+Qaysi til dunyo tili hisoblanadi? | ingliz tili | volapyuk | solresol | esperanto
+Qaysi til dunyo tillaridan biri? | arab tili | esperanto | volapyuk | oksidental
+Qaysi til dunyo tillaridan biri? | ispan tili | solresol | noval | volapyuk
+Maktabda o'rganiladigan ingliz tili o'zbek o'quvchi uchun qanday til? | chet tili | ona tili | davlat tili | milliy til
+O'zbek tili o'zbeklar uchun qanday til? | milliy til, ona tili | chet tili | sun'iy til | dunyo tili
+«Esperanto tilida bir necha yuz ming kishi gaplasha oladi» gapida esperanto qanday til? | sun'iy til | davlat tili | milliy til | chet tili
+«O'zbek tili — O'zbekiston Respublikasining ... tili». Bo'sh o'rin? | davlat | sun'iy | chet | dunyo
+«Ingliz tili bugun eng keng tarqalgan ... tillaridan biri». Bo'sh o'rin? | dunyo | davlat | sun'iy | milliy
+Globallashuv nimani anglatadi? | dunyo mamlakatlari o'rtasida aloqalar kuchayishi | mamlakatlarning ajralishi | urush | tillarning yo'qolishi
+«Yordamchi til» deganda nima tushuniladi? | xalqaro muloqot uchun qo'shimcha til | ona tilining o'rnini bosuvchi til | sheva | yozuvsiz til
+Interlingva qanday til? | sun'iy til loyihasi | tabiiy til | qadimgi til | sheva
+Qaysi juftlikda sun'iy til va uning asoschisi to'g'ri ko'rsatilgan? | esperanto — Zamenhof | volapyuk — Zamenhof | esperanto — Shleyer | solresol — Shleyer
+Qaysi juftlikda sun'iy til va uning asosi to'g'ri ko'rsatilgan? | solresol — musiqa notalari | solresol — raqamlar | esperanto — notalar | volapyuk — ranglar
+Audiomatn nima haqida? | sun'iy tillar haqida | dunyo tillari reytingi haqida | o'zbek tili tarixi haqida | ingliz tilini o'rganish haqida
+Nega bitta umumiy tilga o'tish oson emas? | har bir xalq o'z tilini, madaniyatini qadrlaydi | tillar juda o'xshash | hamma ingliz tilini biladi | kitoblar yetarli emas
+Til va madaniyat o'rtasidagi bog'liqlik qanday? | til — madaniyatning saqlovchisi va ifodasi | bog'liqlik yo'q | til madaniyatni yo'q qiladi | madaniyat tilsiz bo'ladi
+Tabiiy til qanday rivojlanadi? | jonli, tabiiy ravishda | qonun bilan | bir kishi buyrug'i bilan | rivojlanmaydi
+«Tirik til» deganda nima tushuniladi? | hozir gaplashiladigan til | o'lik til | sun'iy til | yozuvsiz til
+Qaysi til o'lik til hisoblanadi? | lotin tili (kundalik muloqotda) | ingliz tili | o'zbek tili | arab tili
+Dunyo tillarining ko'p bo'lishi insoniyatga nima beradi? | madaniy xilma-xillik, boy meros | faqat qiyinchilik | hech narsa | urush
+Esperanto so'zi qanday tuzilmali? | «umid qiluvchi» ma'nosidagi so'z | ikki so'zdan juft so'z | qisqartma | raqamli kod
+Sun'iy tillar «xalqaro» bo'lishi uchun nimaga intilgan? | hamma uchun oson va umumiy bo'lishga | yashirin bo'lishga | murakkab bo'lishga | faqat bir xalqqa xos bo'lishga
+Qaysi gapda til turi to'g'ri ko'rsatilgan? | Men uchun ingliz tili — chet tili. | Men uchun ingliz tili — davlat tili. | O'zbek tili — sun'iy til. | Esperanto — milliy til.
+Qaysi gapda xato bor? | Esperanto — O'zbekistonning davlat tili. | Esperanto — sun'iy til. | O'zbek tili — davlat tili. | Ingliz tili — dunyo tili.
+Davlat tili haqidagi qonun nimani belgilaydi? | ish yuritish, rasmiy hujjatlar tilini | uyda gaplashish tilini | qo'shiqlar tilini | sheva so'zlarini
+«Chet» so'zi «chet tili» birikmasida qanday ma'noda? | boshqa, xorijiy | yon, qirra | chekka | uzoq qishloq
+«Xorijiy til» qaysi birikmaga ma'nodosh? | chet tili | ona tili | davlat tili | milliy til
+Bir kishi bir nechta tilni bilsa, qanday ataladi? | poliglot | lingvist | muharrir | tarjimon
+Tillarni o'rganadigan fan qanday ataladi? | tilshunoslik | adabiyotshunoslik | tarix | geografiya
+Tilshunos olim qanday ataladi? | lingvist | geolog | biolog | astronom
+Volapyuk so'zi taxminan nimani anglatadi? | «dunyo tili» | «umidvor» | «musiqa» | «do'stlik»
+Qaysi so'z sun'iy tilning nomi emas? | lotincha | esperanto | volapyuk | interlingva
+Sun'iy tilda nima deyarli yo'q? | ona tili sifatida gapiradigan xalq | grammatika | alifbo | lug'at
+Ming yillik tarixga ega til qaysi? | o'zbek tili | esperanto | volapyuk | solresol
+Tillar ko'pligini qaysi fan sohasi tushuntiradi? | tarix va geografiya | matematika | kimyo | fizika
+Esperantoda gaplashuvchilar taxminan qancha? | bir necha yuz ming | bir necha milliard | bir necha o'n | hech kim
+«Sun'iy» so'zining zid ma'nolisi qaysi? | tabiiy | soxta | yasama | qalbaki
+«Sun'iy» so'zining ma'nodoshi qaysi? | yasama | tabiiy | jonli | asl
+Qaysi til ham milliy, ham davlat tili bo'lishi mumkin? | o'zbek tili (O'zbekistonda) | esperanto | volapyuk | solresol
+Til turlari qaysi mezonga ko'ra ajratilgan? | jamiyatdagi vazifasiga ko'ra | so'zlar soniga ko'ra | alifbosiga ko'ra | yoshiga ko'ra
+Dunyo tillari tarkibiga qaysilar kiradi? | ingliz, ispan, arab | esperanto, volapyuk | solresol, noval | oksidental, interlingva
+Qaysi gapda «ona tili» to'g'ri ma'noda? | Bola ona tilida birinchi so'zini aytdi. | Ona tili — sun'iy til. | Ona tili maktabda chet til sifatida o'qitiladi. | Ona tili onaning tili emas.
+Nega o'zbek tilini e'zozlash kerak? | u xalqimizning tarixi va madaniyatini saqlaydi | u eng oson til | u sun'iy til | u yangi til
+Sun'iy til loyihalari nima uchun «loyiha» deb ataladi? | ular reja sifatida yaratilib, to'liq hayotga kirmagan | ular qadimiy | ular taqiqlangan | ular milliy
+Bugungi kunda xalqaro muloqotda eng ko'p ishlatiladigan til qaysi? | ingliz tili | esperanto | volapyuk | lotin tili
+«Lingua franca» deganda nima tushuniladi? | turli xalqlar muloqot qiladigan umumiy til | fransuz tili | o'lik til | sheva
+Tillar o'rtasidagi muloqotni nima osonlashtiradi? | tarjima va chet tillarini o'rganish | tillarni taqiqlash | bitta tilni majburlash | hech narsa
+O'zbek tilida «sun'iy til» so'zidagi «sun'» o'zagi nimani bildiradi? | yasash, ijod | tabiat | quyosh | suv
+Qaysi tilda yozilgan kitoblar ko'p, sun'iy tildami yoki tabiiy tildami? | tabiiy tilda | sun'iy tilda | teng | hech birida
+Qaysi tilda so'zlashuvchilar soni eng ko'p (darslik diagrammasiga ko'ra)? | ingliz tili | esperanto | o'zbek tili | volapyuk
+O'zbek tili qaysi tillar oilasiga kiradi? | turkiy | slavyan | roman | german
+Qaysi til o'zbek tiliga qardosh? | qozoq tili | ingliz tili | ispan tili | xitoy tili
+Qaysi tillar turkiy tillar oilasiga kiradi? | o'zbek, qozoq, turk | ingliz, nemis | rus, polyak | arab, ibroniy
+«Sun'iy til» va «tabiiy til» farqini nima belgilaydi? | yaratilish usuli | so'zlar soni | yozuv turi | qaysi qit'ada ekani
+Esperanto qaysi asrda yaratilgan? | XIX asrda | XVIII asrda | XX asrda | XVII asrda
+Davlat tili maqomini qaysi hujjat belgilaydi? | Konstitutsiya va «Davlat tili haqida»gi qonun | maktab nizomi | gazeta | lug'at
+«Qardosh tillar» deganda nima tushuniladi? | kelib chiqishi umumiy tillar | sun'iy tillar | o'lik tillar | dunyo tillari
+Sun'iy tillarni o'rganish qiyinmi? | grammatikasi sodda qilib yaratilgan | juda qiyin, qoidasi ko'p | alifbosi yo'q | tovushsiz
+«Ona tili» tushunchasi qanday ta'riflanadi? | inson go'dakligidan o'zlashtirgan, fikrlaydigan til | maktabda o'rganilgan chet til | sun'iy til | davlat belgilagan til
+Bir mamlakatda nechta davlat tili bo'lishi mumkin? | bitta yoki bir nechta | faqat bitta | hech qancha | faqat uchta
+Qaysi muloqot usuli tilsiz ham tushunarli? | imo-ishora | xat | kitob | radio
+Dunyo tillari soni nima sababdan kamaymoqda? | kichik xalqlar tillari unutilib bormoqda | yangi tillar ko'paymoqda | sun'iy tillar o'rnini bosmoqda | hech qanday sababsiz
+Tilni saqlab qolishning eng yaxshi yo'li qaysi? | unda gaplashish, o'qish va yozish | uni taqiqlash | uni unutish | faqat lug'atda qoldirish
+Sun'iy tillar haqidagi audiomatn qaysi manbadan tinglanadi? | RTM QR havolasi | radio | televizor | gazeta
+Qaysi sun'iy til XIX asrda yaratilmagan? | interlingva (XX asr) | esperanto | volapyuk | solresol

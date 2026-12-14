@@ -1,0 +1,106 @@
+@afisha-taqdimot
+>slide Chuqurroq: afisha taqdimotini mashq qilamiz | 🎬
+>text Taqdimot — afishani «tirik» qilish. Afishadagi har bir blokni ko'rsatib, uni bir-ikki gap bilan izohlang. Oxirida chorlov jumlasini his-hayajon bilan ayting.
+>card 1️⃣ | Maqsad | «Bu afisha orqali tumanimizga sayyohlarni chorlamoqchiman.»
+>card 2️⃣ | Izchillik | Sarlavha → joylar → ramz → chorlov tartibida.
+>card 3️⃣ | Ohang | Mavzuga mos: g'urur, iliqlik, hayajon.
+>card 4️⃣ | Tana tili | Tik turish, ko'z aloqasi, afisha tomonga yonboshlab ko'rsatish.
+>memo 8 mezon × 10 ball = 80 ball :: Mavzuni tushunish, dalil, talaffuz, ma'lumot muhimligi, tana tili, ohang, logotip, diqqatni tortuvchi jumlalar.
+>list Doskaga orqa o'girmang — tinglovchi bilan aloqa uziladi.;; Cho'ntakka qo'l solish, chayqalish — beparvolik belgisi.;; Juda tez va past ovozda gapirish tinglashni qiyinlashtiradi.
+Afishaga nimani albatta kiritish kerak? | hududdagi diqqatga sazovor joylar rasmini | aholi sonini | ob-havo ma'lumotini | telefon raqamlarni
+Afisha qaysi jumla bilan yakunlanadi? | undov mazmunidagi chorlov jumlasi bilan | savol bilan | statistika bilan | manba bilan
+Afisha uchun ramzni qanday tanlash kerak? | hudud uchun maxsus logotip o'ylab topish | boshqa shaharnikini olish | ramz kerak emas | faqat harf yozish
+Afishaga qanday ma'lumot yoziladi? | eng muhim, qiziqarli faktlar | barcha raqamlar | tarixiy sanalar ro'yxati | ma'muriy ma'lumotlar
+Afisha rejasida kirish qismi qanday bo'ladi? | bir obrazli gap | uzun ro'yxat | savol-javob | jadval
+Afisha rejasida nechta joy tavsifi tavsiya etiladi? | 3–4 ta | 1 ta | 10–12 ta | 20 ta
+Namuna afisha sarlavhasi qaysi? | «Mening tumanim — g'ururim» | «Tuman statistikasi» | «Hisobot» | «Ma'lumotnoma»
+Qaysi jumla chorlov jumlasi? | Keling, ko'ring, hayratlaning! | Tumanimizda 50 ming aholi bor. | Tuman 1926-yilda tashkil etilgan. | Iqlimi kontinental.
+Qaysi jumla chorlov jumlasi? | Qadimiy shahar sizni kutmoqda! | Shahar maydoni katta. | Shaharda zavod bor. | Shahar shimolda.
+Qaysi jumla chorlov jumlasi? | Bir marta ko'rgan — bir umr unutmaydi! | Bu yerda daryo oqadi. | Tumanda maktablar ko'p. | Yo'llar asfaltlangan.
+Taqdimot boshida nima aytiladi? | taqdimotni yaratishdan maqsad | baholash natijasi | xulosa | minnatdorlik
+Taqdimotda izchillik nimani bildiradi? | har bir detalni tartib bilan izohlash | tartibsiz gapirish | faqat xulosani aytish | detallarni tashlab ketish
+Taqdimotda ohang qanday bo'lishi kerak? | mavzuga mos | doim baland | doim past | bir xil zerikarli
+Taqdimotda talaffuz qanday bo'lishi kerak? | adabiy talaffuz me'yorlariga mos | sheva bilan | tez va noaniq | shivirlab
+Tana tiliga nima kiradi? | ko'z aloqasi, yuz ifodasi, imo-ishora | so'z boyligi | imlo | tinish belgilari
+Tana tiliga nima kirmaydi? | imlo qoidalari | ko'z aloqasi | imo-ishora | gavdani tik tutish
+Taqdimotda qaysi holat noto'g'ri? | faqat qog'ozga qarab o'qish | tinglovchilarga qarab gapirish | tik turish | aniq gapirish
+Taqdimotda qaysi holat to'g'ri? | yonboshlab turib afishani ko'rsatish | doskaga orqa o'girib gapirish | qo'lni cho'ntakka solish | chayqalish
+«Qo'lni cho'ntakka solish, chayqalish» o'rniga nima qilish kerak? | tik va erkin turish | o'tirib olish | afishani yopish | jim turish
+«Doskaga orqa o'girib gapirish» o'rniga nima qilish kerak? | yonboshlab turib afishani ko'rsatish | doskaga yuzlanib gapirish | xonadan chiqish | ko'zni yumish
+«Juda tez va past ovozda» gapirish o'rniga qanday gapirish kerak? | aniq, tushunarli, mavzuga mos ohangda | yanada tez | baqirib | shivirlab
+Baholash jadvalida nechta mezon bor? | 8 ta | 5 ta | 10 ta | 6 ta
+Har bir mezon necha ball bilan baholanadi? | 10 ball | 5 ball | 20 ball | 100 ball
+Jami eng yuqori ball qancha? | 80 | 100 | 50 | 60
+Baholash mezonlaridan biri qaysi? | adabiy talaffuz | chiroyli kiyinish | ovoz balandligi | qog'oz sifati
+Baholash mezonlaridan biri qaysi? | logotip va uning talabga mosligi | afisha narxi | rasm o'lchami | muallif yoshi
+Baholash mezonlaridan biri qaysi? | fikrni dalil bilan asoslash | ko'p gapirish | tez gapirish | kulib turish
+Baholash mezonlaridan biri qaysi? | diqqatni tortuvchi jumlalar | so'z soni | harflar rangi | sahifa raqami
+Baholash mezonlaridan biri qaysi? | ma'lumotning muhimligi | ma'lumotning uzunligi | qog'oz turi | qalam rangi
+«Mavzuni to'g'ri tushunish» mezoni nimani tekshiradi? | afisha hudud haqida ekanini, maqsadga mosligini | ovoz balandligini | kiyimni | yozuvni
+«Mavzuga mos ohang» mezoni nimani tekshiradi? | nutq intonatsiyasining mavzuga mosligini | rasm ranglarini | logotipni | imloni
+Taqdimotda ko'z bilan aloqa nima beradi? | tinglovchi bilan bog'lanish, ishonch | charchoq | uyatchanlik | noaniqlik
+Gavdani tik tutish nimani bildiradi? | o'ziga ishonch va hurmatni | dangasalikni | qo'rquvni | befarqlikni
+Imo-ishora taqdimotda nima uchun kerak? | fikrni kuchaytirish va ko'rsatish uchun | tinglovchini chalg'itish uchun | vaqt o'tkazish uchun | kerak emas
+Afishani taqdim etishning to'g'ri tartibi qaysi? | maqsad → sarlavha → joylar → ramz → chorlov | chorlov → ramz → maqsad → sarlavha | ramz → joylar → maqsad → chorlov | joylar → chorlov → maqsad → ramz
+Taqdimot so'ngida nima qilish odobga kiradi? | tinglovchilarga minnatdorlik bildirish | jim ketish | baho so'rash | boshqani tanqid qilish
+Sinfdoshning afishasini baholashda nimaga e'tibor beriladi? | belgilangan mezonlarga | do'stlikka | kiyimiga | ismiga
+Afishada logotip qanday bo'lishi kerak? | sodda va hududga aloqador | murakkab va chalkash | boshqa shaharniki | faqat matnli
+Afishaga qaysi rasm mos? | tumandagi tarixiy obida yoki tabiat manzarasi | tasodifiy rasm | boshqa davlat rasmi | qora fon
+Afisha tayyorlashning birinchi qadami qaysi? | hududdagi diqqatga sazovor joylarni aniqlash | chorlov yozish | baho qo'yish | taqdim etish
+Undov mazmunidagi jumla oxirida qaysi belgi qo'yiladi? | undov belgisi | nuqta | so'roq belgisi | vergul
+«Hayratlaning!» so'zi qanday shaklda? | buyruq-istak, II shaxs ko'plik | o'tgan zamon | kelasi zamon | sifatdosh
+«Kutmoqda» so'zi qanday zamonni bildiradi? | hozirgi zamon (davomli) | o'tgan zamon | kelasi zamon | buyruq
+Afisha matnida qanday gaplar ko'p ishlatiladi? | undov va buyruq-chorlov gaplar | faqat so'roq gaplar | faqat darak gaplar | uzun qo'shma gaplar
+Taqdimotda «intonatsiya» so'zining ma'nosi qaysi? | ohang, ovoz ko'tarilib-pasayishi | so'z boyligi | imlo | yozuv
+Taqdimotda tinglovchi diqqatini qanday saqlash mumkin? | savol berib, ko'z aloqasini saqlab | bir xil ohangda | qog'ozga qarab | shoshib gapirib
+Afisha haqida «Fikrni dalil bilan asoslash» mezoni nimani talab qiladi? | joyning qiziqligini fakt va misol bilan ko'rsatish | ko'p rasm qo'yish | baland gapirish | qisqa gapirish
+Qaysi jumla taqdimot maqsadini bildiradi? | Ushbu afisha orqali tumanimizning go'zal joylarini tanishtirmoqchiman. | Mana afisha. | Hammasi shu. | Bilmadim.
+Afisha taqdimotida ovoz qanday bo'ladi? | aniq va eshitarli | juda past | juda baland, baqirgan | shivirlagan
+Afishada nechta asosiy qism bor (rasm, ramz, ma'lumot, chorlov)? | 4 ta | 2 ta | 6 ta | 8 ta
+Taqdimotchi o'zini qanday tutishi kerak? | xotirjam, ishonchli | asabiy | uyatchan | befarq
+Taqdimotda ortiqcha harakatlar nimaga olib keladi? | tinglovchini chalg'itadi | diqqatni jalb qiladi | nutqni boyitadi | ishonchni oshiradi
+Afishadagi chorlov jumlasi nima maqsadda? | o'quvchini harakatga undash | statistika berish | xulosa chiqarish | tanqid qilish
+Hududingiz afishasiga qaysi ma'lumot ko'proq mos? | Qadimiy karvonsaroy hali ham saqlangan. | Tumanda 12 ta yo'l bor. | Tumanda shamol tezligi 5 m/s. | Yillik yog'in 300 mm.
+«Adabiy talaffuz» deganda nima tushuniladi? | adabiy til me'yorlariga mos talaffuz | sheva talaffuzi | chet tili talaffuzi | tez gapirish
+Taqdimotda qaysi xato ko'p uchraydi? | matnni yodlab, robotdek aytish | rejaga qarab gapirish | tinglovchiga qarash | tik turish
+«Tana tili» so'zsiz nimani ifodalaydi? | munosabat va his-tuyg'uni | imlo qoidalarini | raqamlarni | sanalarni
+Yuz ifodasi taqdimotda qanday bo'lishi kerak? | mavzuga mos, samimiy | doim jiddiy-qovog'i solingan | doim kulgili | ifodasiz
+Baholash jadvalidan foydalanish nima uchun kerak? | xolis va adolatli baholash uchun | do'stga yuqori baho berish uchun | vaqtni o'tkazish uchun | taqdimotni qisqartirish uchun
+Afisha va taqdimot qaysi mavzu bilan bog'liq? | o'z hududini faxr bilan tanishtirish | xorijiy shaharlar | kosmos | sport
+«Afisha tayyorlang» topshirig'i qanday ish? | ijodiy-amaliy ish | test | diktant | imlo mashqi
+Taqdimotda ishonchsizlik belgisi qaysi? | ko'zni yerga tikib, ming'irlab gapirish | tik turish | aniq gapirish | tinglovchiga qarash
+«Gavdani tik tutish» birikmasida «gavda» so'zining ma'nosi qaysi? | tana, qad-qomat | yuz | qo'l | oyoq
+Taqdimotdan keyin sinfdoshlar nima qiladi? | mezonlar asosida baholaydi va fikr bildiradi | e'tibor bermaydi | kulib yuboradi | taqdimotni to'xtatadi
+«Diqqatga sazovor joy» birikmasining ma'nosi qaysi? | e'tiborga loyiq, ko'rishga arziydigan joy | taqiqlangan joy | xavfli joy | oddiy joy
+Qaysi so'z «sazovor» so'zining ma'nodoshi? | loyiq, munosib | noloyiq | keraksiz | oddiy
+Qaysi ifoda afishaga xos emas? | «Ushbu ma'lumotnoma rasmiy hisobot uchun tuzilgan.» | «Keling, ko'ring!» | «Sizni kutamiz!» | «Hayratlaning!»
+Afisha taqdimotida «maqsad» qismi qaysi savolga javob beradi? | Nega bu afishani tayyorladim? | Qancha turadi? | Kim chizdi? | Qayerdan sotib olindi?
+Afisha taqdimotida xulosa qismida nima aytiladi? | chorlov va minnatdorlik | yangi mavzu | baholash | tanqid
+Imo-ishora qachon ortiqcha? | so'zga aloqasiz, tinimsiz bo'lsa | ko'rsatish uchun ishlatilsa | o'rinli bo'lsa | fikrni kuchaytirsa
+Taqdimotda vaqtni qanday taqsimlash kerak? | har bir qismga muvozanat bilan | faqat kirishga | faqat xulosaga | umuman o'ylamaslik
+Qaysi xatti-harakat tinglovchiga hurmatni bildiradi? | ularga qarab, aniq gapirish | orqa o'girib turish | telefonga qarash | shoshib tugatish
+Afisha tayyorlashda guruhda ishlash nima beradi? | g'oyalar ko'payadi, vazifalar bo'linadi | janjal | vaqt yo'qotish | hech narsa
+Logotip uchun qaysi g'oya hududga aloqador? | tumandagi mashhur minora tasviri | tasodifiy geometrik shakl | boshqa davlat bayrog'i | multfilm qahramoni
+Afishada matn qanday joylashadi? | qisqa bloklarda, yirik sarlavha bilan | butun sahifada mayda harfda | faqat chekkada | rasmsiz uzun matn
+Afishani taqdim etishda «izohlash» nima? | har bir qismni bir-ikki gap bilan tushuntirish | qismlarni yashirish | faqat o'qib berish | jim ko'rsatish
+Taqdimotni mashq qilish qanday foyda beradi? | ishonch ortadi, xatolar kamayadi | vaqt yo'qoladi | nutq buziladi | foydasi yo'q
+Taqdimotda savolga javob bilmasangiz nima qilasiz? | samimiy tan olib, aniqlab berishga va'da berasiz | yolg'on to'qiysiz | jahl qilasiz | javob bermay ketasiz
+Afisha taqdimotida «ramz» qismida nima tushuntiriladi? | logotip nimani ifodalashi | narx | sana | muallif
+«Ohang» so'zining ma'nodoshi qaysi? | intonatsiya | imlo | tovush harfi | bo'g'in
+Taqdimot oldidan afishani qayerga qo'yish kerak? | hamma ko'radigan joyga | stol ostiga | sumkaga | orqaga
+Afisha taqdimoti qancha davom etgani ma'qul? | 2–3 daqiqa | 30 daqiqa | 1 soat | 10 soniya
+Qaysi so'z «izchil» so'zining ma'nodoshi? | tartibli, ketma-ket | tartibsiz | uzuq-yuluq | chalkash
+Qaysi baholash adolatli hisoblanadi? | barcha mezonlar bo'yicha bir xil talab bilan | faqat do'stga yuqori ball | faqat rasmga qarab | faqat ovozga qarab
+Taqdimotchi tinglovchi bilan qanday aloqa o'rnatadi? | ko'z aloqasi, savol, tabassum | orqa o'girib | shivirlab | yerga qarab
+Taqdimotda nutq sur'ati qanday bo'lishi kerak? | o'rtacha | juda tez | juda sekin | o'zgaruvchan-tartibsiz
+Taqdimotchining ko'zi qayerga qaratiladi? | tinglovchilarga | shiftga | polga | derazaga
+Baholash varag'ida 80 balldan 72 ball olgan o'quvchi natijasi necha foiz? | 90 % | 72 % | 80 % | 85 %
+Baholash varag'ida har bir mezondan 9 ball olgan o'quvchi jami necha ball oladi? | 72 | 80 | 63 | 90
+Qaysi holat «adabiy talaffuz» mezoniga zid? | sheva so'zlarini ko'p ishlatish | aniq talaffuz | to'g'ri urg'u | ravon nutq
+Afishani taqdim etishda «dalil» sifatida nima keltirish mumkin? | obidaning tarixi, mashhurligi haqida fakt | shaxsiy kayfiyat | ob-havo | telefon raqami
+Afisha taqdimotida rasmni ko'rsatganda nima qilinadi? | uni bir-ikki gap bilan izohlash | jim turish | rasmni yashirish | boshqa mavzuga o'tish
+Afisha va taqdimot ishi qaysi ko'nikmani rivojlantiradi? | og'zaki nutq va ijodkorlik | faqat hisoblash | faqat yodlash | faqat yozuv tezligi
+Afisha taqdimotida chorlov jumlasini qanday aytish kerak? | ko'tarinki ohangda, hayajon bilan | past ovozda | savol ohangida | g'amgin ohangda
+«Tinglovchi» so'zi qanday yasalgan? | tingla + v + chi | ting + lovchi | tin + glovchi | tingl + ov + chi
+Taqdimot so'ngida savollarga vaqt ajratish nima beradi? | tinglovchi bilan muloqot, fikr almashish | vaqt yo'qotish | xatoni yashirish | baho pasayishi
+Afishada tumaningiz haqidagi eng qiziq faktni qayerga yozasiz? | ko'zga tashlanadigan joyga, yirik harfda | eng pastga, mayda harfda | orqa tomonga | yozmaysiz

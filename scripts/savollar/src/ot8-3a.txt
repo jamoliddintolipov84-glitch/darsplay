@@ -1,0 +1,106 @@
+@soz-tuzi
+>slide Chuqurroq: so'z tuzilishini aniqlash yo'li | 🧱
+>text So'z turini aniqlash uchun undagi asoslarni sanang. Bitta asos — sodda. Ikki asos birikib bitta tushuncha bersa — qo'shma. Ikki so'z teng huquqli juftlashsa — juft. Bir so'z aynan yoki o'zgarib takrorlansa — takroriy.
+>cmp sodda | kitobxonlik | bitta asos (kitob) + qo'shimchalar
+>cmp qo'shma | toshbaqa, qabul qilmoq | ikki asos — bitta tushuncha
+>cmp juft | ota-ona, ob-havo | ikki teng so'z, chiziqcha bilan
+>cmp takroriy | sekin-sekin, kunda-kunora | bitta so'z takrori
+>memo Ortiqcha qo'shimchadan qoching :: «bejizga» emas «bejiz», «hozirda» emas «hozir», «haqiqatdan» emas «haqiqatan», «barchalarimiz» emas «hammamiz», «ilojisi yo'q» emas «iloji yo'q».
+>list «Har» va son o'zi tegishli so'z yonida turadi: «prezidentning har bir farmoni».;; Majhul nisbat bir marta yasaladi: «o'qilgan», «o'qinilgan» emas.;; Sondan keyingi ot va kesim birlikda bo'ladi: «O'nta talaba keldi».
+Maqola muallifi kim? | Anvar Boboyev | Eshqobil Shukur | Alibek Rustamov | Umid Obidxo'jayev
+Maqola sarlavhasi qanday? | «So'zning tuzi nimada?» | «So'z qudrati» | «Til — boylik» | «So'z san'ati»
+Sarlavhada so'z nimaga qiyoslangan? | taomdagi tuzga | gulga | daryoga | nonga
+Taom tuzsiz bemaza bo'lganidek, so'z qachon ta'sirini yo'qotadi? | o'z o'rnida qo'llanmasa | ko'p ishlatilsa | qisqa bo'lsa | eski bo'lsa
+«So'z bilan ilon inidan, pichoq qinidan chiqadi» qanday hikmat? | xalq naqli | Navoiy misrasi | Qahhor iqtibosi | olim ta'rifi
+«Adabiyot atomdan kuchli» degan kim? | Abdulla Qahhor | Abdulla Qodiriy | G'afur G'ulom | Oybek
+Muallif tilni nimaday e'zozlash kerakligini aytadi? | nonday | gulday | oltinday | suvday
+Maqolada qaysi soha xatolari tanqid qilinadi? | matbuot, teleradio va anjumanlar | qishloq xo'jaligi | sport | savdo
+Muallifning fikricha, eng ko'p uchraydigan jiddiy xato qaysi? | «har» va sonlarni noto'g'ri joyga qo'yish | imlo xatosi | tinish belgisi | chet so'z
+«Har bir prezidentning farmoni» birikmasining to'g'ri shakli qaysi? | prezidentning har bir farmoni | har prezidentning bir farmoni | har bir prezidentlarning farmoni | prezident har bir farmoni
+«To'rtta prezidentning qarori» birikmasining to'g'ri shakli qaysi? | prezidentning to'rtta qarori | to'rtta prezidentlarning qarori | prezidentning to'rtta qarorlari | to'rt prezident qarori
+«Har ikkisi» o'rniga qaysi shakl to'g'ri? | ikkovi yoki har biri | har ikkovlari | ikki har biri | har ikkalasi ham
+«Haftaning har payshanba kuni» o'rniga qanday aytish to'g'ri? | har payshanba | haftaning har payshanbasi kuni | har haftaning payshanba kuni har | payshanba har kuni
+«Ilm egallashga bo'lgan intilish» birikmasidagi xato qaysi? | ortiqcha «bo'lgan» | ortiqcha «ilm» | «egallash» xato | xato yo'q
+«Borganliklari» o'rniga qaysi shakl to'g'ri? | borgani | borganlari ham | borishligi | borganligilari
+«Bejizga» o'rniga qaysi shakl to'g'ri? | bejiz | bejizdan | bejizda | bejizlik
+«Hozirda» o'rniga qaysi shakl to'g'ri? | hozir | hozirgi | hozirdan | hozirlikda
+«Haqiqatdan» o'rniga qaysi shakl to'g'ri? | haqiqatan | haqiqatda | haqiqatli | haqiqiy
+«Haqiqatan» so'zi qaysi so'zlar qatoriga kiradi? | ma'nan, jismonan, rasman | kitobdan, maktabdan | haqiqatchi, haqiqatgo'y | ma'noli, jismli
+«Barchalarimiz» o'rniga qaysi shakl to'g'ri? | hammamiz | barchalarmiz | barchamizlar | hammalarimiz
+«O'qinilgan» o'rniga qaysi shakl to'g'ri? | o'qilgan | o'qilingan | o'qitilgan | o'qingan
+«Aytinilgan» o'rniga qaysi shakl to'g'ri? | aytilgan | aytilingan | aytgan | aytirilgan
+«Ilojisi yo'q» o'rniga qaysi shakl to'g'ri? | iloji yo'q | ilojsiz yo'q | ilojlari yo'q | ilojisizi yo'q
+«O'nta talaba keldilar» gapining to'g'ri shakli qaysi? | O'nta talaba keldi. | O'nta talabalar keldi. | O'nta talabalar keldilar. | O'n talabalar keldi.
+«Iliq» bilan «issiq» farqi nimada? | issiqlik daraja bilan o'lchanadi, iliq — nisbiy | farqi yo'q | iliq — daraja bilan o'lchanadi | issiq — nisbiy tushuncha
+Qaysi birikma to'g'ri? | 40 daraja issiq | 40 daraja iliq | iliq 40 daraja | 40 iliq daraja
+«Rasm bo'lib qoldi» iborasining ma'nosi qaysi? | odatga aylanib qoldi | surat chizildi | yo'q bo'ldi | eskirdi
+«Tilni quyushqondan chiqaradi» iborasining ma'nosi qaysi? | me'yordan chiqaradi | chiroyli qiladi | boyitadi | himoya qiladi
+«Ensam qotdi» iborasining ma'nosi qaysi? | g'ashim keldi | xursand bo'ldim | charchadim | sovqotdim
+«Yerga urmoq» iborasining ma'nosi qaysi? | qattiq kamsitmoq | maqtamoq | yiqitmoq | ekmoq
+«Farosati oqsagan» iborasining ma'nosi qaysi? | tez fahmlay olmaydigan | oyog'i og'rigan | aqlli | sezgir
+Maqolaning asosiy fikri qaysi? | til qoidalariga amal qilmaslik — unga hurmatsizlik | non tabarruk | fizika muhim | ommaviy axborot kerak emas
+Qaysi fikr yordamchi fikr? | Odamlar nonni tabarruk bilib e'zozlaydi. | OAVda tilni buzib ishlatish mumkin emas. | Til qoidalariga amal qilmaslik — hurmatsizlik. | Tilni e'zozlash kerak.
+Yordamchi fikr olib tashlansa matn qanday bo'ladi? | quruqlashadi | ma'nosiz bo'ladi | yaxshilanadi | o'zgarmaydi
+Asosiy fikr olib tashlansa matn qanday bo'ladi? | ma'nosiz bo'lib qoladi | quruqlashadi | qisqaradi xolos | yaxshilanadi
+So'zlar tuzilishiga ko'ra necha turga bo'linadi? | to'rt | ikki | uch | besh
+So'zlar tuzilishiga ko'ra qaysi turlarga bo'linadi? | sodda, qo'shma, juft, takroriy | tub, yasama | ot, sifat, son, fe'l | o'z, o'zlashgan
+Bitta asosdan iborat so'z qanday so'z? | sodda | qo'shma | juft | takroriy
+Ikki asos birikib bitta ma'no bildirsa, qanday so'z hosil bo'ladi? | qo'shma | juft | takroriy | sodda
+Ikki so'z juftlashib chiziqcha bilan yozilsa, qanday so'z? | juft | qo'shma | takroriy | sodda
+Bir so'z takrorlansa, qanday so'z hosil bo'ladi? | takroriy | juft | qo'shma | sodda
+«Keltirmoq» qanday so'z? | sodda | qo'shma | juft | takroriy
+«Tinchlantirmoq» qanday so'z? | sodda | qo'shma | juft | takroriy
+«Shumxabar» qanday so'z? | qo'shma | sodda | juft | takroriy
+«Hech kim» qanday so'z? | qo'shma | juft | sodda | takroriy
+«Har xil» qanday so'z? | qo'shma | juft | takroriy | sodda
+«Qabul qilmoq» qanday so'z? | qo'shma | sodda | juft | takroriy
+«Ob-havo» qanday so'z? | juft | qo'shma | takroriy | sodda
+«Gazeta-jurnal» qanday so'z? | juft | takroriy | qo'shma | sodda
+«Bo'lar-bo'lmas» qanday so'z? | juft | takroriy | qo'shma | sodda
+«Kunda-kunora» qanday so'z? | takroriy | juft | qo'shma | sodda
+«Shirin-shirin» qanday so'z? | takroriy | juft | qo'shma | sodda
+«Shirin-achchiq» qanday so'z? | juft | takroriy | qo'shma | sodda
+«Shirinso'z» qanday so'z? | qo'shma | juft | takroriy | sodda
+«Qo'ni-qo'shni» qanday so'z? | juft | takroriy | qo'shma | sodda
+«Kishi» qanday so'z? | sodda | qo'shma | juft | takroriy
+«Bu kuy sizni bolalikning shirin xotiralariga qaytaradi» gapida «shirin» qanday so'z? | sodda | qo'shma | juft | takroriy
+«Buvim juda shirinso'z inson» gapida «shirinso'z» qanday so'z? | qo'shma | sodda | juft | takroriy
+«Hayotning shirin-achchiq kunlarini birga o'tkazdik» gapida qaysi so'z juft? | shirin-achchiq | hayotning | kunlarini | birga
+«Bolajon shirin-shirin gapiradi» gapida qaysi so'z takroriy? | shirin-shirin | bolajon | gapiradi | hech biri
+Qaysi qatorda faqat juft so'zlar berilgan? | ota-ona, ob-havo, kiyim-kechak | sekin-sekin, ota-ona | ko'zoynak, ota-ona | kunda-kunora, ob-havo
+Qaysi qatorda faqat takroriy so'zlar berilgan? | sekin-sekin, kunda-kunora, tez-tez | ota-ona, sekin-sekin | ob-havo, tez-tez | qo'ni-qo'shni, kunda-kunora
+Qaysi qatorda faqat qo'shma so'zlar berilgan? | toshbaqa, shumxabar, hech kim | ota-ona, toshbaqa | sekin-sekin, hech kim | kitob, shumxabar
+Qaysi so'z sodda emas? | ko'zoynak | kitobxon | ishchilar | yaxshilik
+Qaysi so'z qo'shma emas? | kitobxonlik | belbog' | hech narsa | qabul qilmoq
+Qaysi so'z juft emas? | sekin-sekin | ota-ona | aka-uka | non-tuz
+Qaysi so'z takroriy emas? | qozon-tovoq | baland-baland | oz-oz | kun-kun
+Juft so'zlar qanday yoziladi? | chiziqcha bilan | qo'shib | ajratib | qavsda
+Takroriy so'zlar qanday yoziladi? | chiziqcha bilan | qo'shib | ajratib | vergul bilan
+Qo'shma so'zlar qanday yoziladi? | ba'zisi qo'shib, ba'zisi ajratib | doim chiziqcha bilan | doim ajratib | doim qo'shib
+«Hech kim» qanday yoziladi? | ajratib | qo'shib | chiziqcha bilan | qisqartirib
+«Shumxabar» qanday yoziladi? | qo'shib | ajratib | chiziqcha bilan | qavsda
+«Toshbaqa» so'zi nega qo'shib yoziladi? | ikki asos bitta yangi tushuncha (hayvon nomi) beradi | juft so'z | takroriy so'z | sodda so'z
+«O'nta talaba keldilar» gapidagi xato nima? | sondan keyin kesim ko'plikda kelgan | son xato | talaba xato | xato yo'q
+Qaysi gap to'g'ri? | Hammamiz bu fikrga qo'shilamiz. | Barchalarimiz bu fikrga qo'shilamiz. | Barchamizlar qo'shilamiz. | Hammalarimiz qo'shilamiz.
+Qaysi gap to'g'ri? | Bu ishni bajarishning iloji yo'q. | Bu ishni bajarishning ilojisi yo'q. | Bu ishning ilojisizi yo'q. | Bu ishni ilojlari yo'q.
+Qaysi gap to'g'ri? | Kitob o'qilgan. | Kitob o'qinilgan. | Kitob o'qilingan. | Kitob o'qirilgan.
+Qaysi gap to'g'ri? | Bu gap bejiz aytilmagan. | Bu gap bejizga aytilmagan. | Bu gap bejizda aytilmagan. | Bu gap bejizlikda aytilmagan.
+Qaysi gap to'g'ri? | Hozir dars boshlanadi. | Hozirda dars boshlanadi. | Hozirlikda dars boshlanadi. | Hozirgida dars boshlanadi.
+Qaysi gap to'g'ri? | Bu haqiqatan ajoyib kitob. | Bu haqiqatdan ajoyib kitob. | Bu haqiqatlikdan ajoyib. | Bu haqiqiydan ajoyib.
+Qaysi birikma uslubiy jihatdan to'g'ri? | ilm egallashga intilish | ilm egallashga bo'lgan intilish | ilmni egallashga bo'lgan intilishlik | ilm egallashlikka intilish
+Ommaviy axborot vositalari qisqacha qanday ataladi? | OAV | OAB | OVA | AOV
+Matnda nonni e'zozlash qanday tasvirlangan? | yerdan olib, o'pib, ko'zga surtish | sotish | tashlab yuborish | bo'lib berish
+«Tabarruk» so'zining ma'nosi qaysi? | muqaddas, aziz | eski | arzon | oddiy
+«Anjuman» so'zining ma'nosi qaysi? | yig'ilish, kengash | bayram | bozor | musobaqa
+«Qudrat» so'zining ma'nodoshi qaysi? | kuch | zaiflik | ojizlik | sustlik
+Abdulla Qahhorning «Adabiyot atomdan kuchli» degan fikri matnda nima vazifani bajaradi? | so'z qudratini dalillovchi iqtibos | sarlavha | xulosa | savol
+Qaysi so'zda ortiqcha -lik qo'shimchasi bor? | borishlik | borish | borgani | borib
+Qaysi so'zda ortiqcha -ga qo'shimchasi bor? | bejizga | bejiz | uyga | maktabga
+Qaysi so'zda ortiqcha -si qo'shimchasi bor? | ilojisi yo'q | iloji yo'q | uyi bor | kitobi bor
+«Ma'nan», «jismonan», «rasman» so'zlaridagi -an qanday qo'shimcha? | arabcha ravish yasovchi | egalik | kelishik | ko'plik
+«Ikkovi» so'zida -ov qanday ma'no beradi? | jamlovchi son | tartib son | taxminiy son | kasr son
+«Jamlovchi son» qaysi? | uchovi | uchinchi | uchta | uchlab
+«Kiyim-kechak» qanday so'z? | juft | takroriy | qo'shma | sodda
+«Tez-tez» qanday so'z? | takroriy | juft | qo'shma | sodda
+«Belbog'» qanday so'z? | qo'shma | juft | sodda | takroriy
+«Non-tuz» qanday so'z? | juft | takroriy | qo'shma | sodda

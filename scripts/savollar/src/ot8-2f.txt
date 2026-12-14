@@ -1,0 +1,105 @@
+@afisha
+>slide Chuqurroq: afisha va e'lon farqi | 🪧
+>text Oddiy e'lon faqat xabar beradi: qachon, qayerda, nima. Afisha esa bundan tashqari o'quvchini hayratlantirishi va harakatga undashi kerak. Shuning uchun afishada obrazli so'zlar, murojaat va chorlov bo'ladi.
+>cmp Samarqandda Registon maydoni bor. | Registon o'ziga xos ansambli bilan qalbingizni rom etadi! | quruq axborot → ta'sirli afisha
+>cmp Shahar maydoni 120 km². | Har bir toshi buyuk tarixdan so'zlaydi. | statistika → obrazli ifoda
+>cmp Kelishingiz mumkin. | Ming yillik madaniyatning guvohiga aylaning! | betaraf → chorlov
+>memo Afisha tilining sirlari :: «Siz»ga murojaat (qalbingizni), jonlantirish (tosh so'zlaydi), undov va chorlov (guvohiga aylaning!), obrazli ifoda (Sharq durdonasi).
+>list Afisha — ma'lumotnoma emas: balandlik, maydon, ariq nomlari kabi quruq raqamlar chiqariladi.;; Sayyohni qiziqtiradigan narsa qoladi: obidalar, UNESCO maqomi, qadimiy bozor.;; Logotip — sodda, esda qolarli, joyga aloqador bo'lishi kerak.
+Afisha nima? | diqqatni tortadigan qisqa ma'lumot va tasvirlardan iborat e'lon | ilmiy maqola | rasmiy xat | uzun hikoya
+Afishaning maqsadi nima? | o'qiganni qiziqtirish va harakatga chorlash | faqat statistika berish | hujjat rasmiylashtirish | tanqid qilish
+Darslikdagi afishaning sarlavhasi qanday? | «Shahrim — faxrim» | «Mening shahrim» | «Samarqand sayohati» | «Sharq durdonasi»
+Afisha qaysi shahar haqida? | Samarqand | Buxoro | Xiva | Toshkent
+Samarqand qaysi yo'l chorrahasida qad rostlagan? | Buyuk ipak yo'li | Temir yo'l | Avtomagistral | Dengiz yo'li
+Afishada Samarqand qanday ataladi? | Sharqning qadimiy va abadiy durdonasi | G'arbning yangi shahri | Osiyoning poytaxti | tog'lar shahri
+Registon maydonida qaysi madrasalar bor? | Ulug'bek, Sherdor, Tillakori | Mir Arab, Ko'kaldosh, Abdulazizxon | Muhammad Aminxon, Islomxo'ja | Barakxon, Ko'kaldosh, Ulug'bek
+Bibixonim masjidi nimaning ramzi deb ta'riflangan? | Amir Temurning muhabbati va salobati | Ulug'bekning ilmi | Navoiyning she'riyati | Boburning sayohati
+Shohi Zinda nima? | turfa koshinlar bilan bezatilgan maqbaralar majmuasi | madrasa | bozor | rasadxona
+Go'ri Amir qanday maskan? | Sohibqiron va avlodlari orom topgan joy | Ulug'bek rasadxonasi | savdo markazi | madrasa
+Go'ri Amir qaysi asr me'morchiligining nodir namunasi? | XV asr | XII asr | XVIII asr | X asr
+Sohibqiron deb kim ataladi? | Amir Temur | Mirzo Ulug'bek | Zahiriddin Bobur | Alisher Navoiy
+Afishadagi chorlov jumlasi qaysi? | Bu yerga tashrif buyurib, ming yillik madaniyatning guvohiga aylaning! | Samarqand — eski shahar. | Maydoni 120 km². | Dengiz sathidan 695 m balandda.
+Qaysi ma'lumot afishaga mos EMAS? | Dengiz sathidan 695 m balandlikda. | UNESCO umumjahon merosi ro'yxatiga kiritilgan. | Go'ri Amir — XV asr me'morchiligi namunasi. | Ulug'bek rasadxonasi — noyob obida.
+Qaysi ma'lumot afishaga mos EMAS? | Temir yo'llar va trakt yo'nalishlari. | Siyob bozori — qadimiy savdo markazlaridan. | Registon ansambli qalbingizni rom etadi. | Shohi Zinda koshinlari hayratlantiradi.
+Qaysi ma'lumot afishaga mos EMAS? | Shovdor, Bog'ishamol ariqlaridan suv oladi. | UNESCO merosi ro'yxatida. | Bibixonim gumbazlari hayratga soladi. | Ulug'bek rasadxonasi — noyob obida.
+Qaysi ma'lumot afishaga mos EMAS? | Maydoni 120 km², iyuldagi o'rtacha harorat. | Go'ri Amir — nodir namuna. | Siyob bozori — qadimiy savdo markazi. | UNESCO merosi ro'yxatida.
+Qaysi ma'lumot afishaga mos? | UNESCO umumjahon merosi ro'yxatiga kiritilgan. | Dengiz sathidan 695 m balandlikda. | Maydoni 120 km². | Temir yo'l yo'nalishlari.
+Qaysi ma'lumot afishaga mos? | Siyob bozori — Markaziy Osiyodagi eng qadimiy savdo markazlaridan. | Shovdor ariqdan suv oladi. | Iyuldagi o'rtacha harorat. | Trakt yo'nalishlari.
+Siyob bozori qanday ta'riflangan? | Markaziy Osiyodagi eng qadimiy savdo markazlaridan biri | eng yangi savdo markazi | yopiq bozor | baliq bozori
+Ulug'bek rasadxonasi afishada qanday ta'riflangan? | noyob obida | savdo markazi | maqbara | masjid
+Nega afishadan quruq statistika chiqariladi? | afisha ma'lumotnoma emas, sayyohni qiziqtirishi kerak | statistika xato | joy yetmaydi | statistika taqiqlangan
+Afishaning qismlari qaysilar? | sarlavha, rasm va ramz, eng qiziq ma'lumot, chorlov | kirish, asosiy qism, xulosa, ilova | jadval, diagramma, manba | murojaat, imzo, sana
+Afisha sarlavhasi qanday bo'lishi kerak? | qisqa, ta'sirchan, esda qoladigan | uzun va batafsil | raqamli | savolsiz va zerikarli
+«Tashrif buyuring!», «Guvohi bo'ling!» qanday jumlalar? | chorlov | sarlavha | statistika | manba
+«Registon o'ziga xos ansambli bilan qalbingizni rom etadi» gapidagi «qalbingizni rom etadi» qanday vosita? | murojaat | statistika | sarlavha | manba
+«Uning har bir toshi buyuk tarixdan so'zlaydi» gapidagi badiiy vosita qaysi? | jonlantirish | o'xshatish | mubolag'a | iqtibos
+«Qadimiy va abadiy durdona» birikmasi qanday ifoda? | obrazli ifoda | statistik ma'lumot | murojaat | savol
+«Ulkan gumbazlar sizni hayratga soladi» gapida qaysi vosita bor? | «siz» deb murojaat | jonlantirish | raqam | savol
+«Rom etmoq» birikmasining ma'nosi qaysi? | maftun qilmoq, o'ziga tortmoq | buzmoq | hayron qoldirmaslik | qo'rqitmoq
+«Durdona» so'zining ma'nosi qaysi? | qimmatbaho, noyob narsa | eski uy | kichik shahar | xarobazor
+«Salobat» so'zining ma'nosi qaysi? | ulug'vorlik, viqor | kichiklik | zaiflik | kulgi
+«Koshinkor» so'zining ma'nosi qaysi? | koshin bilan bezatilgan | yog'och o'ymakor | loydan qurilgan | bo'yalmagan
+«Ansambl» so'zi me'morchilikda nimani bildiradi? | bir-biriga uyg'un binolar majmuasi | bitta bino | raqs guruhi | qo'shiqchilar
+«Turfa» so'zining ma'nosi qaysi? | xilma-xil, rang-barang | bir xil | rangsiz | eski
+«Obida» so'zining ma'nosi qaysi? | tarixiy yodgorlik | yangi bino | daraxt | bozor
+«Maqbara» nima? | qabr ustiga qurilgan bino | masjid | madrasa | karvonsaroy
+Ramz (logotip) qanday bo'lishi kerak? | esda qolarli va sodda | o'ta murakkab | boshqalarnikiga o'xshash | joyga aloqasiz
+Logotipga qo'yiladigan talablardan biri qaysi? | tanlangan joy yoki faoliyatni eslatsin | iloji boricha ko'p rangli bo'lsin | uzun matnli bo'lsin | boshqa brendni takrorlasin
+Logotip raqobatchilarnikiga o'xshashi kerakmi? | yo'q, boshqalardan farqli bo'lishi kerak | ha, albatta | faqat rangi | faqat shakli
+Logotip qaysi didga mos bo'lishi kerak? | zamonaviy iste'molchi didiga | eski did | faqat muallif didiga | hech kimning didiga
+Logotip qadriyatni ifodalashi nimani bildiradi? | brendning vazifasi va ustunligini ko'rsatadi | narxini ko'rsatadi | manzilini ko'rsatadi | ish vaqtini ko'rsatadi
+Diqqatni tortuvchi vositalarga qaysi biri kirmaydi? | quruq statistika | sarlavha | obrazli ifoda | undov va chorlov
+Diqqatni tortuvchi vositalarga qaysi biri kiradi? | rasm va ramz | dengiz sathidan balandlik | aholi soni | ariq nomlari
+«Shahrim — faxrim» sarlavhasida tire nima vazifani bajaradi? | ega va kesim orasida, «bu» ma'nosida | sanashni bildiradi | qo'shtirnoq o'rnida | savolni bildiradi
+«Faxr» so'zining ma'nodoshi qaysi? | iftixor, g'urur | uyat | qo'rquv | g'azab
+Afisha qaysi uslubga yaqin? | publitsistik-reklama | ilmiy | rasmiy | she'riy
+UNESCO nima? | BMTning ta'lim, fan va madaniyat tashkiloti | sport tashkiloti | bank | sayyohlik kompaniyasi
+Qaysi so'z afishaga eng mos sifat? | betakror | o'rtacha | oddiy | zerikarli
+Qaysi jumla afisha uchun eng ta'sirli? | Bir marta ko'rgan — bir umr unutmaydi! | Shahar bor. | Ko'rish mumkin. | Maydoni katta.
+Afishada «siz» deb murojaat qilishdan maqsad nima? | o'quvchini bevosita jalb qilish | hurmatsizlik | rasmiyatchilik | so'z ko'paytirish
+Afishada undov belgisi nimani bildiradi? | his-hayajon va chorlovni | savolni | sanashni | iqtibosni
+Afisha uchun ma'lumot tanlashda asosiy mezon qaysi? | sayyohni qiziqtirishi | raqamlar ko'pligi | uzunligi | ilmiyligi
+Qaysi obida Ulug'bek nomi bilan bog'liq? | rasadxona va madrasa | Bibixonim masjidi | Go'ri Amir | Shohi Zinda
+Sherdor madrasasi qayerda joylashgan? | Registon maydonida | Buxoroda | Shohi Zinda ichida | Go'ri Amir yonida
+Tillakori madrasasi qayerda joylashgan? | Registon maydonida | Xivada | Toshkentda | Siyob bozorida
+«Qad rostlamoq» birikmasining ma'nosi qaysi? | tik turmoq, barpo bo'lmoq | yiqilmoq | egilmoq | yo'qolmoq
+Afishada qisqa va lo'nda gaplar nega ishlatiladi? | tez o'qilib, esda qolishi uchun | so'z yetishmagani uchun | grammatika talabi | qog'ozni tejash uchun
+Afisha va ma'lumotnomaning farqi nimada? | afisha qiziqtiradi, ma'lumotnoma to'liq axborot beradi | farqi yo'q | ma'lumotnoma qisqa | afisha faqat raqamli
+Samarqand afishasida qaysi tarixiy shaxs eng ko'p tilga olinadi? | Amir Temur | Abdulla Qodiriy | Furqat | Muqimiy
+«Abadiy» so'zining ma'nodoshi qaysi? | mangu | qisqa | vaqtinchalik | o'tkinchi
+«Qadimiy» so'zining zid ma'nolisi qaysi? | zamonaviy | eski | ko'hna | qari
+«Ko'hna» so'zining ma'nodoshi qaysi? | qadimiy | yangi | zamonaviy | hozirgi
+Afishada rasm nima uchun kerak? | bir qarashda nima haqida ekani bilinishi uchun | joy to'ldirish uchun | narxni oshirish uchun | o'qishni qiyinlashtirish uchun
+Afishani kimlar uchun tayyorlaymiz? | sayyohlar, mehmonlar, keng jamoatchilik | faqat o'qituvchi | faqat statistiklar | faqat muallif
+Afishada qaysi ma'lumot «eng qiziq» hisoblanadi? | noyob obidalar va betakror joylar | aholi soni | balandlik | iqlim
+Qaysi so'z birikmasi obrazli ifodaga misol? | Sharq gavhari | 120 km² maydon | 695 m balandlik | 1 mln aholi
+«Gavhar» so'zi ko'chma ma'noda nimani bildiradi? | eng qimmatli, noyob narsa | tosh | uzuk | pul
+Afisha qanday tadbir haqida bo'lishi mumkin? | konsert, ko'rgazma, teatr, sayohat | faqat sud majlisi | faqat imtihon | faqat ish soati
+Afishaga mos chorlov qaysi? | Keling, ko'ring, hayratlaning! | Iltimos, kelmang. | Kirish taqiqlanadi. | Ma'lumot uchun rahmat.
+«Afisha» so'zi qaysi tildan kirgan? | fransuz | arab | fors | xitoy
+Afisha qayerga osiladi? | ko'pchilik ko'radigan joyga | yashirin joyga | sinf ichidagi javonga | uy ichiga
+Logotipni muhimlik tartibida birinchi talab qaysi deb berilgan (taxminiy)? | esda qolarli va sodda | zamonaviy dizayn | boshqalardan farqli | qadriyatni ifodalash
+«Hayratga solmoq» birikmasining ma'nodoshi qaysi? | lol qoldirmoq | zeriktirmoq | xafa qilmoq | qo'rqitmoq
+«Bibixonim» masjidi kimning nomi bilan bog'liq? | Amir Temurning rafiqasi | Ulug'bekning onasi | Navoiyning singlisi | Boburning qizi
+Qaysi gapda jonlantirish bor? | Gumbazlar o'tmishdan hikoya qiladi. | Gumbazlar baland. | Gumbazlar ko'k rangda. | Gumbazni qurishgan.
+Qaysi so'z obrazli emas? | kilometr | durdona | gavhar | ko'zgu
+Afisha matnidagi gaplar asosan qanday ohangda? | ko'tarinki, hayajonli | g'amgin | rasmiy-quruq | hazilomuz-masxara
+Afisha tayyorlashda eng muhim bosqich qaysi? | eng qiziqarli ma'lumotni saralash | barcha raqamlarni yozish | uzun matn yozish | rasmsiz qoldirish
+Registon so'zi aslida nimani bildiradi? | qumli joy, maydon | bozor | masjid | bog'
+Qaysi so'z «hayratlanarli» so'zining ma'nodoshi? | ajoyib | oddiy | zerikarli | odatiy
+«Betakror» so'zining ma'nosi qaysi? | yagona, o'xshashi yo'q | takrorlanuvchi | oddiy | ko'p uchraydigan
+Afishada «ming yillik madaniyat» ifodasi nimani ta'kidlaydi? | shaharning qadimiyligini | shaharning kattaligini | aholining ko'pligini | ob-havoni
+Qaysi jumla afishadagi murojaatga misol? | Sizni qadimiy shahar kutmoqda! | Shaharda madrasa bor. | Gumbaz balandligi 40 m. | Bozor ertalab ochiladi.
+Afishani o'qigan sayyoh nima qilishi kutiladi? | shaharga tashrif buyurishi | afishani yirtishi | statistika yozishi | shikoyat qilishi
+«Chorlov» so'zining ma'nodoshi qaysi? | da'vat | taqiq | ogohlantirish | hisobot
+Afishada qaysi tinish belgisi ko'p qo'llanadi? | undov | nuqtali vergul | qavs | ikki nuqta
+«Koshin» nima? | sirlangan bezak g'isht, plitka | yog'och o'yma | gilam | mato
+«Gumbaz» nima? | binoning yarim shar shaklidagi tomi | minora | darvoza | ustun
+«Madrasa» nima? | o'rta asrlardagi o'quv yurti | masjid | bozor | saroy
+«Rasadxona» nima? | osmon jismlarini kuzatadigan joy | kutubxona | maktab | bozor
+Afishada «Sharq durdonasi» qaysi shaharga nisbatan aytilgan? | Samarqand | Qo'qon | Termiz | Nukus
+Afishada nechta asosiy obida tasvirlangan? | to'rtta (Registon, Bibixonim, Shohi Zinda, Go'ri Amir) | bitta | o'nta | yigirmata
+Qaysi obida «Amir Temurning muhabbati va salobati ramzi»? | Bibixonim masjidi | Registon | Shohi Zinda | Ulug'bek rasadxonasi
+Qaysi obida «turfa koshinlar bilan bezatilgan maqbaralar majmuasi»? | Shohi Zinda | Go'ri Amir | Registon | Bibixonim
+Qaysi obida «Sohibqiron va avlodlari orom topgan joy»? | Go'ri Amir | Shohi Zinda | Bibixonim | Registon
+Afishani tayyorlashda «ortiqcha» deb nima hisoblanadi? | sayyohga keraksiz quruq raqamlar | obida nomi | chorlov | sarlavha

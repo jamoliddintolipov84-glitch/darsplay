@@ -1,0 +1,106 @@
+@ayvon
+>slide Chuqurroq: o'xshatishning to'rt unsuri | 🪞
+>text To'liq o'xshatish to'rt qismdan iborat: o'xshatilayotgan narsa, o'xshatish obrazi, o'xshatish vositasi va o'xshash belgi. Masalan: «Momo quyosh kabi iliq»: momo — o'xshatilayotgan, quyosh — obraz, kabi — vosita, iliq — belgi.
+>card 🎯 | O'xshatilayotgan | yalpiz, momo, qalb
+>card 🖼️ | Obraz | bodroq, quyosh, olov
+>card 🔗 | Vosita | -dek, -day, -simon, kabi, singari, go'yo, xuddi, misoli
+>card 🏷️ | Belgi | sochilgan, iliq, issiq
+>memo Uyushiq bo'laklar va -u (-yu) :: Bir xil vazifadagi so'zlar bog'lovchi (va, hamda, -u/-yu) yoki ohang bilan bog'lanadi: «ota-yu ona», «toj-u taxt». -u, -yu chiziqcha bilan yoziladi.
+>list Ayvon — o'zbek uyining ochiq, quyoshli qismi, oila davrasi joyi.;; «Vatan ostonadan boshlanadi» — kichik makonga mehr katta Vatanga mehrga aylanadi.;; Momo nasihatlari — xalq pedagogikasi: suvni, nonni, tabiatni e'zozlash.
+Matn muallifi kim? | Faxriddin Hayit | Sirojiddin Sayyid | Umid Obidxo'jayev | Eshqobil Shukur
+Sarlavha va matndagi she'riy satrlar kimning she'ridan olingan? | Sirojiddin Sayyid | Abdulla Oripov | Erkin Vohidov | Muhammad Yusuf
+Matnda muallif kimning uyini eslaydi? | momosining | otasining | ustozining | qo'shnisining
+Ayvon qanday bino? | ikki-uch tomoni berk, oldi ochiq | to'rt tomoni berk | yer osti xonasi | tomsiz hovli
+Ayvon kun bo'yi nimaga to'la? | quyosh nuriga | soyaga | shamolga | changga
+Muallif ayvonni o'zbek uyining qaysi qismi deb ataydi? | ostonasi | tomi | poydevori | darvozasi
+Qaysi naqlda Vatan haqida so'z boradi? | Vatan ostonadan boshlanadi | Til bilgan el biladi | Qari bilganni pari bilmas | Ekinni erta ekkan hosilini erta o'rar
+Momoning fe'li qanday tasvirlangan? | ko'ylagining etagidan keng | daryodek sokin | tog'dek baland | toshdek qattiq
+Momo ayvonda nima qilgan? | nabiralariga chopon, ko'rpa qavigan | non yopgan | gilam to'qigan | kitob o'qigan
+Momoning hikmati: «Xamirturush xamirni ko'pchitganday, quyosh nuri ham ... shishiradi». Bo'sh o'rin? | paxtani | nonni | gulni | suvni
+Momo kichik yumush uchun ham nima deb duo qilgan? | «Baraka top, savob ish qilding, bolam» | «Rahmat, bor endi» | «Tezroq qil» | «Kerak emas edi»
+Momo yuki og'ir qo'shniga kimlarni yordamga yuborgan? | nabiralarini | o'g'lini | qo'shnilarini | ishchilarni
+Momo nabiralariga qo'shnidan nima olib kelmaslikni tayinlagan? | hech narsa | pul | ovqat | non
+Qaldirg'och in qursa momo nima degan? | «Shu qushga ham Vatan kerak» | «Inni buzinglar» | «Qushlarni haydanglar» | «Ayvonni yopinglar»
+Qaldirg'och voqeasi momoning qaysi xislatini ko'rsatadi? | jonzotlarga mehr | qattiqqo'llik | ehtiyotkorlik | tejamkorlik
+Nabiralarini qo'shniga yordamga yuborishi momoning qaysi xislatini ko'rsatadi? | saxovat, tantilik | qo'rqoqlik | ayyorlik | xasislik
+«Suvga tupurma» nasihatining ma'nosi qaysi? | suv — hayot manbai, uni e'zozla | suv sovuq | suvni ichma | suvni to'kma
+«Nonni uvol qilma» nasihatining ma'nosi qaysi? | non — rizq, mehnat hosili | non qimmat | nonni yema | nonni sot
+«Daraxt shoxini sindirma, joni og'riydi» nasihati nimaga o'rgatadi? | tabiatga mehrga | bog'dorchilikka | daraxt kesishga | o'tin terishga
+«Dasturxonga hadeb qo'l cho'zma» nasihati nimaga o'rgatadi? | mehmon oldida odob saqlashga | ko'p ovqat yeyishga | tez ovqatlanishga | dasturxon yozishga
+«Qari bilganni pari bilmas» maqolining ma'nosi qaysi? | keksalar — tajriba xazinasi | parilar aqlli | qarilar hech narsa bilmaydi | yoshlar hammasini biladi
+«Tanti» so'zining ma'nosi qaysi? | ko'ngli va qo'li ochiq, mard | xasis | qo'rqoq | kamgap
+«Tiynat» so'zining ma'nosi qaysi? | insonga xos xarakter, fe'l-atvor | tashqi ko'rinish | yosh | kasb
+«Kayvoni» so'zining ma'nosi qaysi? | yoshi ulug', ko'pni ko'rgan | yosh bola | mehmon | qo'shni
+«Qumg'on» nima? | choy qaynatiladigan dastali, qopqoqli idish | yuz yuvish idishi | non savati | suv havzasi
+«Oftoba» nima? | yuz-qo'l yuvish uchun uzun jo'mrakli idish | choy qaynatiladigan idish | non idishi | qozon
+«Hamsoya» kim? | yonma-yon hovlida yashovchi qo'shni | qarindosh | mehmon | ustoz
+«Jigarpora» kim? | eng yaqin, bir tug'ishgan qarindosh | uzoq qarindosh | qo'shni | do'st
+«Qumg'on» va «oftoba» qaysi jihati bilan farq qiladi? | birida choy qaynatiladi, ikkinchisida yuz-qo'l yuviladi | ikkalasi bir xil | ikkalasi non idishi | ikkalasi kiyim
+«Hamsoya» so'ziga ma'nodosh so'z qaysi? | qo'shni | qarindosh | mehmon | yo'lovchi
+«Tanti» so'ziga zid ma'noli so'z qaysi? | xasis | saxiy | mard | himmatli
+«Fe'li ko'ylagining etagidan keng momomning» gapida qaysi badiiy vosita bor? | mubolag'a va o'xshatish | faqat ramz | iqtibos | takror
+«Qalbi olov shoir» birikmasida qalb nimaga o'xshatilgan? | olovga | quyoshga | daryoga | gulga
+«Arslon ustunlar» birikmasida ustun nimaga qiyoslangan? | arslonga | daraxtga | tog'ga | qoyaga
+«Yalpizlar bodroqdek sochilib yotadi» gapida o'xshatish vositasi qaysi? | -dek | sochilib | yotadi | yalpiz
+«Yalpizlar bodroqdek sochilib yotadi» gapida o'xshatish obrazi qaysi? | bodroq | yalpiz | sochilib | yotadi
+«Yalpizlar bodroqdek sochilib yotadi» gapida o'xshatilayotgan narsa qaysi? | yalpiz | bodroq | -dek | sochilmoq
+«Momo quyosh kabi iliq» gapida o'xshatish vositasi qaysi? | kabi | quyosh | iliq | momo
+«Momo quyosh kabi iliq» gapida o'xshash belgi qaysi? | iliq | kabi | quyosh | momo
+Qaysi biri o'xshatish vositasi emas? | -ning | -dek | kabi | go'yo
+Qaysi biri o'xshatish vositasi? | singari | uchun | bilan | haqida
+Qaysi biri o'xshatish vositasi? | -simon | -lik | -chi | -zor
+Qaysi biri o'xshatish vositasi? | misoli | lekin | yoki | balki
+Qaysi gapda o'xshatish bor? | Uning ko'zlari yulduzdek charaqlardi. | Uning ko'zlari qora. | U ko'zini yumdi. | Ko'zlari og'riydi.
+Qaysi gapda o'xshatish bor? | Bola go'yo qushdek uchib keldi. | Bola tez keldi. | Bola maktabga keldi. | Bola kelmadi.
+Qaysi gapda o'xshatish yo'q? | Momo ayvonda o'tirardi. | Momo quyoshdek iliq edi. | Momoning qalbi daryodek keng. | Momo go'yo farishta.
+«Olim-u mutaxassislar» birikmasida -u qanday vazifada? | bog'lovchi | egalik | kelishik | yuklama
+-u (-yu) bog'lovchisi qanday yoziladi? | chiziqcha bilan | qo'shib | ajratib | vergul bilan
+Qaysi yozuv to'g'ri? | ota-yu ona | otayu ona | ota yu ona | ota, yu ona
+Qaysi yozuv to'g'ri? | toj-u taxt | toju taxt | toj u taxt | toj, u taxt
+Qaysi yozuv to'g'ri? | olim-u mutaxassis | olimu mutaxassis | olim u mutaxassis | olim,u mutaxassis
+«Talab va tartiblarga rioya qiling» gapida «va» qanday so'z? | bog'lovchi | ko'makchi | yuklama | undov
+«Ma'naviy hamda moddiy boyliklar» birikmasida «hamda» qanday so'z? | bog'lovchi | ko'makchi | ravish | yuklama
+«Mening katta akam, chiroyli va kamtar do'stim bor» gapida «chiroyli» va «kamtar» qanday bog'langan? | bog'lovchi (va) orqali | ohang orqali | ko'makchi orqali | kelishik orqali
+Uyushiq so'zlar qanday bog'lanadi? | bog'lovchi yoki ohang bilan | faqat kelishik bilan | faqat ko'makchi bilan | egalik bilan
+«Ona, ota, aka keldi» gapida uyushiq so'zlar qanday bog'langan? | ohang (sanash) orqali | bog'lovchi orqali | ko'makchi orqali | kelishik orqali
+Matnda momoning qanday qiyofasi gavdalangan? | mehribon, tanti, dono ayol | qattiqqo'l, xasis ayol | befarq ayol | sho'x qiz
+Momo nasihatlari zamirida nima bor? | ulkan tarbiya | qo'rquv | buyruq | hazil
+Matnning asosiy g'oyasi qaysi? | Vatanga mehr oila va ostonadan boshlanadi | ayvon qurish qoidalari | choy damlash usullari | qushlarni boqish
+«Bu diyorning ayvonlari nurga talosh» satrida «talosh» so'zining ma'nosi qaysi? | talashish, ko'p bo'lishi uchun bellashish | tinchlik | sukut | yo'qlik
+«Diyor» so'zining ma'nodoshi qaysi? | yurt | uy | ko'cha | dala
+Momoning ayvonida qanday qush in qurgan? | qaldirg'och | chumchuq | musicha | kaptar
+Matnda qanday munozara mavzusi taklif qilingan? | Nonni uvol qilmaslik | Kompyuter o'yinlari | Sport turlari | Moda
+Munozarada qaysi qoida bor? | sinfdoshingiz fikrini bo'lmang, oxirigacha tinglang | eng baland gapirgan yutadi | dalil kerak emas | faqat o'qituvchi gapiradi
+Munozarada fikr qanday aytiladi? | aniq va qisqa | uzun va chalkash | baqirib | yozma ravishda
+Munozarada dalil sifatida nima keltirish mumkin? | voqea, maqol yoki matndan misol | faqat shaxsiy his | haqorat | hech narsa
+«Momomning fe'li keng» gapining badiiy shakli qaysi? | Fe'li ko'ylagining etagidan keng momomning. | Momomning fe'li juda keng. | Momomning ko'ylagi keng. | Momom keng.
+«Shoir juda hayajonli» gapining badiiy shakli qaysi? | Qalbi olov shoir. | Shoir hayajonli edi. | Shoir olov yoqdi. | Shoirning qalbi bor.
+«Ayvon ustunlari mustahkam» gapining badiiy shakli qaysi? | Arslon ustunlar — jasorat tiynati. | Ustunlar baland. | Ayvonda ustun bor. | Ustunlar yog'och.
+«Yalpiz ko'p o'sgan» gapining badiiy shakli qaysi? | Yalpizlar bodroqdek sochilib yotadi. | Yalpiz o'sdi. | Yalpizlar ko'p. | Yalpiz yashil.
+Oddiy gapni badiiy gapga aylantirishda nimadan foydalaniladi? | o'xshatish va ko'chma ma'noli so'zlardan | raqamlardan | atamalardan | qisqartmalardan
+Matnda momoning nabiralariga munosabati qanday? | mehr va tarbiya bilan | befarq | qattiq jazo bilan | e'tiborsiz
+«Savob ish» nimani bildiradi? | ezgu, yaxshi ish | gunoh ish | og'ir ish | bekorchi ish
+«Rizq» so'zining ma'nosi qaysi? | yashash uchun beriladigan ne'mat | qarz | jazo | sovg'a
+«Uvol» so'zining ma'nosi qaysi? | ne'matni isrof qilish gunohi | savob | baraka | tejash
+«Ko'rpa qavimoq» birikmasining ma'nosi qaysi? | ko'rpani paxta bilan tikib tayyorlamoq | ko'rpani yuvmoq | ko'rpani yig'moq | ko'rpani sotmoq
+«Xamirturush» nima? | xamirni ko'pchituvchi achitqi | un | tuz | suv
+Momo quyosh nurining paxtaga ta'sirini nimaga o'xshatgan? | xamirturushning xamirga ta'siriga | olovning o'tinga ta'siriga | suvning tuproqqa ta'siriga | shamolning bargga ta'siriga
+Matnda qaysi uslub ustun? | badiiy | ilmiy | rasmiy | so'zlashuv
+Momoning «Shu qushga ham Vatan kerak» degan gapi qaysi g'oyani ifodalaydi? | har bir jonzot o'z makoniga haqli | qushlar zararli | inni buzish kerak | ayvon faqat odamlar uchun
+«Ostona» so'zining o'z ma'nosi qaysi? | eshik oldidagi yog'och yoki tosh | uy tomi | deraza | hovli
+«Vatan ostonadan boshlanadi» naqlida «ostona» qaysi ma'noda? | ko'chma ma'noda (uy, oila) | o'z ma'nosida | atama | sheva
+Ayvon o'zbek xonadonida qanday joy? | oila davrasi yig'iladigan, mehmon kutiladigan joy | omborxona | oshxona | yotoqxona
+Muallif ayvon orqali nimani ulug'laydi? | oilaviy qadriyatlar va Vatanga mehrni | me'morchilikni | quruvchilarni | qishloq xo'jaligini
+«Bodroq» nima? | qovurilgan makkajo'xori donasi | gul turi | non turi | o't
+«Yalpiz» nima? | xushbo'y o'simlik | qush | hasharot | daraxt
+Qaysi so'z «kayvoni» so'ziga ma'nodosh? | tajribali, yoshi ulug' | yosh | tajribasiz | bola
+Qaysi juftlik o'zaro ma'nodosh? | tanti — saxiy | tanti — xasis | kayvoni — yosh | hamsoya — begona
+Matndagi «jasorat tiynati» birikmasida «tiynat» qanday ma'noda? | fe'l-atvor, mohiyat | rang | o'lcham | vaqt
+Qaysi gapda «-dek» o'xshatish vositasi emas? | Bu ish uchun yigirmatadek odam kerak (taxminiylik). | Oydek go'zal. | Toshdek qattiq. | Gulday nozik.
+«Go'yo» so'zi qanday vazifada keladi? | o'xshatish vositasi | bog'lovchi | ko'makchi | olmosh
+«Ota-yu ona» birikmasida -yu qachon ishlatiladi? | unli bilan tugagan so'zdan keyin | undosh bilan tugagan so'zdan keyin | gap boshida | faqat she'rda
+«Olim-u mutaxassis» birikmasida -u qachon ishlatiladi? | undosh bilan tugagan so'zdan keyin | unli bilan tugagan so'zdan keyin | gap oxirida | sondan keyin
+«Momo» so'zining ma'nodoshi qaysi? | buvi | ona | opa | xola
+Momoning nasihatlari qanday tarbiya turiga kiradi? | xalq pedagogikasi | sport tarbiyasi | harbiy tarbiya | texnik ta'lim
+Matnda ayvon qaysi vaqtda oy shu'lasi bilan yoritiladi? | tunda | tongda | peshinda | kunduzi
+«Nurga talosh» birikmasida «nur» so'zining sinonimi qaysi? | ziyo | soya | zulmat | tun

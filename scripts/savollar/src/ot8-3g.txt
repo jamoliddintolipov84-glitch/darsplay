@@ -1,0 +1,104 @@
+@inkor-tasdiq
+>slide Chuqurroq: ritorik so'roq | ❓
+>text Ritorik so'roq — javob kutmaydigan so'roq. U fikrni kuchaytirish, hayajonni bildirish uchun ishlatiladi. «Kim Vatanini sevmaydi?!» — bu savol emas, balki «Hamma sevadi» degan qat'iy tasdiq.
+>cmp Kim Vatanini sevmaydi?! | Hamma Vatanini sevadi. | shaklan inkor so'roq → mazmunan tasdiq
+>cmp Kim bunga jur'at qila olardi?! | Hech kim jur'at qila olmasdi. | shaklan tasdiq so'roq → mazmunan inkor
+>cmp U kelmay qolmaydi. | U albatta keladi. | ikki inkor → tasdiq
+>cmp Bu gapda jon yo'q emas. | Bu gapda jon bor. | inkor + inkor → tasdiq
+>memo Belgi :: Ritorik so'roq gap oxirida ko'pincha «?!» belgisi qo'yiladi.
+>list Yog' — hayvondan, moy — o'simlikdan olinadi; «jir bitmadi» — foyda chiqmadi.;; Imlo: universitet, namoyanda, qadriyat, uyg'un, zaxira.;; O'zbek tilidan o'tgan so'zlar: utyug (dazmol), qalpoq, palov, yonbosh.
+«U kelsa, do'stini ko'rmay ketmaydi» gapining mazmuni qaysi? | albatta ko'rib ketadi | ko'rmay ketadi | kelmaydi | do'sti yo'q
+«Bu daraxtni kesishga kim jur'at qila olardi?!» gapining mazmuni qaysi? | hech kim kesa olmaydi | hamma kesadi | bitta kishi kesadi | daraxt kesilgan
+«Uning qaytib kelish niyati yo'q emas» gapi nimani bildiradi? | qaytib kelish niyati bor | niyati yo'q | qaytmaydi | noma'lum
+«O'zbeklarda kim ota-onasini hurmat qilmaydi?!» gapining mazmuni qaysi? | hamma hurmat qiladi | hech kim hurmat qilmaydi | ba'zilar qilmaydi | noma'lum
+«Bu yerda kim yolg'on gapirishga jazm qila olardi?!» gapining mazmuni qaysi? | hech kim yolg'on gapira olmaydi | hamma yolg'on gapiradi | ba'zilar gapiradi | so'roq
+«Kech bo'ldi, uyga qaytmaymizmi?» gapining mazmuni qaysi? | uyga qaytaylik (taklif) | uyga qaytmaylik | so'roq | buyruq: qolinglar
+«U darsga kelmay qolmaydi» gapi nimani bildiradi? | albatta keladi | kelmaydi | kechikadi | noma'lum
+«Bu gapda jon yo'q emas» gapi nimani bildiradi? | bu gapda jon (haqiqat) bor | jon yo'q | gap yolg'on | gap tugamagan
+«Kim Vatanini sevmaydi?!» gapi nimani bildiradi? | hamma Vatanini sevadi | hech kim sevmaydi | ba'zilar sevmaydi | savol
+«Kim bunday ishni qila olardi?!» gapi nimani bildiradi? | hech kim qila olmasdi | hamma qila oladi | bitta kishi | savol
+«Bunga ham gap bo'ldimi?!» gapi nimani bildiradi? | bu gap arzimaydi, gap emas | bu juda muhim gap | so'roq | buyruq
+«Uni kim ham tushunardi?!» gapi nimani bildiradi? | hech kim tushunmasdi | hamma tushunardi | u tushunarli | savol
+«Bunga nima ham derdim?!» gapi nimani bildiradi? | aytadigan gapim yo'q | ko'p gapim bor | so'roq | buyruq
+Shaklan inkor, mazmunan tasdiq gapga misol qaysi? | U kelmay qolmaydi. | U kelmadi. | U keldi. | Kim keladi?
+Shaklan tasdiq, mazmunan inkor gapga misol qaysi? | Kim jur'at qila olardi?! | Hech kim kelmadi. | U keldi. | U kelmay qolmaydi.
+Shaklan inkor, mazmunan tasdiq ma'nosi qanday hosil bo'ladi? | ikki inkor yoki ritorik so'roq orqali | faqat bitta inkor orqali | undov orqali | buyruq orqali
+Shaklan tasdiq, mazmunan inkor ma'nosi ko'pincha qaysi so'zlar bilan hosil bo'ladi? | «kim», «nima» bilan ritorik so'roq | «va», «ham» | «-ning», «-ni» | «juda», «eng»
+Ritorik so'roq nima? | javob kutmaydigan, fikrni kuchaytiruvchi so'roq | javob talab qiladigan so'roq | buyruq gap | darak gap
+Ritorik so'roq oxirida ko'pincha qaysi belgi qo'yiladi? | ?! | ... | ; | :
+Shakl va mazmun mos kelmaydigan gaplar nutqqa nima beradi? | ta'sirchanlik | noaniqlik | xatolik | zerikish
+«U „O'tkan kunlar"ni o'qidi» gapi qanday ma'no bildiradi? | tasdiq | inkor | imkonsizlik | shaklan inkor
+«U „O'tkan kunlar"ni bir o'tirishda o'qib qo'ydi» gapi qanday ma'no bildiradi? | kuchli tasdiq | inkor | imkonsizlik | so'roq
+«U „O'tkan kunlar"ni o'qimay qo'ymadi» gapi qanday ma'no bildiradi? | shaklan inkor, mazmunan tasdiq | oddiy inkor | imkonsizlik | so'roq
+«U „O'tkan kunlar"ni o'qiy olmadi» gapi qanday ma'no bildiradi? | imkonsizlik | tasdiq | kuchli tasdiq | shaklan inkor, mazmunan tasdiq
+«U „O'tkan kunlar"ni o'qimadi» gapi qanday ma'no bildiradi? | inkor | tasdiq | imkonsizlik | ikki inkor
+«U „O'tkan kunlar"ni o'qigani yo'q» gapi qanday ma'no bildiradi? | inkor | tasdiq | kuchli tasdiq | ritorik so'roq
+«O'tkan kunlar» romanining muallifi kim? | Abdulla Qodiriy | Cho'lpon | Oybek | Abdulla Qahhor
+«Zig'ir ...i» — bo'sh o'ringa mos so'z? | moy | yog' | jir | sut
+«Qo'y ...ida osh damladilar» — bo'sh o'ringa mos so'z? | yog' | moy | jir | sut
+«Zaytun ...i ko'plab kasalliklarga foydali» — bo'sh o'ringa mos so'z? | moy | yog' | jir | qand
+«Mol boqqanning barmog'idan ... tomar» — maqolda qaysi so'z? | yog' | moy | jir | asal
+«Do'stingizga hech ... bitmadi» — iboradagi so'z qaysi? | jir | yog' | moy | qand
+«Jir bitmadi» iborasining ma'nosi qaysi? | foyda chiqmadi | semirib ketdi | ovqat tugadi | yog' to'kildi
+Odatda hayvondan olingan yog'lik nima deb ataladi? | yog' | moy | jir | shira
+Odatda o'simlikdan olingan yog'lik nima deb ataladi? | moy | yog' | jir | sharbat
+«Yog', moy, jir» qanday so'zlar? | ma'nosi yaqin, o'z o'rni bor so'zlar | antonimlar | omonimlar | paronimlar
+To'g'ri yozilgan so'zni toping. | universitet | universetit | universitit | unversitet
+To'g'ri yozilgan so'zni toping. | namoyanda | namoyonda | namoyonnda | namayanda
+To'g'ri yozilgan so'zni toping. | qadriyat | qadiriyat | qadriyot | qadrriyat
+To'g'ri yozilgan so'zni toping. | uyg'un | uyg'in | uyg'on | uyg'unn
+To'g'ri yozilgan so'zni toping. | zaxira | zahira | zaxxira | zaxera
+Qaysi so'z xato yozilgan? | namoyonda | namoyanda | uyg'un | zaxira
+Qaysi so'z xato yozilgan? | qadiriyat | qadriyat | universitet | uyg'un
+Qaysi so'z xato yozilgan? | zahira | zaxira | uyg'un | namoyanda
+«Namoyanda» so'zining ma'nosi qaysi? | vakil | tomoshabin | dushman | mehmon
+«Uyg'un» so'zining ma'nosi qaysi? | mos, hamohang | qarama-qarshi | eski | tor
+«Zaxira» so'zining ma'nosi qaysi? | ehtiyot uchun saqlangan narsa | chiqindi | sovg'a | qarz
+«Utyug» so'zi qaysi ma'noda boshqa tilga o'tgan? | dazmol | qozon | pichoq | choynak
+«Yonbosh» qanday atama? | milliy kurash atamasi | futbol atamasi | musiqa atamasi | oshxona atamasi
+Qaysi so'z o'zbek tilidan boshqa tillarga o'tgan deb ko'rsatilgan? | palov | kompyuter | televizor | avtobus
+Qaysi so'z o'zbek tilidan boshqa tillarga o'tgan deb ko'rsatilgan? | qalpoq | stol | kitob | gazeta
+Boshqa tillarda aniq muqobili yo'q o'zbekcha so'zlar qaysilar? | sovchi, choyxona, hashar, to'yona | stol, ruchka | daftar, kitob | mashina, poyezd
+«Hashar» so'zining boshqa tilda aniq muqobili yo'qligi nimani ko'rsatadi? | bu tushuncha xalqimizga xos | so'z eskirgan | so'z noto'g'ri | so'z yangi
+«BANDARGOH» so'zidan harflar o'rnini almashtirmay qaysi so'zni topish mumkin? | bandar | ravon | kitob | qalam
+«BESHQO'L» so'zidan qaysi so'zni topish mumkin? | qo'l | bosh | qosh | sher
+Qaysi juftlikda zid ma'noli so'zlar YO'Q? | ota — ona | yaxshi — yomon | oq — qora | baland — past
+Qaysi juftlik antonim? | baland — past | ota — ona | aka — uka | stol — stul
+«Ota — ona» juftligi nega antonim emas? | ular qarama-qarshi emas, juft tushuncha | ular sinonim | ular omonim | ular paronim
+Qaysi gap shaklan inkor, mazmunan tasdiq? | Bu masalani yechmay qo'ymayman. | Bu masalani yechmayman. | Bu masalani yechdim. | Kim yechadi?
+Qaysi gap shaklan inkor, mazmunan tasdiq? | Unga yordam bermay iloji yo'q. | Unga yordam bermadim. | Unga yordam berdim. | Unga kim yordam beradi?
+Qaysi gap shaklan tasdiq, mazmunan inkor? | Bu ishni kim ham bajarardi?! | Bu ishni hech kim bajarmadi. | Bu ishni Ali bajardi. | Bu ishni bajaraman.
+Qaysi gap shaklan tasdiq, mazmunan inkor? | Bunday odamni qayerdan topasan?! | Bunday odamni topdim. | Bunday odam yo'q. | Odamni topmadim.
+Qaysi gap oddiy inkor? | Men bugun kinoga bormadim. | Kim kinoga bormaydi?! | Kinoga bormay qolmayman. | Kinoga bormasam bo'lmaydi.
+«Bormasam bo'lmaydi» birikmasi qanday ma'no beradi? | albatta borishim kerak | bormayman | bora olmayman | borishim mumkin emas
+«Aytmay ilojim yo'q» birikmasi qanday ma'no beradi? | aytishga majburman | aytmayman | ayta olmayman | aytdim
+«Yo'q emas» birikmasi qanday ma'no beradi? | bor | yo'q | ehtimol yo'q | butunlay yo'q
+Ikki inkor qanday ma'no beradi? | tasdiq | kuchli inkor | so'roq | buyruq
+Qaysi ifoda «hamma» ma'nosini beradi? | Kim bilmaydi?! | Kim biladi? | Hech kim bilmaydi. | Ba'zilar biladi.
+Qaysi ifoda «hech kim» ma'nosini beradi? | Kim bunga qodir?! | Kim bilmaydi?! | Hamma qodir. | Ko'pchilik biladi.
+Shaklan inkor, mazmunan tasdiq gaplar qaysi uslubda ko'proq uchraydi? | badiiy va so'zlashuv | rasmiy hujjat | ilmiy jadval | texnik tavsif
+«Ko'rmay ketmaydi» birikmasida nechta inkor bor? | ikkita | bitta | uchta | yo'q
+«Kelmay qolmaydi» birikmasidagi inkor qo'shimchasi qaysi? | -ma (ikki marta) | -siz | be- | no-
+O'zbek tilida fe'lning inkor shakli qaysi qo'shimcha bilan yasaladi? | -ma | -lik | -chi | -dor
+«Na» so'zi qanday ma'no beradi? | inkor | tasdiq | so'roq | buyruq
+Gapning shakli va mazmuni farqlanishi qanday hodisa? | uslubiy-ifodaviy vosita | xato | imlo qoidasi | tinish qoidasi
+Qaysi gapda ritorik so'roq bor? | Ona yurtini kim sevmaydi?! | Soat necha bo'ldi? | Qayerga ketyapsan? | Darsni tayyorladingmi?
+Qaysi gap oddiy so'roq (javob kutadi)? | Ertaga maktabga borasanmi? | Kim Vatanini sevmaydi?! | Bunga nima ham derdim?! | Kim jur'at qila olardi?!
+«Bilmay qolmaysiz» birikmasining ma'nosi qaysi? | albatta bilasiz | bilmaysiz | bila olmaysiz | bilishingiz shart emas
+«Sevmay bo'ladimi?!» gapining ma'nosi qaysi? | albatta seviladi | sevilmaydi | sevish mumkin emas | so'roq
+«Qayerda ham uchratardim?!» gapining ma'nosi qaysi? | hech qayerda uchratmasdim | hamma joyda uchratardim | so'roq | buyruq
+«Unga kim ham ishonardi?!» gapining ma'nosi qaysi? | hech kim ishonmasdi | hamma ishonardi | bir kishi ishonardi | so'roq
+«Tushunmagan odam yo'q» gapining ma'nosi qaysi? | hamma tushundi | hech kim tushunmadi | ba'zilar tushunmadi | so'roq
+«Yordam bermagan qolmadi» gapining ma'nosi qaysi? | hamma yordam berdi | hech kim yordam bermadi | yordam kerak emas | ba'zilar yordam bermadi
+Qaysi gapda ikki inkor yo'q? | U kelmadi. | U kelmay qolmadi. | Kelmasa bo'lmaydi. | Yo'q emas.
+«Bilim olmaslik mumkin emas» gapining mazmuni qaysi? | bilim olish shart | bilim olmaslik mumkin | bilim kerak emas | so'roq
+Qaysi so'z «uyg'un» so'zining ma'nodoshi? | hamohang | nomutanosib | qarama-qarshi | tarqoq
+Qaysi so'z «zaxira» so'zining ma'nodoshi? | g'amlama, ehtiyot | chiqindi | ortiqcha | qarz
+«O'qimay qo'ymadi» va «o'qidi» gaplarining farqi nimada? | birinchisi ta'kidli, ta'sirli | ikkinchisi ta'sirliroq | ma'nosi qarama-qarshi | farqi yo'q
+«Kim jur'at qila olardi?!» gapida qaysi so'z ritorik so'roqni hosil qilgan? | kim | jur'at | qila | olardi
+Ritorik so'roq qaysi nutq turlarida ko'p ishlatiladi? | notiqlik, she'riyat, publitsistika | rasmiy hujjat | texnik yo'riqnoma | jadval
+«Ko'rmaganim yo'q» gapining ma'nosi qaysi? | ko'rganman | ko'rmaganman | ko'ra olmayman | ko'rmoqchiman
+«Eshitmagan quloq yo'q» iborasining ma'nosi qaysi? | hamma eshitgan | hech kim eshitmagan | quloq kar | eshitish shart emas
+«Tilimizdan o'tgan so'zlar» va «tilimizga kirgan so'zlar» farqi nimada? | biri bizdan chiqqan, biri bizga kirgan | farqi yo'q | ikkalasi bir xil | biri eskirgan
+Qaysi gap mazmunan inkor? | Bunday baxtni kim rad etardi?! | Kim bilmaydi?! | Ko'rmay ketmaydi. | Kelmay qolmaydi.
+Qaysi gap mazmunan tasdiq? | Bu baxtni u qabul qilmay qolmaydi. | Bu baxtni kim qabul qilardi?! | Hech kim qabul qilmadi. | U qabul qilmadi.

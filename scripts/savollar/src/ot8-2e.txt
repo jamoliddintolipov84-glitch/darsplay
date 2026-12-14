@@ -1,0 +1,104 @@
+@sinonimlar
+>slide Chuqurroq: sinonim, antonim, omonim, paronim | 🧭
+>text To'rt tushunchani adashtirmaslik uchun ikki savol bering: 1) Ma'nosi qanday — yaqinmi yoki qarama-qarshimi? 2) Shakli qanday — bir xilmi yoki o'xshashmi?
+>cmp yurt — vatan — diyor | sinonim | ma'nosi yaqin, shakli har xil
+>cmp katta — kichik | antonim | ma'nosi qarama-qarshi
+>cmp ot (hayvon) — ot (ism) | omonim | shakli bir, ma'nosi boshqa
+>cmp asr — asir, sher — she'r | paronim | talaffuzi yaqin, ma'nosi boshqa
+>memo Qo'shimcha sinonimiyasi :: -li / -dor / -ser / -mand: shirali — shirador, suvli — sersuv, hunarli — hunarmand. -siz / be- / no-: hayosiz — behayo, o'rinsiz — noo'rin.
+>list Yumshoq (evfemik) sinonimlar: o'lmoq → vafot etmoq; kasal bo'lmoq → tobi qochmoq.;; Rasmiy matnda so'zlashuvga xos sinonim (do'ndirmoq) ishlatilmaydi.;; Sinonimlar takrorni yo'qotib, nutqni jonli qiladi.
+Sinonimlar qanday so'zlar? | bir umumiy ma'noni ifodalovchi so'zlar | qarama-qarshi ma'noli so'zlar | shakli bir xil so'zlar | talaffuzi yaqin so'zlar
+«Nur» so'zining matndagi sinonimi qaysi? | shu'la | soya | tun | qorong'i
+«Quyosh» so'zining sinonimlari qaysi qatorda? | oftob, kun | oy, yulduz | tun, kecha | osmon, bulut
+«Yurt» so'zining sinonimlari qaysi qatorda? | vatan, diyor | xalq, el | shahar, qishloq | uy, hovli
+«Xalq» so'zining sinonimlari qaysi qatorda? | el, ulus | yurt, diyor | oila, avlod | jamoa, sinf
+«Nur, shu'la, ziyo» qanday so'zlar? | sinonimlar | antonimlar | omonimlar | paronimlar
+So'zlar ma'no munosabatiga ko'ra qanday turlarga bo'linadi? | sinonim va antonim | omonim va paronim | ot va fe'l | sodda va qo'shma
+So'zlar shakl munosabatiga ko'ra qanday turlarga bo'linadi? | omonim va paronim | sinonim va antonim | yasama va tub | o'z va o'zlashgan
+Ma'nosi qarama-qarshi so'zlar qanday ataladi? | antonimlar | sinonimlar | omonimlar | paronimlar
+Shakli bir, ma'nosi boshqa so'zlar qanday ataladi? | omonimlar | paronimlar | sinonimlar | antonimlar
+Talaffuzi yaqin, ma'nosi boshqa so'zlar qanday ataladi? | paronimlar | omonimlar | sinonimlar | antonimlar
+«Katta — kichik» qanday juftlik? | antonim | sinonim | omonim | paronim
+«Kun — tun» qanday juftlik? | antonim | sinonim | paronim | omonim
+«Ot (hayvon) — ot (ism)» qanday juftlik? | omonim | sinonim | antonim | paronim
+«Asr — asir» qanday juftlik? | paronim | omonim | sinonim | antonim
+«Sher — she'r» qanday juftlik? | paronim | omonim | antonim | sinonim
+«Yurt — vatan — diyor» qanday so'zlar? | sinonim | antonim | omonim | paronim
+Sinonimlar nimasi bilan farqlanadi? | ma'no darajasi, bahosi, uslubi bilan | umumiy ma'nosi bilan | hech narsasi bilan | faqat yozilishi bilan
+«Shamol → bo'ron» qatorida nima o'zgaradi? | ma'no darajasi kuchayadi | baho salbiyga o'tadi | uslub rasmiylashadi | ma'no qarama-qarshi bo'ladi
+«Yomg'ir → jala» qatorida nima o'zgaradi? | ma'no darajasi kuchayadi | uslub o'zgaradi | baho o'zgaradi | ma'no zidga o'tadi
+«Kulmoq → qahqaha urmoq» qatorida nima o'zgaradi? | ma'no darajasi kuchayadi | baho salbiylashadi | uslub rasmiylashadi | hech narsa
+«Yuz — chehra — bashara» qatorida nima farq qiladi? | baho (ijobiy, salbiy) | ma'no darajasi | yozilish | talaffuz
+«Ado etmoq» qaysi uslubga xos? | badiiy | so'zlashuv | rasmiy-idoraviy | ilmiy
+«Do'ndirmoq» qaysi uslubga xos? | so'zlashuv | badiiy | rasmiy | ilmiy
+«Bajarmoq» qatoridagi sinonimlar qaysilar? | bitirmoq, ado etmoq, o'rinlatmoq, do'ndirmoq | boshlamoq, kechiktirmoq | to'xtatmoq, buzmoq | o'qimoq, yozmoq
+«Bajarmoq» qatorining dominantasi qaysi? | bajarmoq | ado etmoq | do'ndirmoq | bajo keltirmoq
+«Farzandlik burchini ... » — bo'sh o'ringa badiiy uslubga mos so'z? | ado etdi | do'ndirdi | bitirdi | tugatdi
+«Ishni rosa ...-ku!» — bo'sh o'ringa so'zlashuvga xos so'z? | do'ndiribsan | ado etibsan | bajo keltiribsan | ijro etibsan
+«Ustozning amrini bajo keltirdi» gapidagi sinonim qaysi uslubga xos? | badiiy | so'zlashuv | rasmiy | ilmiy
+Rasmiy xatda qaysi so'z ishlatilmaydi? | do'ndirmoq | bajarmoq | amalga oshirmoq | ijro etmoq
+«Shira + dor» qanday so'z hosil qiladi? | shirador | shirali | shirasiz | sershira
+«Shirali» so'zining ma'nodosh qo'shimchali shakli qaysi? | shirador | shirasiz | beshira | shiralik
+«Itoatli» so'zining ma'nodosh qo'shimchali shakli qaysi? | itoatkor | itoatsiz | beitoat | itoatlik
+«Hayosiz» so'zining ma'nodosh qo'shimchali shakli qaysi? | behayo | hayoli | hayodor | serhayo
+«O'rinsiz» so'zining ma'nodoshi qaysi? | noo'rin | o'rinli | o'rindor | sero'rin
+«Adabiyotchi» so'zining ma'nodosh qo'shimchali shakli qaysi? | adabiyotshunos | adabiyotli | adabiyotdor | adabiyotkor
+«Suvli» so'zining ma'nodosh qo'shimchali shakli qaysi? | sersuv | suvsiz | besuv | suvchi
+«Hunarli» so'zining ma'nodosh qo'shimchali shakli qaysi? | hunarmand | hunarsiz | hunarkash | serhunar
+«Savlatli» so'zining ma'nodosh qo'shimchali shakli qaysi? | savlatdor | savlatsiz | besavlat | savlatkor
+«Aravachi» so'zining ma'nodosh qo'shimchali shakli qaysi? | aravakash | aravador | aravali | aravasiz
+«Tilchi» so'zining ma'nodosh qo'shimchali shakli qaysi? | tilshunos | tildor | tilli | sertil
+«Xabardor» so'zining ma'nodosh qo'shimchali shakli qaysi? | boxabar | bexabar | xabarsiz | serxabar
+«Fikrdosh» so'zining ma'nodosh qo'shimchali shakli qaysi? | hamfikr | fikrli | befikr | fikrsiz
+«G'allachi» so'zining ma'nodosh qo'shimchali shakli qaysi? | g'allakor | g'allali | serg'alla | g'alladosh
+«Unumli» so'zining ma'nodosh qo'shimchali shakli qaysi? | serunum | unumsiz | beunum | unumkor
+«Guldor» so'zining ma'nodosh qo'shimchali shakli qaysi? | gulli | gulsiz | gulchi | guldon
+-li qo'shimchasiga ma'nodosh qo'shimcha qaysi? | -dor | -siz | -chi | -lar
+-siz qo'shimchasiga ma'nodosh old qo'shimcha qaysi? | be- | ser- | ham- | bo-
+-chi qo'shimchasiga ma'nodosh qo'shimcha qaysi? | -kor | -li | -siz | -dor
+«Yemoq» so'zining rasmiy sinonimi qaysi? | iste'mol qilmoq | yutmoq | lumlamoq | kavshamoq
+«Kasal bo'lmoq» so'zining yumshoq sinonimi qaysi? | tobi qochmoq | yiqilmoq | o'lmoq | dard tortmoq
+«Kelmoq» so'zining rasmiy-hurmat sinonimi qaysi? | tashrif buyurmoq | sudralmoq | yetib olmoq | kirib kelmoq
+«O'lmoq» so'zining hurmatli sinonimi qaysi? | vafot etmoq | jon bermoq | yo'q bo'lmoq | qotmoq
+Qo'pol so'z o'rniga yumshoq sinonim ishlatish nimaning belgisi? | nutq madaniyatining | uslub xatosining | so'z boyligining kamligi | sheva ta'sirining
+«Kuchli shamol» bir so'z bilan qanday ataladi? | bo'ron | shabada | yel | epkin
+«Kuchli yomg'ir» bir so'z bilan qanday ataladi? | jala | shivalama | tomchi | qor
+«Qisqa vaqt» bir so'z bilan qanday ataladi? | lahza | asr | davr | zamon
+«Kitob o'qimoq» bir so'z bilan qanday ataladi? | mutolaa qilmoq | yodlamoq | yozmoq | tinglamoq
+«Kunchiqar tomon» bir so'z bilan qanday ataladi? | sharq | g'arb | shimol | janub
+«Himmatli, saxovatli» bir so'z bilan qanday ataladi? | tanti | xasis | ziqna | qattiqqo'l
+«Mashaqqatli, azobli (turmush)» bir so'z bilan qanday ataladi? | og'ir | yengil | farovon | to'kin
+Sinonimlar nutqqa nima beradi? | rang-baranglik, ta'sirchanlik | zerikarlilik | xatolik | noaniqlik
+«Muallim ilm beradi. Muallim yo'l ko'rsatadi» gaplaridagi takrorni qanday yo'qotish mumkin? | ikkinchisida «ustoz» so'zini ishlatish | ikkala gapni o'chirish | «muallim»ni uch marta yozish | «muallim»ni qisqartirish
+«U chiroyli gapirdi, chiroyli yozdi» gapini qanday jonlantirish mumkin? | U go'zal gapirdi, nafis yozdi. | U chiroyli-chiroyli gapirdi. | U gapirdi va yozdi. | U chiroyli gapirdi, chiroyli-chiroyli yozdi.
+«Murabbiy» so'zi qaysi so'zga sinonim? | ustoz | o'quvchi | shogird | talaba
+Qaysi qatorda ma'nodosh so'zlar berilgan? | nur, shu'la, ziyo | nur, soya, tun | quyosh, oy, yulduz | yurt, xalq, til
+Qaysi qatorda antonimlar berilgan? | erta — kech | tez — jadal | baland — yuksak | aqlli — dono
+Qaysi qatorda omonim berilgan? | yoz (fasl) — yoz (fe'l) | yoz — qish | yozmoq — chizmoq | yoz — yozuv
+Qaysi qatorda paronim berilgan? | amr — amir | amr — buyruq | amir — podshoh | amr — taqiq
+«Asr» so'zining ma'nosi qaysi? | yuz yillik davr | tutqun | arslon | she'r
+«Asir» so'zining ma'nosi qaysi? | tutqun, bandi | yuz yil | podshoh | olim
+«Sher» so'zining ma'nosi qaysi? | yirtqich hayvon, arslon | she'riy asar | baliq | qush
+«She'r» so'zining ma'nosi qaysi? | she'riy asar | yirtqich hayvon | qo'shiq kuyi | hikoya
+Paronimlarni adashtirish nimaga olib keladi? | ma'no buzilishiga | ma'no kuchayishiga | gap chiroyli bo'lishiga | hech narsaga
+Sinonimni tanlashda nimaga qaraladi? | vaziyat va uslubga | so'z uzunligiga | harflar soniga | qofiyaga
+Qaysi so'z «ziyo» so'ziga ma'nodosh? | nur | zulmat | soya | tun
+Qaysi so'z «el» so'ziga ma'nodosh? | xalq | yurt | uy | dala
+Qaysi so'z «diyor» so'ziga ma'nodosh? | yurt | xalq | ulus | el
+«Ulus» so'zi qaysi so'zga ma'nodosh? | xalq | yurt | quyosh | nur
+«Oftob» so'zi qaysi so'zga ma'nodosh? | quyosh | oy | yulduz | nur
+Qaysi so'zda ma'no darajasi eng kuchli? | to'fon | shamol | shabada | yel
+Qaysi so'zda ma'no darajasi eng kuchsiz? | shabada | bo'ron | to'fon | shamol
+Qaysi so'z salbiy bahoga ega? | bashara | chehra | yuz | jamol
+Qaysi so'z ijobiy bahoga ega? | jamol | bashara | aft | turq
+«Tanovul qilmoq» qaysi so'zning sinonimi? | yemoq | ichmoq | uxlamoq | o'qimoq
+«Qadam ranjida qilmoq» qaysi so'zning sinonimi? | kelmoq | ketmoq | yugurmoq | turmoq
+«Olamdan o'tmoq» qaysi so'zning sinonimi? | vafot etmoq | sayohat qilmoq | ko'chib ketmoq | uxlab qolmoq
+«Xastalanmoq» qaysi so'zning sinonimi? | kasal bo'lmoq | tuzalmoq | charchamoq | uxlamoq
+«Bajo keltirmoq» qaysi so'zning sinonimi? | bajarmoq | buzmoq | kechiktirmoq | rad etmoq
+«Boxabar» so'zida «bo-» qanday qo'shimcha? | old qo'shimcha (ega ma'nosi) | kelishik | egalik | ko'plik
+«Behayo» so'zida «be-» qanday ma'no beradi? | inkor, yo'qlik | ko'plik | egalik | kuchaytirish
+«Sersuv» so'zida «ser-» qanday ma'no beradi? | ko'plik, mo'llik | yo'qlik | kichiklik | o'xshashlik
+«Noo'rin» so'zida «no-» qanday ma'no beradi? | inkor | ko'plik | kuchaytirish | o'xshashlik
+«Hamfikr» so'zida «ham-» qanday ma'no beradi? | birgalik, sheriklik | inkor | ko'plik | kichiklik
+Qaysi juftlik sinonim emas? | hunarmand — hunarsiz | hunarli — hunarmand | suvli — sersuv | itoatli — itoatkor

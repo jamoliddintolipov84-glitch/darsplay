@@ -1,0 +1,107 @@
+@tavsif-tasvir
+>slide Chuqurroq: diagrammadan to'g'ri xulosa | 📈
+>text Diagrammani o'qishda uch narsaga qarang: manba (kim tuzgan?), yil (qachongi?) va o'lchov (nimani sanayapti?). Xulosani faqat diagrammadagi raqamlar asosida chiqaring, taxminni fakt sifatida aytmang.
+>card 🗂️ | Manba | Ethnologue, 2025-yil
+>card 🔢 | Ko'rsatkich | Tilda so'zlashuvchilar soni
+>card ⚖️ | Taqqoslash | «ko'proq», «kamroq», «deyarli teng»
+>card ✅ | Xulosa | «Diagrammaga ko'ra, ...» deb boshlang
+>memo Tavsif va tasvir :: Tavsif — so'z bilan bayon (natija: tushuncha). Tasvir — rasm, chizma, sxema (natija: tasavvur). Badiiy matnda «tasvir» so'z bilan jonli manzara chizishni ham bildiradi.
+>list Munozarada har bir guruh o'z fikrini dalil bilan himoya qiladi.;; Bitta dunyo tili: tarjima tejaladi, lekin madaniyatlar yo'qolishi mumkin.;; Diagrammada o'zbek tili 58-o'rinda.
+Narsa belgilarining og'zaki yoki yozma bayoni nima deyiladi? | tavsif | tasvir | tavsiya | tahlil
+Narsaning surati, shakli, rasmi yoki sxemasi nima deyiladi? | tasvir | tavsif | tavsiya | ta'rif
+Tavsifda kishida nima hosil bo'ladi? | tushuncha | tasavvur | qo'rquv | his
+Tasvirda kishida nima vujudga keladi? | tasavvur | tushuncha | savol | xulosa
+«Tavsif» va «tasvir» haqidagi ma'lumot muallifi kim? | Alibek Rustamov | Eshqobil Shukur | Anvar Boboyev | Umid Obidxo'jayev
+Mashina tuzilishini so'z bilan bayon qilish nima? | tavsif | tasvir | chizma | sxema
+Mashinaning rasmi yoki chizmasi nima? | tasvir | tavsif | bayon | ta'rif
+«Tasvir» so'zi «tavsif» o'rnida qachon qo'llanishi mumkin? | badiiy bayonga nisbatan | texnik hujjatda | rasmiy xatda | ilmiy jadvalda
+«Parovoz pishqirib kelmoqda» qanday ifoda? | badiiy tasvir | texnik tavsif | rasmiy bayon | ilmiy ta'rif
+«Kitob oxirida qurilmaning texnik ... berilgan» — bo'sh o'ringa mos so'z? | tavsifi | tasviri | tasvirlari | tavsiyasi
+«Rassom tog' manzarasining go'zal ... chizdi» — bo'sh o'ringa mos so'z? | tasvirini | tavsifini | tavsiyasini | tahlilini
+«Ish e'lonida lavozimning ... ko'rsatilgan» — bo'sh o'ringa mos so'z? | tavsifi | tasviri | rasmi | sxemasi
+«Yozuvchi bahor tongini shunday ...ki, ko'z oldimizda jonlanadi» — bo'sh o'ringa mos so'z? | tasvirlaydi | tavsiflaydi | tavsiya qiladi | chizadi
+Qaysi gapda «tavsif» so'zi to'g'ri qo'llangan? | Mahsulotning texnik tavsifi qutida yozilgan. | Rassom tavsifni chizdi. | Devordagi tavsif chiroyli. | Fotograf tavsif oldi.
+Qaysi gapda «tasvir» so'zi to'g'ri qo'llangan? | Ekranda shaharning tasviri paydo bo'ldi. | Lavozim tasviri e'londa yozilgan. | Qurilmaning texnik tasviri hujjatda. | Mahsulot tasviri matn bilan.
+«Tavsif» va «tasvir» qanday juftlik? | yanglish qo'llanadigan, ma'nosi farqli so'zlar | aynan sinonimlar | antonimlar | omonimlar
+Darslikdagi munozara mavzusi qaysi? | bitta dunyo tili | sun'iy tillar | ona tili darsi | chet tillar
+1-guruh qaysi fikrni himoya qiladi? | hamma bitta tilda gaplashsa, taraqqiyot tezlashadi | bu mumkin emas | madaniyatlar yo'qoladi | tillar ko'payishi kerak
+2-guruh qaysi fikrni himoya qiladi? | bu mumkin emas: tamaddun sekinlashadi, madaniyatlar yo'qoladi | taraqqiyot tezlashadi | tarjimaga pul ketmaydi | hamma ingliz tilini o'rgansin
+1-guruh dalili qaysi? | tarjimaga vaqt va pul ketmaydi | har bir tilda tarix saqlanadi | madaniyat yo'qoladi | tamaddun sekinlashadi
+2-guruh dalili qaysi? | har bir tilda xalqning tarixi va donoligi saqlanadi | tarjimaga pul ketmaydi | taraqqiyot tezlashadi | muloqot osonlashadi
+Munozaraga tayyorlanish uchun qancha vaqt beriladi? | 3 daqiqa | 10 daqiqa | 30 soniya | 1 soat
+Diagramma qaysi manba asosida tuzilgan? | Ethnologue | Vikipediya | stat.uz | UNESCO
+Diagramma qaysi yilga tegishli? | 2025 | 2015 | 2005 | 2020
+Diagrammada birinchi o'rindagi til qaysi? | ingliz tili | mandarin (xitoy) tili | hind tili | ispan tili
+Diagrammada ikkinchi o'rindagi til qaysi? | mandarin (xitoy) tili | ingliz tili | hind tili | arab tili
+Diagrammada uchinchi o'rindagi til qaysi? | hind tili | ispan tili | arab tili | mandarin tili
+Diagrammada to'rtinchi o'rindagi til qaysi? | ispan tili | arab tili | hind tili | fransuz tili
+Diagrammada beshinchi o'rindagi til qaysi? | arab tili | ispan tili | fransuz tili | rus tili
+Diagrammada o'zbek tili nechanchi o'rinda? | 58-o'rinda | 18-o'rinda | 85-o'rinda | 28-o'rinda
+Diagramma tillarni qaysi ko'rsatkich bo'yicha tartiblaydi? | so'zlashuvchilar soni | so'zlar soni | yoshi | alifbosi
+Diagrammadan xulosa chiqarish formulasi qaysi? | manba + raqam + taqqoslash = asosli xulosa | faqat taxmin | faqat his-tuyg'u | faqat rasm
+«Diagrammaga ko'ra» iborasi xulosada nimani bildiradi? | manbani | taqqoslashni | raqamni | his-tuyg'uni
+«Ko'proq», «kamroq» so'zlari xulosada nimani bildiradi? | taqqoslashni | manbani | davrni | birlikni
+Diagrammaga ko'ra qaysi xulosa to'g'ri? | ispan tilida bengal tilidagidan ko'proq kishi gaplashadi | bengal tilida ispan tilidan ko'proq gaplashadi | o'zbek tili birinchi o'rinda | arab tili oxirgi o'rinda
+«Hind tilidan 1 milliarddan ortiq kishi foydalanadi» degan fikr qanday tekshiriladi? | diagrammadagi raqam bilan | taxmin bilan | do'stdan so'rab | tekshirib bo'lmaydi
+Fransuz, bengal, portugal, rus tillari diagrammada qaysi o'rinlarda? | birinchi o'ntalik oxirida | eng oxirida | birinchi o'rinda | umuman yo'q
+Diagrammaning afzalligi nimada? | ma'lumotni ko'rgazmali taqqoslash imkoni | uzun matn | his-tuyg'u ifodasi | badiiy tasvir
+Diagramma qaysi uslubdagi matnga yaqin? | ilmiy-ommabop | badiiy | so'zlashuv | she'riy
+«Ethnologue» nima? | dunyo tillari haqidagi ma'lumotnoma | gazeta | lug'at muallifi | universitet
+Munozarada qaysi qoida muhim? | fikrni dalil bilan himoya qilish | raqibni kamsitish | baland ovozda gapirish | fikrni dalilsiz aytish
+Munozara nima? | turli fikrlar dalillar bilan bahslashadigan muhokama | janjal | yolg'iz nutq | ertak
+«Tamaddun» so'zi qaysi ma'noda? | madaniyat, sivilizatsiya | tabiat | savdo | tinchlik
+Agar dunyoda bitta til qolsa, nima yo'qolishi mumkin? | xalqlarning madaniy merosi | tarjimonlar | xaritalar | sport
+Qaysi gapda tinish belgisi to'g'ri? | Insoniy fazilatlar: do'stlik, mehr, oqibat ulug'lanadi. | Insoniy fazilatlar — do'stlik, mehr, oqibat ulug'lanadi. | Insoniy fazilatlar, do'stlik, mehr, oqibat ulug'lanadi. | Insoniy fazilatlar; do'stlik, mehr, oqibat ulug'lanadi.
+Darslikdagi «Yig'ilishda hech kim — na Ulug'bek, na Muhammadali bu haqda gapirdi» gapida nima to'g'rilangan? | kesim inkor shaklga: «gapirmadi» | tire o'chirildi | ismlar almashtirildi | gap so'roqqa aylantirildi
+«Na qor, na yomg'ir, na to'fon — hech narsa dovyuraklarni qo'rqitmadi» gapida umumlashtiruvchi so'z qaysi? | hech narsa | na qor | dovyuraklarni | qo'rqitmadi
+«Dovyurak» so'zining ma'nosi qaysi? | jasur, qo'rqmas | qo'rqoq | kasal | kamgap
+«Dovyurak» qanday so'z? | qo'shma so'z | juft so'z | takroriy so'z | sodda so'z
+«Tavsiflamoq» so'zining ma'nodoshi qaysi? | bayon qilmoq | rasm chizmoq | suratga olmoq | o'chirmoq
+«Tasvirlamoq» so'zi badiiy matnda qanday ma'noda keladi? | so'z bilan jonli manzara chizmoq | texnik ma'lumot bermoq | ro'yxat tuzmoq | jadval chizmoq
+Qaysi so'z «tasvir» bilan bir o'zakdan? | musavvir (rassom) | tavsiya | tavsif | tasdiq
+Qaysi so'z «tavsif» bilan bir o'zakdan? | vasf (madh) | tasvir | surat | rasm
+Rasmiy-ilmiy matnda qaysi so'z to'g'riroq: «mahsulotning ...»? | tavsifi | tasviri | surati | jilosi
+Fotosuratni qanday atash to'g'ri? | tasvir | tavsif | bayon | hikoya
+Qaysi gapda «tasvir» o'rnida «tavsif» ishlatilsa xato bo'ladi? | Devorda go'zal tasvir osig'liq. | Yozuvchi tasvirlagan manzara. | Matnda tabiat tasviri. | Tasviriy san'at.
+Qaysi gapda «tavsif» o'rnida «tasvir» ishlatilsa xato bo'ladi? | Telefonning texnik tavsifi. | Bahor tasviri. | Rassom tasviri. | Kino tasviri.
+«Tasviriy san'at» qaysi san'at turini bildiradi? | rassomlik, haykaltaroshlik | musiqa | adabiyot | raqs
+Diagrammadan ma'lumot olishda qaysi xato ko'p uchraydi? | raqamga qaramay, taxmin qilish | manbani o'qish | sarlavhani o'qish | taqqoslash
+Diagrammadagi ma'lumot «dastlabki» bo'lsa nimani anglatadi? | keyinchalik aniqlanishi mumkin | butunlay xato | yakuniy | eskirgan
+Darslikdagi diagrammadan qanday xulosa chiqarish mumkin? | ingliz tili eng ko'p so'zlashiladigan til | o'zbek tili eng kam so'zlashiladi | hind tili birinchi o'rinda | arab tili ikkinchi o'rinda
+Qaysi til Osiyo tili emas? | ispan tili | hind tili | mandarin tili | bengal tili
+Qaysi til Yevropa tili? | portugal tili | arab tili | hind tili | bengal tili
+Mandarin tili qaysi mamlakatning asosiy tili? | Xitoy | Hindiston | Yaponiya | Koreya
+Hind tili qaysi mamlakatda keng tarqalgan? | Hindiston | Indoneziya | Xitoy | Eron
+Indonez tili qaysi mamlakat tili? | Indoneziya | Hindiston | Tailand | Filippin
+Bengal tili qaysi mamlakatlarda keng tarqalgan? | Bangladesh va Hindiston | Xitoy va Yaponiya | Misr va Iroq | Braziliya va Portugaliya
+Portugal tili qaysi yirik davlatning ham rasmiy tili? | Braziliya | Argentina | Meksika | Chili
+Ispan tili qaysi davlatlarda keng tarqalgan? | Ispaniya va Lotin Amerikasi | Xitoy | Hindiston | Rossiya
+Arab tili qaysi mintaqada keng tarqalgan? | Yaqin Sharq va Shimoliy Afrika | Janubiy Amerika | Sharqiy Osiyo | Shimoliy Yevropa
+Munozarada fikrni boshlashning to'g'ri usuli qaysi? | «Mening fikrimcha, ... chunki ...» | «Sen noto'g'ri!» | «Bilmayman» | «Hammasi bekor»
+Munozarada raqib fikriga qanday javob beriladi? | hurmat bilan, dalil keltirib | baqirib | masxara qilib | e'tiborsiz qoldirib
+«Bayon» so'zining ma'nosi qaysi? | aytib berish, hikoya qilish | rasm | sxema | sukut
+Tavsif qaysi savolga javob beradi? | Narsa qanday belgilarga ega? | Narsa qanday ko'rinadi (rasmda)? | Narsa qayerda sotiladi? | Narsa kimniki?
+«Tasvir» so'zining sinonimi qaysi? | surat | bayon | ta'rif | xabar
+Qaysi gap fakt asosida tuzilgan xulosa? | Diagrammaga ko'ra, ingliz tili birinchi o'rinda. | Ingliz tili eng chiroyli til. | Menimcha, hind tili qiyin. | Arab tili eng qadimiy bo'lsa kerak.
+Qaysi gap shaxsiy fikr? | Menimcha, ispan tili eng ohangdor til. | Diagrammada ispan tili to'rtinchi o'rinda. | Manba — Ethnologue. | O'zbek tili 58-o'rinda.
+Diagrammada o'zbek tilining o'rni nimani bildiradi? | so'zlashuvchilar soni bo'yicha o'rnini | tilning qadrini | tilning yoshini | tilning go'zalligini
+«Til qadri» va «so'zlashuvchilar soni» bir xil narsami? | yo'q, har bir til qadrli | ha, bir xil | faqat ingliz tili qadrli | faqat katta tillar qadrli
+«Tasvir» so'zining badiiy matndagi ma'nodoshi qaysi? | manzara chizish (so'z bilan) | jadval | ro'yxat | formula
+«Tavsifnoma» qanday hujjat? | kishining fazilatlari bayon qilingan hujjat | rasm albomi | sxema | xarita
+Qaysi gapda «tavsifnoma» to'g'ri qo'llangan? | Maktab o'quvchiga tavsifnoma berdi. | Rassom tavsifnoma chizdi. | Fotograf tavsifnoma oldi. | Tavsifnomani devorga osdik rasm sifatida.
+«Videotasvir» so'zi nimani bildiradi? | video ko'rinishdagi tasvir | yozma bayon | ovozli xabar | lug'at
+Tasvir va tavsif — qaysi biri ko'z bilan ko'riladi? | tasvir | tavsif | ikkalasi ham faqat eshitiladi | hech biri
+Tavsif qaysi shaklda bo'ladi? | og'zaki yoki yozma bayon | faqat rasm | faqat sxema | faqat haykal
+Munozaradan maqsad nima? | turli fikrlarni dalillar bilan solishtirib, haqiqatga yaqinlashish | g'olib bo'lish uchun baqirish | raqibni xafa qilish | vaqt o'tkazish
+Darslikdagi diagrammada nechta til ko'rsatilgan (taxminan)? | o'nlab tillar, birinchi o'ntalik va o'zbek tili | faqat bitta til | faqat uchta til | 7000 ta til
+Diagrammadagi ma'lumot nima uchun manba bilan beriladi? | ishonchliligini ko'rsatish uchun | bezak uchun | joy to'ldirish uchun | reklama uchun
+Diagramma bilan jadvalning farqi nimada? | diagramma ma'lumotni grafik shaklda ko'rsatadi | farqi yo'q | jadvalda raqam bo'lmaydi | diagrammada raqam bo'lmaydi
+«Sxema» so'zining ma'nosi qaysi? | soddalashtirilgan chizma | badiiy hikoya | she'r | maqol
+Ilmiy matnda «tasvirlangan» o'rniga ko'pincha qaysi so'z ishlatiladi? | ko'rsatilgan, berilgan | bezatilgan | kuylangan | chizilgan-bo'yalgan
+Mandarin tili qaysi xalqning tili? | xitoy | yapon | koreys | vyetnam
+Hind tili qaysi yozuvda yoziladi? | devanagari | lotin | arab | kirill
+Qaysi tilning so'zlashuvchilari soni diagrammada o'zbek tilidan ko'p? | rus tili | hech biri | barcha kichik tillar | volapyuk
+Diagrammadan foydalanib qanday matn yozish mumkin? | axborot matni | ertak | she'r | latifa
+Darslikdagi munozara qaysi ko'nikmani rivojlantiradi? | fikrni dalillash va tinglash | yodlash | chizish | hisoblash
+Qaysi so'z «tasvir»ga emas, «tavsif»ga mos? | lavozim talablarining bayoni | manzara surati | portret | chizma
+Qaysi so'z «tavsif»ga emas, «tasvir»ga mos? | haykal fotosurati | mahsulot xususiyatlari ro'yxati | ish talablari | texnik ma'lumot

@@ -1,0 +1,106 @@
+@uslubiy-galizlik
+>slide Chuqurroq: so'z tartibini tekshirish usuli | 🔧
+>text Gapda har bir aniqlovchi, hol yoki son o'zi tegishli so'zning yonida turishi kerak. Tekshirish uchun so'roq bering: «Nima hujjatsiz?» — bino emas, qurish. Demak, «binoni hujjatsiz qurish».
+>cmp Issiq bolalarga ovqat tarqatildi. | Bolalarga issiq ovqat tarqatildi. | «issiq» — ovqatning belgisi
+>cmp Yangi o'quvchilar uchun parta keltirildi. | O'quvchilar uchun yangi parta keltirildi. | «yangi» — partaning belgisi
+>cmp Uchta darvozabonning xatosi | Darvozabonning uchta xatosi | son — xatolarga tegishli
+>memo Muharrir sirlari :: Gapni ovoz chiqarib o'qing; har bir aniqlovchiga «nimaning belgisi?» deb savol bering; sonni sanalayotgan narsa yoniga qo'ying.
+>list G'aliz gap ba'zan kulgili ma'no oladi: «Shirin buvimning pishiriqlari».;; «Qanday», «har», son so'zlari ko'pincha noto'g'ri joyga qo'yiladi.;; Til posboni — ko'cha yozuvlari va reklamadagi xatolarni topib, to'g'rilovchi.
+Uslubiy g'alizlik nimadan kelib chiqadi? | so'zni gapda o'z o'rnida qo'llay olmaslikdan | imlo xatosidan | tinish belgisidan | so'z boyligi ko'pligidan
+«G'aliz» so'zining ma'nosi qaysi? | qo'pol, noqulay, silliq bo'lmagan | chiroyli | ravon | qisqa
+«Ravon» so'zining ma'nosi qaysi? | silliq, oqib turgan | qo'pol | chalkash | uzuq
+Uslubiy g'alizlikning «oltin qoidasi» qaysi? | so'z o'zi bog'langan so'zning yonida tursin | gap qisqa bo'lsin | ko'p sinonim ishlatilsin | gap so'roq bilan tugasin
+Qaysi gap ravon tuzilgan? | Rahbarning qarorlari ichki muhitga qanday ta'sir ko'rsatmoqda? | Rahbarning qarorlari qanday ichki muhitga ta'sir ko'rsatmoqda? | Qanday rahbarning qarorlari ichki muhitga ta'sir ko'rsatmoqda? | Rahbarning qanday qarorlari ichki qanday muhitga ta'sir ko'rsatmoqda?
+«Qanday» so'zi qaysi so'zga tegishli: «...ichki muhitga qanday ta'sir ko'rsatmoqda»? | ta'sir ko'rsatmoq | ichki | muhit | rahbar
+Qaysi gap to'g'ri? | Parazitlar bilan uy sharoitida qanday kurashish mumkin? | Parazitlar bilan qanday uy sharoitida kurashish mumkin? | Qanday parazitlar bilan uy sharoitida kurashish mumkin? | Parazitlar qanday bilan uy sharoitida kurashish mumkin?
+Qaysi gap to'g'ri? | Binoni hujjatsiz qurish noqonuniy. | Hujjatsiz binoni qurish noqonuniy. | Binoni qurish hujjatsiz noqonuniy hujjatsiz. | Hujjatsiz noqonuniy binoni qurish.
+«Hujjatsiz binoni qurish noqonuniy» gapidagi xato nimada? | bino emas, qurish hujjatsiz | «noqonuniy» so'zi xato | «qurish» ortiqcha | xato yo'q
+Qaysi gap to'g'ri? | O'qitishning qanday metodlaridan foydalanmoqdasiz? | Qanday o'qitish metodlaridan foydalanmoqdasiz? | O'qitish qanday metodlaridan foydalanmoqdasiz? | Metodlarning qanday o'qitishidan foydalanmoqdasiz?
+Qaysi gap to'g'ri? | Darvozabonning uchta xatosi qimmatga tushdi. | Uchta darvozabonning xatosi qimmatga tushdi. | Uchta darvozabonlarning xatosi qimmatga tushdi. | Darvozabonning uchta xatolari qimmatga tushdi.
+Qaysi gap to'g'ri? | O'zgarishlar iqtisodiyotga jadal ta'sir qiladi. | O'zgarishlar jadal iqtisodiyotga ta'sir qiladi. | Jadal o'zgarishlar iqtisodiyotga jadal ta'sir. | O'zgarishlar iqtisodiyot jadalga ta'sir qiladi.
+«Jadal» so'zi qaysi so'zga tegishli: «O'zgarishlar iqtisodiyotga jadal ta'sir qiladi»? | ta'sir qiladi | iqtisodiyot | o'zgarishlar | hech biri
+Qaysi gap to'g'ri? | Jamoaga raisning har bir gapi malol kelmasdi. | Jamoaga har bir raisning gapi malol kelmasdi. | Har bir jamoaga raisning gapi malol kelmasdi. | Jamoaga raisning gapi har bir malol kelmasdi.
+«Mahalla raisi kim nima deganini birma-bir so'rab chiqdi» gapi haqida qaysi fikr to'g'ri? | gap to'g'ri tuzilgan | so'z tartibi xato | «birma-bir» ortiqcha | «kim» ortiqcha
+Qaysi gap to'g'ri? | Maktabda diplomsiz dars berish taqiqlangan. | Diplomsiz maktabda dars berish taqiqlangan. | Maktabda dars diplomsiz berish taqiqlangan diplomsiz. | Diplomsiz taqiqlangan maktabda dars berish.
+«Diplomsiz maktabda dars berish taqiqlangan» gapi qanday noto'g'ri ma'no beradi? | maktabning o'zi diplomsiz degan | dars yo'q degan | o'qituvchi yo'q degan | ma'no o'zgarmaydi
+Qaysi gap to'g'ri? | Bu yerda mahsulotlarni ruxsatsiz sotish qonunbuzarlik. | Bu yerda ruxsatsiz mahsulotlarni sotish qonunbuzarlik. | Ruxsatsiz bu yerda mahsulotlarni sotish. | Bu yerda mahsulotlarni sotish ruxsatsiz qonunbuzarlik ruxsatsiz.
+Qaysi gap to'g'ri? | Kengashning to'rtta qarori bajarilmagan. | To'rtta kengashning qarori bajarilmagan. | To'rtta kengashlarning qarori bajarilmagan. | Kengashning to'rtta qarorlari bajarilmagan.
+Qaysi gap to'g'ri? | O'n beshta mehmon keldi. | O'n beshta mehmonlar keldi. | O'n beshta mehmonlar keldilar. | O'n besh mehmonlar keldi.
+«O'n beshta mehmonlar keldi» gapidagi xato nima? | sondan keyin otga ko'plik qo'shimchasi qo'shilgan | son noto'g'ri | kesim noto'g'ri | xato yo'q
+Qaysi gap to'g'ri? | Topshiriqni bajarishning iloji yo'q. | Topshiriqni bajarishning ilojisi yo'q. | Topshiriqni bajarishning ilojlari yo'q. | Topshiriqni bajarishlikning iloji yo'q.
+«Issiq bolalarga ovqat tarqatildi» gapi qanday kulgili ma'no beradi? | bolalar issiq degan ma'no | ovqat sovuq degan ma'no | bolalar yo'q degan ma'no | kulgili emas
+«Issiq bolalarga ovqat tarqatildi» gapining to'g'ri shakli qaysi? | Bolalarga issiq ovqat tarqatildi. | Bolalarga ovqat issiq tarqatildi issiq. | Issiq ovqat bolalarga issiq. | Bolalar issiq ovqatga tarqatildi.
+«Yangi o'quvchilar uchun parta keltirildi» gapida aslida nima demoqchi edi? | O'quvchilar uchun yangi parta keltirildi. | Yangi o'quvchilar keldi. | Parta yangi o'quvchi. | O'quvchilar partani keltirdi.
+«Shirin buvimning pishiriqlari» birikmasining to'g'ri shakli qaysi? | buvimning shirin pishiriqlari | shirin buvimlarning pishiriqlari | buvimning pishiriqlari shirin buvim | pishiriqlarning shirin buvimi
+G'alizlikni sezishning oson yo'li qaysi? | gapni ovoz chiqarib o'qish | gapni qisqartirish | gapni ko'chirib yozish | gapni yodlash
+«Til posboni» topshirig'ida nima qilinadi? | ko'cha yozuvlari va reklamadagi xatolarni topib, to'g'rilash | she'r yozish | lug'at tuzish | ertak aytish
+«Til posboni» topshirig'ining birinchi qadami qaysi? | kuzatish | tavsiya berish | to'g'rilash | yozib olish
+«Til posboni» topshirig'ida xato qanday yozib olinadi? | qanday yozilgan bo'lsa, shunday | to'g'rilab | qisqartirib | tarjima qilib
+«Til posboni» topshirig'ining oxirgi qadami qaysi? | tavsiya berish | kuzatish | yozib olish | rasmga olish
+«Posbon» so'zining ma'nosi qaysi? | qo'riqchi, himoyachi | bilimdon | o'quvchi | sotuvchi
+Muharrir kim? | matnni tahrir qilib, xatolardan tozalovchi mutaxassis | kitob sotuvchi | matn yozuvchi muallif | kitobni bezovchi rassom
+Muharrirga xos sifat qaysi? | savodli, diqqatli, xolis | shoshqaloq | befarq | qo'pol
+Muharrirning «xolisligi» nimani bildiradi? | muallif fikrini o'zgartirmay, faqat shaklini yaxshilaydi | muallif fikrini o'zgartiradi | matnni qisqartirib tashlaydi | o'z fikrini qo'shadi
+«Tahrir» so'zining ma'nosi qaysi? | matnni tuzatish, yaxshilash | matnni o'chirish | matnni yozish | matnni o'qish
+Ona tilini yaxshi bilgan o'quvchi boshqa fanlarda qanday ustunlikka ega? | masala sharti va darslik matnini to'g'ri tushunadi | ko'p yozadi | tez gapiradi | rasm chizadi
+«Hujjatsiz qurish» birikmasida «hujjatsiz» qanday bo'lak? | hol (qanday qurish?) | ega | kesim | to'ldiruvchi
+«Kengashning to'rtta qarori» birikmasida «to'rtta» nimaga tegishli? | qarorga | kengashga | ikkalasiga | hech biriga
+Sonni gapda qayerga qo'yish kerak? | sanalayotgan narsa yoniga | gap boshiga | gap oxiriga | istalgan joyga
+Qaysi birikma to'g'ri? | jamoaning ikki a'zosi | ikki jamoaning a'zosi (bitta jamoa bo'lsa) | ikki jamoaning a'zolari ikki | jamoa ikki a'zosining
+Qaysi birikma to'g'ri? | sinfning beshta o'quvchisi | beshta sinfning o'quvchisi (bitta sinf bo'lsa) | beshta sinf o'quvchilarining | sinf beshta o'quvchilari
+Qaysi birikma to'g'ri? | kitobning har bir sahifasi | har bir kitobning sahifasi (bitta kitob bo'lsa) | har kitob bir sahifasi | kitob har bir sahifalari
+Qaysi birikma to'g'ri? | daraxtning har bir bargi | har bir daraxtning bargi (bitta daraxt bo'lsa) | daraxtlarning har bir barglari | har daraxt bir bargi
+Qaysi gapda uslubiy g'alizlik bor? | Qizil talabalar ko'ylagi kiyishdi. | Talabalar qizil ko'ylak kiyishdi. | Talabalar ko'ylak kiyishdi. | Qizil ko'ylakli talabalar keldi.
+Qaysi gapda uslubiy g'alizlik bor? | Sovuq odamlarga suv berildi. | Odamlarga sovuq suv berildi. | Odamlarga suv berildi. | Sovuqda odamlar suv ichdi.
+Qaysi gapda uslubiy g'alizlik bor? | Eski maktabning o'quvchilariga kitob berildi (agar kitob eski bo'lsa). | Maktab o'quvchilariga eski kitob berildi. | O'quvchilarga kitob berildi. | Yangi kitoblar keldi.
+Qaysi gapda uslubiy g'alizlik yo'q? | Bolalar uchun yangi o'yinchoqlar sotib olindi. | Yangi bolalar uchun o'yinchoqlar sotib olindi. | Bolalar yangi uchun o'yinchoqlar olindi. | O'yinchoqlar yangi bolalar uchun.
+Qaysi gapda uslubiy g'alizlik yo'q? | Shifokor bemorni diqqat bilan tekshirdi. | Diqqat bilan shifokor bemorni tekshirdi diqqat. | Shifokor diqqat bemorni bilan tekshirdi. | Bemorni shifokor tekshirdi bilan diqqat.
+Gapni to'g'ri tuzish nima uchun muhim? | ma'no buzilmasligi va nutq ravon bo'lishi uchun | gap uzun bo'lishi uchun | qofiya chiqishi uchun | hech qanday ahamiyati yo'q
+«Malol kelmoq» iborasining ma'nosi qaysi? | yoqmaslik, og'ir botmoq | yoqmoq | kelib qolmoq | xursand qilmoq
+Qaysi so'z «g'aliz» so'ziga zid ma'noli? | ravon | qo'pol | noqulay | chalkash
+«Muharrir» so'zining ma'nodoshi qaysi? | tahrirchi | muallif | rassom | noshir
+«Noqonuniy» so'zidagi «no-» qanday ma'no beradi? | inkor | kuchaytirish | ko'plik | o'xshashlik
+«Qonunbuzarlik» so'zi qanday tuzilgan? | qonun + buzar + lik | qonunbu + zarlik | qo + nunbuzarlik | qonunb + uzarlik
+«Taqiqlangan» so'zining ma'nodoshi qaysi? | man etilgan | ruxsat etilgan | tavsiya etilgan | majburiy
+«Uy sharoitida» birikmasi qaysi so'roqqa javob beradi? | qayerda? | qanday? | nima? | kimning?
+Ko'cha yozuvlaridagi xatolar qayerda ko'p uchraydi? | do'kon peshtaxtasi, e'lon, reklama | lug'atlarda | darsliklarda | qonunlarda
+«Peshtaxta» so'zining ma'nosi qaysi? | do'kon oldidagi yozuvli taxta, vitrina | uy tomi | eshik | ko'cha
+Qaysi so'z birikmasi ravon? | ona tilining go'zalligi | go'zalligi ona tilining | tilining ona go'zalligi | go'zal ona tilining
+Qaysi gapda «har» to'g'ri qo'llangan? | Ustozning har bir maslahati foydali. | Har bir ustozning maslahati foydali (bitta ustoz bo'lsa). | Ustozning maslahati har bir foydali. | Ustozning har maslahatlari bir foydali.
+«Darvozabonning uchta xatosi» birikmasida nechta darvozabon bor? | bitta | uchta | ikkita | noma'lum
+«Uchta darvozabonning xatosi» birikmasida nechta darvozabon nazarda tutiladi? | uchta | bitta | ikkita | to'rtta
+Uslubiy xatoni tuzatgan kishi qanday ataladi? | muharrir | muallif | mutarjim | noshir
+G'aliz gapni tahrir qilishda nima o'zgaradi? | so'zlar tartibi | gapning mazmuni | gap turi | so'zlar ma'nosi
+«Hujjatsiz» so'zidagi -siz qo'shimchasi qanday ma'no beradi? | yo'qlik, egasizlik | ko'plik | egalik | o'xshatish
+Qaysi gap kulgili ma'no olmagan? | Bolalarga issiq non berildi. | Issiq bolalarga non berildi. | Yangi o'quvchilarga parta keltirildi (parta yangi bo'lsa). | Shirin buvimning pishirig'i.
+Gapni tahrir qilgandan keyin nima qilish kerak? | qaytadan o'qib, ma'no to'g'riligini tekshirish | darhol yuborish | o'chirib tashlash | yodlash
+Ravon nutqning belgisi qaysi? | fikr aniq, so'zlar o'z o'rnida | gaplar uzun | so'zlar takrorlangan | gaplar tushunarsiz
+Matbuotda uslubiy xato ko'paysa nima bo'ladi? | til madaniyati pasayadi | til boyiydi | o'quvchilar ko'payadi | hech narsa
+«Qanday kurashish mumkin?» savolida «qanday» qaysi so'zni aniqlaydi? | kurashish | mumkin | parazitlar | sharoit
+«Ichki muhit» birikmasida «ichki» so'zi qanday bo'lak? | aniqlovchi | hol | ega | kesim
+Qaysi xato «so'z tartibi buzilishi» turiga kiradi? | Hujjatsiz binoni qurish. | qadriyatlr | O'nta talabalar. | ilojisi yo'q
+Qaysi xato «ortiqcha qo'shimcha» turiga kiradi? | O'n beshta mehmonlar. | Hujjatsiz binoni qurish. | Qanday uy sharoitida kurashish. | Uchta darvozabonning xatosi.
+Qaysi gapda so'z tartibi to'g'ri? | Onam bozordan yangi uzilgan olma olib keldi. | Onam yangi bozordan uzilgan olma olib keldi. | Yangi onam bozordan uzilgan olma keldi. | Onam bozordan olma uzilgan yangi olib keldi.
+Qaysi gapda so'z tartibi to'g'ri? | Kutubxonaga ko'plab yangi kitoblar keltirildi. | Yangi kutubxonaga ko'plab kitoblar keltirildi (kitob yangi bo'lsa). | Ko'plab kutubxonaga yangi kitoblar. | Kitoblar yangi ko'plab kutubxonaga.
+Qaysi gapda so'z tartibi to'g'ri? | Sinfimizning ikki o'quvchisi olimpiadada g'olib bo'ldi. | Ikki sinfimizning o'quvchisi olimpiadada g'olib bo'ldi. | Sinfimizning o'quvchisi ikki olimpiadada g'olib bo'ldi. | Ikki o'quvchisi sinfimizning g'olib.
+«Bolalarga issiq ovqat tarqatildi» gapida «issiq» qaysi so'roqqa javob beradi? | qanday (ovqat)? | qanday (bolalar)? | qayerga? | kimga?
+Muharrir matnni tahrir qilishda nimaga ko'proq e'tibor beradi? | imlo, tinish belgisi va uslubga | qog'oz rangiga | muallif yoshiga | kitob narxiga
+«G'alizlik» so'ziga ma'nodosh so'z qaysi? | qo'pollik, notekislik | ravonlik | silliqlik | aniqlik
+Uslubiy g'alizlik qaysi nutq turida ko'proq ko'rinadi? | yozma va og'zaki nutqda | faqat she'rda | faqat raqamlarda | faqat rasmda
+Qaysi gap uslubiy jihatdan to'g'ri? | Viloyatning beshta tumanida yangi maktab qurildi. | Beshta viloyatning tumanida yangi maktab qurildi (bitta viloyat bo'lsa). | Viloyatning tumanida beshta yangi maktablar qurildi. | Yangi viloyatning beshta tumanida maktab.
+Qaysi gap uslubiy jihatdan to'g'ri? | Ustoz o'quvchilarga uyda qanday tayyorlanishni tushuntirdi. | Ustoz qanday o'quvchilarga uyda tayyorlanishni tushuntirdi. | Qanday ustoz o'quvchilarga tushuntirdi uyda. | Ustoz uyda o'quvchilarga qanday tushuntirdi tayyorlanishni (ma'no boshqa).
+«Ko'p qavatli yangi uy» va «yangi ko'p qavatli uy» birikmalari haqida qaysi fikr to'g'ri? | ikkalasi ham to'g'ri, belgilar uyga tegishli | faqat birinchisi to'g'ri | faqat ikkinchisi to'g'ri | ikkalasi xato
+Qaysi holatda so'z tartibini o'zgartirish ma'noni buzadi? | aniqlovchi boshqa otga yopishib qolsa | gap qisqarsa | sinonim qo'yilsa | tinish belgisi qo'yilsa
+«Ruxsatsiz sotish» birikmasida «ruxsatsiz» so'zi qaysi so'roqqa javob beradi? | qanday (sotish)? | qanday (mahsulot)? | kimning? | qayerda?
+Gapdagi so'zlarning o'zaro munosabatini o'rganadigan bo'lim qanday ataladi? | sintaksis | fonetika | leksikologiya | morfologiya
+Uslubiy xatolarni o'rganadigan soha qanday ataladi? | uslubshunoslik (stilistika) | fonetika | imlo | tarix
+Tahrirdan keyin gap qanday bo'lishi kerak? | aniq, ravon, mantiqiy | uzun, chalkash | qisqa, lekin ma'nosiz | o'zgarmagan
+Qaysi kasb egasi uchun uslubiy savodxonlik ayniqsa muhim? | jurnalist | haydovchi | oshpaz | duradgor
+«Til posboni» bo'lish nimani anglatadi? | ona tili sofligini himoya qilish | chet tilini o'rganish | tilni o'zgartirish | ko'p gapirish
+Qaysi so'z «tahrir qilmoq» birikmasiga ma'nodosh? | tuzatmoq | buzmoq | o'chirmoq | yozmoq
+Qaysi birikmada son to'g'ri joyda? | ota-onalarning uchta taklifi | uchta ota-onalarning taklifi (bitta guruh bo'lsa) | ota-onalarning taklifi uchta | taklifi uchta ota-onalarning
+Qaysi gapda «har» noto'g'ri joyda? | Har bir maktabning direktori keldi (bitta maktab nazarda tutilsa). | Maktabning har bir o'qituvchisi keldi. | Har bir o'quvchi kitob oldi. | Har kuni dars bor.
+Qaysi xato «ortiqcha so'z» turiga kiradi? | ilm egallashga bo'lgan intilish | binoni hujjatsiz qurish | maktabda diplomsiz dars berish | darvozabonning uchta xatosi
+Qaysi gap xatosiz? | Barcha o'quvchilar keldi. | Barcha o'quvchilar keldilar barchasi. | Barchalar o'quvchi keldi. | Barcha o'quvchilarlar keldi.
+«Hujjatsiz binoni qurish» birikmasida «hujjatsiz» qaysi so'zga noto'g'ri yopishgan? | bino | qurish | noqonuniy | hech biri
+Qaysi gapda «qanday» to'g'ri joyda? | Bu muammoni qanday hal qilamiz? | Qanday bu muammoni hal qilamiz? | Bu qanday muammoni hal qilamiz (usul so'ralsa)? | Muammoni hal qilamiz qanday bu?

@@ -1,0 +1,109 @@
+@infografika
+>slide Chuqurroq: infografika tuzish qoidalari | 📊
+>text Yaxshi infografika bir qarashda tushuniladi. U uchun ma'lumotni saralash, eng muhim raqamni ajratish va mos belgini tanlash kerak.
+>card 1️⃣ | Bitta asosiy xabar | Infografika bitta savolga javob bersin: «Aholi o'sdimi?»
+>card 🔢 | Raqam + birlik | «37,35 mln kishi», «51 %» — birliksiz raqam chalg'itadi.
+>card 🕒 | Davr | «2023-yil, 12 oy» yoki «2024-yil, 9 oy» — davr albatta yoziladi.
+>card 🏛️ | Manba | «stat.uz — Milliy statistika qo'mitasi» — ishonchlilik belgisi.
+>memo Diagramma turlari :: Doiraviy — ulushni ko'rsatadi (shahar 51 % / qishloq 49 %). Ustunli — taqqoslashni. Chiziqli — vaqt bo'yicha o'zgarishni.
+>list Axborot matnida shaxsiy baho («ajoyib», «menimcha») ishlatilmaydi.;; Turli davr ma'lumotlarini (12 oy va 9 oy) bevosita solishtirib bo'lmaydi.;; Imlosi qiyin so'zlarni yodda tuting: respublika, ajdod, farovon, demokratiya, konstitutsiya, hudud, fuqaro, islohot, qo'mita.
+To'g'ri yozilgan so'zni toping. | respublika | respublka | rezpublika | respubilka
+To'g'ri yozilgan so'zni toping. | ajdod | ajdot | ajdodd | ajdad
+To'g'ri yozilgan so'zni toping. | farovon | farovan | farvon | farovonn
+To'g'ri yozilgan so'zni toping. | demokratiya | demakratiya | demokratya | dimokratiya
+To'g'ri yozilgan so'zni toping. | konstitutsiya | kanstitutsiya | konstitusiya | konstitutsya
+To'g'ri yozilgan so'zni toping. | hudud | xudud | hudut | xudut
+To'g'ri yozilgan so'zni toping. | fuqaro | fuqoro | fuqara | fuqarro
+To'g'ri yozilgan so'zni toping. | islohot | isloxot | islohat | isloht
+To'g'ri yozilgan so'zni toping. | qo'mita | qo'mitta | qumita | qo'mmita
+To'g'ri yozilgan so'zni toping. | taraqqiyot | taraqiyot | tarraqqiyot | taraqqiyyot
+To'g'ri yozilgan so'zni toping. | statistika | statestika | statistka | sitatistika
+To'g'ri yozilgan so'zni toping. | demografik | demagrafik | demografk | dimografik
+To'g'ri yozilgan so'zni toping. | infografika | infagrafika | infografka | infogarfika
+To'g'ri yozilgan so'zni toping. | publitsistika | publisistika | publitsistka | pablitsistika
+To'g'ri yozilgan so'zni toping. | mustaqillik | mustaqilik | mustaqqillik | mustakillik
+Qaysi so'z xato yozilgan? | xudud | hudud | hududiy | hududlar
+Qaysi so'z xato yozilgan? | fuqoro | fuqaro | fuqarolik | fuqarolar
+Qaysi so'z xato yozilgan? | isloxot | islohot | islohotlar | isloh
+Qaysi so'z xato yozilgan? | demakratiya | demokratiya | demokratik | demokrat
+Infografika nima? | ma'lumotni raqam, belgi, diagramma va qisqa matn bilan ko'rsatish | uzun ilmiy maqola | badiiy hikoya | she'riy to'plam
+Infografikaning asosiy afzalligi nimada? | ma'lumot bir qarashda tushunarli bo'ladi | matn uzayadi | rasm ko'payadi | raqamlar yashiriladi
+Infografikada asosiy ko'rsatkichlar qanday beriladi? | katta yozilgan raqamlar bilan | mayda harflar bilan | faqat so'zlar bilan | izohsiz
+Infografikadagi odamcha, uy, yurak kabi rasmlar qanday ataladi? | ramziy belgilar | diagrammalar | jadvallar | sarlavhalar
+O'sish yoki kamayishni ko'rsatuvchi qism qaysi? | diagramma | sarlavha | manba | sana
+Infografikani o'qishda birinchi navbatda nimaga qaraladi? | sarlavhaga | rasmlar rangiga | sahifa raqamiga | shrift turiga
+Infografikada «ming kishi», «foiz» kabi so'zlar nima vazifani bajaradi? | o'lchov birligini ko'rsatadi | sarlavha bo'ladi | manbani bildiradi | davrni bildiradi
+Ikki infografikani solishtirishdan oldin nimani tekshirish kerak? | davrlar bir xilmi | ranglar bir xilmi | shrift bir xilmi | rasmlar soni
+Darslikdagi demografik infografikalar qaysi saytdan olingan? | stat.uz | gov.uz | lex.uz | edu.uz
+stat.uz qaysi tashkilotning sayti? | Milliy statistika qo'mitasi | Adliya vazirligi | Maktabgacha ta'lim vazirligi | Markaziy bank
+«Demografik holat» deganda nima tushuniladi? | aholi soni, tug'ilish, tarkibi | iqtisodiy o'sish | ob-havo | sport natijalari
+Infografikaga ko'ra 01.10.2024 holatiga doimiy aholi soni qancha? | 37,35 mln | 35,37 mln | 33,75 mln | 37,53 mln
+2024-yilning 9 oyida qancha bola tug'ilgan? | 693,9 ming | 963,9 ming | 639,9 ming | 693,9 mln
+Shahar va qishloq aholisining ulushi qanday? | 51 : 49 | 49 : 51 | 60 : 40 | 50 : 50
+Aholining necha foizi shaharda yashaydi? | 51 % | 49 % | 41 % | 61 %
+Aholining necha foizi qishloqda yashaydi? | 49 % | 51 % | 59 % | 39 %
+2024-yilgi ma'lumot necha oyni qamraydi? | 9 oy | 12 oy | 6 oy | 3 oy
+2023-yilgi ma'lumot necha oyni qamraydi? | 12 oy | 9 oy | 6 oy | 10 oy
+Nega 2024-yilda tug'ilish «kam» ko'rinishi mumkin? | ma'lumot 9 oylik, to'liq yil emas | aholi kamaygan | xato yozilgan | shaharlar ko'paygan
+«2024-yilda tug'ilish kamaygan» xulosasi qanday xulosa? | shoshilinch xulosa | to'g'ri xulosa | ilmiy xulosa | rasmiy xulosa
+To'g'ri xulosa qaysi? | 2024-yil ma'lumoti 9 oylik, uni 12 oy bilan solishtirib bo'lmaydi | 2024-yilda tug'ilish kamaygan | aholi soni o'zgarmagan | infografikada hamma statistika bor
+«Infografikada hamma statistika bor» hukmi to'g'rimi? | yo'q, unda faqat asosiy ko'rsatkichlar bor | ha, hammasi bor | ha, lekin faqat 2024-yil uchun | yo'q, unda raqam umuman yo'q
+Aholi soni haqida qaysi xulosa to'g'ri? | aholi soni har yili o'sib bormoqda | aholi soni kamaymoqda | aholi soni o'zgarmagan | aholi soni ikki baravar kamaydi
+Tug'ilganlar orasida kimlar ko'proq? | o'g'il bolalar | qiz bolalar | teng | ma'lumot yo'q
+Axborot matnida nima bo'lishi kerak? | fakt, raqam va xolis ohang | shaxsiy baho va his-tuyg'u | badiiy o'xshatish | hazil-mutoyiba
+Axborot matnida qaysi so'z ishlatilmaydi? | menimcha | ma'lumotiga ko'ra | foiz | yilda
+Axborot matnida qaysi ibora o'rinsiz? | juda zo'r natija! | Milliy statistika qo'mitasi ma'lumotiga ko'ra | 2023-yilda | aholining 51 foizi
+Qaysi gap axborot matniga mos? | Aholining 51 foizi shaharda yashaydi. | Menimcha, shaharda yashash zo'r! | Qishloq hayoti juda go'zal-da! | Shahar aholisi hammadan baxtli.
+«2023-yilda O'zbekistonda doimiy aholi soni o'sishda davom etdi» gapida «2023-yilda» nimani bildiradi? | davrni | raqamni | manbani | xulosani
+«Milliy statistika qo'mitasi ma'lumotiga ko'ra» birikmasi nimani bildiradi? | manbani | davrni | xulosani | birlikni
+Tanlov e'loni infografikasining nomi qanday? | «Vatanim taraqqiyotida mening hissam» | «Ona yurtim — O'zbekiston» | «Yosh kitobxon» | «Kelajak bunyodkori»
+Tanlov qachon o'tkaziladi? | 2025-yil noyabr — dekabr | 2025-yil sentyabr — oktyabr | 2024-yil noyabr — dekabr | 2025-yil yanvar — fevral
+Tanlovda kimlar ishtirok eta oladi? | 15 yoshdan 30 yoshgacha | 10 yoshdan 15 yoshgacha | 18 yoshdan 35 yoshgacha | barcha yoshdagilar
+Tanlovga ariza qayerda topshiriladi? | tanlov.uz | stat.uz | my.gov.uz | edu.uz
+Tanlovga ariza qachongacha qabul qilinadi? | 10-noyabrgacha | 1-dekabrgacha | 30-oktyabrgacha | 15-noyabrgacha
+Qaysi biri tanlov yo'nalishi? | Tasviriy san'at | Shaxmat | Futbol | Robototexnika
+Qaysi biri tanlov yo'nalishi emas? | Matematika | Adabiyot va publitsistika | Maqom va estrada | Tasviriy san'at
+E'lon infografikasida qaysi savolga javob bo'lishi shart? | Qachon? Kimlar? Qayerga? | Nega? Qanday rangda? | Kim chizgan? | Qancha turadi?
+Ulushni ko'rsatish uchun qaysi diagramma qulay? | doiraviy | chiziqli | ustunli | jadval
+Vaqt bo'yicha o'zgarishni ko'rsatish uchun qaysi diagramma qulay? | chiziqli | doiraviy | ramziy | xarita
+Bir nechta ko'rsatkichni taqqoslash uchun qaysi diagramma qulay? | ustunli | doiraviy | chiziqli | piktogramma
+Infografikada manba nega ko'rsatiladi? | ma'lumot ishonchli ekanini bildirish uchun | joy to'ldirish uchun | bezak uchun | reklama uchun
+Infografika qaysi uslubdagi matnga yaqin? | ilmiy-ommabop, axborot | badiiy | so'zlashuv | she'riy
+«Doimiy aholi» birikmasida «doimiy» so'zining ma'nodoshi qaysi? | muqim | vaqtinchalik | mehmon | o'tkinchi
+Infografikadagi «%» belgisi qanday o'qiladi? | foiz | promille | daraja | birlik
+«37,35 mln» qanday o'qiladi? | o'ttiz yetti million uch yuz ellik ming | o'ttiz yetti ming uch yuz ellik | uch yuz yetmish uch million | o'ttiz yetti milliard
+O'zbek tilida kasr sonlarning butun qismi qaysi belgi bilan ajratiladi? | vergul | nuqta | chiziqcha | ikki nuqta
+«Respublika» so'zida qaysi tovush tushirib yozilishi xato hisoblanadi? | i (respublka emas) | b | u | k
+«Konstitutsiya» so'zida «ts» o'rniga «s» yozilsa nima bo'ladi? | xato bo'ladi | to'g'ri bo'ladi | ikkalasi ham to'g'ri | faqat og'zaki to'g'ri
+«Hudud» so'zi qaysi harf bilan boshlanadi? | h | x | q | g'
+«Qo'mita» so'zida qaysi harf to'g'ri? | o' (qo'mita) | u (qumita) | o (qomita) | a (qamita)
+Qaysi qatordagi so'zlarning hammasi to'g'ri yozilgan? | fuqaro, hudud, islohot | fuqoro, hudud, islohot | fuqaro, xudud, islohot | fuqaro, hudud, isloxot
+Qaysi qatordagi so'zlarning hammasi to'g'ri yozilgan? | ajdod, farovon, qo'mita | ajdot, farovon, qo'mita | ajdod, farovan, qo'mita | ajdod, farovon, qumita
+Ma'lumotni infografika ko'rinishida berishda nimadan qochish kerak? | ortiqcha uzun gaplardan | raqamlardan | belgilardan | sarlavhadan
+Infografikadagi har bir blok qancha ma'lumot berishi kerak? | bitta | uchta | beshta | cheksiz
+Kim, qayerda, nima — kabi faktlarni beruvchi matn qanday matn? | axborot matni | badiiy matn | she'riy matn | munozarali matn
+Infografika qanday so'zlardan tashkil topgan? | «info» (axborot) va «grafika» (tasvir) | «in» va «fografika» | «inform» va «afika» | «infor» va «gra»
+Qaysi ma'lumotni infografikaga aylantirish qulay? | raqamli statistik ma'lumot | lirik she'r | ertak | maqol
+Infografikadagi raqamlarni noto'g'ri tushunmaslik uchun nimaga qaraladi? | birlikka (ming, foiz) | rangga | shriftga | rasmga
+Darslikda infografikadagi ma'lumotlar qanday deb berilgan? | dastlabki ma'lumotlar | yakuniy ma'lumotlar | taxminiy reja | xorijiy ma'lumotlar
+Qaysi tashkilot aholi soni haqida rasmiy ma'lumot beradi? | Milliy statistika qo'mitasi | Ichki ishlar vazirligi | Sog'liqni saqlash vazirligi | Madaniyat vazirligi
+Infografikadan axborot matni tuzganda raqamlar nima qilinadi? | bir-biriga bog'lanadi | tashlab ketiladi | o'zgartiriladi | taxminan yoziladi
+«O'sishda davom etdi» birikmasi infografika tahlilida nimani bildiradi? | xulosani | manbani | davrni | birlikni
+Infografikada «2023-yil yanvar–dekabr» yozuvi nimani bildiradi? | davrni | manbani | birlikni | muallifni
+Tanlov e'lonida «Maqom va estrada» nima? | yo'nalish | ishtirokchi | muddat | manzil
+«Vatanim taraqqiyotida mening hissam» birikmasida «hissa» so'zining ma'nosi qaysi? | ulush, qo'shilgan mehnat | his-tuyg'u | qism-qism | kitob
+Infografika kimlar uchun qulay? | ma'lumotni tez anglamoqchi bo'lgan har kim uchun | faqat statistiklar uchun | faqat bolalar uchun | faqat rassomlar uchun
+Infografikada qaysi narsa ortiqcha? | sarlavhaga aloqasi yo'q rasm | manba | davr | birlik
+Qaysi so'z «taraqqiyot» so'ziga ma'nodosh? | rivojlanish | turg'unlik | orqaga ketish | inqiroz
+Qaysi so'z «farovon» so'ziga ma'nodosh? | to'kin-sochin | qashshoq | nochor | kambag'al
+Qaysi so'z «islohot» so'ziga ma'nodosh? | o'zgartirish, yangilash | buzish | to'xtatish | eskirish
+Qaysi so'z «ajdod» so'ziga ma'nodosh? | bobokalon | avlod | nevara | farzand
+Qaysi so'z «ajdod» so'ziga zid ma'noli? | avlod | bobo | ota | momo
+Qaysi so'z «hudud» so'ziga ma'nodosh? | chegara ichidagi joy, mintaqa | odamlar | vaqt | qonun
+Qaysi so'z «fuqaro» so'ziga ma'nodosh? | grajdan, mamlakat a'zosi | mehmon | sayyoh | chet ellik
+«Qo'mita» so'zi nimani bildiradi? | muayyan ish bilan shug'ullanuvchi tashkilot | xona | ko'cha | yig'ilish vaqti
+«Konstitutsiya» nima? | davlatning Asosiy qonuni | farmon | buyruq | qaror
+Qaysi raqam ulushni bildiradi? | 51 foiz | 37,35 mln | 693,9 ming | 2024-yil
+Qaysi raqam aholi sonini bildiradi? | 37,35 mln | 51 foiz | 9 oy | 49 foiz
+Infografikada «manba» qismi odatda qayerda joylashadi? | pastki qismida | sarlavha o'rnida | diagramma ichida | eng boshida
+Axborot matnining ohangi qanday bo'ladi? | xolis | hissiy | hazilomuz | g'amgin

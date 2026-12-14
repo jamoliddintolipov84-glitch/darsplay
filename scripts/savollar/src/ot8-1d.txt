@@ -1,0 +1,106 @@
+@birikish-vositalari
+>slide Chuqurroq: vositani qanday aniqlaymiz? | 🧪
+>text Birikmadagi tobe so'zga qarang. Qo'shimchasiz bo'lsa va faqat tartib bilan bog'lansa — ohang. -ning, -ni, -ga, -da, -dan olgan bo'lsa — kelishik qo'shimchasi. Undan keyin alohida yordamchi so'z (uchun, bilan, haqida, tomon, kabi, orqali) kelsa — ko'makchi.
+>sent {Qadimiy|ohang} shahar ko'z o'ngimda turibdi.
+>sent {Bobomning|kelishik} hikoyasi juda qiziq.
+>sent Biz {Vatan uchun|ko'makchi} mehnat qilamiz.
+>sent U {do'stiga|kelishik} xat yozdi.
+>memo Ko'makchi va kelishikning birga kelishi :: Ba'zi ko'makchilar ma'lum kelishikdagi so'z bilan keladi: «maktabgacha», «darsdan keyin», «uyga qadar», «sizdan boshqa». Bunda vosita — ko'makchi.
+>list Ohang bilan birikkanda tartibni almashtirsak birikma buziladi: «sokin uy» → «uy sokin» (endi bu gap).;; «bilan» ko'makchisi -la qisqa shaklida ham keladi: do'stim bilan → do'stimla (so'zlashuvda).;; «ila» — «bilan»ning kitobiy, badiiy shakli.
+So'zlar qanday vositalar yordamida birikadi? | ohang, kelishik qo'shimchalari, ko'makchilar | faqat bog'lovchilar | tinish belgilari | urg'u va bo'g'in
+«Kichkina qishloq» birikmasida so'zlar qanday bog'langan? | ohang orqali | kelishik orqali | ko'makchi orqali | bog'lovchi orqali
+«Odamlarning mardligi» birikmasida so'zlar qanday bog'langan? | kelishik qo'shimchasi orqali | ohang orqali | ko'makchi orqali | yuklama orqali
+«O'zbekiston haqida gapirmoq» birikmasidagi bog'lovchi vosita qaysi? | ko'makchi | kelishik | ohang | yuklama
+«Daryoga qo'shilmoq» birikmasidagi vosita qaysi? | kelishik qo'shimchasi | ko'makchi | ohang | so'z yasovchi
+«Sokin uy» birikmasidagi vosita qaysi? | ohang | kelishik | ko'makchi | egalik
+«Ko'k choy» birikmasidagi vosita qaysi? | ohang | ko'makchi | kelishik | bog'lovchi
+«Ulug' shoir» birikmasidagi vosita qaysi? | ohang | kelishik | ko'makchi | yuklama
+«Shoirning chevarasi» birikmasidagi vosita qaysi? | kelishik qo'shimchasi | ohang | ko'makchi | bog'lovchi
+«Yurtni kuylamoq» birikmasidagi vosita qaysi? | kelishik qo'shimchasi | ko'makchi | ohang | yuklama
+«Toshkentda yashamoq» birikmasidagi vosita qaysi? | kelishik qo'shimchasi | ko'makchi | ohang | bog'lovchi
+«O'ydan uyalmoq» birikmasidagi vosita qaysi? | kelishik qo'shimchasi | ko'makchi | ohang | egalik
+«Uyi tomon chopmoq» birikmasidagi vosita qaysi? | ko'makchi | kelishik | ohang | bog'lovchi
+«Yaqinlari kabi kutib olmoq» birikmasidagi vosita qaysi? | ko'makchi | kelishik | ohang | yuklama
+«Minnatdorlik ila so'zlamoq» birikmasidagi vosita qaysi? | ko'makchi | kelishik | ohang | egalik
+«Telegram orqali jo'natmoq» birikmasidagi vosita qaysi? | ko'makchi | kelishik | ohang | yuklama
+Ko'makchi qanday so'z? | mustaqil ma'nosi yo'q yordamchi so'z | mustaqil ma'noli so'z | qo'shimcha | undov so'z
+Ko'makchini nimaga o'xshatish mumkin? | ko'prikka | devorga | eshikka | soyabonga
+Qaysi biri ko'makchi? | haqida | -ning | va | ham
+Qaysi biri ko'makchi? | tomon | -dan | lekin | faqat
+Qaysi biri ko'makchi? | uchun | -ga | yoki | ham
+Qaysi biri ko'makchi? | orqali | -da | biroq | -mi
+Qaysi biri ko'makchi emas? | va | bilan | kabi | uchun
+Qaysi biri ko'makchi emas? | -ning | haqida | tomon | orqali
+Ohang orqali birikkanda belgi bildiruvchi so'z qayerda keladi? | otdan oldin | otdan keyin | gap oxirida | istalgan joyda
+«Uy sokin» deyilsa nima bo'ladi? | birikma emas, gap bo'lib qoladi | birikma o'zgarmaydi | ko'makchili birikma bo'ladi | so'z yasaladi
+«Choy ko'k» qanday tuzilma? | gap | ohang bilan birikkan birikma | ko'makchili birikma | qo'shma so'z
+Ohang orqali birikkan birikmada so'zlar o'rni almashsa nima bo'ladi? | birikma buziladi | hech narsa o'zgarmaydi | ma'no kuchayadi | ko'makchi paydo bo'ladi
+«Yurtni kuylamoq»ni ko'makchi bilan ifodalang. | yurt haqida kuylamoq | yurt uchun kuylamoq | yurt bilan kuylamoq | yurt tomon kuylamoq
+«Singlimga oldim»ni ko'makchi bilan ifodalang. | singlim uchun oldim | singlim haqida oldim | singlim tomon oldim | singlim kabi oldim
+«Qalamda yozmoq»ni ko'makchi bilan ifodalang. | qalam bilan yozmoq | qalam uchun yozmoq | qalam haqida yozmoq | qalam tomon yozmoq
+«Telefondan so'ramoq»ni ko'makchi bilan ifodalang. | telefon orqali so'ramoq | telefon uchun so'ramoq | telefon tomon so'ramoq | telefon kabi so'ramoq
+«Hovlidan o'tkazmoq»ni ko'makchi bilan ifodalang. | hovli orqali o'tkazmoq | hovli bilan o'tkazmoq | hovli haqida o'tkazmoq | hovli kabi o'tkazmoq
+«Maktabga ketmoq»ni ko'makchi bilan ifodalang. | maktab tomon ketmoq | maktab haqida ketmoq | maktab kabi ketmoq | maktab bilan ketmoq
+«Yurtni kuylamoq» birikmasidagi -ni ma'nosini qaysi ko'makchi beradi? | haqida | uchun | bilan | tomon
+«Qalamda yozmoq»dagi -da qaysi ko'makchi ma'nosida? | bilan | uchun | haqida | orqali
+«Singlimga oldim»dagi -ga qaysi ko'makchi ma'nosida? | uchun | bilan | haqida | tomon
+Qaysi gap to'g'ri tahrirlangan? | O'quvchilardan birining natijasi yuqori. | O'quvchilarning birining natijasi yuqori. | O'quvchilarni birining natijasi yuqori. | O'quvchilarga birining natijasi yuqori.
+Qaysi gap to'g'ri? | G'oyalarni yozib olishni odat qil. | G'oyalarning yozib olishni odat qil. | G'oyalarga yozib olishni odat qil. | G'oyalardan yozib olishni odat qil.
+Qaysi gap to'g'ri? | Maqsad to'g'ri qo'yilishi kerak. | Maqsadni to'g'ri qo'yilishi kerak. | Maqsadning to'g'ri qo'yilishi kerak emas. | Maqsadga to'g'ri qo'yilishi kerak.
+Qaysi gap to'g'ri? | Kitoblar tez orada o'qib chiqiladi. | Kitoblarni tez orada o'qib chiqiladi. | Kitoblarning tez orada o'qib chiqiladi. | Kitoblarga tez orada o'qib chiqiladi.
+Qaysi gap to'g'ri? | Ko'chalardan birining nomi o'zgartirildi. | Ko'chalarning birining nomi o'zgartirildi. | Ko'chalarni birining nomi o'zgartirildi. | Ko'chalarga birining nomi o'zgartirildi.
+«Ko'pdan biri» ma'nosi qaysi kelishik bilan ifodalanadi? | chiqish (-dan) | qaratqich (-ning) | tushum (-ni) | jo'nalish (-ga)
+Majhul nisbatdagi fe'l bilan qaysi kelishik qo'shimchasi ishlatilmaydi? | -ni | -dan | -da | -ga
+«Nimani yozib olish?» so'rog'iga javob bo'luvchi so'z qaysi kelishikda bo'ladi? | tushum | qaratqich | chiqish | o'rin-payt
+«Do'stim bilan bittadan hikoya o'qib chiqdik» gapida nima aniqroq ifodalangan? | tugallik ma'nosi | sabab ma'nosi | maqsad ma'nosi | o'rin ma'nosi
+«Vasilisa O'zbekiston haqida to'lqinlanib gapirdi» gapidagi ko'makchi qaysi? | haqida | to'lqinlanib | O'zbekiston | gapirdi
+«Bola uyi tomon chopdi» gapidagi ko'makchi qaysi? | tomon | uyi | chopdi | bola
+«U bizni o'z yaqinlari kabi kutib oldi» gapidagi ko'makchi qaysi? | kabi | o'z | kutib | yaqinlari
+«Xatni telegram orqali jo'natdim» gapidagi ko'makchi qaysi? | orqali | xatni | telegram | jo'natdim
+«Mezbon minnatdorlik ila so'zladi» gapidagi ko'makchi qaysi? | ila | minnatdorlik | mezbon | so'zladi
+«Shoir ikki yil Toshkentda yashagan» gapida «Toshkentda» qanday bog'langan? | o'rin-payt kelishigi orqali | ko'makchi orqali | ohang orqali | bog'lovchi orqali
+«Oshiq yurtni kuylaydi» gapida «yurtni» qanday bog'langan? | tushum kelishigi orqali | qaratqich orqali | ko'makchi orqali | ohang orqali
+«Shoirning qalbi Toshkentga ko'chgandi» gapida «Toshkentga» qanday bog'langan? | jo'nalish kelishigi orqali | o'rin-payt orqali | ko'makchi orqali | ohang orqali
+«Yoniq chehra» birikmasida vosita qaysi? | ohang | kelishik | ko'makchi | egalik
+«Issiqroq joy» birikmasida vosita qaysi? | ohang | ko'makchi | kelishik | bog'lovchi
+«Ona uchun gul» birikmasida vosita qaysi? | ko'makchi | ohang | kelishik | yuklama
+«Kitob bilan do'stlashmoq» birikmasida vosita qaysi? | ko'makchi | kelishik | ohang | egalik
+«Kitobni o'qimoq» birikmasida vosita qaysi? | kelishik | ko'makchi | ohang | bog'lovchi
+«Darsdan keyin» birikmasida «keyin» qanday so'z? | ko'makchi | ravish | bog'lovchi | yuklama
+«Sizdan boshqa» birikmasida «boshqa» qanday vazifada? | ko'makchi | sifat | olmosh | bog'lovchi
+«Ila» qaysi ko'makchining kitobiy shakli? | bilan | uchun | kabi | tomon
+Qaysi ko'makchi o'xshatish ma'nosini beradi? | kabi | uchun | orqali | tomon
+Qaysi ko'makchi yo'nalish ma'nosini beradi? | tomon | kabi | haqida | uchun
+Qaysi ko'makchi maqsad ma'nosini beradi? | uchun | tomon | kabi | orqali
+Qaysi ko'makchi vosita ma'nosini beradi? | orqali | kabi | haqida | tomon
+Qaysi ko'makchi «nima haqida?» ma'nosini beradi? | haqida | bilan | tomon | uchun
+«Ona uchun» birikmasidagi «uchun» qanday ma'no beradi? | maqsad, atalganlik | o'xshatish | yo'nalish | vosita
+Fikrni iqtibos bilan boyitish nimani beradi? | fikr kuchayadi, ishonarli bo'ladi | fikr qisqaradi | fikr noaniq bo'ladi | fikr o'zgarib ketadi
+«Shahar aholisi toza havoga intiladi» fikriga mos maqol qaysi? | Toza havo — tanga davo | Til bilgan el biladi | Mehnat — rohat | Ko'p o'qigan ko'p biladi
+«Xorijiy tillarni o'rganing» fikriga mos maqol qaysi? | Til bilgan el biladi | Toza havo — tanga davo | Ehtiyot — yarim mol | Daraxt — ildizi bilan
+«Har fanda matematika bor» fikriga mos iqtibos qaysi? | Matematika — fanlar ichra shoh | Til bilgan el biladi | Toza havo — tanga davo | Bilim — kuch
+«Salomlashish — go'zal odatimiz» fikriga mos iqtibos qaysi? | Salom berishni keng yoyinglar — muhabbatingiz ziyoda bo'ladi | Matematika — fanlar ichra shoh | Toza havo — tanga davo | Til bilgan el biladi
+«Tug'ilgan yerdan ko'ngil uzilmas, yurt qo'riganning yurti buzilmas» qaysi mavzuga mos? | Vatan | sport | ilm | ovqatlanish
+Iqtibosni qachon ishlatish o'rinsiz? | u fikrga aloqasi bo'lmasa | u qisqa bo'lsa | u mashhur bo'lsa | u fikrni kuchaytirsa
+Kelishik qo'shimchasi va ko'makchi bir xil ma'noni ifodalashi mumkinmi? | ha, ba'zan | yo'q, hech qachon | faqat she'rda | faqat rasmiy matnda
+Qaysi birikmada ko'makchi bilan kelishik ma'nodosh bo'lib keladi? | maktabga borish — maktab tomon borish | ko'k choy — choy ko'k | ulug' shoir — shoir ulug' | sokin uy — uy sokin
+Qaysi birikmada so'zlar ko'makchi orqali bog'langan? | bayram munosabati bilan | bayram dasturxoni | bayramni nishonlash | bayramda kiyish
+Qaysi birikmada so'zlar ohang orqali bog'langan? | baland tog' | tog'ning cho'qqisi | tog' tomon | tog'da yashash
+Qaysi birikmada so'zlar kelishik orqali bog'langan? | bog'ga kirmoq | bog' sari | katta bog' | bog' kabi
+«Sari» so'zi qanday so'z? | ko'makchi | bog'lovchi | yuklama | ravish
+Qaysi gapda ko'makchi yo'q? | Biz kichkina qishloqda o'sganmiz. | Biz qishloq haqida gaplashdik. | Biz qishloq tomon yo'l oldik. | Biz qishloq uchun ishladik.
+Qaysi gapda ko'makchi bor? | U do'sti bilan keldi. | U do'stiga keldi. | U do'stining uyiga keldi. | U yaxshi do'st.
+Qaysi gapda ohang orqali bog'langan birikma bor? | Ko'k osmonda qushlar uchardi. | Osmondan qor yog'di. | Osmon tomon qaradi. | Osmon haqida yozdi.
+«Xayolimga kelgan o'ydan uyalib ketdim» gapida «o'ydan uyalib» birikmasining vositasi qaysi? | kelishik | ko'makchi | ohang | bog'lovchi
+«Ochiq va yoniq chehra bilan» birikmasida «yoniq chehra» qanday bog'langan? | ohang orqali | kelishik orqali | ko'makchi orqali | bog'lovchi orqali
+Bog'lanish vositasini aniqlash uchun avval nimaga qarash kerak? | tobe so'zning shakliga | gapning uzunligiga | tinish belgisiga | gap oxiridagi so'zga
+Ko'makchilar qanday so'zlar turkumiga kiradi? | yordamchi so'zlar | mustaqil so'zlar | undov so'zlar | modal so'zlar
+Qaysi ko'makchi kelishik qo'shimchasi bilan almashtirilganda «-dan» ma'nosini beradi? | orqali (hovli orqali) | uchun | kabi | tomon
+«Kun bo'yi» birikmasidagi «bo'yi» qanday vazifada? | ko'makchi | ot | sifat | bog'lovchi
+«Ertalabgacha» so'zidagi -gacha qanday ma'no beradi? | chegara, muddat | maqsad | o'xshatish | vosita
+Qaysi birikmada vosita noto'g'ri ko'rsatilgan? | «shoir haqida» — kelishik | «shoirning she'ri» — kelishik | «shoir uchun» — ko'makchi | «mashhur shoir» — ohang
+Qaysi birikmada vosita to'g'ri ko'rsatilgan? | «kitob bilan» — ko'makchi | «kitobni» — ohang | «qalin kitob» — kelishik | «kitob haqida» — ohang
+«Do'stdek» so'zidagi -dek qanday ma'no beradi? | o'xshatish | maqsad | yo'nalish | o'rin
+«Kabi» ko'makchisi o'rnida qaysi qo'shimcha kela oladi? | -dek | -ga | -ni | -lar
+«Haqida» o'rnida qaysi ko'makchini qo'llash mumkin? | to'g'risida | tomon | sari | qadar
+Gapdagi so'zlar bir-biriga qanday holatda bo'ladi? | ulanib, bog'langan holda | alohida-alohida | faqat tartib bilan | doim qo'shimchasiz

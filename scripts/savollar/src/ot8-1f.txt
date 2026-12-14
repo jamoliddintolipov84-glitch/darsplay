@@ -1,0 +1,108 @@
+@kochma-mano
+>slide Chuqurroq: ko'chma ma'noni sinash usuli | 🔍
+>text So'z ko'chma ma'noda kelganini aniqlash uchun uni o'z ma'nosida tasavvur qilib ko'ring. Agar tasvir mantiqqa to'g'ri kelmasa — ko'chma ma'no. «Temir intizom» — intizom temirdan yasalmaydi, demak «temir» bu yerda «qattiq, mustahkam» ma'nosida.
+>cmp tosh devor | tosh yurak | Birinchisi — o'z ma'no (toshdan qurilgan). Ikkinchisi — ko'chma (shafqatsiz).
+>cmp oltin uzuk | oltin qo'llar | O'z ma'no — oltin metall. Ko'chma — mohir, epchil.
+>cmp shirin olma | shirin so'z | O'z ma'no — ta'm. Ko'chma — yoqimli.
+>cmp ochiq eshik | ochiq odam | O'z ma'no — yopilmagan. Ko'chma — samimiy, dilkash.
+>memo Ko'chishning uch yo'li :: O'xshashlik (choynakning burni), bog'liqlik (Navoiyni o'qidim = asarini), qism-butun (bosh-qosh bo'lmoq).
+>list Lug'atlarda ko'chma ma'no «ko'chma» belgisi bilan beriladi.;; Ko'chma ma'no faqat gapda, nutq ichida yuzaga chiqadi.;; Badiiy matnda ko'chma ma'no tasvirni jonli qiladi, ilmiy-rasmiy matnda esa kam ishlatiladi.
+So'zning erkin holda ifodalagan ma'nosi qanday ataladi? | o'z (bosh) ma'no | ko'chma ma'no | qo'shimcha ma'no | zid ma'no
+Bosh ma'nodan o'sib chiqadigan ma'no qanday ataladi? | ko'chma ma'no | o'z ma'no | asosiy ma'no | lug'aviy ma'no
+Ko'chma ma'no qachon namoyon bo'ladi? | nutq jarayonida, gapda | lug'atda yolg'iz turganda | faqat yozuvda | faqat she'rda
+Nima uchun so'zlarga yangi ma'nolar yuklanadi? | so'zlar haddan ortiq ko'payib ketmasligi uchun | so'zlar qisqa bo'lishi uchun | imlo oson bo'lishi uchun | chet so'zlar kirmasligi uchun
+«Tog' cho'qqisi» birikmasida «cho'qqi» qaysi ma'noda? | o'z ma'noda | ko'chma ma'noda | zid ma'noda | eskirgan ma'noda
+«Muvaffaqiyat cho'qqisi» birikmasida «cho'qqi» qaysi ma'noda? | ko'chma ma'noda | o'z ma'noda | atama ma'nosida | sheva ma'nosida
+«Muvaffaqiyat cho'qqisi» birikmasida «cho'qqi» nimani bildiradi? | eng yuqori daraja | tog'ning uchi | qiyin yo'l | baland bino
+Qaysi birikmada so'z ko'chma ma'noda? | ko'ngil ochmoq | eshik ochmoq | deraza ochmoq | quti ochmoq
+Qaysi birikmada so'z ko'chma ma'noda? | mansabdan tushmoq | tomdan tushmoq | otdan tushmoq | zinadan tushmoq
+Qaysi birikmada so'z ko'chma ma'noda? | gap to'qimoq | paypoq to'qimoq | gilam to'qimoq | savat to'qimoq
+Qaysi birikmada so'z ko'chma ma'noda? | gapni cho'zmoq | lag'monni cho'zmoq | rezinani cho'zmoq | qo'lni cho'zmoq
+Qaysi birikmada so'z ko'chma ma'noda? | yumshoq fe'lli | yumshoq non | yumshoq yostiq | yumshoq tuproq
+Qaysi birikmada so'z ko'chma ma'noda? | iliq suhbat | iliq suv | iliq havo | iliq ovqat
+Qaysi birikmada so'z ko'chma ma'noda? | hayot darsi | tarix darsi | ona tili darsi | matematika darsi
+Qaysi birikmada so'z o'z ma'nosida? | eshik ochmoq | ko'ngil ochmoq | sir ochmoq | yo'l ochmoq
+Qaysi birikmada so'z o'z ma'nosida? | yumshoq non | yumshoq fe'l | yumshoq gap | yumshoq tabiat
+Qaysi birikmada so'z o'z ma'nosida? | qo'shni dala | qo'shni odam | qo'shni xalq | qo'shni davlat
+Qaysi birikmada so'z o'z ma'nosida? | iliq suv | iliq so'z | iliq munosabat | iliq qarash
+«Dehqonlarning qo'li barakali ekan» gapida «qo'li barakali» nimani bildiradi? | mehnati unumli | qo'li katta | qo'li toza | qo'li og'riydi
+«Qo'li barakali» birikmasi qaysi yozuvchi matnidan olingan? | G'afur G'ulom | Eshqobil Shukur | Abdulla Oripov | Sanjar Tursunov
+«Erkinlikning ildizlari ma'rifatdan suv ichadi» gapida «ildiz» qanday ma'noda? | ko'chma, «asos» ma'nosida | o'z ma'nosida | atama ma'nosida | sheva ma'nosida
+«Erkinlikning ildizlari ma'rifatdan suv ichadi» gapining muallifi kim? | Eshqobil Shukur | G'afur G'ulom | Erkin Vohidov | Abdulla Qodiriy
+«Erkinlikning ildizlari ma'rifatdan suv ichadi» gapining ma'nosi qaysi? | erkinlikning asosi — ma'rifat | daraxt suv ichadi | ma'rifat — daryo | erkinlik suvga muhtoj
+«Quyosh ufqqa yonboshladi» gapida qaysi so'z ko'chma ma'noda? | yonboshladi | quyosh | ufqqa | hech biri
+«Quyosh ufqqa yonboshladi» gapida «quyosh» qaysi ma'noda? | o'z ma'nosida | ko'chma ma'noda | qo'shimcha ma'noda | zid ma'noda
+«Tuproq olsang, oltin bo'lsin» gapida «oltin» qaysi ma'noda? | ko'chma ma'noda | o'z ma'nosida | atama sifatida | sheva sifatida
+«Tuproq olsang, oltin bo'lsin» tilagining ma'nosi qaysi? | qilgan ishing barakali bo'lsin | oltin top | tuproq sotib ol | boyib ket
+«Hovlidan kimningdir qattiq ovozi eshitildi» gapida «ovoz» qaysi ma'noda? | o'z ma'nosida | ko'chma ma'noda | zid ma'noda | atama ma'nosida
+Ma'no ko'chishining qaysi yo'li «choynakning burni» birikmasida ko'rinadi? | o'xshashlik | bog'liqlik | qism va butun | zidlik
+«Stolning oyog'i» birikmasida ma'no qanday ko'chgan? | o'xshashlik asosida | bog'liqlik asosida | qism-butun asosida | zidlik asosida
+«Shirin so'z» birikmasida ma'no qanday ko'chgan? | o'xshashlik asosida | bog'liqlik asosida | qism-butun asosida | tovush o'xshashligi asosida
+«"Sohibqiron"ni o'qiyapman» gapida ma'no qanday ko'chgan? | bog'liqlik asosida | o'xshashlik asosida | qism-butun asosida | zidlik asosida
+«Majlis qaror qiladi» gapida «majlis» nimani bildiradi? | majlisdagi odamlarni | yig'ilish xonasini | qaror qog'ozini | majlis vaqtini
+«Majlis qaror qiladi» gapida ma'no qanday ko'chgan? | bog'liqlik asosida | o'xshashlik asosida | qism-butun asosida | zidlik asosida
+«Bu yil o'n beshga kiraman» gapining aslidagi ma'nosi qaysi? | Bu yil o'n besh yoshga to'laman. | O'n beshinchi uyga kiraman. | O'n besh kishi bilan kiraman. | O'n beshinchi sinfga o'taman.
+«Otdan tushmasdan yo'l oldi» gapi aslida nimani bildiradi? | dam olmay darhol yo'lga chiqdi | ot ustida uxladi | otdan yiqildi | piyoda ketdi
+«Dasturxonga quyuq-suyuq tortildi» gapining ma'nosi qaysi? | dasturxonga turli taomlar tortildi | faqat sho'rva tortildi | faqat non tortildi | dasturxon yig'ildi
+«Bo'ri polvon davradan xursand» gapida «davra» nimani bildiradi? | davradagi odamlarni | doira shaklini | yo'lni | xonani
+«Dasturxonga quyuq-suyuq tortildi» gapida ma'no ko'chishining qaysi yo'li bor? | qism va butun | o'xshashlik | zidlik | tovush o'xshashligi
+«U juda mehribon odam» gapining ta'sirchan shakli qaysi? | Uning qalbi — quyosh. | U mehribon emas. | U odam. | U juda-juda odam.
+«Bu xabar meni xafa qildi» gapining ta'sirchan shakli qaysi? | Bu xabar yuragimni tirnadi. | Bu xabar keldi. | Xabar qisqa edi. | Bu xabar meni xursand qildi.
+«Vaqt tez o'tdi» gapining ta'sirchan shakli qaysi? | Vaqt uchib o'tdi. | Vaqt o'tdi. | Vaqt sekin o'tdi. | Vaqt to'xtadi.
+Ko'p ma'noli so'zlarni o'rinli qo'llash nutqqa nima beradi? | ta'sirchanlik va ifodalilik | xatolik | noaniqlik | quruqlik
+«Ko'ngil ochmoq» birikmasi nega ko'chma ma'noli? | ko'ngilda eshik yo'q | ko'ngil yopiq bo'ladi | ko'ngil — narsa | ochmoq — ot
+«Ilk qadamlar» birikmasida «qadam» qanday ma'noda? | boshlanish | oyoq harakati | o'lchov birligi | yo'l
+«Qarsaklar to'foni» birikmasida «to'fon» qanday ma'noda? | juda ko'p, kuchli | bo'ron | suv toshqini | shamol
+«Bilim ummoni» birikmasida «ummon» qanday ma'noda? | juda ko'p, cheksiz | katta dengiz | suv havzasi | chuqur joy
+«G'oya tug'ildi» birikmasida «tug'ilmoq» qanday ma'noda? | paydo bo'ldi | dunyoga keldi | o'sdi | o'ldi
+«Barra orzular» birikmasida «barra» qanday ma'noda? | yangi, yosh, toza | ko'k, yashil | eski | katta
+«Ulkan yurak» birikmasida «ulkan» qanday ma'noda? | saxovatli, mehribon | katta o'lchamli | kasal | og'ir
+Qaysi gapda «oyoq» so'zi ko'chma ma'noda? | Daryoning oyog'ida baliqchilar ko'p. | Bolaning oyog'i og'ridi. | Oyog'imga etik kiydim. | U oyog'ini yuvdi.
+Qaysi gapda «bosh» so'zi ko'chma ma'noda? | Ishning boshi qiyin bo'ladi. | Boshim og'riyapti. | Bosh kiyimini kiydi. | U boshini egdi.
+Qaysi gapda «qo'l» so'zi ko'chma ma'noda? | Bu ish uning qo'lidan keladi. | Qo'lini yuvdi. | Qo'lida kitob bor. | Qo'li sovqotdi.
+Qaysi gapda «ko'z» so'zi ko'chma ma'noda? | Buloqning ko'zi ochildi. | Ko'zi og'riydi. | Ko'zini yumdi. | Ko'zlari qora.
+Qaysi gapda «yurak» so'zi ko'chma ma'noda? | Shaharning yuragi — markaziy maydon. | Yurak qon haydaydi. | Yuragi tez urdi. | Shifokor yurakni tekshirdi.
+Qaysi gapda «tosh» so'zi ko'chma ma'noda? | Uning yuragi tosh. | Yo'lda tosh yotibdi. | Toshdan uy qurdik. | Tosh og'ir ekan.
+Qaysi gapda «shirin» so'zi ko'chma ma'noda? | U shirin so'zli qiz. | Olma juda shirin. | Choy shirin bo'libdi. | Shirin qovun keldi.
+Qaysi gapda «sovuq» so'zi ko'chma ma'noda? | U menga sovuq qaradi. | Bugun havo sovuq. | Sovuq suv ichma. | Qishda sovuq bo'ladi.
+Qaysi gapda «oltin» so'zi o'z ma'nosida? | Onam oltin uzuk taqdi. | Uning qo'li oltin. | Oltin kuz keldi. | Vaqt — oltin.
+Qaysi gapda «quyosh» so'zi ko'chma ma'noda? | Onam — mening quyoshim. | Quyosh chiqdi. | Quyosh botdi. | Quyosh nuri issiq.
+Qaysi gapda «eshik» so'zi ko'chma ma'noda? | Bilim — kelajakka eshik. | Eshikni yop. | Eshik g'ichirladi. | Yog'och eshik qo'ydik.
+«Temir intizom» birikmasida «temir» qanday ma'noda? | qattiq, mustahkam | metall | og'ir | zanglagan
+«Oltin qo'llar» birikmasida «oltin» qanday ma'noda? | mohir, epchil | sariq rangli | qimmat | og'ir
+«Ochiq odam» birikmasida «ochiq» qanday ma'noda? | samimiy, dilkash | yopilmagan | kiyimsiz | uyquchi
+«Tosh yurak» birikmasida «tosh» qanday ma'noda? | shafqatsiz, bag'ritosh | qattiq jism | og'ir | sovuq
+Ko'chma ma'noni aniqlashning oson yo'li qaysi? | so'zni o'z ma'nosida tasavvur qilish | so'zni lotinchaga o'girish | bo'g'inlarini sanash | urg'usini topish
+Lug'atlarda ko'chma ma'no qanday belgilanadi? | «ko'chma» belgisi bilan | qizil rang bilan | qavs ichida son bilan | yulduzcha bilan
+Ko'chma ma'no ko'proq qaysi uslubda qo'llanadi? | badiiy uslubda | ilmiy uslubda | rasmiy uslubda | hujjatlarda
+Qaysi uslubda ko'chma ma'noli so'zlar kam ishlatiladi? | rasmiy uslubda | badiiy uslubda | so'zlashuv uslubida | publitsistik uslubda
+Bitta so'z — daraxt, ma'nolari — ... ? | shoxlar | ildizlar | barglar | mevalar
+Ko'p ma'noli so'z deb qanday so'zga aytiladi? | bir necha bog'liq ma'noga ega so'z | faqat bitta ma'noli so'z | qarama-qarshi ma'noli so'z | shakli o'xshash, ma'nosi bog'liq bo'lmagan so'z
+Ko'p ma'noli so'z bilan omonimning farqi nimada? | ko'p ma'noli so'z ma'nolari o'zaro bog'liq | omonim ma'nolari bog'liq | ikkalasi bir xil | ko'p ma'noli so'z faqat ot bo'ladi
+«Yuz» (bet) va «yuz» (son) qanday so'zlar? | omonimlar | ko'p ma'noli so'z | sinonimlar | antonimlar
+«Choynakning burni» va «odamning burni» — bu qanday hodisa? | ko'p ma'nolilik | omonimiya | sinonimiya | antonimiya
+Qaysi so'z ko'chma ma'noda qo'llangan: «Kitob — bilim manbai»? | manba | kitob | bilim | hech biri
+«Shon-shuhrat cho'qqisi» birikmasida qaysi so'z ko'chma ma'noda? | cho'qqi | shon | shuhrat | hech biri
+Qaysi birikma ko'chma ma'noda emas? | tog' cho'qqisi | bilim cho'qqisi | shon cho'qqisi | muvaffaqiyat cho'qqisi
+Qaysi birikma ko'chma ma'noda? | sabr kosasi | choy kosasi | sopol kosa | chinni kosa
+Qaysi birikma ko'chma ma'noda? | vaqt g'ildiragi | arava g'ildiragi | velosiped g'ildiragi | mashina g'ildiragi
+Qaysi birikma ko'chma ma'noda? | hayot yo'li | tog' yo'li | temir yo'l | qishloq yo'li
+Qaysi birikma ko'chma ma'noda? | xotira daftari | matematika daftari | katak daftar | yangi daftar
+«Gap to'qimoq» birikmasi qanday ma'noni bildiradi? | yolg'on gap o'ylab topmoq | gapni yozmoq | gapni o'qimoq | gapni eshitmoq
+«Mansabdan tushmoq» nimani bildiradi? | lavozimdan bo'shatilmoq | balanddan tushmoq | yiqilmoq | ishga kirmoq
+«Qo'shni odam» birikmasida «qo'shni» qanday ma'noda? | yaqin yashovchi kishi | yonma-yon joylashgan | uzoqdagi | notanish
+«Yumshoq fe'lli» birikmasining ma'nosi qaysi? | muloyim, xushfe'l | kasal | qattiqqo'l | dangasa
+Qaysi gapda ko'chma ma'noli so'z yo'q? | Bolalar hovlida to'p o'ynashdi. | Uning gapi yuragimga tegdi. | Kitob — aql chirog'i. | Vaqt — oltin.
+Qaysi gapda ko'chma ma'noli so'z bor? | Kitob — aql chirog'i. | Stol ustida kitob bor. | Men kitob o'qidim. | Kitob yangi.
+«Aql chirog'i» birikmasida «chiroq» qanday ma'noda? | yo'l ko'rsatuvchi, yorituvchi | elektr lampa | olov | quyosh
+Ma'no ko'chishining nechta asosiy yo'li darslikda berilgan? | 3 ta | 2 ta | 4 ta | 5 ta
+«Butun o'rniga qism yoki aksincha» qaysi ko'chish yo'li? | qism va butun | o'xshashlik | bog'liqlik | zidlik
+«Bir narsa o'rniga u bilan bog'liq narsa aytiladi» — qaysi ko'chish yo'li? | bog'liqlik | o'xshashlik | qism va butun | zidlik
+«Shakl, vazifa yoki belgi o'xshash bo'lsa» — qaysi ko'chish yo'li? | o'xshashlik | bog'liqlik | qism va butun | omonimlik
+«Navoiyni o'qidim» gapida ma'no qanday ko'chgan? | bog'liqlik asosida (muallif — asar) | o'xshashlik asosida | qism-butun asosida | ko'chmagan
+«Butun sinf kuldi» gapida «sinf» nimani bildiradi? | sinfdagi o'quvchilarni | xonani | darsni | sinf jurnalini
+«Shahar uxlayapti» gapida «shahar» nimani bildiradi? | shahar aholisini | binolarni | ko'chalarni | xaritani
+«Bir tomchi suvni qadrlang» gapida qaysi ma'no ko'chishi bor? | ko'chish yo'q, o'z ma'noda | o'xshashlik | bog'liqlik | qism-butun
+Ko'chma ma'noli birikma tuzing: «qadam» so'zi bilan. | ilk qadamlar | uch qadam yurmoq | qadamni sanamoq | qadamni o'lchamoq
+Ko'chma ma'noli birikma tuzing: «ummon» so'zi bilan. | bilim ummoni | Tinch ummoni | ummon suvi | ummon sohili
+Ko'chma ma'noli birikma tuzing: «to'fon» so'zi bilan. | qarsaklar to'foni | dengizdagi to'fon | kuchli to'fon | to'fon ko'tarildi

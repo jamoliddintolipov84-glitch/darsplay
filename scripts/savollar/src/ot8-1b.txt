@@ -1,0 +1,113 @@
+@soz-tarkibi
+>slide Chuqurroq: so'zni qanday tahlil qilamiz? | 🔬
+>text So'z tarkibini tahlil qilish uch qadamda bajariladi. 1) Oxiridan boshlab so'z o'zgartuvchi qo'shimchalarni ajratamiz (kelishik, egalik, ko'plik). 2) So'z yasovchi qo'shimchani topamiz. 3) Qolgan qism — o'zak. O'zak boshqa qismlarga bo'linmaydi va mustaqil ma'noga ega.
+>sent {Paxta|o'zak}{kor|so'z yasovchi}{lar|ko'plik}{imiz|egalik}{ga|kelishik} rahmat aytdik.
+>sent {Ish|o'zak}{chi|so'z yasovchi}{lar|ko'plik} dalaga chiqdi.
+>sent {Bilim|o'zak}{don|so'z yasovchi} odam hurmat topadi.
+>memo Tartib qoidasi :: Qo'shimchalar odatda shu tartibda keladi: so'z yasovchi → ko'plik → egalik → kelishik. Masalan: ish + chi + lar + imiz + ni.
+>list O'zak — so'zning eng kichik ma'noli qismi: kitob, gul, ish.;; Asos — qo'shimcha qo'shiladigan qism; u o'zak bo'lishi ham, yasama so'z bo'lishi ham mumkin: gulzor + lar (asos «gulzor»).;; Qo'shimcha yolg'iz ishlatilmaydi: «-lar», «-chi» o'zi gap bo'la olmaydi.
+So'z tarkibi qanday qismlardan iborat? | asos va qo'shimchalardan | faqat o'zakdan | bo'g'in va urg'udan | tovush va harfdan
+Qaysi xususiyat asosga tegishli? | mustaqil qo'llana oladi | mustaqil qo'llanmaydi | faqat so'zlarni bog'laydi | doim so'z oxirida keladi
+Qaysi xususiyat qo'shimchaga tegishli? | mustaqil qo'llana olmaydi | o'zak ma'nosini ifodalaydi | yasalish uchun asos bo'ladi | yolg'iz gap bo'la oladi
+«Yaxshilik» so'zida asos qaysi? | yaxshi | yaxsh | lik | yaxshili
+«Toshloq» so'zidagi -loq qanday qo'shimcha? | so'z yasovchi | ko'plik | egalik | kelishik
+«Gulzor» so'zidagi -zor qanday ma'no beradi? | biror narsa ko'p joy | kasb egasi | belgi | kichraytirish
+Qaysi so'zda -zor qo'shimchasi bor? | olmazor | o'zbekona | tuzli | dehqonchilik
+«O'zbekiston» so'zidagi -iston qanday ma'no beradi? | yurt, makon | kasb | belgi | ko'plik
+«G'ayratli» so'zidagi -li qanday so'z yasaydi? | belgi bildiruvchi so'z | joy nomi | kasb nomi | mavhum ot
+«Halollik» so'zidagi -lik qanday so'z yasagan? | mavhum ot | joy oti | belgi | fe'l
+«Dehqonchilik» so'zidagi -chilik nimani bildiradi? | kasb, holat | joy | belgi | ko'plik
+Qaysi so'zda -loq joy ma'nosini bildiradi? | o'tloq | qishloqlar | tayoqlar | o'rtoqlik
+Qaysi qo'shimcha so'z yasovchi emas? | -ning | -zor | -chi | -li
+Qaysi qo'shimcha so'z yasovchi? | -chi | -lar | -ni | -imiz
+«Odamlar» so'zidagi -lar qanday ma'no beradi? | ko'plik | kichraytirish | egalik | kelishik
+«Uycha» so'zidagi -cha qanday ma'no beradi? | kichraytirish | ko'plik | kasb | joy
+«Gul → gulzor» o'zgarishida nima yuz berdi? | yangi so'z yasaldi | so'z shakli o'zgardi | so'z ko'plikda keldi | so'z kelishik oldi
+«Odam → odamlar» o'zgarishida nima yuz berdi? | so'zga qo'shimcha ma'no qo'shildi | yangi so'z yasaldi | so'z turkumi o'zgardi | o'zak tushib qoldi
+«Mening yurtim» birikmasida so'zlarni nima bog'lagan? | qaratqich va egalik qo'shimchalari | ko'makchi | faqat ohang | bog'lovchi
+O'zbek tilida nechta kelishik bor? | 6 ta | 4 ta | 5 ta | 7 ta
+Qaratqich kelishigining qo'shimchasi qaysi? | -ning | -ni | -ga | -dan
+Tushum kelishigining qo'shimchasi qaysi? | -ni | -ning | -da | -ga
+Jo'nalish kelishigining qo'shimchasi qaysi? | -ga (-ka, -qa) | -da | -dan | -ni
+O'rin-payt kelishigining qo'shimchasi qaysi? | -da | -ga | -dan | -ning
+Chiqish kelishigining qo'shimchasi qaysi? | -dan | -da | -ga | -ni
+Bosh kelishik qanday ko'rinishga ega? | maxsus qo'shimchasiz | -ning qo'shimchali | -ni qo'shimchali | -da qo'shimchali
+«Kimning? nimaning?» so'roqlari qaysi kelishikka tegishli? | qaratqich | tushum | bosh | chiqish
+«Kimni? nimani?» so'roqlari qaysi kelishikka tegishli? | tushum | qaratqich | jo'nalish | o'rin-payt
+«Qayerda? qachon?» so'roqlari qaysi kelishikka tegishli? | o'rin-payt | jo'nalish | chiqish | bosh
+«Qayerdan? kimdan?» so'roqlari qaysi kelishikka tegishli? | chiqish | o'rin-payt | jo'nalish | tushum
+«Kimga? qayerga?» so'roqlari qaysi kelishikka tegishli? | jo'nalish | o'rin-payt | qaratqich | tushum
+«Bola tutzorga oshiqardi» gapida «tutzorga» qaysi kelishikda? | jo'nalish | o'rin-payt | tushum | chiqish
+«Men mamlakatni sevaman» gapida «mamlakatni» qaysi kelishikda? | tushum | qaratqich | jo'nalish | bosh
+«Odamlarning dilida g'ayrat bor» gapida «odamlarning» qaysi kelishikda? | qaratqich | tushum | chiqish | o'rin-payt
+«To'yda oshpazga guruch yoqmabdi» gapida «to'yda» qaysi kelishikda? | o'rin-payt | jo'nalish | chiqish | bosh
+«Bola maktabdan kela solib o'ynardi» gapida «maktabdan» qaysi kelishikda? | chiqish | o'rin-payt | jo'nalish | tushum
+«Qishloq odamlari mehnatkash» gapida «qishloq» qaysi kelishikda? | bosh | qaratqich | tushum | o'rin-payt
+«Yo'lak» so'ziga -ga qo'shilsa qanday yoziladi? | yo'lakka | yo'lakga | yo'lagga | yo'laqqa
+«Tayoq» so'ziga -ga qo'shilsa qanday yoziladi? | tayoqqa | tayoqga | tayog'ga | tayokka
+«Taroq» so'ziga -im qo'shilsa qanday yoziladi? | tarog'im | taroqim | tarogim | taroqqim
+«O'rtoq» so'ziga -ing qo'shilsa qanday yoziladi? | o'rtog'ing | o'rtoqing | o'rtogim | o'rtoqqing
+«Chiq» so'ziga -gan qo'shilsa qanday yoziladi? | chiqqan | chiqgan | chig'gan | chiqkan
+«Ek» fe'liga -gan qo'shilsa qanday yoziladi? | ekkan | ekgan | eggan | ekqan
+«Yurak» so'ziga -im qo'shilsa qanday yoziladi? | yuragim | yurakim | yurakkim | yurag'im
+«Kitob» so'ziga -im qo'shilsa qanday yoziladi? | kitobim | kitobbim | kitopim | kitovim
+«O'g'il» so'ziga -i qo'shilsa qanday yoziladi? | o'g'li | o'g'ili | o'g'lli | og'li
+«Bag'ir» so'ziga -im qo'shilsa qanday yoziladi? | bag'rim | bag'irim | bag'irrim | bag'im
+«Burun» so'ziga -i qo'shilsa qanday yoziladi? | burni | buruni | burnni | burin
+«Ko'ngil» so'ziga -i qo'shilsa qanday yoziladi? | ko'ngli | ko'ngili | ko'nglli | ko'ngilli
+«Singil» so'ziga -im qo'shilsa qanday yoziladi? | singlim | singilim | singillim | singim
+«Og'iz» so'ziga -i qo'shilsa qanday yoziladi? | og'zi | og'izi | og'zzi | ogizi
+«Mavzu» so'ziga egalik qo'shimchasi qo'shilsa qanday yoziladi? | mavzusi | mavzui | mavzuyi | mavzuvi
+«Obro'» so'ziga -ing qo'shilsa qanday yoziladi? | obro'ying | obro'ing | obro'ning | obro'yning
+«O'sha» so'ziga -ga qo'shilsa qanday yoziladi? | o'shanga | o'shaga | o'shayga | o'shakka
+«Uzay» fe'liga orttirma nisbat qo'shimchasi qo'shilsa qanday yoziladi? | uzaytir | uzaydir | uzaytur | uzayttir
+Qaysi so'zda ikkinchi bo'g'indagi unli tushib qoladi? | bo'yin → bo'yni | kitob → kitobi | qalam → qalami | daftar → daftari
+Qaysi so'zda tovush tushishi YO'Q? | gulim | og'zim | burnim | qornim
+K yoki q bilan tugagan so'zga unli bilan boshlanuvchi qo'shimcha qo'shilsa nima bo'ladi? | k → g, q → g' | k → q, q → k | tovush o'zgarmaydi | k va q tushib qoladi
+Qaysi birikma xatosiz yozilgan? | mahallaning guzari | mahallani guzari | mahallanig guzari | mahalla guzarining
+Qaysi birikma xatosiz yozilgan? | uyning tomi | uyni tomi | uyning tomni | uy tomining
+Qaysi to'g'ri yozilgan? | so'nggi qaror | so'ngi qaror | so'nnggi qaror | so'ngggi qaror
+Qaysi to'g'ri yozilgan? | ko'chat ekkani | ko'chat ekgani | ko'chat eggani | ko'chat ekqani
+Qaysi to'g'ri yozilgan? | quyosh chiqqach | quyosh chiqgach | quyosh chiqach | quyosh chig'gach
+Qaysi to'g'ri yozilgan? | o'n nafar bola | o'n nafar bolalar | o'nta nafar bolalar | o'n nafarlar bola
+Qaysi gap me'yorga mos? | Ko'pchilik qatnashdi. | Ko'pchilik qatnashdilar. | Ko'pchiliklar qatnashdi. | Ko'pchilik qatnashishdilar.
+Sondan keyin keladigan otga qaysi qo'shimcha qo'shilmaydi? | ko'plik qo'shimchasi | kelishik qo'shimchasi | egalik qo'shimchasi | so'z yasovchi qo'shimcha
+Qaysi so'z qo'shib yoziladi? | ko'zoynak | sotib olmoq | to'q qizil | ayta oladi
+Qaysi so'z qo'shib yoziladi? | jigarrang | g'ayrat qilmoq | osma ko'prik | sotib olmoq
+Qaysi so'z qo'shib yoziladi? | allaqachon | ayta oladi | to'q qizil | olib kelmoq
+Qaysi so'z qo'shib yoziladi? | o'rinbosar | g'ayrat qilmoq | yozib bermoq | och sariq
+Qaysi so'z qo'shib yoziladi? | umumdavlat | osma ko'prik | to'q qizil | sotib olmoq
+Qaysi joy nomi qo'shib yoziladi? | Oltiariq | Oltin vodiy | Katta yo'l | Yangi hayot
+Qaysi so'z ajratib yoziladi? | sotib olmoq | ko'zoynak | jigarrang | radiomarkaz
+Qaysi so'z ajratib yoziladi? | g'ayrat qilmoq | allaqachon | o'rinbosar | umumdavlat
+Qaysi so'z ajratib yoziladi? | to'q qizil | jigarrang | ko'zoynak | Oltiariq
+Qaysi so'z chiziqcha bilan yoziladi? | ich-ichidan | ko'zoynak | sotib olmoq | to'q qizil
+Qaysi so'z chiziqcha bilan yoziladi? | kuppa-kunduzi | allaqachon | jigarrang | g'ayrat qilmoq
+Qaysi so'z chiziqcha bilan yoziladi? | dam-badam | osma ko'prik | o'rinbosar | umumdavlat
+Qaysi so'z chiziqcha bilan yoziladi? | yangidan-yangi | radiomarkaz | ayta oladi | ko'zoynak
+Qaysi so'z chiziqcha bilan yoziladi? | don-dun | Oltiariq | sotib olmoq | to'q qizil
+Juft va takroriy so'zlar qanday yoziladi? | chiziqcha bilan | qo'shib | ajratib | qavs ichida
+Ko'makchi fe'lli so'zlar qanday yoziladi? | ajratib | qo'shib | chiziqcha bilan | bosh harf bilan
+«Ot + qilmoq» tuzilishidagi so'zlar qanday yoziladi? | ajratib | qo'shib | chiziqcha bilan | qo'shtirnoqda
+Rang darajasini bildiruvchi «to'q», «och» so'zlari qanday yoziladi? | ajratib | qo'shib | chiziqcha bilan | qisqartirib
+«Radiomarkaz» so'zi nega qo'shib yoziladi? | oldi qo'shimchali (radio-) so'z | ko'makchi fe'lli so'z | juft so'z | takroriy so'z
+«Paxtakorlarimizga» so'zida nechta qo'shimcha bor? | 4 ta | 3 ta | 2 ta | 5 ta
+«Ishchilarimizni» so'zining o'zagi qaysi? | ish | ishchi | ishchilar | ishchilarimiz
+«Ishchilarimizni» so'zida qo'shimchalar qaysi tartibda kelgan? | yasovchi → ko'plik → egalik → kelishik | ko'plik → yasovchi → kelishik → egalik | egalik → ko'plik → yasovchi → kelishik | kelishik → egalik → ko'plik → yasovchi
+«Bilimdon» so'zidagi -don qanday qo'shimcha? | so'z yasovchi | ko'plik | kelishik | egalik
+Qaysi so'z yasama emas? | daftar | gulzor | ishchi | halollik
+Qaysi so'z yasama? | toshloq | tosh | qishloq | toshlar
+Qaysi so'zda -lik qo'shimchasi yo'q? | O'zbekiston | yaxshilik | shirinlik | halollik
+Qaysi so'zda qo'shimcha kichraytirish ma'nosini bergan? | qo'zichoq | qishloqlar | ishchi | tuzli
+Qaysi so'zda egalik qo'shimchasi bor? | yurtim | yurtga | yurtlar | yurtdan
+Qaysi so'zda kelishik qo'shimchasi bor? | uyga | uycha | uylar | uyim
+«Biz boramiz» birikmasida -miz qanday qo'shimcha? | shaxs-son qo'shimchasi | egalik qo'shimchasi | ko'plik qo'shimchasi | kelishik qo'shimchasi
+Qaysi qo'shimcha so'zlarni bog'lashga xizmat qiladi? | kelishik qo'shimchasi | kichraytirish qo'shimchasi | so'z yasovchi -zor | so'z yasovchi -chi
+Asos qanday vazifani bajaradi? | yasalish uchun asos bo'ladi | so'zlarni gapda bog'laydi | so'zga ko'plik beradi | doim qo'shimchadan keyin keladi
+«Attorlik» so'zidagi asos qaysi? | attor | at | attorl | lik
+Qaysi so'zda q harfi g' ga aylangan? | qishlog'imiz | qishloqqa | qishloqda | qishloqlar
+Qaysi so'zda k harfi g ga aylangan? | ko'ylagim | ko'ylakka | ko'ylakda | ko'ylaklar
+Qaysi so'z xato yozilgan? | qishloqga | qishloqqa | qishlog'im | qishloqda
+Qaysi so'z xato yozilgan? | qorini | qorni | qornim | qoringa
+Qaysi so'z xato yozilgan? | mavzui | mavzusi | mavzular | mavzuga
+Qaysi so'z xato yozilgan? | ekgan | ekkan | ekib | ekadi

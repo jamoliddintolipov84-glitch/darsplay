@@ -1,0 +1,106 @@
+@kochirish-navoiy
+>slide Chuqurroq: ko'chirishda eng ko'p uchraydigan xatolar | ✂️
+>text Bo'g'in ko'chirishning asosiy qoidasi — so'zni bo'g'inlarga ajratish. Lekin bo'g'in to'g'ri bo'lsa ham, satr oxirida yoki boshida bitta harf qolmasligi kerak.
+>cmp a-badiy | aba-diy | bitta harf satr oxirida qoldi
+>cmp o'q-uvchi | o'quv-chi | o' harf birikmasi va bo'g'in buzildi
+>cmp ma-tbaa | mat-baa | bo'g'in chegarasi buzildi
+>cmp mash-'al | mash'-al | tutuq belgisi oldingi harf bilan qoladi
+>memo Harf birikmalari :: o', g', sh, ch, ng — bitta tovush, shuning uchun ular bo'linmaydi: s-hahar emas, sha-har; ko'-ngil emas, ko'n-gil; sing-lim.
+>list Navoiy: «Kimki ulug'roq — anga xizmat kerak, ulki kichikroq — anga shafqat kerak».;; Komil inson — ko'ngli, tili, so'zi pok inson.;; «Ertak» so'zi qadimgi «ert» — o'tmish so'zidan.
+Satrga sig'magan so'z qanday ko'chiriladi? | bo'g'inlab | harflab | butunligicha | qo'shimchasiz
+«Kitob» so'zining to'g'ri ko'chirilishi qaysi? | ki-tob | kit-ob | k-itob | kito-b
+«Madrasa» so'zining to'g'ri ko'chirilishi qaysi? | mad-rasa | ma-drasa | madr-asa | m-adrasa
+«O'quvchi» so'zining to'g'ri ko'chirilishi qaysi? | o'quv-chi | o'-quvchi | o'q-uvchi | o'quvc-hi
+«Abadiy» so'zining to'g'ri ko'chirilishi qaysi? | aba-diy | a-badiy | abad-iy | abadi-y
+«Imorat» so'zining to'g'ri ko'chirilishi qaysi? | imo-rat | i-morat | imora-t | im-orat
+«Va'da» so'zi qanday ko'chiriladi? | va'-da | va-'da | v-a'da | va'd-a
+«Mash'al» so'zi qanday ko'chiriladi? | mash'-al | mas-h'al | ma-sh'al | mash-'al
+«E'zoz» so'zi qanday ko'chiriladi? | e'-zoz | e-'zoz | e'z-oz | ez-'oz
+«Mas'ul» so'zi qanday ko'chiriladi? | mas'-ul | ma-s'ul | mas-'ul | m-as'ul
+«Ma'ruza» so'zi qanday ko'chiriladi? | ma'-ruza | ma-'ruza | m-a'ruza | ma'r-uza
+«Diagramma» so'zi qanday ko'chiriladi? | dia-gramma | d-iagramma | diag-ramma | diagramm-a
+«Monografiya» so'zi qanday ko'chiriladi? | mono-grafiya | m-onografiya | monog-rafiya | monografiy-a
+«Traktor» so'zi qanday ko'chiriladi? | trak-tor | tr-aktor | t-raktor | trakto-r
+«Ozodlik» so'zi qanday ko'chiriladi? | ozod-lik | o-zodlik | ozodli-k | oz-odlik
+«Olimdan» so'zi qanday ko'chiriladi? | olim-dan | o-limdan | olimda-n | ol-imdan
+«Mudofaa» so'zi qanday ko'chiriladi? | mu-dofaa | mudofa-a | mudof-aa | mudo-faa
+«Matbaa» so'zi qanday ko'chiriladi? | mat-baa | ma-tbaa | matba-a | m-atbaa
+«Silindrik» so'zi qanday ko'chiriladi? | silin-drik | silindr-ik | silind-rik | si-lindrik
+«Uzumlar» so'zi qanday ko'chiriladi? | uzum-lar | u-zumlar | uzuml-ar | uzumla-r
+Ko'chirishda satr oxirida yoki boshida nechta harf qoldirilmaydi? | bitta | ikkita | uchta | to'rtta
+Tutuq belgisi ko'chirishda qaysi harf bilan qoladi? | oldingi harf bilan | keyingi harf bilan | alohida qoladi | tushirib qoldiriladi
+Qaysi harf birikmalari ko'chirishda bo'linmaydi? | o', g', sh, ch, ng | ab, ka, ra | ol, im | da, va
+«Gramma» so'zi qanday ko'chiriladi? | gram-ma | gra-mma | g-ramma | gramm-a
+Qo'sh undoshli so'zlar qanday bo'linadi? | ikki undosh o'rtasidan | ikki undoshdan oldin | ikki undoshdan keyin | bo'linmaydi
+«Telegramma» so'zi qaysi qatorda to'g'ri bo'g'inlangan? | te-le-gram-ma | tel-eg-ram-ma | te-leg-ra-mma | t-ele-gramma
+«Motivatsiya» so'zi qanday bo'g'inlarga bo'linadi? | mo-ti-vat-si-ya | mot-iv-at-si-ya | mo-tiv-ats-iya | m-oti-vatsiya
+Qo'shimcha ham qanday ko'chiriladi? | bo'g'in bo'yicha | harf bo'yicha | ko'chirilmaydi | doim alohida satrga
+Qaysi ko'chirish noto'g'ri? | a-badiy | aba-diy | ki-tob | mad-rasa
+Qaysi ko'chirish noto'g'ri? | o'q-uvchi | o'quv-chi | ozod-lik | uzum-lar
+Qaysi ko'chirish noto'g'ri? | imora-t | imo-rat | va'-da | trak-tor
+Qaysi ko'chirish noto'g'ri? | mudofa-a | mu-dofaa | olim-dan | dia-gramma
+Qaysi ko'chirish to'g'ri? | ma'-ruza | ma-'ruza | m-a'ruza | ma'ruz-a
+Qaysi ko'chirish to'g'ri? | mash'-al | mas-h'al | mash-'al | m-ash'al
+Qaysi ko'chirish to'g'ri? | sing-lim | si-nglim | singl-im | s-inglim
+Qaysi ko'chirish to'g'ri? | ko'n-gil | ko'-ngil | ko'ng-il | k-o'ngil
+Qaysi ko'chirish to'g'ri? | bog'-dor | bo-g'dor | bog-'dor | b-og'dor
+«Maktab» so'zi qanday ko'chiriladi? | mak-tab | ma-ktab | makt-ab | m-aktab
+«Daftar» so'zi qanday ko'chiriladi? | daf-tar | da-ftar | dafta-r | d-aftar
+«Shahar» so'zi qanday ko'chiriladi? | sha-har | s-hahar | shah-ar | shaha-r
+«Chiroq» so'zi qanday ko'chiriladi? | chi-roq | c-hiroq | chir-oq | chiro-q
+Audiomatn kimning asaridagi g'oyalar haqida? | Alisher Navoiy | Zahiriddin Bobur | Abdulla Qodiriy | Yusuf Xos Hojib
+Audiomatnda Navoiyning qaysi asari haqida so'z boradi? | «Hayrat ul-abror» | «Farhod va Shirin» | «Layli va Majnun» | «Sab'ai sayyor»
+«Hayrat ul-abror» qaysi turkumga kiradi? | «Xamsa» | «Xazoyin ul-maoniy» | «Boburnoma» | «Qutadg'u bilig»
+Audiomatnga ko'ra odamiylikning eng oliy mezoni nima? | insonlar dard-u tashvishini o'ylab yashash | boylik to'plash | mansabga erishish | ko'p kitob yozish
+Navoiy nazdida boylik yoki amal ilinjida ilm o'rganish nima? | gumrohlik | savob | jasorat | odob
+Insonning iymoni va axloqiy go'zalligi qayerda ko'rinadi? | ota-onaga munosabatida | kiyimida | boyligida | mansabida
+«Kimki ulug'roq — anga xizmat kerak, ulki kichikroq — anga ... kerak». Bo'sh o'rin? | shafqat | hurmat | xizmat | ta'zim
+«Boshni fido ayla ato qoshig'a» misrasida «ato» kim? | ota | ona | ustoz | podshoh
+«Jismni qil sadqa ano boshig'a» misrasida «ano» kim? | ona | ota | opa | buvi
+Navoiy nazdida komil inson kim? | ko'ngli, tili, so'zi pok inson | eng boy inson | eng kuchli inson | eng mashhur inson
+«Demonkim ko'ngli pok-u ham ko'zi pok» misrasida necha marta «pok» so'zi keladi (baytda)? | besh | olti | to'rt | uch
+«Tamaddun» so'zining ma'nosi qaysi? | madaniyat | urush | savdo | tabiat
+«Muazzam» so'zining ma'nosi qaysi? | ulkan, ulug'vor | kichik | oddiy | eski
+«Xalqchil» so'zining ma'nosi qaysi? | xalq ruhi va madaniyatiga mos | xalqdan uzoq | chet elga xos | eskirgan
+«Maxluqot» so'zining ma'nosi qaysi? | jonivorlar, maxluqlar | o'simliklar | toshlar | yulduzlar
+«Shafoat» so'zining ma'nosi qaysi? | martabasi yuqori kishining qiynalganlarga homiyligi | jazo | savdo | sovg'a
+«Gumrohlik» so'zining ma'nosi qaysi? | yo'ldan ozish, adashganlik | to'g'ri yo'l | donolik | jasorat
+«G'aflat» so'zining ma'nosi qaysi? | hushyorlik butunlay yo'qolgan holat | hushyorlik | quvonch | sabr
+«Aforizm» so'zining ma'nosi qaysi? | hikmatli so'z | uzun hikoya | she'r turi | maqola
+«Munavvar» so'zining ma'nosi qaysi? | nurga to'la, ravshan | qorong'i | xira | g'amgin
+«G'aflat» so'ziga zid ma'noli so'z qaysi? | hushyorlik | uyqu | beparvolik | loqaydlik
+«Munavvar» so'ziga zid ma'noli so'z qaysi? | zulmatli | yorug' | ravshan | charog'on
+«Gumrohlik» so'ziga zid ma'noli so'z qaysi? | to'g'ri yo'ldalik, hidoyat | adashish | yo'qolish | aldanish
+«Kimki ulug'roq — anga xizmat kerak» misrasining mazmuni qaysi? | kattaga xizmat qilish kerak | kichikka xizmat qilish kerak | hech kimga xizmat kerak emas | faqat o'zingga xizmat qil
+«Olam ahli, bilingizkim, ish emas dushmanlig'» misrasi qaysi mavzuda? | do'stlik | ilm | mehnat | tabiat
+«Yor o'lung bir-biringizgakim, erur yorlig' ish» misrasining ma'nosi qaysi? | bir-biringizga do'st bo'ling, do'stlik — yaxshi ish | dushman bo'ling | yolg'iz yashang | ko'p ishlang
+«Yorlig' ish» birikmasining ma'nosi qaysi? | mehr bog'lash, qo'llab-quvvatlanadigan ish | yomon ish | og'ir ish | yolg'iz ish
+«Umr degan yori vafodor emish» misrasida umr nimaga qiyoslangan? | vafodor yorga (do'stga) | dushmanga | daryoga | quyoshga
+«Xush» so'zi Navoiy baytida qanday ma'noda? | yaxshi odat | quvonch | xushbo'y | tinch
+Do'stlik haqida matn rejasining to'g'ri tartibi qaysi? | Do'st kim? → do'stlik sinovi → Navoiy baytidan dalil → hayotiy misol → xulosa | xulosa → Do'st kim? → dalil → misol | misol → xulosa → dalil → Do'st kim? | dalil → misol → xulosa → sinov
+«Ertak» so'zi qaysi qadimgi so'zdan kelib chiqqan? | ert | er | erta | erk
+Qadimgi tilda «ert» so'zi qanday ma'noni bildirgan? | o'tmish, kechmish | kelajak | bugun | tun
+«Ertak» so'zining asl ma'nosi qaysi? | o'tmish haqida og'izdan og'izga o'tgan hikoya | kelajak haqidagi tush | qo'shiq | she'r
+«Erta bahor» birikmasida «erta» qanday ma'noda? | avval, boshi | kech | o'rtasi | oxiri
+«Ertak» so'zining kelib chiqishi haqida kim tushuntiradi? | Eshqobil Shukur | Faxriddin Hayit | Umid Obidxo'jayev | Sanjar Tursunov
+Ertaklar ko'pincha qanday boshlanadi? | «Bor ekan-da, yo'q ekan...» | «Bir kuni ertalab...» | «Hurmatli o'quvchilar...» | «Diqqat, diqqat...»
+«Ekinni erta ekkan hosilini erta o'rar» maqolida «erta» qanday ma'noda? | vaqtliroq, oldinroq | ertaga | kechroq | tunda
+«Insonparvarlik» so'zining ma'nosi qaysi? | odamlarning dardini o'z dardidek his qilish | o'z manfaatini o'ylash | hayvonlarni sevish | sayohatni yaxshi ko'rish
+«Bayt» necha misradan iborat? | ikki | uch | to'rt | besh
+«Hayrat ul-abror» asarining nomi qanday tarjima qilinadi? | «Yaxshilarning hayratlanishi» | «Ikki eshik orasi» | «Yetti go'zal» | «Saddi Iskandariy»
+Navoiy qaysi asrda yashagan? | XV asr | XIII asr | XVII asr | XIX asr
+«Xamsa» nechta dostondan iborat? | beshta | to'rtta | yettita | uchta
+Qaysi so'z «aforizm» so'zining ma'nodoshi? | hikmat | ertak | latifa | topishmoq
+«Tamaddun» so'ziga ma'nodosh so'z qaysi? | sivilizatsiya, madaniyat | tabiat | ovqat | sayohat
+Qaysi gap Navoiy baytining mazmunini to'g'ri ifodalaydi? | Inson ota-onasiga mehribonlik bilan xizmat qilishi kerak. | Inson ota-onasidan uzoq yurishi kerak. | Inson faqat o'zini o'ylashi kerak. | Inson boylik yig'ishi kerak.
+Navoiy baytlari matnda qanday vazifani bajaradi? | fikrning dalili | sarlavha | ko'chirish namunasi | lug'at
+«Sadqa» so'zining ma'nosi qaysi? | fido, qurbon qilish | sovg'a | qarz | savdo
+«Fido aylamoq» birikmasining ma'nosi qaysi? | qurbon qilmoq, bag'ishlamoq | unutmoq | sotmoq | yashirmoq
+«Ko'zi pok» birikmasi qanday ma'noda? | ko'chma: nopok narsaga qaramaydigan | ko'zi toza yuvilgan | ko'zi o'tkir | ko'zi qora
+«Tili pok» birikmasining ma'nosi qaysi? | yolg'on va so'kinish aytmaydigan | ko'p tilni biladigan | tili qisqa | kamgap
+Qaysi so'zni ko'chirib bo'lmaydi (bir bo'g'inli)? | tog' | tog'lar | tog'da | tog'ning
+Bir bo'g'inli so'zlar ko'chiriladimi? | yo'q, ko'chirilmaydi | ha, harflab | ha, ikkiga bo'lib | faqat qo'shimchasi bilan
+Qaysi so'zni ko'chirib bo'lmaydi? | ona | onalar | onamiz | onasidan
+Nega «ona» so'zini ko'chirib bo'lmaydi? | ko'chirilsa bitta harf qoladi (o-na) | bir bo'g'inli | qo'shma so'z | qisqartma
+«Insonparvarlik» so'zi nechta qismdan tuzilgan? | inson + parvar + lik | in + sonpar + varlik | insonpar + varlik | inso + nparvarlik
+«O'zbekiston» so'zi qanday ko'chiriladi? | O'zbe-kiston | O'-zbekiston | O'zb-ekiston | O'zbekisto-n

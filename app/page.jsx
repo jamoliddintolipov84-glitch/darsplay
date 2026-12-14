@@ -27,7 +27,7 @@ import {
 import { ShaderBackdrop, ClickSparks, ShinyText, Tilt3D, Hero3D } from './fx';
 import { FizCalc, FizSim, FizLab, FizExperiment } from './fizika/lab';
 import { GrammarBlocks } from './ona-tili/grammar';
-import { ONA_TILI_8_ALL } from './ona-tili/ot8';
+import { ONA_TILI_8_BANKED as ONA_TILI_8_ALL } from './ona-tili/ot8-bank';
 import { ONA_TILI_9_ALL } from './ona-tili/ot9';
 import { ONA_TILI_10_ALL } from './ona-tili/ot10';
 import { ONA_TILI_7_ALL } from './ona-tili/ot7';

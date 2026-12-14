@@ -1,0 +1,108 @@
+@umumlashtiruvchi
+>slide Chuqurroq: «xalta» qoidasi | 🎒
+>text Umumlashtiruvchi so'zni «xalta» deb tasavvur qiling, uyushiq bo'laklar esa — xalta ichidagi narsalar. Xalta oldin kelsa, uni ochish uchun ikki nuqta qo'yamiz. Narsalar oldin kelib, keyin xaltaga yig'ilsa — tire qo'yamiz.
+>sent {Hamma|umumlashtiruvchi}{:|ikki nuqta} katta-yu kichik bayramga yig'ildi.
+>sent Olma, nok, uzum {—|tire} {barchasi|umumlashtiruvchi} savatda.
+>sent {Hamma narsa|umumlashtiruvchi}{:|ikki nuqta} kitoblar, daftarlar, qalamlar {—|tire} joyida.
+>memo Uyushiq bo'lak ta'rifi :: Bir xil so'roqqa javob bo'lib, gapda bitta so'zga bog'langan bo'laklar — uyushiq bo'laklar. Ular sanash ohangi, vergul yoki bog'lovchi bilan bog'lanadi.
+>list Umumlashtiruvchi so'zlar: hamma, barcha, bari, hech kim, hech narsa, hamma yer, hech qachon, uchovi.;; Imlo: taqozo, unutilib, tadqiqot, kulgili, taxallus.;; Umumlashtiruvchi so'z oldin kelib, gap uyushiqlardan keyin davom etsa: ikki nuqta + tire.
+Umumlashtiruvchi so'z uyushiq bo'laklardan oldin kelsa, qaysi belgi qo'yiladi? | ikki nuqta | tire | vergul | nuqtali vergul
+Umumlashtiruvchi so'z uyushiq bo'laklardan keyin kelsa, qaysi belgi qo'yiladi? | tire | ikki nuqta | vergul | qavs
+Umumlashtiruvchi so'z oldin kelib, uyushiqlardan keyin gap davom etsa, qanday belgilar qo'yiladi? | ikki nuqta va tire | faqat vergul | faqat tire | qavs va vergul
+Uyushiq bo'laklar deb qanday bo'laklarga aytiladi? | bir xil so'roqqa javob bo'lib, bitta so'zga bog'langan bo'laklar | turli so'roqqa javob bo'luvchi bo'laklar | faqat egalar | faqat kesimlar
+Uyushiq bo'laklar qanday bog'lanadi? | sanash ohangi, vergul yoki bog'lovchi bilan | faqat ko'makchi bilan | faqat kelishik bilan | hech qanday bog'lanmaydi
+Umumlashtiruvchi so'z qanday vazifa bajaradi? | uyushiq bo'laklar ma'nosini jamlaydi | uyushiq bo'laklarni inkor qiladi | gapni so'roqqa aylantiradi | gapni bo'ladi
+Qaysi so'z umumlashtiruvchi bo'la oladi? | hamma | va | lekin | uchun
+Qaysi so'z umumlashtiruvchi bo'la oladi? | barcha | ammo | bilan | yoki
+Qaysi so'z umumlashtiruvchi bo'la oladi? | hech kim | hatto | faqat | ham
+Qaysi so'z umumlashtiruvchi bo'la oladi? | hamma yer | balki | chunki | sari
+Qaysi so'z umumlashtiruvchi emas? | lekin | bari | hech narsa | hech qachon
+«Anorxon, Ergash, Sodiq ... uchovi har tomonga jo'nadi» — bo'sh o'ringa qaysi belgi? | tire | ikki nuqta | vergul | undov
+«Bog'da turli mevalar ... olcha, gilos, olma pishdi» — bo'sh o'ringa qaysi belgi? | ikki nuqta | tire | vergul | nuqta
+«Issiq bilan sovuq, qor bilan yomg'ir ... bularning bari tabiat kuchlaridir» — bo'sh o'ringa? | tire | ikki nuqta | vergul | so'roq
+«Hech narsa ... na musiqa, na ashula, na o'yinlar uni ovuta olmasdi» — bo'sh o'ringa? | ikki nuqta | tire | vergul | qavs
+«Odamlar: erkaklar, ayollar va bolalar ... shod-xurram» — bo'sh o'ringa? | tire | ikki nuqta | vergul | nuqta
+«Hamma narsani: konvertni ham, oq qog'ozni ham ... ko'zdan kechirdi» — bo'sh o'ringa? | tire | ikki nuqta | vergul | so'roq
+«Hamma yer ... ko'chalar, bog'lar, maydonlar bayramona bezatildi» — bo'sh o'ringa? | ikki nuqta | tire | vergul | undov
+«Geologlar, gidrologlar, geodezistlar ... mutaxassis-olimlar yetib kelishdi» — bo'sh o'ringa? | tire | ikki nuqta | vergul | qavs
+«Kitob, daftar, qalam ... bari sumkamda» — bo'sh o'ringa? | tire | ikki nuqta | vergul | nuqta
+«O'zbeklar orasida insoniy fazilatlar ... do'stlik, mehr-oqibat, odamgarchilik ulug'lanib kelgan» — bo'sh o'ringa? | ikki nuqta | tire | vergul | nuqta
+«Na qor, na yomg'ir, na to'fon ... hech narsa dovyuraklarni qo'rqitmadi» — bo'sh o'ringa? | tire | ikki nuqta | vergul | undov
+«Yig'ilishda hech kim ... na Ulug'bek, na Muhammadali bu haqda gapirmadi» — bo'sh o'ringa? | tire | vergul | nuqta | so'roq
+«Umrzoq hamma narsani ... konvertni ham, oq qog'ozni ham ko'rdi» — bo'sh o'ringa? | ikki nuqta | tire | vergul | qavs
+«Yigit yuzini, bo'ynini, ko'kraklarini ... barcha qoraygan joylarini yuvardi» — bo'sh o'ringa? | tire | ikki nuqta | vergul | nuqta
+«Barchamiz: o'zbek, qirg'iz, qozoq...» — bu tuzilmada umumlashtiruvchi so'z qaysi? | barchamiz | o'zbek | qirg'iz | qozoq
+«O'zbek, qirg'iz, qozoq — barchamiz...» gapida qaysi belgi qo'yilgan? | tire | ikki nuqta | vergul | nuqtali vergul
+«Solresol, volapyuk va esperanto tillari umumiy jihatlarga ega» gapida uyushiq bo'laklar qaysi? | solresol, volapyuk, esperanto | tillari, jihatlarga | umumiy, ega | hech biri
+«Solresol, volapyuk va esperanto tillari» birikmasida uyushiq bo'laklar qaysi so'roqqa javob beradi? | qanday tillar? | kim? | qayerda? | nimaga?
+«Bog'da olcha, gilos, olma pishdi» gapida uyushiq bo'laklar gapning qaysi bo'lagi? | ega | kesim | hol | to'ldiruvchi
+Uyushiq bo'laklar qaysi gapda bor? | Bog'da olcha, gilos, olma pishdi. | Bog'da olcha pishdi. | Olcha juda shirin. | Biz bog'ga bordik.
+Qaysi gapda uyushiq bo'lak yo'q? | Bolalar maktabga ketdi. | Bolalar, ota-onalar keldi. | U kitob va daftar oldi. | Ukam o'qidi, yozdi.
+Qaysi gapda umumlashtiruvchi so'z bor? | Hamma: kattalar ham, bolalar ham kuldi. | Kattalar kuldi. | Bolalar ham kuldi. | Kattalar va bolalar kuldi.
+Qaysi gapda tinish belgisi to'g'ri qo'yilgan? | Ona, ota, aka — hammasi uyda. | Ona, ota, aka: hammasi uyda. | Ona, ota, aka, hammasi uyda. | Ona: ota, aka — hammasi uyda.
+Qaysi gapda tinish belgisi to'g'ri qo'yilgan? | Hammasi: ona, ota, aka uyda. | Hammasi — ona, ota, aka uyda. | Hammasi, ona, ota, aka uyda. | Hammasi; ona, ota, aka uyda.
+Qaysi gapda tinish belgisi xato? | Hamma — kattalar, kichiklar keldi. | Hamma: kattalar, kichiklar keldi. | Kattalar, kichiklar — hamma keldi. | Hamma: kattalar ham, kichiklar ham — yig'ildi.
+«Xalta» qoidasida «xalta» nima? | umumlashtiruvchi so'z | uyushiq bo'lak | tire | vergul
+«Xalta» qoidasida ikki nuqta nima qiladi? | xaltani ochadi (umumlashtiruvchidan keyin) | xaltani yopadi | narsalarni sanaydi | gapni tugatadi
+«Xalta» qoidasida tire nima qiladi? | narsalarni xaltaga yig'adi (uyushiqlardan keyin) | xaltani ochadi | gapni bo'ladi | so'roqni bildiradi
+To'g'ri yozilgan so'zni toping. | taqozo | taqazo | taqoza | taqazzo
+To'g'ri yozilgan so'zni toping. | unutilib | unitilib | unutulib | unitulib
+To'g'ri yozilgan so'zni toping. | tadqiqot | tatqiqot | tadqiqat | tadqiqqot
+To'g'ri yozilgan so'zni toping. | kulgili | kulguli | kulgulu | kulgli
+To'g'ri yozilgan so'zni toping. | taxallus | taxalus | taxxalus | taxallos
+Qaysi so'z xato yozilgan? | tatqiqot | tadqiqot | taxallus | kulgili
+Qaysi so'z xato yozilgan? | taqazo | taqozo | unutilib | tadqiqot
+Qaysi so'z xato yozilgan? | kulguli | kulgili | taxallus | unutilib
+Qaysi so'z xato yozilgan? | taxalus | taxallus | taqozo | tadqiqot
+«Taxallus» so'zining ma'nosi qaysi? | ijodkorning adabiy nomi | tug'ilgan sana | kitob nomi | tadqiqot
+«Taqozo» so'zining ma'nosi qaysi? | talab, zarurat | sovg'a | savol | rad
+«Tadqiqot» so'zining ma'nosi qaysi? | ilmiy o'rganish | o'yin | sayohat | dam olish
+«Mutaxassis-olimlar» birikmasi gapda qanday vazifada kelgan? | umumlashtiruvchi so'z | uyushiq bo'lak | ega emas | kesim
+«Barchasi», «hammasi», «bari» qaysi so'z turkumiga kiradi? | olmosh | ot | sifat | ravish
+«Hech qachon» umumlashtiruvchi so'zi qaysi uyushiq bo'laklar bilan keladi? | payt bildiruvchi (na kecha, na bugun) | o'rin bildiruvchi | narsa bildiruvchi | shaxs bildiruvchi
+«Hamma yer» umumlashtiruvchi so'zi qaysi uyushiq bo'laklar bilan keladi? | o'rin bildiruvchi (ko'chalar, bog'lar) | payt bildiruvchi | shaxs bildiruvchi | belgi bildiruvchi
+«Hech kim» umumlashtiruvchi so'zi qaysi uyushiq bo'laklar bilan keladi? | shaxs bildiruvchi (na Ulug'bek, na Muhammadali) | o'rin bildiruvchi | payt bildiruvchi | narsa bildiruvchi
+«Na ..., na ...» takrorlanib keladigan bog'lovchi qanday ma'no beradi? | inkor | qiyos | sabab | maqsad
+«Hech kim — na Ulug'bek, na Muhammadali bu haqda gapirmadi» gapida kesim nega inkor shaklda? | «hech kim» va «na ... na» inkor ma'noda | xato qilingan | tasdiq ma'nosida | so'roq ma'nosida
+Uyushiq bo'laklar orasidagi «va» bog'lovchisidan oldin vergul qo'yiladimi? | yo'q | ha, doim | faqat ikki so'z bo'lsa | faqat she'rda
+Qaysi gapda vergul to'g'ri qo'yilgan? | Olma, nok va uzum pishdi. | Olma, nok, va uzum pishdi. | Olma nok, va uzum pishdi. | Olma, nok va, uzum pishdi.
+«Uchovi» so'zi qaysi turdagi son? | jamlovchi son | tartib son | taqsim son | kasr son
+Umumlashtiruvchi so'z gapda qanday bo'lak vazifasida keladi? | uyushiq bo'laklar bilan bir xil bo'lak | doim ega | doim kesim | doim hol
+«Bog'da turli mevalar: olcha, gilos, olma pishdi» gapida umumlashtiruvchi so'z qaysi? | turli mevalar | bog'da | olcha | pishdi
+«Kitob, daftar, qalam — bari sumkamda» gapida umumlashtiruvchi so'z qaysi? | bari | kitob | sumkamda | qalam
+«Odamlar: erkaklar, ayollar va bolalar — shod-xurram» gapida umumlashtiruvchi so'z qaysi? | odamlar | erkaklar | bolalar | shod-xurram
+Qaysi sxema to'g'ri? | U: O, O, O — ... | O, O, O: U | U — O, O, O: ... | O: U, U, U
+Qaysi sxema to'g'ri? | O, O, O — U | O, O, O: U | U, O, O, O | O — O — O — U
+Uyushiq bo'laklar orasiga qaysi belgi qo'yiladi (bog'lovchisiz)? | vergul | tire | ikki nuqta | nuqta
+Uyushiq egalar qaysi so'roqqa javob beradi? | kim? nima? | qanday? | qayerda? | nima qildi?
+Uyushiq kesimlar qaysi so'roqqa javob beradi? | nima qildi? | kim? | qanday? | qayerga?
+«U kuldi, sakradi, qo'shiq aytdi» gapida uyushiq bo'laklar qaysi? | kuldi, sakradi, qo'shiq aytdi | u, kuldi | qo'shiq | hech biri
+«Ukam tez, chiroyli, xatosiz yozdi» gapida uyushiq bo'laklar qaysi? | tez, chiroyli, xatosiz | ukam, yozdi | ukam, tez | yozdi
+«Biz Toshkentga, Samarqandga, Buxoroga bordik» gapida uyushiq bo'laklar qaysi so'roqqa javob beradi? | qayerga? | kim? | qachon? | nima?
+Qaysi gapda umumlashtiruvchi so'z uyushiq bo'laklardan keyin kelgan? | Toshkent, Samarqand, Buxoro — hammasi qadimiy shahar. | Hammasi: Toshkent, Samarqand, Buxoro qadimiy. | Toshkent qadimiy. | Shaharlar qadimiy.
+Qaysi gapda umumlashtiruvchi so'z uyushiq bo'laklardan oldin kelgan? | Hamma joyda: maktabda, uyda, ko'chada odob kerak. | Maktabda, uyda, ko'chada — hamma joyda odob kerak. | Maktabda odob kerak. | Uyda odob kerak.
+«Hamma yer: ko'chalar, bog'lar, maydonlar bayramona bezatildi» gapida qaysi belgi bor? | ikki nuqta | tire | qavs | nuqtali vergul
+Umumlashtiruvchi so'zli gapni to'g'ri yozish nima beradi? | fikr aniq va tartibli ifodalanadi | gap uzayadi | ma'no buziladi | hech narsa
+Tinish belgisi xato qo'yilsa nima bo'ladi? | o'quvchi gapni noto'g'ri tushunishi mumkin | gap chiroyli bo'ladi | hech narsa | gap qisqaradi
+Uyushiq bo'laklar va umumlashtiruvchi so'z qaysi bo'lim mavzusi? | sintaksis va punktuatsiya | fonetika | leksikologiya | so'z yasalishi
+«Punktuatsiya» so'zining ma'nosi qaysi? | tinish belgilari qoidalari | imlo | talaffuz | uslub
+«Shod-xurram» qanday so'z? | juft so'z | takroriy so'z | qo'shma so'z | sodda so'z
+Qaysi gapda uyushiq hollar bor? | U tez va chaqqon yugurdi. | U yugurdi. | Tez yugurgan bola keldi. | Bola va qiz yugurdi.
+Qaysi gapda uyushiq to'ldiruvchilar bor? | Men olma va nok sotib oldim. | Men olma oldim. | Olma va nok shirin. | Men va do'stim keldik.
+Qaysi gapda uyushiq aniqlovchilar bor? | Qizil, sariq, yashil gullar ochildi. | Gullar ochildi. | Gullar qizil, sariq. | Gul va daraxt.
+«Qizil, sariq, yashil gullar ochildi» gapida uyushiq bo'laklar qaysi so'roqqa javob beradi? | qanday? | kim? | nima qildi? | qayerda?
+«Men olma va nok sotib oldim» gapida uyushiq bo'laklar gapning qaysi bo'lagi? | to'ldiruvchi | ega | kesim | hol
+«Qizil, sariq, yashil gullar ochildi» gapida uyushiq bo'laklar gapning qaysi bo'lagi? | aniqlovchi | ega | kesim | hol
+Umumlashtiruvchi so'zdan keyin ikki nuqta qo'yilganda keyingi so'z qanday harf bilan boshlanadi? | kichik harf bilan | bosh harf bilan | raqam bilan | qo'shtirnoq bilan
+Qaysi gapda umumlashtiruvchi so'zdan keyin ikki nuqta to'g'ri qo'yilgan? | Sinfda hamma: Ali, Vali, Sami bor edi. | Sinfda hamma — Ali, Vali, Sami bor edi. | Sinfda, hamma Ali, Vali, Sami bor edi. | Sinfda hamma Ali: Vali, Sami bor edi.
+«Ukam ham, singlim ham, men ham — uchovimiz maktabga bordik» gapida umumlashtiruvchi so'z qaysi? | uchovimiz | ukam | singlim | maktabga
+«Daraxtlar: o'rik, olma, gilos gulladi» gapida qaysi bo'laklar uyushgan? | o'rik, olma, gilos | daraxtlar, gulladi | o'rik, gulladi | hech biri
+Uyushiq bo'laklar bog'lovchisiz bog'lansa, qanday ohang bilan o'qiladi? | sanash ohangi | so'roq ohangi | undov ohangi | buyruq ohangi
+«Na ... na» takroriy bog'lovchisi bilan kelgan uyushiq bo'laklar orasiga qaysi belgi qo'yiladi? | vergul | tire | ikki nuqta | belgi qo'yilmaydi
+«Ham ... ham» takroriy bog'lovchisi bilan kelgan uyushiq bo'laklar orasiga qaysi belgi qo'yiladi? | vergul | tire | ikki nuqta | nuqta
+Qaysi gapda tinish belgisi to'g'ri? | Ham ukam, ham singlim keldi. | Ham ukam ham singlim keldi. | Ham, ukam, ham singlim keldi. | Ham ukam — ham singlim keldi.
+Qaysi gapda tinish belgisi to'g'ri? | Na qor, na yomg'ir yog'di. | Na qor na yomg'ir yog'di. | Na, qor, na yomg'ir yog'di. | Na qor: na yomg'ir yog'di.
+«Hamma narsani: konvertni ham, oq qog'ozni ham — ko'zdan kechirdi» gapida nechta tinish belgisi ishlatilgan (gap ichida)? | ikki nuqta, vergul, tire | faqat vergul | faqat tire | faqat ikki nuqta
+Umumlashtiruvchi so'z qaysi so'z turkumlaridan bo'lishi mumkin? | olmosh, ot, son | faqat bog'lovchi | faqat ko'makchi | faqat undov
+Qaysi so'z «taxallus»ga misol? | Navoiy (Alisher) | Alisher | O'zbekiston | Toshkent
+Qaysi so'z «taqozo» so'ziga ma'nodosh? | talab | sovg'a | rad | savol

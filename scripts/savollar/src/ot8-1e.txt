@@ -1,0 +1,105 @@
+@sher-tahlili
+>slide Chuqurroq: she'rni tahlil qilish rejasi | 🗺️
+>text She'r tahlili tasodifiy fikrlar emas, balki aniq reja asosida qilinadi. Avval she'r shakli va tuzilishi, keyin obrazlar va badiiy vositalar, so'ng yetakchi g'oya aniqlanadi.
+>card 📐 | Shakl | Bandlar soni, har banddagi misra (muxammas — 5 misra), qofiya va radif.
+>card 🕊️ | Obraz | Bandi bulbul, chaman, qafas — har biri nimaning ramzi?
+>card 🎨 | Vositalar | O'xshatish, ko'chma ma'no, mubolag'a, hikmatli so'z, bo'yoqdor so'z.
+>card 💡 | G'oya | Shoir o'quvchiga nimani aytmoqchi? Bir gap bilan ifodalang.
+>memo Radif va qofiya :: Qofiya — misra oxiridagi ohangdosh so'zlar (asratib — sayratib). Radif — qofiyadan keyin aynan takrorlanadigan so'z (... bo'lmas).
+>list Mubolag'a — narsa yoki belgini haddan ortiq bo'rttirib tasvirlash: «ko'targum boshima xasni».;; Ramz — bir narsa orqali boshqa tushunchani ifodalash: qafas — Vatandan ayriliq, chaman — Vatan.;; Nasriy bayonda she'rdagi eskirgan so'zlar hozirgi so'zlar bilan almashtiriladi.
+«Vatan» she'rining muallifi kim? | Abdulla Oripov | Erkin Vohidov | Muhammad Yusuf | Usmon Nosir
+«Vatan» she'ri qaysi shaklda yozilgan? | muxammas | g'azal | ruboiy | tuyuq
+Muxammas bandi necha misradan iborat? | 5 | 4 | 2 | 6
+Muxammas qanday she'r? | besh misrali bandlardan tuzilgan she'r | to'rt misrali she'r | ikki misrali bayt | o'n to'rt misrali she'r
+She'rdagi asosiy obraz qaysi? | qafasdagi bulbul | ko'kdagi lochin | dalada qo'zichoq | daryodagi baliq
+Bandi bulbul chamansiz nima qila olmaydi? | sayray olmaydi | ucha oladi | yashay oladi | uxlay oladi
+«Chaman» so'zining ma'nosi qaysi? | gulzor, bog' | qafas | uya | daraxt
+She'rda bandi bulbul kimga qiyoslangan? | Vatandan ayro insonga | boy odamga | sayyohga | shoirning o'ziga
+«Mor» so'zining ma'nosi qaysi? | ilon | qush | sichqon | baliq
+«Nadomat» so'zining ma'nosi qaysi? | afsus, pushaymon | quvonch | g'urur | sabr
+«Kas» so'zining ma'nosi qaysi? | odam, kishi | narsa | joy | vaqt
+«Faqir» so'zining ma'nosi qaysi? | kambag'al, nochor | boy | dono | kasal
+«G'amguzor» so'zining ma'nosi qaysi? | g'amni yengillatuvchi, mehribon | g'amgin | g'am keltiruvchi | g'amxo'rlikni yomon ko'ruvchi
+«Baayni» so'zining ma'nosi qaysi? | xuddi o'zi, aynan | taxminan | umuman | ba'zan
+«Faromush» so'zining ma'nosi qaysi? | unutgan holda | eslagan holda | xursand holda | jahl bilan
+«Ayo» so'zi qanday so'z? | xitob so'zi, «ey» | ko'makchi | bog'lovchi | son
+«Demishlar: mor-u qushni bir qafasda asratib bo'lmas» misrasi nimani anglatadi? | yovuzlik va ezgulik birga yashamaydi | ilon va qushni boqish oson | qafas kichik | qushlar ilondan qo'rqmaydi
+«Onamdek mehribon, munis Vatan» misrasida qaysi badiiy vosita bor? | o'xshatish | mubolag'a | ko'chma ma'no | hikmatli so'z
+O'xshatish qaysi vositalar orqali hosil bo'ladi? | -dek, -day, kabi | -ning, -ni | va, ham | -lar, -cha
+«Haqiqat tongi otganda» birikmasida qaysi vosita bor? | ko'chma ma'no | o'xshatish | hikmatli so'z | tarixiy so'z
+«Mor-u qushni bir qafasda asratib bo'lmas» qaysi vositaga misol? | hikmatli so'z | o'xshatish | tarixiy so'z | bo'yoqdor so'z
+«Toj-u taxtim», «g'amguzorim» qanday so'zlar? | bo'yoqdor so'zlar | tarixiy so'zlar | atamalar | sheva so'zlari
+«Baayni», «faromush», «ayo» qanday so'zlar? | eskirgan, kitobiy so'zlar | yangi so'zlar | sheva so'zlari | atamalar
+«Vatan deb jo'sh urar ersa, ko'targum boshima xasni» misrasida qaysi vosita bor? | mubolag'a | o'xshatish | hikmatli so'z | tarixiy so'z
+Shoir uchun Vatan qanday boylikka qiyoslangan? | toj-u taxtga | oltin-kumushga | gavharga | xazinaga
+«Bobolar kechmishin hargiz faromush aylamang» misrasining ma'nosi qaysi? | ajdodlar tarixini unutmang | bobolarni uyg'otmang | eski uylarni buzmang | tarix darsiga kechikmang
+Nasriy bayon nima? | she'r mazmunini oddiy gaplar bilan aytib berish | she'rni yodlash | she'rga kuy bastalash | she'rni boshqa tilga tarjima qilish
+Nasriy bayonda avval nima ajratiladi? | yetakchi g'oya | qofiyalar | eskirgan so'zlar | bo'g'in soni
+Yordamchi fikr nima? | yetakchi g'oyani to'ldiruvchi, izohlovchi fikr | she'rning sarlavhasi | asosiy obraz | she'r muallifi
+She'rning yetakchi g'oyasi qaysi? | Vatandan yiroq inson yayrab yashay olmaydi | bulbullar chiroyli sayraydi | boylik baxt keltiradi | qafasni ochmaslik kerak
+«Vatansiz boy bo'lsa ham, ko'ngli ezilgan» fikri nimani ko'rsatadi? | boylik Vatan o'rnini bosa olmaydi | boylar baxtli | kambag'allar Vatansiz | Vatanni sotish mumkin
+«Faqir bo'lsam-da, bor yurtim — toj-u taxtim» misrasi qaysi fikrni beradi? | Vatan — eng katta boylik | kambag'allik yaxshi | toj-u taxt kerak emas | yurtni tark etish kerak
+Har bir band oxiridagi «...bo'lmas» takrori qanday ataladi? | radif | qofiya | vazn | turoq
+Radif she'rga nima beradi? | qat'iyat va ohang | noaniqlik | kulgi | sukunat
+«Asratib — sayratib — yayratib» so'zlari she'rda qanday vazifada? | qofiya | radif | refren | sarlavha
+Qofiya nima? | misra oxiridagi ohangdosh so'zlar | misra boshidagi so'z | bandlar soni | she'r sarlavhasi
+She'r qaysi tushunchalar haqida o'ylashga chorlaydi? | erkinlik va xotirjamlik | boylik va shon-shuhrat | o'yin va dam olish | savdo va bozor
+Xotirjamlik nima? | ichki osoyishtalik, tashvishsiz holat | qattiq hayajon | jismoniy kuch | boylik
+Bulbul uchun erkinlik nima? | chaman | qafas | ovqat | uya
+She'rga ko'ra xotirjamlik ham, erkinlik ham qayerda topiladi? | Vatanda | xorijda | qafasda | saroyda
+«Dadam ... o'tqazib» — bo'sh o'ringa qaysi so'z mos? | yelkasiga | yelkasida | yelkasidan | yelkasini
+«Chorsu guzariga olib chiqardi» gapida «guzariga» qaysi kelishikda? | jo'nalish | o'rin-payt | tushum | chiqish
+«Toshkent shimolida yastangan» birikmasida «shimolida» qaysi kelishikda? | o'rin-payt | jo'nalish | chiqish | tushum
+«Qichqiriq soyi chakalakzorlar oralab oqadi» gapida «oralab» qanday so'z? | ko'makchi | kelishik qo'shimchasi | bog'lovchi | yuklama
+«Xalq orasida Qichqiriq bo'lib ketgan» birikmasida «orasida» qanday vazifada? | ko'makchi vazifasida | ega | kesim | undov
+Soy nega «Qichqiriq» deb atalgan? | shovqin bilan oqqani uchun | qichqiriqlar eshitilgani uchun | qushlar ko'p bo'lgani uchun | bolalar o'ynagani uchun
+Ibrohim G'afurov bolaligidagi qaysi shaharni eslaydi? | Toshkent | Samarqand | Buxoro | Qo'qon
+Ibrohim G'afurov oilasi qayerda yashagan? | Teshikqopqoqdagi bog'da | Chorsuning o'zida | Chimyonda | Salor bo'yida
+Joy nomlari ko'pincha nimadan kelib chiqadi? | o'sha joyning xususiyatidan | podshoh buyrug'idan | tasodifiy tanlovdan | chet tilidan
+«Chakalakzor» so'zidagi -zor qanday ma'no beradi? | biror narsa ko'p joy | kasb | belgi | kichraytirish
+«Uch-to'rt yasharlik paytlarimni es-es xotirlayman» gapida «es-es» qanday so'z? | juft (takroriy) so'z | qo'shma so'z | yasama so'z | atama
+She'r badiiy uslubga mansub. Badiiy uslubning belgisi qaysi? | obrazlilik, badiiy vositalar | faqat raqamlar | rasmiy iboralar | atamalar ko'pligi
+Qaysi misra o'xshatishga misol? | Onamdek mehribon, munis Vatan | Haqiqat tongi otganda | Bobolar kechmishin faromush aylamang | Ko'targum boshima xasni
+Qaysi misra ko'chma ma'noga misol? | Haqiqat tongi otganda | Onamdek mehribon Vatan | Mor-u qushni bir qafasda asratib bo'lmas | Vatan deb jo'sh urar
+«Tong otmoq» birikmasi «haqiqat tongi otdi» shaklida qanday ma'no oladi? | haqiqat yuzaga chiqdi | erta tong bo'ldi | quyosh chiqdi | kun botdi
+She'rdagi «qafas» nimaning ramzi? | Vatandan ayriliqning | baxtning | ozodlikning | boylikning
+She'rda «chaman» nimaning ramzi? | Vatanning | qamoqning | boylikning | sayohatning
+She'rda Vatanga eng yaqin tuyg'u qaysi? | sadoqat va mehr | befarqlik | hasad | qo'rquv
+«Egib boshini zor yig'lar, agarchi davlati qoyim» misrasida kim yig'laydi? | vatansiz boy odam | bulbul | shoir | ona
+«Davlati qoyim» birikmasida «davlat» qaysi ma'noda? | boylik, mol-mulk | mamlakat | hukumat | saroy
+«Nadomat birla boqg'ayman» misrasidagi «birla» qaysi so'zning eski shakli? | bilan | uchun | kabi | tomon
+«Boqg'ayman» so'zining hozirgi ma'nosi qaysi? | qarayman | boqaman (chorva) | yuguraman | so'rayman
+She'rni tinglash uchun darslikda nima berilgan? | RTM QR orqali audio | video film | rasm albom | xarita
+Muxammas so'zi qaysi tildan olingan va nimani bildiradi? | arabcha, «beshlik» | forscha, «to'rtlik» | turkcha, «ikkilik» | arabcha, «oltilik»
+To'rt misrali she'riy band qanday ataladi? | to'rtlik | muxammas | bayt | musaddas
+Ikki misradan iborat she'riy parcha qanday ataladi? | bayt | band | muxammas | ruboiy
+She'r tahlilida «obraz» deganda nima tushuniladi? | she'rda tasvirlangan timsol (bulbul, qafas) | she'rning sarlavhasi | misralar soni | muallif sanasi
+She'r tahlilining to'g'ri tartibi qaysi? | shakl → obraz → badiiy vositalar → g'oya | g'oya → qofiya → sarlavha → muallif | muallif → narx → hajm → nashr | obraz → sana → muallif → shakl
+Mubolag'a nima? | belgini haddan ortiq bo'rttirib tasvirlash | ikki narsani qiyoslash | so'zni ko'chma ma'noda ishlatish | qofiyani takrorlash
+Ramz nima? | bir narsa orqali boshqa tushunchani ifodalash | qofiya turi | she'r shakli | misra soni
+«Vatandan ayri ko'ngilni, bilingki, yayratib bo'lmas» misrasidagi «ayri» so'zi ma'nodoshi qaysi? | judo | yaqin | xursand | birga
+«Yayratmoq» so'zining ma'nosi qaysi? | xursand qilmoq, ko'ngilni ochmoq | xafa qilmoq | uxlatmoq | qo'rqitmoq
+«Bandi» so'zi qaysi ma'noda kelgan? | asir, tutqun | erkin | qo'shiqchi | ochiq
+«Bandi bulbul» birikmasidagi so'zlar qanday bog'langan? | ohang orqali | kelishik orqali | ko'makchi orqali | bog'lovchi orqali
+She'rda shoirning lirik qahramoni o'zini qanday tasvirlaydi? | faqir, ammo Vatani bor baxtli inson | boy, ammo vatansiz | sayyoh | podshoh
+Abdulla Oripov qaysi madhiya matnining muallifi? | O'zbekiston Respublikasi Davlat madhiyasi | Toshkent shahri madhiyasi | maktab qo'shig'i | Olimpiada madhiyasi
+«O'xshatish» badiiy vositasiga misol qaysi? | qordek oq | haqiqat tongi | tog'ni ko'chirmoq | yurak yonadi
+«Ko'chma ma'no» vositasiga misol qaysi? | yurak yonadi | qordek oq | toshdek qattiq | onadek mehribon
+«Hikmatli so'z» vositasiga misol qaysi? | Ilon bilan qushni bir qafasda saqlab bo'lmaydi | Onamdek Vatan | Qordek oppoq | Tun cho'kdi
+Nasriy bayon qilganda eskirgan so'zlar bilan nima qilinadi? | hozirgi so'zlar bilan almashtiriladi | o'zgarishsiz qoldiriladi | tashlab ketiladi | qo'shtirnoqqa olinadi
+She'rni nasriy bayon qilishdan maqsad nima? | mazmunini aniq tushunish | qofiyani topish | vaznni o'lchash | sarlavha qo'yish
+«Vatan» she'rida bandlar qanday tugaydi? | «...bo'lmas» so'zi bilan | «...Vatan» so'zi bilan | «...ayo» so'zi bilan | savol bilan
+Qaysi juftlikda so'z va ma'nosi noto'g'ri berilgan? | faromush — eslagan | mor — ilon | kas — kishi | faqir — kambag'al
+Qaysi juftlikda so'z va ma'nosi to'g'ri berilgan? | nadomat — afsus | nadomat — quvonch | baayni — taxminan | ayo — ammo
+Bo'yoqdor so'z qanday so'z? | kuchli his-tuyg'u ifodalovchi so'z | faqat rangni bildiruvchi so'z | eskirgan so'z | chet so'z
+«G'amguzorim» so'ziga qo'shilgan -im qanday qo'shimcha? | egalik | ko'plik | kelishik | so'z yasovchi
+She'r o'quvchida qanday tuyg'u uyg'otadi? | Vatanga mehr, uni qadrlash | Vatandan ketish istagi | qo'rquv | loqaydlik
+Olti misrali band qanday ataladi? | musaddas | muxammas | murabba | ruboiy
+To'rt misrali band (mumtoz adabiyotda) qanday ataladi? | murabba | muxammas | musaddas | masnaviy
+«Munis» so'zining ma'nosi qaysi? | yoqimli, mehribon | qattiqqo'l | xafa | sovuq
+«Hargiz» so'zining ma'nosi qaysi? | aslo, hech qachon | doim | ba'zan | tez-tez
+«Kechmish» so'zining ma'nosi qaysi? | o'tmish, boshdan kechirilgan voqealar | kelajak | bugungi kun | orzu
+«Jo'sh urmoq» birikmasining ma'nosi qaysi? | qaynamoq, hayajonga kelmoq | sovumoq | uxlamoq | jim bo'lmoq
+«Xas» so'zining ma'nosi qaysi? | xashak, mayda cho'p | oltin | gul | tosh
+She'rdagi «ko'targum boshima xasni» misrasi qaysi fikrni beradi? | Vatanning har bir xasi aziz | xas og'ir yuk | boshni ko'tarish kerak | xasni yoqish kerak
+«Qafasdagi bulbul chamansiz sayramaydi» fikri qaysi badiiy usulga asoslangan? | ramziy obraz | raqamli dalil | iqtibos | statistik ma'lumot

@@ -1,0 +1,105 @@
+@egalik
+>slide Chuqurroq: egalik qo'shimchasi va imlo | ✍️
+>text Egalik qo'shimchasi qo'shilganda so'z oxiridagi tovushga e'tibor bering. Unli bilan tugagan so'zga -m, -ng, -si; undosh bilan tugaganga -im, -ing, -i qo'shiladi. K va q bilan tugagan ko'p bo'g'inli so'zlarda k → g, q → g' bo'ladi.
+>sent {Bola|asos}{m|I shaxs birlik} maktabga ketdi.
+>sent {Kitob|asos}{ingiz|II shaxs ko'plik} stol ustida.
+>sent {Ona|asos}{si|III shaxs birlik} uni chaqirdi.
+>sent {Qishlog'|asos}{imiz|I shaxs ko'plik} juda chiroyli.
+>memo III shaxs ko'plik :: Ularning kitob-lari, ona-lari — III shaxs ko'plikda egalik -lari shaklida keladi: «ularning uylari».
+>list Egalik qo'shimchasi ko'plikdan keyin, kelishikdan oldin keladi: kitob-lar-imiz-ni.;; Qaratqich + egalik juftligi: Vatanning tinchligi, millatning o'zligi.;; Zarurat: harakat nomi + egalik + kerak/zarur/shart: o'qishim kerak.
+Egalik qo'shimchasi nimani bildiradi? | narsaning uch shaxsdan biriga qarashliligini | ko'plikni | o'rinni | harakatning vaqtini
+«Mening kitobim» birikmasida -im qaysi shaxsni bildiradi? | I shaxs birlik | II shaxs birlik | III shaxs birlik | I shaxs ko'plik
+«Sening kitobing» birikmasida -ing qaysi shaxsni bildiradi? | II shaxs birlik | I shaxs birlik | II shaxs ko'plik | III shaxs birlik
+«Uning kitobi» birikmasida -i qaysi shaxsni bildiradi? | III shaxs birlik | II shaxs birlik | III shaxs ko'plik | I shaxs birlik
+«Bizning kitobimiz» birikmasida -imiz qaysi shaxsni bildiradi? | I shaxs ko'plik | II shaxs ko'plik | I shaxs birlik | III shaxs ko'plik
+«Sizning kitobingiz» birikmasida -ingiz qaysi shaxsni bildiradi? | II shaxs ko'plik | I shaxs ko'plik | II shaxs birlik | III shaxs ko'plik
+«Ularning kitoblari» birikmasida -lari qaysi shaxsni bildiradi? | III shaxs ko'plik | III shaxs birlik | II shaxs ko'plik | I shaxs ko'plik
+Unli bilan tugagan «ona» so'ziga I shaxs birlik egalik qo'shimchasi qo'shilsa? | onam | onaim | onasi | onamiz
+«Ona» so'ziga III shaxs birlik egalik qo'shimchasi qo'shilsa? | onasi | onai | onam | onang
+«Ona» so'ziga II shaxs birlik egalik qo'shilsa? | onang | onaing | onasi | onangiz
+«Ona» so'ziga II shaxs ko'plik egalik qo'shilsa? | onangiz | onaingiz | onasiz | onamiz
+«Kitob» so'ziga III shaxs birlik egalik qo'shilsa? | kitobi | kitobsi | kitobim | kitoblari
+«Qadriyatlarimiz» so'zidagi -imiz qanday qo'shimcha? | egalik (I shaxs ko'plik) | kelishik | ko'plik | so'z yasovchi
+«Respublikasining» so'zida qaysi qo'shimchalar bor? | egalik va qaratqich kelishigi | ko'plik va tushum | egalik va tushum | ko'plik va qaratqich
+«Konstitutsiyasida» so'zida qaysi qo'shimchalar bor? | egalik va o'rin-payt kelishigi | ko'plik va o'rin-payt | egalik va chiqish | kelishik va ko'plik
+«Aksini» so'zida qaysi qo'shimchalar bor? | egalik va tushum kelishigi | egalik va qaratqich | ko'plik va tushum | faqat tushum
+«Topgan» so'zidagi -gan qanday qo'shimcha? | sifatdosh qo'shimchasi | egalik | kelishik | ko'plik
+Qo'shimchalarning to'g'ri tartibi qaysi? | asos → ko'plik → egalik → kelishik | asos → egalik → ko'plik → kelishik | asos → kelishik → egalik → ko'plik | asos → kelishik → ko'plik → egalik
+Qaysi so'z to'g'ri tuzilgan? | kitoblarimizni | kitobimizlarni | kitoblarnimiz | kitobnilarimiz
+Qaysi so'z to'g'ri tuzilgan? | do'stlarimga | do'stimlarga | do'stlargaim | do'stgalarim
+Qaratqich kelishigidagi so'z bilan egalikdagi so'z qanday so'roqlarga javob beradi? | kimning? — nimasi? | kimni? — nima? | qayerda? — qachon? | kimga? — nima uchun?
+«Qadriyatlarning o'rni beqiyos» gapida qaratqich-egalik juftligi qaysi? | qadriyatlarning o'rni | o'rni beqiyos | qadriyatlarning beqiyos | o'rni qadriyat
+«Millatning o'zligi tilida namoyon bo'ladi» gapida egalik qo'shimchali so'zlar qaysilar? | o'zligi, tilida | millatning, o'zligi | tilida, namoyon | millatning, bo'ladi
+Egalik qo'shimchasining nechta ma'nosi darslikda ko'rsatilgan? | 4 ta | 2 ta | 3 ta | 5 ta
+«Uyning tomi» birikmasida egalik qanday ma'no bildiradi? | qarashlilik | bajaruvchi | xoslik | yaxlitlangan
+«Bobomning etagi» birikmasida egalik qanday ma'no bildiradi? | qarashlilik | xoslik | bajaruvchi | yaxlitlangan
+«Kitobxonning o'qigani» birikmasida egalik qanday ma'no bildiradi? | bajaruvchi | qarashlilik | xoslik | yaxlitlangan
+«Bo'zchi bilganin to'qir» maqolida egalik qanday ma'no bildiradi? | bajaruvchi | qarashlilik | xoslik | yaxlitlangan
+«Toshkent shahri» birikmasida egalik qanday ma'no bildiradi? | xoslik, ajratish | qarashlilik | bajaruvchi | yaxlitlangan
+«Eng qizig'i endi boshlanadi» gapida «qizig'i» qanday ma'noda? | xoslik, ajratish | qarashlilik | bajaruvchi | yaxlitlangan
+«Navoiy viloyati» birikmasida egalik qanday ma'no bildiradi? | xoslik | qarashlilik | bajaruvchi | yaxlitlangan
+«Kechasi ishlaydi» gapida «kechasi» so'zidagi egalik qo'shimchasi qanday? | yaxlitlangan, vazifasini yo'qotgan | qarashlilik | bajaruvchi | xoslik
+«Kunduzi kelmoq» birikmasida «kunduzi» qanday so'z? | egalik yaxlitlangan payt ravishi | qarashlilik ma'noli ot | bajaruvchi | xoslik
+«Bu yerlarning yozi juda salqin» gapida «yozi» qanday ma'noda? | qarashlilik | yaxlitlangan | bajaruvchi | xoslik
+«Sport bilan shug'ullanishingiz kerak» gapida -ingiz qanday ma'no beradi? | bajaruvchi | qarashlilik | xoslik | yaxlitlangan
+Zarurat ma'nosi qanday ifodalanadi? | harakat nomi + egalik + kerak | fe'l + ko'plik + kerak | ot + kelishik + kerak | sifat + egalik + emas
+«Ko'proq ilm olish... zarur» — bo'sh o'ringa mos qo'shimcha? | -ingiz | -lar | -ni | -da
+«Men mutolaa bilan shug'ullanish kerak» gapining to'g'ri shakli qaysi? | Men mutolaa bilan shug'ullanishim kerak. | Men mutolaa bilan shug'ullanishing kerak. | Men mutolaa bilan shug'ullanishi kerak. | Men mutolaa bilan shug'ullanishlar kerak.
+«Hammasiga g'amxo'rlik qilish shart» gapining aniqroq shakli qaysi? | Hammasiga g'amxo'rlik qilishimiz shart. | Hammasiga g'amxo'rlik qilishlar shart. | Hammasiga g'amxo'rlikni qilish shart. | Hammasiga g'amxo'rlik qilishga shart.
+«Shug'ullanishim kerak» birikmasida -ish qanday qo'shimcha? | harakat nomi qo'shimchasi | egalik | kelishik | ko'plik
+Zarurat ma'nosini beruvchi so'zlar qaysi qatorda? | kerak, zarur, darkor, shart | va, ham, lekin, ammo | uchun, bilan, kabi | juda, eng, ancha
+«O'rganishimiz darkor» birikmasida -imiz qanday qo'shimcha? | egalik | ko'plik | kelishik | shaxs-son
+«Qishloq» so'ziga -im qo'shilsa qanday yoziladi? | qishlog'im | qishloqim | qishlogim | qishloqqim
+«Yurak» so'ziga -im qo'shilsa qanday yoziladi? | yuragim | yurakim | yurakkim | yurag'im
+«Og'iz» so'ziga -i qo'shilsa qanday yoziladi? | og'zi | og'izi | og'iiz | ogzi
+«Parvo» so'ziga III shaxs egalik qo'shilsa qanday yoziladi? | parvoyi | parvosi | parvoi | parvoshi
+«Ko'k» so'ziga -i qo'shilsa qanday yoziladi? | ko'ki | ko'gi | ko'kki | ko'g'i
+«Huquq» so'ziga -i qo'shilsa qanday yoziladi? | huquqi | huqug'i | huquqqi | huqugi
+«Ishq» so'ziga -i qo'shilsa qanday yoziladi? | ishqi | ishg'i | ishqqi | ishki
+Bir bo'g'inli so'zlarda k, q egalik qo'shilganda ko'pincha qanday bo'ladi? | o'zgarmaydi | g, g' ga aylanadi | tushib qoladi | ikkilanadi
+Qaysi so'z xato yozilgan? | qishloqim | qishlog'im | qishlog'ing | qishlog'imiz
+Qaysi so'z xato yozilgan? | yurakim | yuragim | yuraging | yuragimiz
+Qaysi so'z xato yozilgan? | og'izi | og'zi | og'zim | og'zimiz
+Qaysi so'z xato yozilgan? | ko'gi | ko'ki | ko'kim | ko'kka
+Qaysi so'zda egalik qo'shimchasi bor? | oilamiz | oilaga | oilalar | oilaviy
+Qaysi so'zda egalik qo'shimchasi yo'q? | maktabda | maktabim | maktabingiz | maktabi
+Qaysi so'zda egalik qo'shimchasi bor? | vatanimiz | vatanga | vatandan | vatanparvar
+Qaysi so'zda egalik qo'shimchasi bor? | do'sting | do'stga | do'stlar | do'stona
+Egalik qo'shimchasi qaysi so'z turkumiga ko'proq qo'shiladi? | otga | fe'lga | ravishga | bog'lovchiga
+«Bizning maktabimiz» birikmasida «bizning» so'zi qanday? | qaratqich kelishigidagi olmosh | egalik qo'shimchali ot | ko'makchi | bog'lovchi
+«Mening» olmoshi qaysi kelishikda? | qaratqich | tushum | bosh | chiqish
+«Har bir millatning sha'ni qadriyatlar bilan ulug'lanadi» gapida egalikdagi so'z qaysi? | sha'ni | millatning | qadriyatlar | ulug'lanadi
+«Qadriyatlar jamiyatda obro'ga ega» gapida qaysi so'zlar kelishik qo'shimchasi olgan? | jamiyatda, obro'ga | qadriyatlar, ega | obro'ga, ega | jamiyatda, ega
+Egalik qo'shimchasi so'zlarni bog'lay oladimi? | ha, qaratqich bilan juftlikda | yo'q, hech qachon | faqat fe'llarni | faqat sifatlarni
+«Kitobingiz» so'zida nechta qo'shimcha bor? | bitta | ikkita | uchta | yo'q
+«Kitoblaringizdan» so'zida nechta qo'shimcha bor? | uchta | ikkita | to'rtta | bitta
+«Qishlog'imizda» so'zida qaysi qo'shimchalar bor? | egalik va o'rin-payt | ko'plik va o'rin-payt | egalik va jo'nalish | faqat egalik
+«Bolalarimizga» so'zida qo'shimchalar tartibi qanday? | ko'plik → egalik → kelishik | egalik → ko'plik → kelishik | kelishik → ko'plik → egalik | ko'plik → kelishik → egalik
+«Uning ukasi» birikmasida egalik qo'shimchasi qaysi? | -si | -ning | -u | -ka
+«Ota» so'ziga I shaxs ko'plik egalik qo'shilsa? | otamiz | otaimiz | otamizlar | otasimiz
+«Do'st» so'ziga II shaxs ko'plik egalik qo'shilsa? | do'stingiz | do'stngiz | do'stlaringiz | do'stinglar
+«Bog'» so'ziga III shaxs birlik egalik qo'shilsa? | bog'i | bog'si | bog'ni | bog'ii
+«Daraxt» so'ziga III shaxs ko'plik egalik qo'shilsa? | daraxtlari | daraxtisi | daraxtlarsi | daraxtilar
+«Shahar» so'ziga III shaxs birlik egalik qo'shilsa? | shahri | shahari | shaharsi | shahrii
+«Toshkent shahri» birikmasida «shahar» so'zida qanday o'zgarish bo'lgan? | unli tushgan | undosh orttirilgan | k → g | o'zgarish yo'q
+«Ism» so'ziga -i qo'shilsa qanday yoziladi? | ismi | isimi | ismsi | ismmi
+«Fikr» so'ziga I shaxs birlik egalik qo'shilsa? | fikrim | fikirim | fikrm | fikrimm
+«Kechasi», «kunduzi», «ertasi» so'zlarida egalik qo'shimchasi qanday? | yaxlitlangan | qarashlilik | bajaruvchi | xoslik
+«Eng yaxshisi», «eng kattasi» birikmalarida egalik qanday ma'no beradi? | xoslik, ajratish | qarashlilik | yaxlitlangan | bajaruvchi
+«O'qishing kerak» birikmasi kimga qaratilgan? | senga (II shaxs birlik) | menga | unga | bizga
+«O'qishi kerak» birikmasi kimga tegishli? | unga (III shaxs birlik) | menga | senga | sizga
+«O'qishimiz kerak» birikmasi kimga tegishli? | bizga | ularga | senga | menga
+Egalik qo'shimchasi bilan shaxs-son qo'shimchasining farqi nimada? | egalik otga qo'shilib qarashlilikni, shaxs-son fe'lga qo'shilib bajaruvchini bildiradi | farqi yo'q | egalik faqat fe'lga qo'shiladi | shaxs-son faqat otga qo'shiladi
+«Kitobim» va «bordim» so'zlaridagi -im va -dim qanday qo'shimchalar? | egalik va shaxs-son | ikkalasi egalik | ikkalasi shaxs-son | kelishik va egalik
+«Bobomning etagidan ushlab yuraverdim» gapida «etagidan» so'zida qanday o'zgarish bor? | k → g (etak → etagi) | q → g' | unli tushishi | o'zgarish yo'q
+«Har bir xalqning tili — uning ...» Bo'sh o'ringa egalikli so'z qaysi? | boyligi | boylik | boyliklar | boylikda
+Qaysi gapda egalik qo'shimchasi qarashlilikni bildiradi? | Akamning velosipedi yangi. | Eng qizig'i oldinda. | Kunduzi issiq bo'ldi. | Toshkent shahri go'zal.
+Qaysi gapda egalik qo'shimchasi xoslikni bildiradi? | Samarqand viloyati yoshlari keldi. | Akamning kitobi stolda. | Kechasi yomg'ir yog'di. | Sening kelishing kerak.
+Qaysi gapda egalik qo'shimchasi yaxlitlangan? | Ertasi kuni yo'lga chiqdik. | Ukamning sumkasi og'ir. | Uning kelgani yaxshi. | Farg'ona vodiysi go'zal.
+Qaysi gapda egalik qo'shimchasi bajaruvchini bildiradi? | Ustozning aytgani to'g'ri chiqdi. | Ustozning sumkasi qora. | Eng yaxshisi shu. | Kechasi sovuq.
+«Ukang» so'zida egalik qaysi shaxsni bildiradi? | II shaxs birlik | I shaxs birlik | III shaxs birlik | II shaxs ko'plik
+«Singlisi» so'zida qanday tovush o'zgarishi bor? | i tushgan (singil → singlisi) | i orttirilgan | k → g | o'zgarish yo'q
+«Burun» so'ziga I shaxs birlik egalik qo'shilsa? | burnim | burunim | burunm | burnum
+«Taroq» so'ziga III shaxs birlik egalik qo'shilsa? | tarog'i | taroqi | tarogi | taroqqi
+«Telefon» so'ziga II shaxs birlik egalik qo'shilsa? | telefoning | telefonng | telefonig | telefongiz
+«Ularning uylari» birikmasida «ularning» qaysi so'z turkumi? | olmosh | ot | sifat | son

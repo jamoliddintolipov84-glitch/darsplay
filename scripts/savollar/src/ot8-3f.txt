@@ -1,0 +1,105 @@
+@fakt-fikr
+>slide Chuqurroq: faktni qanday tekshiramiz? | 🔎
+>text Faktni tekshirish mumkin: manbasi, sanasi, raqami bor. Fikrni esa tekshirib bo'lmaydi, u bilan faqat rozi bo'lish yoki bahslashish mumkin. Tanqidiy o'qiydigan kishi har bir hukmga «Buni qayerdan bilamiz?» deb savol beradi.
+>cmp Esperantoni 1887-yilda Zamenhof yaratgan. | Esperanto — eng chiroyli til. | birinchisi fakt (tekshirsa bo'ladi), ikkinchisi fikr (baho)
+>cmp Volapyukka Shleyer asos solgan. | Volapyuk o'z vaqtidan oldin paydo bo'lgan. | fakt — fikr
+>cmp «Kerpich» Koshg'ariy lug'atida bor. | Bu so'z turkiy bo'lsa kerak. | fakt — taxmin
+>memo Fikr belgilari :: eng, juda, zo'r, yomon, menimcha, nazarimda, kerak, bo'lsa kerak, shubhasiz, ehtimol — baho, taxmin va shaxsiy munosabatni ko'rsatadi.
+>list Ilmiy-ommabop matnda fikr manba bilan dalillanadi: lug'at, asar, olim.;; Koshg'ariy «Devonu lug'otit-turk» — XI asr; «kerpich» — g'isht.;; Yusuf Xos Hojib «Qutadg'u bilig» — «tavar» (mol, mahsulot).
+Fakt nima? | isbotlangan, tekshirsa bo'ladigan hukm | shaxsiy qarash | taxmin | orzu
+Fikr nima? | shaxsiy qarash, subyektiv munosabat | isbotlangan hukm | tarixiy sana | raqamli ma'lumot
+Fakt bilan nima qilish mumkin? | tekshirish | bahslashish | inkor qilmay qabul qilish shart emas | orzu qilish
+Fikr bilan nima qilish mumkin? | bahslashish yoki qo'shilish | faqat tekshirish | o'lchash | sanash
+Fakt va fikrni ajrata bilish nimaning asosi? | tanqidiy o'qishning | tez o'qishning | ifodali o'qishning | yodlashning
+«Esperantoni polshalik shifokor yaratgan» — bu ...? | fakt | fikr | taxmin | bashorat
+«Sun'iy til loyihalari 300 dan oshgan» — bu ...? | fakt | fikr | baho | taxmin
+«Solresol — eng yoqimli til» — bu ...? | fikr | fakt | ta'rif | statistika
+«Sun'iy tillar tamaddunni yanada yuksaltiradi» — bu ...? | fikr (bashorat) | fakt | statistika | ta'rif
+«Volapyukka 1880-yili Yoxann Shleyer asos solgan» — bu ...? | fakt | fikr | baho | orzu
+«Rivojlangan davlatlar tilini dunyoga tarqatmoqchi» — bu ...? | fikr (taxmin) | fakt | ta'rif | statistika
+«Menimcha, o'zbek tili eng ohangdor tillardan biri» — bu ...? | fikr | fakt | statistika | ta'rif
+Qaysi so'z fikr belgisi? | menimcha | 1887-yilda | Koshg'ariy | lug'at
+Qaysi so'z fikr belgisi? | nazarimda | XI asr | shifokor | 300 dan oshgan
+Qaysi so'z fikr belgisi? | eng yoqimli | polshalik | yaratgan | asos solgan
+Qaysi so'z fikr belgisi? | bo'lsa kerak | lug'atda | manba | yil
+«Eng yoqimli» birikmasi qanday fikr belgisi? | baho | bashorat | taxmin | manba
+«Yanada yuksaltiradi» birikmasi qanday fikr belgisi? | bashorat | baho | manba | fakt
+«Tarqatmoqchi bo'ladi» birikmasi qanday fikr belgisi? | taxmin | baho | manba | fakt
+«Menimcha» so'zi qanday fikr belgisi? | shaxsiy munosabat | bashorat | manba | fakt
+Qaysi gap fakt? | Koshg'ariyning lug'ati XI asrda yozilgan. | Koshg'ariy eng buyuk olim. | Koshg'ariy lug'ati eng qiziqarli kitob. | Menimcha, lug'at juda foydali.
+Qaysi gap fikr? | Bu kitob juda zerikarli. | Kitob 200 betdan iborat. | Kitob 2020-yilda chop etilgan. | Kitob muallifi — Eshqobil Shukur.
+Qaysi gap fakt? | Suv 100 darajada qaynaydi (normal bosimda). | Suv eng mazali ichimlik. | Suvni ko'p ichish kerak, menimcha. | Suv hayotdagi eng muhim narsa bo'lsa kerak.
+Qaysi gap fikr? | Futbol — eng qiziqarli sport. | Futbol jamoasida 11 o'yinchi bor. | Futbol bo'yicha jahon chempionati 4 yilda o'tkaziladi. | Futbol to'pi dumaloq.
+«Yanglish qo'llanadigan juftliklar» qaysilar? | tavsif — tasvir, iliq — issiq, asr — asir, xayol — hayol | kun — tun, oq — qora | ota — ona, aka — uka | kitob — daftar, qalam — ruchka
+«Xayol» so'zining ma'nosi qaysi? | fikr, o'y | hayo, uyat | yuz yil | tutqun
+«Hayo» so'zining ma'nosi qaysi? | uyat, iffat | fikr, o'y | tasavvur | tush
+«Xayol» va «hayo» qanday juftlik? | paronimlar | sinonimlar | antonimlar | omonimlar
+«Asr» so'zining ma'nosi qaysi? | yuz yil | tutqun | xayol | daraja
+«Asir» so'zining ma'nosi qaysi? | tutqun | yuz yil | arslon | asar
+Qaysi gapda «xayol» to'g'ri qo'llangan? | U xayolga cho'mib o'tirardi. | Qiz xayolidan qizarib ketdi (uyalib). | Xayoli yo'q bola. | Xayosizlik yomon.
+Qaysi gapda «hayo» to'g'ri qo'llangan? | Hayoli qiz ko'zini yerga tikdi. | U hayolga cho'mdi. | Hayolimda bir fikr bor. | Hayol surib o'tirdi.
+Rus tilida ishlatiladigan qaysi so'zning asli turkiy ekani isbotlangan? | kirpich | stol | kniga | ruchka
+«Kirpich» so'zi qaysi manbada «kerpich» shaklida keladi? | Koshg'ariyning «Devonu lug'otit-turk» asarida | «Qutadg'u bilig»da | «Boburnoma»da | «Xamsa»da
+«Bishig' kerpich» birikmasining ma'nosi qaysi? | pishiq g'isht | xom g'isht | qum | tosh
+«Tovar» so'zi qaysi asarda «tavar» shaklida uchraydi? | «Qutadg'u bilig» | «Devonu lug'otit-turk» | «Hayrat ul-abror» | «Boburnoma»
+«Qutadg'u bilig» muallifi kim? | Yusuf Xos Hojib | Mahmud Koshg'ariy | Alisher Navoiy | Ahmad Yassaviy
+«Devonu lug'otit-turk» muallifi kim? | Mahmud Koshg'ariy | Yusuf Xos Hojib | Alisher Navoiy | Abu Rayhon Beruniy
+«Devonu lug'otit-turk» qaysi asrda yozilgan? | XI asr | XV asr | IX asr | XIII asr
+«Tavar» so'zining ma'nosi qaysi? | mol, mahsulot | g'isht | yog' | tovush
+«Jir» so'zi qanday ma'noni bildiradi? | yog', moy | g'isht | mol | baqiriq
+«Ura» so'zi Koshg'ariyda qaysi shaklda va qanday ma'noda keladi? | «uri» — tovush, baqiriq, faryod | «ura» — g'alaba | «uru» — urush | «ur» — urmoq
+Matn muallifi kim (tilimizdan o'tgan so'zlar haqida)? | Eshqobil Shukur | Alibek Rustamov | Anvar Boboyev | Faxriddin Hayit
+«Kir + bish» degan taxmin nega asossiz? | Koshg'ariyda «kir» — «iflos» ma'nosida | «kir» so'zi yo'q | «bish» so'zi yo'q | taxmin to'g'ri
+Ilmiy-ommabop matnda fikr nima bilan dalillanadi? | manba (lug'at, asar, olim) bilan | his-tuyg'u bilan | taxmin bilan | mish-mish bilan
+Muallif «kirpich» so'zining turkiyligini qanday isbotlaydi? | qadimiy manbalar bilan | o'z taxmini bilan | rus olimining fikri bilan | ovoz berish bilan
+Muallif matnda qaysi usuldan foydalanadi: boshqa taxminni ham ko'rib chiqib nima qiladi? | rad etadi | qabul qiladi | e'tiborsiz qoldiradi | o'zgartiradi
+Ilmiy-ommabop matnning tuzilishi qaysi? | fikr → manba → rad etish → xulosa | xulosa → his → orzu | savol → javob → savol | ertak → maqol
+«Tilimizdan o'tgan so'zlar» deganda nima tushuniladi? | o'zbek (turkiy) tilidan boshqa tillarga o'tgan so'zlar | chet tilidan kirgan so'zlar | eskirgan so'zlar | yangi so'zlar
+«Tanqidiy o'qish» nima? | matndagi hukmlarni baholab, tekshirib o'qish | tez o'qish | ovoz chiqarib o'qish | yodlab o'qish
+«Subyektiv» so'zining ma'nosi qaysi? | shaxsiy, o'ziga xos qarashga asoslangan | xolis | ilmiy | rasmiy
+«Obyektiv» so'zining ma'nosi qaysi? | xolis, haqiqatga mos | shaxsiy | hissiy | taxminiy
+Fakt qanday bo'ladi? | obyektiv | subyektiv | hissiy | taxminiy
+Fikr qanday bo'ladi? | subyektiv | obyektiv | doim to'g'ri | doim xato
+Qaysi so'z fikrni emas, faktni bildiradi? | yaratgan | eng zo'r | menimcha | bo'lsa kerak
+Yangiliklarni o'qishda fakt va fikrni ajratish nima uchun muhim? | noto'g'ri ma'lumotga aldanmaslik uchun | tez o'qish uchun | yodlash uchun | baho olish uchun
+Qaysi gapda fakt va fikr birga kelgan? | Esperantoni 1887-yilda Zamenhof yaratgan, menimcha, bu ajoyib g'oya edi. | Esperantoni Zamenhof yaratgan. | Esperanto — ajoyib til. | Menimcha, esperanto chiroyli.
+«Shubhasiz» so'zi gapda nimani bildiradi? | muallifning qat'iy ishonchini (fikr belgisi) | faktni | manbani | sanani
+«Ehtimol» so'zi gapda nimani bildiradi? | taxmin | fakt | manba | buyruq
+«Aytishlaricha» so'zi nimani bildiradi? | eshitilgan, tekshirilmagan ma'lumot | aniq fakt | shaxsiy baho | buyruq
+Qaysi gap tekshirishni talab qiladi? | Aytishlaricha, bu so'z mingyillik tarixga ega. | Bu so'z Koshg'ariy lug'atida bor. | Lug'at XI asrda yozilgan. | Kitob 300 betdan iborat.
+Fakt bo'lishi uchun hukmda nima bo'lishi kerak? | tekshirish mumkin bo'lgan ma'lumot | his-tuyg'u | baho | taxmin
+Qaysi gap fikrni ifodalaydi? | O'zbek tili — dunyodagi eng go'zal til. | O'zbek tili turkiy tillar oilasiga kiradi. | O'zbek tili — O'zbekistonning davlat tili. | O'zbek tilida 29 ta harf bor.
+O'zbek lotin alifbosida nechta harf bor? | 29 ta | 26 ta | 33 ta | 35 ta
+Qaysi so'z «Qutadg'u bilig» asarida uchraydi? | tavar | kirpich | ura | jir
+Qaysi so'z Koshg'ariy lug'atida «g'isht» ma'nosida? | kerpich | tavar | uri | jir
+«Qutadg'u bilig» asarining nomi qanday ma'noni bildiradi? | «Baxt keltiruvchi bilim» | «Turkiy so'zlar devoni» | «Yaxshilarning hayrati» | «Hikmatlar»
+«Devonu lug'otit-turk» nomining ma'nosi qaysi? | «Turkiy so'zlar devoni» | «Baxt keltiruvchi bilim» | «Hikmatlar to'plami» | «Bobur xotiralari»
+Koshg'ariy lug'atini qaysi maqsadda yozgan? | turkiy tilni boshqa xalqlarga o'rgatish | she'r yozish | tarixni yozish | savdo qilish
+Tilimizdan o'tgan so'zlar haqidagi matn qaysi uslubda? | ilmiy-ommabop | badiiy | so'zlashuv | rasmiy
+Fakt va fikrni ajratish ko'nikmasi qayerda kerak? | yangiliklar, reklama, ijtimoiy tarmoqni o'qishda | faqat ona tili darsida | faqat kitobda | hech qayerda
+«Haqiqat» so'ziga yaqin tushuncha qaysi? | fakt | fikr | orzu | taxmin
+Reklamada ko'pincha nima ko'p bo'ladi? | baholovchi fikrlar (eng yaxshi, eng arzon) | faqat faktlar | faqat raqamlar | manbalar
+«Eng arzon narx!» reklama jumlasi qanday hukm? | fikr (tekshirilishi kerak) | isbotlangan fakt | manba | ta'rif
+Qaysi juftlikda fakt — fikr tartibi to'g'ri? | «Kitob 1887-yilda chiqqan» — «Kitob ajoyib» | «Kitob ajoyib» — «Kitob 1887-yilda chiqqan» | «Kitob zerikarli» — «Kitob qiziq» | «Kitob 200 bet» — «Kitob 1887-yilda chiqqan»
+Eshqobil Shukur matnining asosiy fikri qaysi? | ba'zi rus tilidagi so'zlarning asli turkiy | rus tili qiyin | so'zlar o'zgarmaydi | turkiy tillar yo'q
+«Faryod» so'zining ma'nosi qaysi? | qattiq qichqiriq, nola | qo'shiq | kulgi | sukut
+«Bo'lsa kerak» birikmasi qanday fikr belgisi? | taxmin | fakt | manba | baho
+Qaysi gap manbaga tayangan fakt? | Koshg'ariy lug'atida «kerpich» so'zi g'isht ma'nosida berilgan. | Bu so'z turkiy bo'lsa kerak. | Menimcha, so'z qadimiy. | Bu so'z juda chiroyli.
+Fakt ham noto'g'ri bo'lishi mumkinmi? | agar manba ishonchsiz bo'lsa, «fakt» ham xato chiqishi mumkin | yo'q, hech qachon | ha, doim | faqat raqamlarda
+Ishonchli manbaga misol qaysi? | ilmiy lug'at, rasmiy statistika | noma'lum blog | mish-mish | reklama
+Fikrni qanday kuchaytirish mumkin? | uni faktlar bilan dalillab | uni takrorlab | uni baqirib aytib | uni qisqartirib
+«Bu kino juda zo'r» gapi qanday hukm? | fikr | fakt | ta'rif | statistika
+«Bu kino 2023-yilda suratga olingan» gapi qanday hukm? | fakt | fikr | baho | taxmin
+«Bu kino, ehtimol, mukofot oladi» gapi qanday hukm? | fikr (bashorat) | fakt | statistika | manba
+Kim fakt va fikrni yaxshi ajratadi? | tanqidiy fikrlaydigan o'quvchi | shoshqaloq o'quvchi | befarq o'quvchi | faqat yodlaydigan o'quvchi
+Eshqobil Shukur matnida «ura» so'zi qaysi ma'noga yaqin? | tovush, baqiriq | g'alaba | urush | kuch
+«Asr» va «asir» qanday so'zlar? | paronimlar | sinonimlar | antonimlar | omonimlar
+«Iliq» va «issiq» farqi qaysi? | iliq — nisbiy, issiq — daraja bilan o'lchanadi | farqi yo'q | iliq — daraja bilan o'lchanadi | issiq — nisbiy
+«Tavsif» va «tasvir» qanday juftlik sifatida berilgan? | yanglish qo'llanadigan juftlik | antonimlar | omonimlar | sinonimlar
+Qaysi so'z boshqa tildan o'zbek tiliga kirgan, aksincha emas? | kompyuter | qalpoq | palov | yonbosh
+«Lug'at» so'zining ma'nosi qaysi? | so'zlar izohlangan kitob | hikoyalar to'plami | she'rlar to'plami | darslik
+«Manba» so'zining ma'nosi qaysi? | ma'lumot olingan joy | xulosa | taxmin | fikr
+«Isbotlangan» so'zining ma'nodoshi qaysi? | dalillangan | taxminiy | shubhali | noaniq
+«Bashorat» so'zining ma'nosi qaysi? | kelajak haqida oldindan aytish | o'tmishni eslash | bugungi xabar | sanash
+Qaysi gapda bashorat bor? | Kelajakda sun'iy tillar ommalashadi. | Esperanto 1887-yilda yaratilgan. | Lug'at XI asrda yozilgan. | Volapyuk nemis ruhoniysi yaratgan.
+Matnda «kirpich» so'zining kelib chiqishi haqidagi xulosa nimaga asoslangan? | aniq manbaga | quruq gapga | ovoz berishga | mish-mishga

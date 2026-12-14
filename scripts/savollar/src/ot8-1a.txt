@@ -1,0 +1,106 @@
+@dalillash
+>slide Chuqurroq: da'vo, dalil, xulosa | 🧩
+>text Har qanday ishonarli nutq uch qismdan turadi. Da'vo — men nimani aytmoqchiman. Dalil — nega bunga ishonish kerak. Xulosa — demak, nima qilamiz yoki nimani anglaymiz. Dalilsiz da'vo quruq gapga aylanadi, xulosasiz dalil esa yarim yo'lda qoladi.
+>card 🎯 | Da'vo | «Kitob o'qish odamni dono qiladi.»
+>card 🔎 | Dalil | «Navoiy yoshligidan kitobga mehr qo'ygan va buyuk mutafakkir bo'lgan.»
+>card ✅ | Xulosa | «Demak, har kuni hech bo'lmasa 20 bet o'qishni odat qilaylik.»
+>memo Dalil qanday bo'lishi kerak :: Aniq (kim, qachon, qayerda), haqqoniy (to'qima emas), mavzuga mos (fikrni aynan isbotlaydigan) va qisqa.
+>list «Chunki...», «sababi...», «buni ... tasdiqlaydi», «masalan...», «xalqimizda ... degan maqol bor» — dalilni boshlab beruvchi so'zlar.;; Bitta yorqin voqea o'nta umumiy gapdan ko'ra kuchliroq dalil bo'ladi.;; Dalil sifatida bir vaqtda maqol va hayotiy voqeani birga keltirish mumkin.
+Dalillash so'zining ma'nosiga eng yaqin qator qaysi? | isbotlash, asoslash | e'lon qilish, xabar berish | qisqartirish, ixchamlash | bezash, jilolash
+Fikrni dalillashda qaysi vosita ishlatilmaydi? | tinish belgisi | maqol | rivoyat | iqtibos
+Mashhur shaxs so'zini aynan keltirish qanday ataladi? | iqtibos | rivoyat | maqol | kichik hikoya
+Xalq orasida yuradigan ibratli voqea qaysi dalil turiga kiradi? | rivoyat | iqtibos | she'riy misra | maqol
+Eng qisqa dalil turi qaysi? | maqol | rivoyat | kichik hikoya | iqtibos
+Hayotda bo'lgan voqeani qisqa so'zlab berish qaysi dalil turi? | kichik hikoya | rivoyat | iqtibos | maqol
+«Toza havo — tanga davo» qaysi dalil turiga misol? | maqol | iqtibos | rivoyat | kichik hikoya
+«Matematika — fanlar ichra shoh» misrasi kimniki? | Qori Niyoziy | Abdulla Oripov | Erkin Vohidov | Sanjar Tursunov
+«Matematika — fanlar ichra shoh» dalil sifatida qaysi turga kiradi? | she'riy misra | maqol | rivoyat | kichik hikoya
+Fikr bilan dalil o'rtasidagi munosabat qanday? | fikr — da'vo, dalil — uning isboti | fikr — isbot, dalil — da'vo | fikr — xulosa, dalil — sarlavha | fikr — savol, dalil — taklif
+«Sangardak qo'shig'i» matni nima haqida? | qishloq va uning odamlari haqida | shahar va zavodlar haqida | sayohat va tog'lar haqida | maktab va o'qituvchilar haqida
+Bola maktabdan kelib qo'lbola o'q-yoy bilan qayerga chopardi? | tutzorga | daryo bo'yiga | dalaga | bozorga
+Bola qushlarni nima uchun otardi? | ermak uchun, maqtanish uchun | ovqatlanish uchun | otasining buyrug'i bilan | sotish uchun
+Bola chiroyli qushni nishonga olganda kim kelib qoldi? | sinfdoshining otasi | o'z otasi | muallimi | qishloq oqsoqoli
+Sinfdoshining otasi bolaga kimga aytishni buyurdi? | otasiga | onasiga | muallimiga | bobosiga
+Bola otasiga shikoyat qilganda otasi qanday yo'l tutdi? | uni ham qattiq koyidi | uni himoya qildi | qo'shnisi bilan urishdi | indamay qo'ya qoldi
+Bola keyinchalik qanday inson bo'lib ulg'aydi? | chumoliga ham ozor bermaydigan | qo'rqoq va kamgap | mohir ovchi | jahldor va qaysar
+Bola otasining munosabatini necha yildan keyin tushunadi? | 25 yildan keyin | 5 yildan keyin | 10 yildan keyin | 40 yildan keyin
+Muallif bola va qush voqeasi orqali qaysi fikrni dalillagan? | qishloqda bolani hamma birga tarbiyalaydi | qushlarni boqish oson emas | o'q-yoy xavfli o'yinchoq | bolalar ota-onaga bo'ysunmaydi
+Sangardakda qaysi tushuncha yo'q deydi muallif? | «bu — sening bolang, bu — mening bolam» | «mehmon — otangdek ulug'» | «qo'shni haqqi — Tangri haqqi» | «mehnat qilgan — rohat ko'radi»
+Sangardak odamlari qanday xislati bilan tasvirlangan? | mehnatkash, hazilkash, oqibatli | dangasa, qaysar, mug'ambir | kamgap, odamovi, xasis | maqtanchoq, sho'x, beparvo
+Toshloq joydan ham bog' barpo eta olishi odamlarning qaysi xislatini dalillaydi? | mehnatkashligini | hazilkashligini | mehmondo'stligini | sabr-toqatini
+Oshpaz to'y egasining hazilini sezsa ham sir tutgani qaysi xislatni ko'rsatadi? | farosat va oqibatni | qo'rqoqlikni | ayyorlikni | loqaydlikni
+Muallif qishlog'ini qanday tasvirlaydi? | saratonda ham kuniga uch mahal yomg'ir yog'adigan | qishi juda uzun, qorli | doim quruq, issiq | dengiz bo'yidagi shamolli
+Matndagi «buloq — irmoq — daryo — ummon» zanjirida ummon nimani bildiradi? | O'zbekistonni | qishloqni | tumanni | viloyatni
+Matndagi zanjirda buloq nimani bildiradi? | kindik qoni to'kilgan qishloq, mahalla | butun mamlakatni | dunyoni | viloyat markazini
+Matndagi zanjirda irmoq nimani bildiradi? | tuman va viloyatni | mahallani | butun xalqni | O'zbekistonni
+«Buloq qancha tiniq bo'lsa, ummon ham shuncha tiniq» fikrining ma'nosi qaysi? | har bir qishloq yaxshi bo'lsa, Vatan ham yaxshi bo'ladi | daryolar toza bo'lishi kerak | ummon buloqdan katta | suvni isrof qilmaslik kerak
+Matnning asosiy g'oyasi qaysi? | kichik qishloqqa mehr orqali Vatanga muhabbat | qishloq hayoti shahardan og'ir | ov qilish yomon odat | to'ylarni kamtarona o'tkazish
+Muallim «qarzga» besh qo'yib, muallifga nimani o'rgatgan? | ishonchni oqlashni | qarz olmaslikni | baho so'ramaslikni | tez yozishni
+«Saraton» so'zining ikkinchi ma'nosi qaysi? | shamsiy yilning 4-oyi | yilning eng sovuq oyi | o'n ikki burjning birinchisi | bahorning birinchi oyi
+Shamsiy yil hisobida saraton qaysi davrga to'g'ri keladi? | 22-iyun — 21-iyul | 22-may — 21-iyun | 22-iyul — 21-avgust | 21-mart — 20-aprel
+«Saraton» so'zining birinchi ma'nosi qaysi? | o'n ikki burjning biri | to'rtinchi fasl | kunning eng issiq vaqti | yoz yomg'iri
+«Go'sha» so'zining ma'nosi qaysi qatorda to'g'ri? | joy, maskan; ovloq joy | shaxs, zot; qiyofa | dars; ibrat | yo'l; so'qmoq
+«Siymo» so'zining ma'nosi qaysi qatorda to'g'ri? | shaxs, zot; qiyofa | joy, maskan | ibrat, o'rnak | bayram, tantana
+«Saboq» so'zining ikkinchi ma'nosi qaysi? | ibrat, o'rnak | joy, maskan | qiyofa, ko'rinish | yo'l-yo'riq xati
+«Kindik qoni to'kilgan go'sha hech qachon unutilmaydi» gapida «go'sha» qaysi ma'noda? | maskan | ovloq joy | burj | qiyofa
+«Kichik qishloq siymosida buyuk Vatanni ko'raman» gapida «siymo» qaysi ma'noda? | qiyofa | shaxs | joy | dars
+«Birinchi muallimim menga bir umrlik saboq berdi» gapida «saboq» qaysi ma'noda? | ibrat | mashg'ulot | dars jadvali | uy vazifasi
+«Odamlar nazaridan uzoq, ovloq joy» qaysi so'zning ma'nosi? | go'sha | siymo | saraton | saboq
+«Shaxs, zot» ma'nosini qaysi so'z ifodalaydi? | siymo | go'sha | saboq | saraton
+Qaysi gapda dalil kichik hikoya orqali berilgan? | Qishloqda bola hammaniki, chunki bolaligimda begona odam ham menga tanbeh bergan. | Til bilgan el biladi, shuning uchun til o'rganish kerak. | «Salom berishni keng yoyinglar», deyilgan. | Matematika — fanlar ichra shoh.
+Qaysi gapda dalil maqol orqali berilgan? | Til o'rganish kerak, xalqimizda «Til bilgan el biladi» degan maqol bor. | Qishloqda bola hammaniki, chunki menga qo'shni tanbeh bergan. | Salomlashing: «Salom berishni keng yoyinglar». | Bobom o'tgan yili daraxt ekdi.
+«Salom berishni keng yoyinglar — muhabbatingiz ziyoda bo'ladi» dalil turi qaysi? | iqtibos | rivoyat | kichik hikoya | she'riy misra
+«Salom berishni keng yoyinglar...» iqtibosi qaysi fikrni dalillaydi? | salomlashish odamlarni yaqinlashtiradi | til o'rganish zarur | sport sog'liq garovi | mehnat insonni ulug'laydi
+Qaysi jumla quruq fikr (e'lon) hisoblanadi? | Odamlari juda mehnatkash. | Ular toshloq joydan ham bog' barpo etdi. | Oshpaz hazilni bilsa ham sir tutdi. | Muallim qarzga besh qo'yib, ishonch bildirdi.
+«Fikrni quruq aytish — e'lon, voqea bilan aytish — ...» davomi qaysi? | isbot | xulosa | savol | sarlavha
+Dalilli fikr formulasi qaysi tartibda? | fikr → chunki (sabab) → dalil | dalil → savol → fikr | xulosa → sarlavha → fikr | sabab → savol → sarlavha
+Quyidagilardan qaysi biri dalilni boshlab beruvchi so'z? | chunki | lekin | yoki | balki
+«Men shahrimni yaxshi ko'raman. Chunki ...» davomida eng ishonarli dalil qaysi? | Bir kuni adashganimda notanish qo'shni meni uyga olib keldi. | Shahrim juda-juda yaxshi. | Hamma shahrini yaxshi ko'radi. | Shahrimni hamma biladi.
+Yaxshi dalilga xos bo'lmagan belgi qaysi? | mavzuga aloqasi yo'qligi | aniqligi | haqqoniyligi | qisqaligi
+Fikrni isbotlashda qaysi biri eng kuchsiz dalil? | «Hamma shunday deydi» | aniq raqamli fakt | hayotiy voqea | mashhur olim iqtibosi
+Nutqni ishonarli qiladigan asosiy omil qaysi? | fikrning dalil bilan asoslanishi | gapning uzunligi | baland ovozda gapirish | ko'p so'z ishlatish
+Matnda keltirilgan maqol qaysi? | Buloq bo'lmasa, irmoq, irmoq bo'lmasa, daryo yo'q. | Bir kun tuz totgan yeringga qirq kun salom ber. | Til bilgan el biladi. | Toza havo — tanga davo.
+Bola qush otganini kimlarga maqtanardi? | o'rtoqlariga | ota-onasiga | muallimiga | qo'shnilariga
+Muallif qishloq odamlarining xarakterini qanday ochib beradi? | aniq voqealar bilan | faqat sifatlar sanab | raqamlar bilan | she'rlar keltirib
+Sangardak odamlari xizmatni ham, hazilni ham qotiradi — bu qaysi xislat? | oqibatlilik, qadrdonlik | qaysarlik | uyatchanlik | maqtanchoqlik
+Qaysi dalil turi «xalq hikmati» deb ataladi? | maqol | iqtibos | rivoyat | kichik hikoya
+Fikrni dalillash qaysi nutq turida ayniqsa zarur? | munozara va bahsda | alifboni sanashda | ism-familiya aytishda | sana yozishda
+Muallif bolani butun qishloq tarbiyalashini qaysi voqea orqali ko'rsatadi? | qush otgan bolaga begona kishi tanbeh bergani | to'yda oshpazning hazili | muallimning besh qo'ygani | toshloqda bog' qilingani
+Muallif qishloqdan olgan saboqni qaysi voqea bilan dalillaydi? | muallim «qarzga» besh qo'ygani bilan | qushlar uchib ketgani bilan | yomg'ir yoqqani bilan | to'y bo'lgani bilan
+«Kindik qoni to'kilgan joy» iborasi nimani bildiradi? | tug'ilib o'sgan joyni | kasalxonani | ota-ona uyini emas, mehmonxonani | vaqtincha turgan joyni
+Matnda bola nima bilan qush otardi? | qo'lbola o'q-yoy bilan | toshotar bilan | miltiq bilan | tayoq bilan
+Matnning muallifi kim? | Sanjar Tursunov | Qo'chqor Norqobil | Ibrohim G'afurov | Abdulla Oripov
+Qaysi biri muallifning qishloqqa mehrini ko'rsatadi? | qishlog'ini ta'riflashdan charchamasligi | qishloqni tashlab ketgani | qishloq haqida yozmagani | shaharni maqtagani
+Dalil sifatida she'riy misra keltirilganda nimaga e'tibor berish kerak? | misra fikrga mos bo'lishi kerak | misra uzun bo'lishi kerak | misra notanish bo'lishi kerak | misrani o'zgartirish kerak
+Iqtibos keltirganda nima albatta ko'rsatiladi? | kimning so'zi ekani | sahifa rangi | o'quvchining yoshi | keltirilgan kun
+Rivoyat bilan kichik hikoyaning farqi nimada? | rivoyat xalq orasida yuradi, hikoya o'zi ko'rgan voqea | rivoyat she'riy, hikoya nasriy | rivoyat qisqa, hikoya juda uzun | hech qanday farqi yo'q
+«Qishloq menga saboq bergan» fikriga mos dalil qaysi? | Muallim ishonch bildirib, «qarzga» besh qo'ygan. | Qishloqda daryo bor. | Qishloq yo'li tor. | Qishloqda bozor kunlari ko'p.
+«Ular bir-biriga qadrdon» fikriga muallif qaysi dalilni keltirgan? | oshpaz to'y egasining hazilini bilsa ham izza qilmagani | toshloqda bog' barpo etgani | bolaga tanbeh bergani | yomg'ir yoqqani
+«Odamlari mehnatkash» fikriga muallif qaysi dalilni keltirgan? | toshloq joydan ham bog' barpo eta olishi | to'yda osh damlagani | qushlarni otmasligi | muallimga hurmati
+Dalilsiz aytilgan fikr tinglovchiga qanday ta'sir qiladi? | ishonarsiz tuyuladi | juda ishonarli tuyuladi | qiziqarli bo'ladi | esda qoladi
+Quyidagi gaplardan qaysi biri xulosa vazifasini bajaradi? | Demak, shahrim — mening ikkinchi oilam. | Chunki har bir ko'cha menga tanish. | Bir kuni yo'qolib qoldim. | Men shahrimni yaxshi ko'raman.
+«Men shahrimni yaxshi ko'raman» gapi dalillash zanjirida nima vazifada? | fikr (da'vo) | dalil | xulosa | maslahat
+«Chunki u yerda har bir ko'cha menga tanish» gapi zanjirda qaysi qism? | sabab | xulosa | da'vo | sarlavha
+Dalillash so'zining o'zagi qaysi? | dalil | dal | dalilla | lash
+«Dalillamoq» so'zidagi -la qo'shimchasi qanday qo'shimcha? | fe'l yasovchi | ot yasovchi | kelishik | egalik
+Qaysi gapda iqtibos to'g'ri ishlatilgan? | Navoiy aytganidek: «Ilm toliblarig'a to'g'ri yo'l ko'rsat». | Navoiy aytganidek, men bugun kech qoldim. | Bobom kecha bozorga bordi. | Iqtibos: bugun havo issiq.
+Muallif matn oxirida qanday xulosaga keladi? | qishloqqa mehr Vatanga mehrdan boshlanadi | qishloqdan shaharga ko'chish kerak | qush ovlash taqiqlansin | to'ylarni qisqartirish kerak
+Matndagi qishloq qayerda deb tasavvur qilinadi? | O'zbekistondagi tog'li qishloq | Belarusdagi qishloq | dengiz bo'yidagi shahar | cho'ldagi vohalardan biri
+Yaxshi dalilning qaysi xususiyati «haqqoniylik» deyiladi? | voqea to'qima emas, haqiqatda bo'lgani | dalil uzun bo'lgani | dalil she'rda kelgani | dalil chet tilda aytilgani
+Bitta fikrni bir nechta dalil bilan asoslash mumkinmi? | ha, bu fikrni yanada kuchaytiradi | yo'q, faqat bitta dalil mumkin | faqat she'rda mumkin | faqat ilmiy matnda mumkin
+Qaysi juftlikda dalil turi to'g'ri ko'rsatilgan? | «Til bilgan el biladi» — maqol | «Til bilgan el biladi» — rivoyat | Qori Niyoziy misrasi — maqol | qush voqeasi — iqtibos
+Qaysi juftlikda dalil turi noto'g'ri ko'rsatilgan? | qush voqeasi — maqol | allomalar haqidagi voqea — rivoyat | olim so'zi — iqtibos | Qori Niyoziy misrasi — she'riy misra
+Muallif o'quvchiga qaysi g'oyani yetkazmoqchi? | Vatan kichik go'shadan boshlanadi | shahar hayoti afzal | qishloqlar yo'qolib bormoqda | tabiatni o'zgartirish kerak
+Dalillashda «masalan» so'zidan keyin odatda nima keladi? | misol, aniq holat | xulosa | savol | sarlavha
+Oddiy fikrni kuchaytirish uchun eng to'g'ri yo'l qaysi? | unga mos maqol yoki voqea qo'shish | uni bir necha marta takrorlash | uni qichqirib aytish | uni qisqartirish
+Qaysi so'z «saboq» so'ziga ma'nodosh emas? | maskan | dars | ibrat | o'rnak
+Qaysi so'z «go'sha» so'ziga ma'nodosh? | maskan | qiyofa | zot | dars
+Qaysi so'z «siymo» so'ziga ma'nodosh? | qiyofa | maskan | dars | burj
+Bola voqeasidan qanday saboq chiqadi? | jonzotlarga ozor bermaslik | qushlarni qafasda boqish | ovchilikni o'rganish | kattalarga javob qaytarish
+Tinglovchini ishontirish uchun fikrni nima bilan tushuntirish kerak? | dalil, misol va izoh bilan | faqat baland ovoz bilan | uzun gaplar bilan | notanish so'zlar bilan
+Qaysi holat dalillash emas? | fikrni hech qanday sababsiz takrorlash | fikrni voqea bilan isbotlash | fikrni maqol bilan asoslash | fikrni iqtibos bilan tasdiqlash
+Qaysi so'z dalilni emas, xulosani boshlab beradi? | demak | chunki | sababi | masalan
+«Sababi» so'zidan keyin gapda odatda nima keladi? | dalil | xulosa | sarlavha | murojaat
+«Buloq bo'lmasa, irmoq ... yo'q» maqoli dalil turlaridan qaysi biri? | maqol | iqtibos | rivoyat | she'riy misra
+Muallif fikrini isbotlash uchun asosan nimadan foydalangan? | hayotiy voqealardan | statistik jadvallardan | ilmiy formulalardan | xorijiy manbalardan
+Matnda «tanbeh» so'zi qaysi ma'noda kelgan? | dakki, ogohlantirish | maqtov | sovg'a | iltimos

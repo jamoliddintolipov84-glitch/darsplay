@@ -1,0 +1,105 @@
+@qadriyat
+>slide Chuqurroq: maqola qanday tuziladi? | 📰
+>text Publitsistik maqola jamiyatdagi muhim masalaga bag'ishlanadi. Muallif tushunchani tushuntiradi, dalil keltiradi va o'quvchini fikrlashga, munosabat bildirishga chaqiradi.
+>card 🧭 | Muammo | Qadriyat nima va qaysilari bizniki?
+>card 📚 | Ilmiy asos | Olimlarning ta'riflari, Konstitutsiya moddalari.
+>card 🌍 | Qiyos | Boshqa davlatlar tajribasi (AQSH, Daniya, Buyuk Britaniya).
+>card 🗣️ | Muhokama | Ro'yxat jamoatchilik fikriga havola qilinadi.
+>memo Qadriyatni qanday tanimiz :: Agar biror odat yoki tamoyil avloddan avlodga o'tib, hurmat bilan saqlansa va jamiyatni birlashtirsa — u qadriyat.
+>list Milliy qadriyat: hashar, mehmondo'stlik, lafz, kattaga hurmat.;; Umuminsoniy qadriyat: tinchlik, adolat, inson hayoti va erkinligi.;; Eng oliy qadriyat — insonning o'zi, uning hayoti, huquq va erkinliklari.
+Maqola muallifi kim? | Umid Obidxo'jayev | Sanjar Tursunov | Qo'chqor Norqobil | Faxriddin Hayit
+Maqola necha qismdan iborat? | olti | to'rt | besh | sakkiz
+Muallifning qadriyatga bergan sodda ta'rifi qaysi? | biz uchun qadrli urf-odat, an'ana va hayotiy prinsiplar | faqat moddiy boyliklar | qonunlar to'plami | tarixiy obidalar
+Qadriyatlar qaysi ikki asosiy turga bo'linadi? | milliy va umuminsoniy | moddiy va pul | eski va yangi | shahar va qishloq
+Muayyan millat uchun xos qadriyat qanday ataladi? | milliy qadriyat | umuminsoniy qadriyat | iqtisodiy qadriyat | moddiy qadriyat
+Butun bashariyat uchun xos qadriyat qanday ataladi? | umuminsoniy | milliy | oilaviy | mahalliy
+Qaysi biri umuminsoniy qadriyat? | tinchlik | hashar | lafz | beshik to'yi
+Qaysi biri milliy qadriyat? | hashar | tinchlik | adolat | inson hayoti
+Qaysi biri milliy qadriyatga misol? | mehmondo'stlik | inson huquqi | adolat | tinchlik
+Ko'pchilik mutaxassislar qadriyatlarning eng oliysi deb nimani hisoblaydi? | insonning o'zi, hayoti, huquq va erkini | boylikni | mansabni | bilimni
+Oilada qanday qadriyatlar namoyon bo'ladi? | ota-onaga ehtirom, kattaga hurmat | hashar, mehmondo'stlik | tinchlik, adolat | qonun ustuvorligi
+Mahallada qanday qadriyatlar namoyon bo'ladi? | hashar, qo'ni-qo'shniga oqibat | faqat tinchlik | faqat adolat | qonun ustuvorligi
+Ilmiy ta'riflarda qaysi kalit so'z takrorlanadi? | ahamiyatli, ma'naviyat, hurmat | narx, pul, foyda | ob-havo, iqlim | sport, o'yin
+Muallif ilmiy ta'riflarni qanday qilgan? | umumlashtirib, sodda gapga keltirgan | inkor etgan | o'zgarishsiz ko'chirgan | tashlab ketgan
+Maqolaning nechanchi qismida milliy qadriyatlar mohiyatiga ko'ra turlarga ajratiladi? | 3-qismida | 1-qismida | 5-qismida | 6-qismida
+Milliy qadriyatlar mohiyatiga ko'ra necha turga ajratilgan? | oltita | ikkita | to'rtta | o'nta
+Yer, suv, tog'lar qaysi turdagi qadriyat? | tabiiy | moddiy | ma'naviy | iqtisodiy
+Obidalar va hunarmandchilik buyumlari qaysi turdagi qadriyat? | moddiy | tabiiy | axloqiy | ijtimoiy-siyosiy
+Til, adabiyot, urf-odat qaysi turdagi qadriyat? | ma'naviy | moddiy | tabiiy | iqtisodiy
+Mustaqillik va qonun ustuvorligi qaysi turdagi qadriyat? | ijtimoiy-siyosiy | iqtisodiy | tabiiy | moddiy
+Halol mehnat, «harakatda barakat» qaysi turdagi qadriyat? | iqtisodiy | ma'naviy | ijtimoiy-siyosiy | tabiiy
+Halollik, mehr-oqibat qaysi turdagi qadriyat? | axloqiy | tabiiy | moddiy | iqtisodiy
+Qadriyatlar nimaga o'xshatilgan? | ko'prikka | daraxtga | daryoga | chiroqqa
+Qadriyatlar qaysi davrlarni bog'laydi? | o'tmish, bugun va kelajakni | faqat o'tmishni | faqat kelajakni | faqat bugunni
+Qadriyatlar bugun qanday vazifa bajaradi? | xalqni jipslashtiradi | xalqni ajratadi | o'tmishni unutdiradi | iqtisodni sekinlashtiradi
+Jamiyatdagi tinchlik va farovonlik nima bilan bevosita bog'liq? | qadriyatlar bilan | ob-havo bilan | sport bilan | moda bilan
+Maqolaning 5-qismida nima haqida gap boradi? | Konstitutsiyadagi qadriyatlar | boshqa davlatlar | qadriyat ta'rifi | ro'yxat
+Konstitutsiyada aks etgan qadriyatlardan biri qaysi? | qonun oldida tenglik | mehmondo'stlik | hashar | beshik to'yi
+Konstitutsiyada aks etgan qadriyatlardan biri qaysi? | vijdon erkinligi | ziyofat | to'y | sayil
+Konstitutsiyada aks etgan qadriyatlardan biri qaysi? | mafkuralar xilma-xilligi | yagona mafkura | mafkurasizlik | majburiy mafkura
+Muallif nechta milliy qadriyatni taklif qiladi? | o'nta | beshta | oltita | yigirmata
+Muallif taklif qilgan ro'yxatda qaysi qadriyat bor? | yelkadoshlik | boylik | mansab | shuhrat
+Muallif taklif qilgan ro'yxatda qaysi qadriyat bor? | rozi-rizolik | dabdaba | isrofgarchilik | maqtanchoqlik
+Muallif taklif qilgan ro'yxatda qaysi qadriyat bor? | ona tiliga hurmat | chet tiliga hurmat | modaga ergashish | kompyuter o'yini
+Muallif taklif qilgan ro'yxatda qaysi qadriyat bor? | diniy bag'rikenglik | diniy mutaassiblik | dinsizlik | diniy nizo
+«Lafz» qadriyati nimani anglatadi? | qonun, burch va kelishuvga sadoqat | so'z boyligi | chiroyli gapirish | ko'p gapirish
+«Yelkadoshlik» qadriyati nimani anglatadi? | bir maqsad yo'lida yonma-yon turish | yelkada yuk ko'tarish | sport bilan shug'ullanish | birga sayr qilish
+«Harakatda barakat» qadriyati qaysi turga yaqin? | iqtisodiy | tabiiy | ijtimoiy-siyosiy | moddiy
+Muallif ro'yxatni nima uchun muhokamaga qo'ygan? | jamoatchilik fikrini bilish uchun | maqolani uzaytirish uchun | o'quvchini chalg'itish uchun | reklama uchun
+«Bashariyat» so'zining ma'nosi qaysi? | insoniyat, insonlar | jamoa | mamlakat | millat
+«Insonparvar» so'zining ma'nosi qaysi? | odamlarga g'amxo'r, ularni sevuvchi | odamlardan qochuvchi | parvoz qiluvchi | yolg'izlikni sevuvchi
+«Bag'rikeng» so'zining ma'nosi qaysi? | masalaga keng qarovchi, ochiq ko'ngilli | yelkasi keng | qattiqqo'l | tor fikrli
+«Mehmondo'st» so'zining ma'nosi qaysi? | mehmon kutishni yaxshi ko'ruvchi | ko'p mehmonga boruvchi | mehmondan qochuvchi | mehmon bo'lishni yoqtiruvchi
+«Yelkadosh» so'zining ma'nosi qaysi? | ishda yonma-yon turuvchi | yelkasi baland | qo'shni | raqib
+«Navoiy butun ... uchun ezgulik g'oyalarini kuyladi» — bo'sh o'ringa mos so'z? | bashariyat | yelkadosh | mehmondo'st | bag'rikeng
+«Hasharda hamma bir-biriga ... bo'ladi» — bo'sh o'ringa mos so'z? | yelkadosh | bashariyat | insonparvar | qadriyat
+«Xalqimiz azaldan bag'rikeng va ... bo'lgan» — bo'sh o'ringa mos so'z? | mehmondo'st | yelkadosh | bashariyat | lafz
+«Bag'rikeng» so'ziga zid ma'noli so'z qaysi? | tor fikrli | ochiq ko'ngilli | saxiy | mehribon
+«Insonparvar» so'ziga ma'nodosh so'z qaysi? | odamiy | qattiqqo'l | beparvo | xudbin
+Darslikda qaysi davlatlarning qadriyatlar ro'yxati berilgan? | AQSH, Daniya, Buyuk Britaniya | Xitoy, Yaponiya, Koreya | Fransiya, Italiya, Ispaniya | Rossiya, Qozog'iston, Turkiya
+Boshqa davlatlardagi «ishonch» qadriyati bizdagi qaysi qadriyatga yaqin? | lafz | tozalik | hashar | rozi-rizolik
+Boshqa davlatlardagi «vaqtdan unumli foydalanish» bizdagi qaysi qadriyatga yaqin? | harakatda barakat | mehmondo'stlik | lafz | tozalik
+Barcha xalqlar uchun umumiy asosiy qadriyatlar qaysilar? | insonga hurmat, halollik, mehnat | boylik, mansab | moda, reklama | sport, o'yin
+«Qadriyat» so'zining o'zagi qaysi? | qadr | qad | qadriy | yat
+«Qadriyatlarimiz» so'zida -imiz qanday qo'shimcha? | egalik | kelishik | ko'plik | so'z yasovchi
+Qaysi qadriyat ijtimoiy-siyosiy turga kiradi? | mustaqillik | tozalik | mehmondo'stlik | hunarmandchilik
+Qaysi qadriyat tabiiy turga kiradi? | ona tabiat | adabiyot | halollik | qonun
+Qaysi qadriyat ma'naviy turga kiradi? | e'tiqod | yer | obida | halol mehnat
+Qaysi qadriyat axloqiy turga kiradi? | kattaga hurmat | yer osti boyligi | me'moriy obida | qonun ustuvorligi
+Maqolaning janri qaysi? | publitsistik maqola | hikoya | ertak | she'r
+Publitsistik maqolaning maqsadi nima? | jamiyatdagi muhim masalaga e'tibor qaratish | ertak aytish | she'r yozish | reklama qilish
+Qadriyatlar kelajak uchun nima vazifa bajaradi? | dadil qadam qo'yishning muhim omili | kelajakni to'xtatadi | ahamiyatsiz | faqat o'tmishga tegishli
+«Qonun ustuvorligi» birikmasida «ustuvorlik» so'zining ma'nosi qaysi? | ustunlik, birinchi o'rinda turish | ostida qolish | tenglik | erkinlik
+«Vijdon erkinligi» nimani bildiradi? | e'tiqod tanlash erkinligi | so'z aytish taqiqi | sayohat erkinligi | savdo erkinligi
+«Milliy totuvlik» birikmasining ma'nosi qaysi? | millatlar o'rtasidagi ahillik | millatlar raqobati | yagona millat | millatlarning ajralishi
+«Ijtimoiy adolat» nimani bildiradi? | jamiyatda haqqoniylik, tenglik | faqat boylar huquqi | adolatsizlik | qonunsizlik
+Qadriyat bilan odatning farqi nimada? | qadriyat jamiyat uchun qadrli va hurmat bilan saqlanadi | farqi yo'q | odat har doim qadriyat | qadriyat yomon odat
+Muallif nega milliy qadriyatlar ro'yxatini tuzishni taklif qiladi? | ularni aniq bilib, avlodlarga yetkazish uchun | ularni unutish uchun | ularni sotish uchun | ularni yashirish uchun
+«Ehtirom» so'zining ma'nodoshi qaysi? | hurmat | nafrat | qo'rquv | befarqlik
+«Oqibat» so'zi qaysi ma'noda kelgan: «qo'ni-qo'shniga oqibat»? | mehr, g'amxo'rlik | natija | xulosa | oxiri
+«Rozi-rizolik» qanday qadriyat? | o'zaro rozilik, kelishuvga erishish | norozilik | majburlash | janjal
+«Ota-onaga ehtirom» qadriyati qayerda birinchi bo'lib shakllanadi? | oilada | maktabda | ishxonada | ko'chada
+Qaysi gapda «qadr» so'zi qatnashgan? | Vaqtning qadriga yeting. | Qadam-baqadam yurdik. | Qadah ko'tarildi. | Qadim zamonda bor ekan.
+Qadriyatlar haqidagi maqolani o'qib, o'quvchi nima qilishi kerak? | o'z munosabatini bildirib, fikrini asoslashi | faqat yodlashi | hech nima | maqolani tashlab yuborishi
+Muallif ro'yxatga «so'z erkinligi»ni kiritgan. Bu qadriyat qaysi turga yaqin? | ijtimoiy-siyosiy | tabiiy | moddiy | iqtisodiy
+«Jamoatchilik muhokamasi» deganda nima tushuniladi? | ko'pchilik fikrini so'rash, bahs | sud jarayoni | maxfiy yig'ilish | imtihon
+Hashar qanday qadriyat? | birgalikda beg'araz yordam berish | pul evaziga ishlash | majburiy mehnat | musobaqa
+«Ma'naviyat» so'zi nimani bildiradi? | insonning ruhiy, axloqiy dunyosi | moddiy boylik | jismoniy kuch | pul jamg'armasi
+Maqoladagi milliy va umuminsoniy qadriyatlar haqidagi fikr qaysi qismda? | 2-qismida | 6-qismida | 5-qismida | 4-qismida
+«Diniy bag'rikenglik» nimani anglatadi? | turli dindagi odamlarga hurmat | bitta dinni majburlash | dinsizlik | diniy nizo
+«Yuksak mas'uliyat» birikmasida «mas'uliyat» so'zining ma'nosi qaysi? | javobgarlik | erkinlik | dam olish | quvonch
+Maqolaning oxirgi (6-) qismida nima berilgan? | milliy qadriyatlar ro'yxati | qadriyat ta'rifi | Konstitutsiya moddalari | qadriyat turlari
+Maqolaning 4-qismida nima haqida so'z boradi? | qadriyatlarning hayotdagi o'rni | ro'yxat | ilmiy ta'riflar | Konstitutsiya
+Maqolaning 1-qismida nechta ilmiy ta'rif keltirilgan? | to'rtta | ikkita | oltita | bitta
+«Tinchlik, adolat, inson hayoti» qadriyatlari qayerda namoyon bo'ladi? | butun dunyoda | faqat oilada | faqat mahallada | faqat maktabda
+«Kichikka izzat» birikmasida «izzat» so'zining ma'nosi qaysi? | hurmat, e'zoz | jazo | tanbeh | sovg'a
+«Kattaga hurmat, kichikka izzat» qanday qadriyat? | oilaviy-axloqiy | iqtisodiy | tabiiy | moddiy
+Qaysi so'z «qadrli» so'zining ma'nodoshi? | aziz | arzon | keraksiz | oddiy
+«Prinsip» so'zining ma'nosi qaysi? | asosiy qoida, tamoyil | sovg'a | odat | savol
+«An'ana» so'zining ma'nodoshi qaysi? | urf-odat | yangilik | moda | qonun
+«Farovonlik» so'zining ma'nosi qaysi? | to'kinlik, yaxshi turmush | qashshoqlik | urush | kasallik
+«Barqarorlik» so'zining ma'nosi qaysi? | mustahkamlik, o'zgarmaslik | beqarorlik | tezlik | xavotir
+«Jipslashtirmoq» so'zining ma'nosi qaysi? | birlashtirmoq, ahil qilmoq | ajratmoq | tarqatmoq | buzmoq
+Umuminsoniy qadriyatlarga qaysi qator to'liq mos? | tinchlik, adolat, erkinlik | hashar, lafz, beshik to'yi | sumalak, navro'z, hashar | lafz, yelkadoshlik, hashar
+Milliy qadriyatlarga qaysi qator to'liq mos? | hashar, mehmondo'stlik, lafz | tinchlik, adolat, erkinlik | inson hayoti, huquq, erkinlik | adolat, tinchlik, hashar
+«Qadriyatlar xuddi ko'prik» o'xshatishi qanday badiiy vosita? | o'xshatish | mubolag'a | ramz | iqtibos

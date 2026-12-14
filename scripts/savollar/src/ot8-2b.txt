@@ -1,0 +1,104 @@
+@izohlar
+>slide Chuqurroq: raqamli odob | 🌐
+>text Ijtimoiy tarmoqda yozilgan har bir izoh — sizning «raqamli yuzingiz». Uni minglab odamlar o'qiydi va yillar o'tib ham topish mumkin. Shuning uchun izoh yozishdan oldin uch savol bering: To'g'rimi? Foydalimi? Hurmatlimi?
+>card ✅ | To'g'rimi? | Faktni tekshirdingizmi? Mish-mish tarqatmang.
+>card 💡 | Foydalimi? | Izohingiz muhokamaga yangi fikr qo'shadimi?
+>card 🤝 | Hurmatlimi? | Yuzma-yuz aytolmaydigan gapni yozmang.
+>memo Tanqid va haqorat farqi :: Tanqid fikrga qaratiladi va sabab ko'rsatadi: «Ro'yxat uzun, beshtasini ajratsak bo'lardi». Haqorat esa odamga qaratiladi va sababsiz bo'ladi.
+>list Hisbelgi fikrni almashtirmaydi, faqat ohang beradi.;; Bosh harf bilan yozilgan matn (QICHQIRIQ) baqirish kabi qabul qilinadi.;; Bir nechta undov belgisi (!!!) ham ortiqcha hayajonni bildiradi.
+Qaysi foydalanuvchining izohi mavzuga mos emas? | Karomat | Nigora_87 | Oqila Zoirjon qizi | DILSHODA85
+Karomat izohida nima qilgan? | o'z kanalini reklama qilgan | yangi qadriyat taklif qilgan | maqolani tanqid qilgan | savol bergan
+Nigora_87 qaysi qadriyatni tavsiya qilgan? | silayi rahm | halollik | kitobxonlik | tozalik
+Oqila Zoirjon qizi ro'yxatga qaysi qadriyatni qo'shishni taklif qilgan? | halollik | silayi rahm | mehmondo'stlik | kitobxonlik
+Nigora_87 nima uchun yangi qadriyat taklif qilgan? | yoshlar o'rtasida oqibat susaygani uchun | ro'yxat qisqa bo'lgani uchun | maqola yoqmagani uchun | kanalini reklama qilish uchun
+Temur_90 izohi qanday? | mavzuga mos, lekin yuzaki | mos emas, reklama | asosli va to'liq | haqoratli
+Anvarova Aziza1203 izohida qanday fikr bor? | qadriyatlar ro'yxatini qat'iy belgilab bo'lmaydi | kanalga obuna bo'ling | halollikni qo'shing | faqat hisbelgi
+DILSHODA85 qanday taklif bildirgan? | qadriyatlar maktab va televideniyeda targ'ib qilinsin | ro'yxatni qisqartirish | maqolani o'chirish | kanalga obuna bo'lish
+Akmal va Baxtiyor123_45 izohlari nimadan iborat? | faqat hisbelgilardan | asosli fikrdan | reklamadan | savoldan
+Oqila2004 qanday taklif bildirgan? | yoshlarni qadriyatlar ruhida tarbiyalash yo'llari haqida yozish | ro'yxatga halollikni qo'shish | maqolani tarjima qilish | reklama joylash
+Eng yaxshi izoh namunasi kimniki deb ko'rsatilgan? | Nigora_87 | Temur_90 | Karomat | Akmal
+Nega Nigora_87 izohi eng yaxshi deb topilgan? | sababini ko'rsatib, yangi qadriyat taklif qilgan | eng qisqa bo'lgani uchun | ko'p hisbelgi qo'ygani uchun | reklama qilgani uchun
+«Silayi rahm» nimani anglatadi? | qarindoshlar bilan aloqani uzmaslik | mehmonga borish | sadaqa berish | ro'za tutish
+Faqat hisbelgidan iborat izoh haqida qaysi fikr to'g'ri? | u fikr emas, aniq munosabatni bildirmaydi | u eng yaxshi izoh | u reklama | u haqorat
+Hisbelgi nima? | his-tuyg'uni bildiruvchi belgi (emoji) | tinish belgisi | harf | raqam
+Hisbelgilar nimani ifodalaydi? | quvonch, rozilik, hayrat, norozilik | faqat raqam | faqat savol | faqat manzil
+Nega fikrni so'z bilan aytish kerak? | bir hisbelgini turli odamlar turlicha tushunishi mumkin | so'zlar chiroyli | hisbelgi taqiqlangan | so'z qisqa
+Qaysi izoh to'g'ri yozilgan: hisbelgi + fikr? | Maqola foydali ekan 👍 Ayniqsa, «lafz» haqidagi qismi yoqdi. | 👍👍👍 | 😐 | 🤔🤔
+Yaxshi izohning formulasi qaysi? | munosabat + sabab + taklif | faqat munosabat | faqat hisbelgi | reklama + havola
+«Maqolaga qo'shilaman» jumlasi izoh formulasining qaysi qismi? | munosabat | sabab | taklif | xulosa
+«Chunki qadriyatlar haqida kam yoziladi» jumlasi izoh formulasining qaysi qismi? | sabab | munosabat | taklif | murojaat
+«Ro'yxatga «kitobxonlik»ni ham qo'shish kerak» jumlasi qaysi qism? | taklif | munosabat | sabab | haqorat
+«Eng muhim beshtasini ajratsak bo'lardi» jumlasi qaysi qism? | taklif | sabab | munosabat | reklama
+Izoh yozish qoidalaridan biri qaysi? | mavzuga doir yozing | har doim hisbelgi qo'ying | kanalingizni reklama qiling | qisqa so'z bilan baho bering
+Izoh yozishda qaysi narsa taqiqlanadi? | haqorat, kinoya, qo'pol so'zlar | fikr bildirish | taklif berish | savol berish
+«Fikringizni asoslang» qoidasi nimani talab qiladi? | «zo'r» yoki «yomon» emas, nega ekanini ayting | uzun yozing | hisbelgi qo'ying | rasm joylang
+«Savodli yozing» qoidasi nimani talab qiladi? | imlo va tinish belgilariga e'tibor | ko'p so'z yozish | faqat bosh harf | ko'p undov
+«Reklama qilmang» qoidasi nimani bildiradi? | mavzuga aloqasiz havola va kanal targ'ibotisiz | hech kimni maqtamang | fikr bildirmang | savol bermang
+«Kanalimga obuna bo'ling!!!» izohidagi xato qaysi? | mavzudan chetga chiqish, reklama | imlo xatosi | odobsizlik | noaniqlik
+«Bema'ni gap.» izohidagi xato qaysi? | odobsizlik va asossiz fikr | reklama | imlo xatosi | faqat hisbelgi
+«qadriyatlr juda muxim» izohidagi xato qaysi? | imlo va tinish belgisi xatolari | reklama | odobsizlik | faqat hisbelgi
+«🤔🤔» izohidagi xato qaysi? | noaniqlik — faqat hisbelgi | reklama | imlo xatosi | haqorat
+«qadriyatlr juda muxim» izohining to'g'ri shakli qaysi? | Qadriyatlar juda muhim. | Qadriyatlr juda muhim. | qadriyatlar juda muxim. | Qadriyatlar juda muxim!
+«Muxim» so'zining to'g'ri yozilishi qaysi? | muhim | muxim | mu'him | muhhim
+«Bema'ni gap» o'rniga madaniyatli izoh qaysi? | Men boshqacha fikrdaman, chunki... | Umuman noto'g'ri! | Yozmang bunaqa gapni. | Kim yozgan buni?
+«🤔🤔» o'rniga yaxshi izoh qaysi? | Bu ro'yxat qanday tanlangan? Mezonini ham yozing. | 🤔🤔🤔🤔 | Hm. | ???
+Izoh qanday bo'lishi kerak? | qisqa va aniq | uzun va chalkash | faqat hisbelgidan | faqat bosh harflarda
+Hisbelgidan qanday foydalanish kerak? | me'yorida | har so'zdan keyin | umuman ishlatmaslik shart | faqat hisbelgi yozish
+Munosabat yaqqol seziladigan izohda muallif nima qiladi? | fikrini aniq aytadi va asoslaydi | faqat hisbelgi qo'yadi | reklama qiladi | mavzudan chetga chiqadi
+«Mos, lekin yuzaki» izoh qanday izoh? | mavzuga tegishli, ammo fikr yo'q | reklama | haqoratli | asosli
+Qaysi izoh «mos, fikr asosli» guruhiga kiradi? | Oqila Zoirjon qizi | Temur_90 | Karomat | Akmal
+Qaysi izoh «mos emas» guruhiga kiradi? | Baxtiyor123_45 | Nigora_87 | DILSHODA85 | Anvarova Aziza1203
+Izohlar qaysi maqolaga yozilgan? | qadriyatlar haqidagi maqolaga | sport yangiliklariga | ob-havo xabariga | reklamaga
+«Yoshlar o'rtasida oqibat susaygan» gapida «susaygan» so'zining ma'nosi qaysi? | kuchsizlangan, kamaygan | kuchaygan | yo'qolgan butunlay | paydo bo'lgan
+«Susaymoq» so'ziga zid ma'noli so'z qaysi? | kuchaymoq | pasaymoq | kamaymoq | so'nmoq
+«Targ'ib qilmoq» birikmasining ma'nosi qaysi? | keng yoyish, tushuntirish | taqiqlash | yashirish | sotish
+«Qadriyatlari qadrlangan yurtning xalqi qadr topadi» gapida qaysi so'zlar bir o'zakdan? | qadriyat, qadrlangan, qadr | yurt, xalq | xalq, topadi | qadr, topadi
+Ijtimoiy tarmoqdagi izoh qaysi uslubga yaqin? | so'zlashuv-publitsistik | ilmiy | rasmiy | badiiy she'riy
+Qaysi izoh hurmatli tanqidga misol? | Fikringiz qiziq, lekin ro'yxat juda uzun. Eng muhim beshtasini ajratsak bo'lardi. | Bu maqola bekorchi. | Muallif hech narsa bilmaydi. | Yozmay qo'ya qoling.
+Qaysi izoh reklamaga misol? | Kanalimda chiroyli statuslar bor, hayotingizni o'zgartiradi! | Ro'yxat to'liq emas. | Maqola zo'r bo'libdi. | Silayi rahmni ham qo'shing.
+«Zo'r maqola bo'libdi» izohini qanday yaxshilash mumkin? | nima yoqqanini aniq aytib, sabab qo'shish | ko'proq hisbelgi qo'yish | bosh harflarda yozish | undov ko'paytirish
+Izoh yozishdan oldin qaysi savolni o'zingizga berish kerak? | Bu izoh foydalimi va hurmatlimi? | Nechta layk oladi? | Qanday emoji qo'yay? | Kimni masxara qilay?
+Bosh harflar bilan yozilgan izoh qanday qabul qilinadi? | baqirish kabi | xushmuomala | sokin | ilmiy
+Tanqid bilan haqoratning farqi nimada? | tanqid fikrga qaratilib sabab ko'rsatadi, haqorat odamga qaratiladi | farqi yo'q | tanqid har doim haqorat | haqorat foydali
+Ijtimoiy tarmoqda izoh yozganda nimani esda tutish kerak? | uni ko'p odam o'qiydi va saqlanib qoladi | uni hech kim o'qimaydi | u tezda o'chadi | u faqat do'stlarga ko'rinadi
+Qaysi izohda imlo xatosi yo'q? | Maqola juda foydali ekan. | Maqola juda foydali ekn. | maqola juda foidali ekan | Maqola juda fodali ekan.
+Qaysi izohda tinish belgisi to'g'ri qo'yilgan? | Ro'yxat to'liq emas, halollikni ham qo'shing. | Ro'yxat to'liq emas halollikni ham qo'shing | Ro'yxat, to'liq emas halollikni, ham qo'shing. | Ro'yxat to'liq, emas halollikni ham qo'shing.
+«Izoh» so'zining bu matndagi ma'nosi qaysi? | ijtimoiy tarmoqda maqolaga yozilgan fikr | lug'atdagi tushuntirish | kitob oxiridagi ilova | qonun moddasi
+«Izoh» so'zining sinonimi qaysi? | sharh, fikr | savol | buyruq | sarlavha
+«Foydalanuvchi» so'zi qanday yasalgan? | foyda + lan + uvchi | foy + da + lanuvchi | foydalan + chi | foyda + chi
+Izohlarni saralashda nechta guruh ajratilgan? | uchta | ikkita | to'rtta | beshta
+Darslikdagi izohlarni saralash guruhlari qaysilar? | mos va asosli; mos, lekin yuzaki; mos emas | yaxshi; yomon | uzun; qisqa | eski; yangi
+Kinoya nima? | yashirin masxara, piching | maqtov | savol | taklif
+Izohda «siz» murojaati nimani bildiradi? | hurmatni | qo'pollikni | kinoyani | baqirishni
+Qaysi izoh muhokamaga yangi fikr qo'shadi? | Ro'yxatga «kitobxonlik»ni ham qo'shish kerak, chunki u ma'naviyatni boyitadi. | 👍 | Zo'r! | Ha.
+Izoh yozish madaniyati qaysi kengroq tushunchaning bir qismi? | nutq madaniyati | jismoniy tarbiya | matematika | geografiya
+«Oqibat» so'zining bu matndagi ma'nosi qaysi? | mehr-muruvvat, g'amxo'rlik | natija | oxir | xulosa
+Mish-mish tarqatmaslik uchun izoh yozishdan oldin nima qilish kerak? | faktni tekshirish | hisbelgi tanlash | do'stlarga yuborish | tez yozib qo'yish
+Ijtimoiy tarmoqdagi izohlar tahlilining maqsadi nima? | foydali va foydasiz izohni farqlash, izoh madaniyatini o'rganish | layk yig'ish | kanal ochish | hisbelgi o'rganish
+«Hayotingizni o'zgartiradi!» kabi va'dalar izohda nimani bildiradi? | reklama usulini | ilmiy dalilni | munosabatni | taklifni
+Qaysi xato «noaniqlik» deb ataladi? | faqat hisbelgi qo'yilgan izoh | imlo xatosi | reklama | haqorat
+«Men boshqacha fikrdaman, chunki...» izohi qanday izoh? | madaniyatli, asosli | odobsiz | reklama | noaniq
+Bir xil fikrni bildirgan izohlarni nima qilish mumkin? | bitta guruhga birlashtirish | o'chirish | e'tiborsiz qoldirish | masxara qilish
+Muallif izohlar orqali nimani bilib oladi? | jamoatchilik fikrini | o'z daromadini | ob-havoni | sport natijasini
+Qaysi so'z «munosabat» so'zining ma'nodoshi? | qarash, fikr | sabab | taklif | reklama
+«Mezon» so'zining ma'nosi qaysi? | o'lchov, tanlash asosi | xato | so'roq | maqtov
+«Halollik» qaysi qo'shimcha yordamida yasalgan? | -lik | -li | -lar | -la
+Izohdagi «!!!» belgisi nimani ifodalaydi? | ortiqcha hayajonni | savolni | sanashni | sukutni
+«Hurmat qiling» qoidasiga zid izoh qaysi? | Bunaqa bema'ni gapni yozgan odam... | Fikringiz qiziq ekan. | Men qo'shilmayman, chunki... | Rahmat, foydali ekan.
+Ijtimoiy tarmoqda kimning izohi ishonchliroq? | fikrini asoslagan foydalanuvchining | eng ko'p hisbelgi qo'ygan foydalanuvchining | reklama qilgan foydalanuvchining | eng tez yozganning
+Izoh tahlilidan olinadigan asosiy xulosa qaysi? | izoh mavzuga mos, asosli va hurmatli bo'lishi kerak | izoh uzun bo'lishi kerak | izohda hisbelgi bo'lishi shart | izoh yozmaslik kerak
+Qaysi izoh mavzuga mos, lekin yuzaki? | Maqola zo'r bo'libdi. | Kanalimga kiring! | Ro'yxatga halollikni qo'shing, chunki u asosiy fazilat. | Oqibat susaygan, silayi rahmni kiriting.
+«Statuslar» so'zi qaysi tildan o'zlashgan? | lotin (rus orqali) | arab | fors | xitoy
+«Bag'rikenglik» qadriyatiga mos izoh qaysi? | Turli fikrdagilarni ham hurmat qilish kerak, chunki bu jamiyatni birlashtiradi. | Hammasi bekor! | 😡 | Mening kanalimni o'qing.
+Izohda boshqa foydalanuvchi bilan bahslashganda nimaga amal qilish kerak? | fikrga e'tiroz bildirish, shaxsga tegmaslik | uning ismini masxara qilish | uni bloklash | baqirib yozish
+«Ro'yxat to'liq emas» izohi qaysi munosabatni bildiradi? | qisman norozilik, to'ldirish istagi | to'liq rozilik | reklama | befarqlik
+«Maqola foydali ekan 👍» izohida hisbelgi qanday vazifada? | ohang beradi, fikrni kuchaytiradi | fikr o'rnini bosadi | reklama qiladi | savol beradi
+Qaysi izoh «mos, fikr asosli» guruhiga kiradi? | DILSHODA85 | Akmal | Karomat | Temur_90
+Qaysi izoh «mos, lekin yuzaki» guruhiga kiradi? | Oqila2004 | Nigora_87 | Anvarova Aziza1203 | Oqila Zoirjon qizi
+«Foydali izoh» va «foydasiz izoh» farqini qaysi omil belgilaydi? | fikr va dalil borligi | izoh uzunligi | hisbelgilar soni | yozilgan vaqti
+Izohda havola (ssilka) qachon o'rinli? | mavzuga oid ishonchli manba bo'lsa | o'z kanali reklamasi bo'lsa | har doim | hech qachon
+Izohda ko'p undov va bosh harflardan foydalanish nimani ko'rsatadi? | me'yordan ortiq hayajon, qo'pollik | xushmuomalalik | ilmiylik | sokinlik
+«Yoshlarni shu qadriyatlar ruhida tarbiyalash yo'llari haqida ham yozing» izohi qanday? | taklif | haqorat | reklama | hisbelgi
+«Hisbelgi» so'zi qanday tuzilgan? | his + belgi | hisob + belgi | hi + sbelgi | hisb + elgi
+Ijtimoiy tarmoqda boshqalarning shaxsiy ma'lumotini izohda yozish mumkinmi? | yo'q, bu odobsizlik va xavfli | ha, har doim | faqat do'stlar haqida | faqat kechqurun
+Muallif fikriga qo'shilmasangiz qanday yozasiz? | Hurmatli muallif, men qo'shilmayman, chunki... | Siz hech narsa bilmaysiz. | Yolg'on! | 👎👎👎
