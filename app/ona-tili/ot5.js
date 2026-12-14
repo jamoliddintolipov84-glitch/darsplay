@@ -8,13 +8,15 @@ import { OT5_T5 } from './ot5-mavzular-5';
 import { OT5_T6 } from './ot5-mavzular-6';
 import { OT5_T7 } from './ot5-mavzular-7';
 import { OT5_T8 } from './ot5-mavzular-8';
+import { OT5_T9 } from './ot5-mavzular-9';
+import { OT5_T10 } from './ot5-mavzular-10';
 import { tozalaDars } from './ot6-tozalash';
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 function xLetter(str) { const [w, a, b] = str.split('|'); return { w, opts: [a, b], a }; }
 function xSpell([right, wrong]) { return { opts: [right, wrong], a: 0 }; }
 
-export const ONA_TILI_5_ALL = [...OT5_T1, ...OT5_T2, ...OT5_T3, ...OT5_T4, ...OT5_T5, ...OT5_T6, ...OT5_T7, ...OT5_T8].map((t) => ({
+export const ONA_TILI_5_ALL = [...OT5_T1, ...OT5_T2, ...OT5_T3, ...OT5_T4, ...OT5_T5, ...OT5_T6, ...OT5_T7, ...OT5_T8, ...OT5_T9, ...OT5_T10].map((t) => ({
   ...t,
   // reveal/vs/mission ustoz talabiga ko‘ra jadval va eslatmaga almashtiriladi (ot6-tozalash.js)
   lesson: tozalaDars(t.lesson || []),

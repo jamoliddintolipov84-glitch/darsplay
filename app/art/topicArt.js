@@ -21,6 +21,7 @@ export const TOPIC_ART = {
   'ot5-53': 'tabiat',
   'ot5-59': 'karvon',
   'ot5-65': 'qishloq', 'ot5-72': 'oila', 'ot5-78': 'teatr', 'ot5-79': 'teatr',
+  'ot5-81': 'kitob', 'ot5-88': 'teatr', 'ot5-92': 'qishloq', 'ot5-94': 'qishloq',
   'ot6-1': 'til',
   'ot6-2': 'shahar',
   'ot6-3': 'sher',
