@@ -30,6 +30,8 @@ import { GrammarBlocks } from './ona-tili/grammar';
 import { ONA_TILI_8_BANKED as ONA_TILI_8_ALL } from './ona-tili/ot8-bank';
 import { ONA_TILI_9_ALL } from './ona-tili/ot9';
 import { ONA_TILI_10_ALL } from './ona-tili/ot10';
+import { OT10_EXTRA, OT10_PLUS, OT10_POOL } from './ona-tili/ot10-extra';
+import { AD10_EXTRA, AD10_PLUS, AD10_POOL } from './adabiyot/ad10-extra';
 import { ONA_TILI_7_ALL } from './ona-tili/ot7';
 import { ONA_TILI_5_ALL } from './ona-tili/ot5';
 import { ONA_TILI_6_ALL } from './ona-tili/ot6';
@@ -23354,10 +23356,34 @@ const withAd7Extra = (arr) => arr.map((t) => {
   return { ...t, quiz: [...(t.quiz || []), ...x.map(([q, a, ...w]) => ({ q, options: [a, ...w], answer: 0 }))] };
 });
 
+/**
+ * Qo‘shimcha test savollari va tushuntirish slaydlarini mavzularga qo‘shadi (10-sinf: har mavzuda 100+ test).
+ * extra: { id: [[savol, to‘g‘ri, xato1, xato2, xato3], ...] } — to‘g‘ri javob 0-variant, o‘yinda aralashtiriladi.
+ * plus:  { id: [slayd, ...] } — dars oxiridagi xulosa slaydidan oldin qo‘shiladi.
+ * pool:  { id: [boshqa mavzu id lari] } — BSB/CHSB/mustahkamlash darslariga o‘sha mavzularning qo‘shimcha testlari ham qo‘shiladi.
+ */
+const withExtra = (arr, extra = {}, plus = {}, pool = {}) => {
+  const toQ = (rows) => (rows || []).map(([q, a, ...w]) => ({ q, options: [a, ...w], answer: 0 }));
+  return arr.map((t) => {
+    const own = toQ(extra[t.id]);
+    const pooled = (pool[t.id] || []).flatMap((id) => toQ(extra[id]));
+    const slides = plus[t.id];
+    if (!own.length && !pooled.length && !slides) return t;
+    const seen = new Set();
+    const quiz = [...(t.quiz || []), ...own, ...pooled].filter((x) => { const k = `${x.q}|${x.options[x.answer]}`; return seen.has(k) ? false : (seen.add(k), true); });
+    let lesson = t.lesson;
+    if (slides && Array.isArray(lesson)) {
+      const at = Math.max(1, lesson.length - 1);
+      lesson = [...lesson.slice(0, at), ...slides, ...lesson.slice(at)];
+    }
+    return { ...t, quiz, lesson };
+  });
+};
+
 const CONTENT = {
   fizika: { 9: [...FIZIKA_9, ...FIZIKA_9_P2] },
-  adabiyot: { 5: ADABIYOT_5_ALL, 6: ADABIYOT_6_ALL, 7: withAd7Extra(ADABIYOT_7_ALL), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: [...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7] },
-  'ona-tili': { 5: ONA_TILI_5_ALL, 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: ONA_TILI_10_ALL },
+  adabiyot: { 5: ADABIYOT_5_ALL, 6: ADABIYOT_6_ALL, 7: withAd7Extra(ADABIYOT_7_ALL), 8: [...ADABIYOT_8, ...ADABIYOT_8_P2, ...ADABIYOT_8_P3, ...ADABIYOT_8_P4, ...ADABIYOT_8_P5], 9: [...ADABIYOT_9, ...ADABIYOT_9_P2, ...ADABIYOT_9_P3, ...ADABIYOT_9_P4, ...ADABIYOT_9_P5, ...ADABIYOT_9_P6, ...ADABIYOT_9_P7], 10: withExtra([...ADABIYOT_10, ...ADABIYOT_10_P2, ...ADABIYOT_10_P3, ...ADABIYOT_10_P4, ...ADABIYOT_10_P5, ...ADABIYOT_10_P6, ...ADABIYOT_10_P7], AD10_EXTRA, AD10_PLUS, AD10_POOL) },
+  'ona-tili': { 5: ONA_TILI_5_ALL, 6: ONA_TILI_6_ALL, 7: ONA_TILI_7_ALL, 8: ONA_TILI_8_ALL, 9: ONA_TILI_9_ALL, 10: withExtra(ONA_TILI_10_ALL, OT10_EXTRA, OT10_PLUS, OT10_POOL) },
 };
 
 /* «Egizak so‘zlar»: darslikdagi leksikologiya darslariga sinf bankidan so‘zlar ulanadi */
