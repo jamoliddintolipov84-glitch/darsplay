@@ -60,7 +60,7 @@ import { HARD_LETTERS, HARD_SPELL } from './ona-tili/imlo-bank';
 /** Barcha fanlar (kodda saqlanadi). Saytda faqat VISIBLE_SUBJECT_IDS dagilar ko‘rinadi. */
 const ALL_SUBJECTS = [
   { id: 'ona-tili', name: 'Ona tili', icon: PenLine, color: 'bg-blue-600' },
-  { id: 'adabiyot', name: 'Adabiyot', icon: BookOpen, color: 'bg-indigo-600' },
+  { id: 'adabiyot', name: 'Adabiyot', icon: BookOpen, color: 'bg-firuza-600' },
   { id: 'matematika', name: 'Matematika', icon: Calculator, color: 'bg-sky-600' },
   { id: 'geometriya', name: 'Geometriya', icon: Ruler, color: 'bg-cyan-600' },
   { id: 'ingliz-tili', name: 'Ingliz tili', icon: Languages, color: 'bg-violet-600' },
@@ -29126,12 +29126,13 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {recent.length === 0 && books.length > 0 && (
-            <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
-              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Rocket size={24} className="text-anor-500" /> Birinchi darsni boshlang</h2>
-              <p className="mt-1 text-base font-semibold text-slate-500">Ochilgan darslaringiz shu yerda «Davom ettirish» ro‘yxati bo‘lib turadi.</p>
-              <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+            <section className="dp-sticker dp-tint dp-tint-anor relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
+              <Scene id="registon" rounded className="pointer-events-none absolute right-5 top-5 hidden w-48 overflow-hidden rounded-2xl shadow-md ring-1 ring-line md:block" />
+              <h2 className="relative flex items-center gap-3 text-2xl font-black text-ink"><span className="dp-ico"><Rocket size={22} /></span> Birinchi darsni boshlang</h2>
+              <p className="relative mt-1 max-w-md text-base font-semibold text-slate-500">Ochilgan darslaringiz shu yerda «Davom ettirish» ro‘yxati bo‘lib turadi.</p>
+              <ol className="relative mt-6 grid gap-3 sm:grid-cols-3">
                 {[[BookOpen, 'Sinf va mavzuni tanlang', 'Darslik tartibida'], [Users, 'O‘quvchilar ro‘yxatini kiriting', 'Bir marta, nusxalab qo‘yish mumkin'], [Play, 'Dars va o‘yinni boshlang', 'Proyektorda to‘liq ekran']].map(([I, t, d], i) => (
-                  <li key={t} className="flex items-start gap-3 rounded-2xl bg-paper p-3.5 ring-1 ring-line">
+                  <li key={t} className="flex items-start gap-3 rounded-2xl bg-white/90 p-3.5 shadow-sm ring-1 ring-line backdrop-blur">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink text-amber-300"><I size={21} /><span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-xs font-black text-ink">{i + 1}</span></span>
                     <span><span className="block text-base font-black leading-snug text-ink">{t}</span><span className="block text-sm font-semibold text-slate-500">{d}</span></span>
                   </li>
@@ -29141,8 +29142,8 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
             </section>
           )}
           {recent.length > 0 && (
-            <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
-              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><History size={24} className="text-firuza-500" /> Davom ettirish</h2>
+            <section className="dp-sticker dp-tint dp-tint-anor rounded-[1.75rem] bg-white p-5 md:p-6">
+              <h2 className="flex items-center gap-3 text-2xl font-black text-ink"><span className="dp-ico"><History size={22} /></span> Davom ettirish</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {recent.map((r) => {
                   const subj = SUBJECTS.find((s) => s.id === r.subjectId);
@@ -29164,17 +29165,18 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           )}
 
           {books.length > 0 && (
-            <section className="dp-sticker rounded-[1.75rem] bg-white p-5 md:p-6">
-              <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><BookOpen size={24} className="text-blue-600" /> Darslarim</h2>
+            <section className="dp-sticker dp-tint dp-tint-firuza relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
+              <Scene id="kitob" rounded className="pointer-events-none absolute right-5 top-4 hidden w-28 overflow-hidden rounded-2xl shadow-md ring-1 ring-line md:block" />
+              <h2 className="relative flex items-center gap-3 text-2xl font-black text-ink"><span className="dp-ico"><BookOpen size={22} /></span> Darslarim</h2>
               <p className="mt-1 text-sm font-semibold text-slate-500">Sinfni bosing — mavzular ochiladi. Raqam ostida tayyor darslar soni.</p>
               <div className="mt-4 space-y-4">
                 {SUBJECTS.filter((sj) => books.some((b) => b.s.id === sj.id)).map((sj) => (
-                  <div key={sj.id} className="flex flex-wrap items-center gap-3">
+                  <div key={sj.id} className="relative flex flex-wrap items-center gap-3 rounded-2xl bg-paper/80 p-2.5 ring-1 ring-line">
                     <span className="flex w-32 shrink-0 items-center gap-2 text-base font-black text-ink"><span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${sj.color}`}><sj.icon size={18} /></span>{sj.name}</span>
                     <div className="flex flex-1 flex-wrap gap-2">
                       {books.filter((b) => b.s.id === sj.id).map(({ s: bs, g, n }) => (
                         <button key={bs.id + g} type="button" onClick={() => onQuick(bs.id, g)}
-                          className="dp-arch-sm group flex w-16 flex-col items-center bg-paper pb-2 pt-3 ring-1 ring-line transition hover:-translate-y-0.5 hover:bg-amber-50 hover:ring-amber-300">
+                          className="dp-arch-sm group flex w-16 flex-col items-center bg-white pb-2 pt-3 shadow-sm ring-1 ring-line transition hover:-translate-y-1 hover:bg-amber-50 hover:shadow-md hover:ring-amber-300">
                           <span className="text-2xl font-black leading-none text-ink">{g}</span>
                           <span className="mt-1 text-[11px] font-bold text-slate-400">{n} dars</span>
                         </button>
@@ -29187,10 +29189,10 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           )}
 
           {mascotList.length > 0 && onMascot && (
-            <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">
+            <section className="dp-sticker dp-tint dp-tint-zafaron relative overflow-hidden rounded-[1.75rem] bg-white">
               <div className="flex flex-wrap items-end justify-between gap-2 px-5 pt-5 md:px-6">
                 <div>
-                  <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Sparkles size={24} className="text-amber-500" /> Sinf maskotlari poygasi</h2>
+                  <h2 className="flex items-center gap-3 text-2xl font-black text-ink"><span className="dp-ico"><Sparkles size={22} /></span> Sinf maskotlari poygasi</h2>
                   <p className="mt-1 text-sm font-semibold text-slate-500">To‘g‘ri javob va sinf tinchligi bilan o‘sadi. Maskotni bosing — turini tanlash, yulduz berish.</p>
                 </div>
               </div>
@@ -29298,7 +29300,7 @@ function SubjectScreen({ onPick, onBack, onQuick, onQuickClass, allowed = [], gr
     return { s, grades: own.filter((g) => (CONTENT[s.id]?.[g] || []).length).sort((a, b) => a - b) };
   }).filter((b) => b.grades.length);
   const total = books.reduce((a, b) => a + b.grades.length, 0);
-  const bands = { 'ona-tili': 'from-blue-600 to-blue-900', adabiyot: 'from-violet-500 to-indigo-800' };
+  const bands = { 'ona-tili': 'from-blue-600 to-blue-900', adabiyot: 'from-firuza-500 to-firuza-700' };
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       <PageTitle title={isGuest ? 'Fan va sinfni tanlang' : 'Darslarim'}
@@ -29328,6 +29330,7 @@ function SubjectScreen({ onPick, onBack, onQuick, onQuickClass, allowed = [], gr
                       </span>
                       <span className="relative rounded-full bg-amber-300 px-3 py-1 text-sm font-black text-ink">{n} mavzu</span>
                     </button>
+                    <div className="dp-adras" aria-hidden="true" />
                     <div className="flex flex-1 flex-col p-4">
                       {!isGuest && cls.length > 0 && (
                         <>
@@ -29421,7 +29424,8 @@ function TopicRow({ t, i, onPick, onEditSet, onDeleteSet, locked, free, onLocked
   return (
     <div data-tilt className={`group relative rounded-2xl bg-white px-4 py-3 ring-1 transition hover:shadow-[0_14px_30px_-18px_rgba(27,36,64,.45)] ${current ? 'ring-2 ring-amber-400' : 'ring-line hover:ring-amber-300'}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black ${t.custom ? 'bg-violet-600 text-white' : current ? 'bg-amber-400 text-ink' : 'bg-ganch text-ink'}`}>{num}</span>
+        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-black ${t.custom ? 'bg-violet-600 text-white' : current ? 'bg-amber-400 text-ink' : 'bg-gradient-to-br from-firuza-500 to-firuza-700 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.18)]'}`}>{num}</span>
+        {!t.custom && artOf(t) && <Scene id={artOf(t)} slice className="hidden h-12 w-20 shrink-0 overflow-hidden rounded-xl ring-1 ring-line md:block" />}
         <div className="min-w-0 flex-1 basis-56">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-black leading-snug text-ink md:text-xl">{t.title}</h3>

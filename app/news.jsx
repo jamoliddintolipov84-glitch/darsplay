@@ -331,7 +331,7 @@ export function NewsCard({ access, onAll, items = SITE_NEWS }) {
   const { unread, unreadIds } = useNewsSeen(items);
   const top = items.slice(0, 4);
   return (
-    <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white p-5">
+    <section className="dp-sticker dp-tint dp-tint-lojuvard relative overflow-hidden rounded-[1.75rem] bg-white p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-xl font-black text-ink">
           <span className="relative"><Newspaper size={22} className="text-blue-600" />{unread.length > 0 && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-anor-500 ring-2 ring-white" />}</span>

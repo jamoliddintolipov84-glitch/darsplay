@@ -575,3 +575,21 @@ h1, h2, h3 { text-wrap: balance; }
 @keyframes dp-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .dp-sway { animation: dp-sway 3.2s ease-in-out infinite; transform-origin: 50% 0; }
 @media (prefers-reduced-motion: reduce) { .dp-fall, .dp-sway, .dp-note, .dp-non-spin, .dp-karnay-l, .dp-karnay-r { animation: none !important; } }
+
+/* ===== Jonliroq (2026-12-14 kechki): oltin do‘ppi, rangli kartalar ===== */
+:root { --pat-doppi-goldsoft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg opacity='0.17'%3E%3Cg transform='translate(28 28) rotate(45) translate(0 -14)'%3E%3Cpath d='M0 11 C-8 11 -10 1 -6 -5 C-3 -9 2 -11 4 -17 C8 -11 9 -1 6 5 C4 9 2 11 0 11Z' fill='%23E8C673'/%3E%3Ccircle cx='-1.5' cy='2' r='2.2' fill='%231D336C'/%3E%3C/g%3E%3Cg transform='translate(28 28) rotate(135) translate(0 -14)'%3E%3Cpath d='M0 11 C-8 11 -10 1 -6 -5 C-3 -9 2 -11 4 -17 C8 -11 9 -1 6 5 C4 9 2 11 0 11Z' fill='%23E8C673'/%3E%3Ccircle cx='-1.5' cy='2' r='2.2' fill='%231D336C'/%3E%3C/g%3E%3Cg transform='translate(28 28) rotate(225) translate(0 -14)'%3E%3Cpath d='M0 11 C-8 11 -10 1 -6 -5 C-3 -9 2 -11 4 -17 C8 -11 9 -1 6 5 C4 9 2 11 0 11Z' fill='%23E8C673'/%3E%3Ccircle cx='-1.5' cy='2' r='2.2' fill='%231D336C'/%3E%3C/g%3E%3Cg transform='translate(28 28) rotate(315) translate(0 -14)'%3E%3Cpath d='M0 11 C-8 11 -10 1 -6 -5 C-3 -9 2 -11 4 -17 C8 -11 9 -1 6 5 C4 9 2 11 0 11Z' fill='%23E8C673'/%3E%3Ccircle cx='-1.5' cy='2' r='2.2' fill='%231D336C'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='3' fill='%23E8C673'/%3E%3Ccircle cx='56' cy='0' r='3' fill='%23E8C673'/%3E%3Ccircle cx='0' cy='56' r='3' fill='%23E8C673'/%3E%3Ccircle cx='56' cy='56' r='3' fill='%23E8C673'/%3E%3Cpath d='M28 22 L34 28 L28 34 L22 28Z' fill='%23E8C673'/%3E%3C/g%3E%3C/svg%3E"); }
+.dp-banner::before { background-image: var(--pat-doppi-goldsoft); background-size: 60px 60px; }
+.dp-banner { background:
+    radial-gradient(55% 120% at 100% 0%, rgba(42,157,143,.5), transparent 62%),
+    radial-gradient(45% 110% at 0% 100%, rgba(220,174,74,.32), transparent 60%),
+    radial-gradient(40% 80% at 70% 110%, rgba(196,80,63,.28), transparent 60%),
+    linear-gradient(120deg, #141D38 0%, #1D336C 55%, #24438C 100%); }
+.dp-tint { border-top: 6px solid var(--tc); background-image: linear-gradient(180deg, var(--tt) 0, rgba(255,255,255,0) 130px); }
+.dp-tint-firuza { --tc: #2A9D8F; --tt: rgba(42,157,143,.13); }
+.dp-tint-zafaron { --tc: #DCAE4A; --tt: rgba(220,174,74,.18); }
+.dp-tint-anor { --tc: #C4503F; --tt: rgba(196,80,63,.11); }
+.dp-tint-lojuvard { --tc: #284A9E; --tt: rgba(40,74,158,.11); }
+.dp-ico { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: .9rem; color: #fff; background: var(--tc); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 6px 14px -8px var(--tc); }
+.dp-btn:hover { filter: saturate(1.15) brightness(1.04); }
+/* Rangli sirtlardagi naqsh ham do‘ppi (oltin) — butun saytda bitta motiv */
+.dp-girih { background-image: var(--pat-doppi-goldsoft) !important; background-size: 58px 58px !important; }
