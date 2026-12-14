@@ -11,7 +11,7 @@ import { Fragment, useState, useEffect, useRef, useMemo, useCallback } from 'rea
 import { createPortal } from 'react-dom';
 import { createClient } from '@supabase/supabase-js';
 import {
-  Play, LogOut, Send, ArrowLeft, ArrowRight, ChevronRight, ChevronLeft, BookOpen,
+  Newspaper, Play, LogOut, Send, ArrowLeft, ArrowRight, ChevronRight, ChevronLeft, BookOpen,
   Calculator, Globe, Languages, Landmark, Leaf, Atom, FlaskConical, Monitor, PenLine,
   MessageSquare, Shuffle, Brain, ListChecks, Target, MessageCircleQuestion, Sparkles,
   Camera, List, Disc3, PlusCircle, Users, User, Trophy, Timer, RotateCcw, Check, X,
@@ -26649,7 +26649,7 @@ function LoginScreen({ onLogin, onGuest }) {
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef(null);
   const nav = [['yangiliklar', 'Yangiliklar'], ['imkoniyatlar', 'Imkoniyatlar'], ['mundarija', 'Mundarija'], ['qanday', 'Qanday ishlaydi'], ['tariflar', 'Tariflar'], ['savollar', 'Savollar']];
-  const go = (id) => { setMenu(false); scrollToId(id); };
+  const go = (id) => { setMenu(false); if (id === 'yangiliklar') { window.location.href = '/yangiliklar/'; return; } scrollToId(id); };
   const readiness = useMemo(() => readinessRows(), []);
 
   useEffect(() => {
@@ -26865,6 +26865,9 @@ function LoginScreen({ onLogin, onGuest }) {
         <div className="relative">
           <SectionHead kicker="Yangiliklar" title="Dars play har hafta o‘sib boryapti" sub="Yangi darslar, o‘yinlar va imkoniyatlar — barchasi obunangizga qo‘shimcha to‘lovsiz qo‘shiladi." />
           <NewsBoard compact readiness={readiness} onGuest={onGuest} />
+          <div className="mt-8 text-center">
+            <a href="/yangiliklar/" className="dp-btn inline-flex items-center gap-2 rounded-2xl bg-ink px-6 py-3.5 text-lg font-black text-white hover:bg-blue-950"><Newspaper size={20} className="text-amber-300" /> «Dars play gazetasi»ni o‘qish <ArrowRight size={18} /></a>
+          </div>
         </div>
       </section>
 
@@ -29034,7 +29037,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
               </a>
             )}
             {unreadNews.length > 0 && (
-              <button type="button" onClick={() => setNewsOpen(true)} className="group mt-4 flex max-w-full items-center gap-2 rounded-2xl bg-white/10 py-1.5 pl-1.5 pr-3 text-left ring-1 ring-white/20 transition hover:bg-white/20">
+              <button type="button" onClick={() => { window.location.href = '/yangiliklar/'; }} className="group mt-4 flex max-w-full items-center gap-2 rounded-2xl bg-white/10 py-1.5 pl-1.5 pr-3 text-left ring-1 ring-white/20 transition hover:bg-white/20">
                 <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-anor-500 px-2.5 py-1 text-sm font-black"><Bell size={15} /> {unreadNews.length} yangilik</span>
                 <span className="min-w-0 truncate text-base font-bold text-blue-50">{unreadNews[0].title}</span>
                 <ArrowRight size={17} className="shrink-0 transition group-hover:translate-x-0.5" />
@@ -29144,7 +29147,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
         </div>
 
         <div className="space-y-6">
-          <NewsCard access={access} onAll={(id) => setNewsOpen(id || true)} />
+          <NewsCard access={access} onAll={(id) => { window.location.href = id ? `/yangiliklar/#news-${id}` : '/yangiliklar/'; }} />
           {schoolClasses.length > 0 && loadSchoolResults && <StarsCard loadSchoolResults={loadSchoolResults} schoolClasses={schoolClasses} onCeremony={onCeremony} />}
 
           <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white">

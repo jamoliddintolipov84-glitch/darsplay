@@ -21,6 +21,12 @@ export const NEWS_CHANNEL = 'dars_play';
 export const NEWS_CHANNEL_URL = `https://t.me/${NEWS_CHANNEL}`;
 
 export const SITE_NEWS = [
+  { id: 'ot5-120', date: '2026-12-14', cat: 'dars', subj: 'ona-tili', grades: [5],
+    title: 'Ona tili 5-sinf: 120 dars tayyor',
+    text: '61–120-darslar qo‘shildi: «Milliy qadriyatlar», «San’at», «Bolalar o‘yinlari» va «Orzu va imkon» bo‘limlari, BSB va CHSB darslari tahlili bilan.' },
+  { id: 'milliy-bezak', date: '2026-12-14', cat: 'imkoniyat',
+    title: 'Do‘ppi naqshi, karnay-surnay va bayram tasmalari',
+    text: 'Sayt bezagi sokinlashdi — yagona milliy motiv Chust do‘ppisi qalampiri. O‘yin oxirida karnay-surnay chalinadi va «Barakalla» muhri bosiladi, bayram kunlari sahifada bayram tasmasi chiqadi.' },
   { id: 'gaplab', date: '2026-12-14', cat: 'oyin', subj: 'ona-tili', grades: [5, 6, 7, 8, 9, 10], top: true,
     title: '«Gap laboratoriyasi» — gap bo‘laklari ko‘z oldingizda',
     text: 'Ona tilining barcha sinflarida yangi o‘yin: havoda suzib yurgan 3D bloklardan gap tuziladi yoki har bir so‘z o‘z bo‘lagi rangiga bo‘yaladi. To‘g‘ri javobdan keyin tagiga maktabdagi belgilar chiziladi va gap daraxti o‘sib chiqadi — kesimdan so‘roqlar beriladi.' },
@@ -289,7 +295,7 @@ export function NewsBoard({ readiness, onGuest, items = SITE_NEWS, compact = fal
             {!shown.length && <li className="pl-8 text-base font-semibold text-slate-500">Bu bo‘limda hali yangilik yo‘q.</li>}
           </ol>
           {compact ? (
-            <a href={NEWS_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-black text-blue-700 hover:bg-blue-50">Barcha yangiliklar — Telegram kanalda <ArrowRight size={18} /></a>
+            <a href="/yangiliklar/" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-black text-blue-700 hover:bg-blue-50">Barcha yangiliklar — gazetada <ArrowRight size={18} /></a>
           ) : rest.length > 5 && (
             <button type="button" onClick={() => setMore((m) => !m)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-black text-blue-700 hover:bg-blue-50">
               {more ? 'Kamroq ko‘rsatish' : `Yana ${rest.length - 5} ta yangilik`} <ChevronDown size={18} className={more ? 'rotate-180' : ''} />

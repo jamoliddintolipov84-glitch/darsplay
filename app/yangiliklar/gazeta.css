@@ -1,0 +1,54 @@
+/* «Dars play gazetasi» — gazeta uslubi (faqat /yangiliklar sahifasi) */
+.gz-paper {
+  --gz-ink: #1f1a14;
+  --gz-soft: #5b5146;
+  --gz-rule: #b9ab8d;
+  --gz-red: #9b2c1f;
+  --gz-bg: #f3ecdc;
+  color: var(--gz-ink);
+  background-color: var(--gz-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, .85), rgba(255, 252, 244, 0) 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(120, 92, 50, .14), rgba(120, 92, 50, 0) 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+}
+.gz-display { font-family: 'Playfair Display', 'PT Serif', Georgia, serif; }
+.gz-sans { font-family: 'Nunito Variable', system-ui, sans-serif; }
+.gz-rule-b { border-bottom: 1px solid var(--gz-rule); }
+.gz-rule-t { border-top: 1px solid var(--gz-rule); }
+.gz-double { border-top: 4px double var(--gz-ink); border-bottom: 4px double var(--gz-ink); }
+.gz-thick { border-top: 3px solid var(--gz-ink); }
+.gz-red { color: var(--gz-red); }
+.gz-soft { color: var(--gz-soft); }
+.gz-kicker { font-family: 'Nunito Variable', system-ui, sans-serif; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--gz-red); }
+.gz-body p { text-align: left; line-height: 1.62; margin: 0 0 .75em; text-indent: 1.4em; }
+.gz-body p:first-child { text-indent: 0; }
+@media (min-width: 1100px) { .gz-justify p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
+.gz-cap {
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 900; float: left;
+  font-size: 4.1em; line-height: .82; padding: .06em .09em 0 0; color: var(--gz-red);
+}
+.gz-cap-q { font-size: .45em; vertical-align: top; margin-right: .04em; }
+.gz-cols-2 { column-count: 1; column-gap: 2rem; column-rule: 1px solid var(--gz-rule); }
+.gz-cols-3 { column-count: 1; column-gap: 2rem; column-rule: 1px solid var(--gz-rule); }
+@media (min-width: 768px) { .gz-cols-2 { column-count: 2; } .gz-cols-3 { column-count: 2; } }
+@media (min-width: 1100px) { .gz-cols-3 { column-count: 3; } }
+.gz-avoid { break-inside: avoid; -webkit-column-break-inside: avoid; }
+.gz-box { border: 1.5px solid var(--gz-ink); outline: 1px solid var(--gz-ink); outline-offset: 3px; }
+.gz-coupon { border: 2px dashed var(--gz-ink); }
+.gz-hl { animation: gz-hl 2.4s ease-out 1; }
+@keyframes gz-hl { 0%, 40% { background: rgba(251, 191, 36, .35); } 100% { background: transparent; } }
+.gz-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.gz-link:hover { color: var(--gz-red); }
+.gz-tab { border-bottom: 3px solid transparent; }
+.gz-tab[aria-pressed='true'] { border-bottom-color: var(--gz-red); color: var(--gz-red); }
+.gz-fig svg { width: 100%; height: auto; display: block; }
+
+@media print {
+  .gz-noprint { display: none !important; }
+  .gz-paper { background: #fff !important; }
+  .gz-avoid, article { break-inside: avoid; }
+  @page { size: A4; margin: 12mm; }
+}
