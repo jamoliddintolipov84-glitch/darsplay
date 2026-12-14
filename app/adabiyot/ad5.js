@@ -8,6 +8,7 @@ import { AD5_D4 } from './ad5-darslar-4';
 import { AD5_D5 } from './ad5-darslar-5';
 import { AD5_D6 } from './ad5-darslar-6';
 import { AD5_D7 } from './ad5-darslar-7';
+import { AD5_MEDIA, AD5_CHUQUR } from './ad5-qoshimcha';
 
 const I = 'I chorak';
 const II = 'II chorak';
@@ -4747,4 +4748,13 @@ const T = [
 
 function xQuiz([q, a, ...w]) { return { q, options: [a, ...w], answer: 0 }; }
 
-export const ADABIYOT_5_ALL = T.map((t) => ({ ...t, quiz: t.quiz.map(xQuiz) }));
+function boyit(id, lesson) {
+  const m = AD5_MEDIA[id] || [];
+  const l = (lesson || []).map((sl, i) => {
+    const v = m.find(([k]) => k === i);
+    return v && !sl.video ? { ...sl, video: v[1] } : sl;
+  });
+  return [...l, ...(AD5_CHUQUR[id] || [])];
+}
+
+export const ADABIYOT_5_ALL = T.map((t) => ({ ...t, quiz: t.quiz.map(xQuiz), lesson: boyit(t.id, t.lesson) }));
