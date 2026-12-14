@@ -23818,6 +23818,65 @@ function tone(ctx, freq, start, dur, type = 'sine', vol = 0.18, slideTo = null) 
   o.stop(t0 + dur + 0.05);
 }
 
+/* Karnay-surnay sintezi — tashqi audio fayl ishlatilmaydi (mualliflik huquqi) */
+function noiseBuf(ctx) {
+  if (noiseBuf.b && noiseBuf.b.sampleRate === ctx.sampleRate) return noiseBuf.b;
+  const b = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  noiseBuf.b = b; return b;
+}
+function drumHit(ctx, t, low = true, vol = 0.5) {
+  const t0 = ctx.currentTime + t;
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(low ? 120 : 260, t0); o.frequency.exponentialRampToValueAtTime(low ? 48 : 140, t0 + 0.18);
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + (low ? 0.35 : 0.15));
+  o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + 0.4);
+  const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx);
+  const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = low ? 900 : 2600; f.Q.value = 1.2;
+  const ng = ctx.createGain(); ng.gain.setValueAtTime(vol * (low ? 0.35 : 0.55), t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.09);
+  n.connect(f).connect(ng).connect(ctx.destination); n.start(t0); n.stop(t0 + 0.12);
+}
+function karnayBlast(ctx, t, dur, vol = 0.22) {
+  const t0 = ctx.currentTime + t;
+  const out = ctx.createGain(); out.gain.setValueAtTime(0.0001, t0);
+  out.gain.exponentialRampToValueAtTime(vol, t0 + 0.12); out.gain.setValueAtTime(vol, t0 + dur - 0.25); out.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 6;
+  lp.frequency.setValueAtTime(300, t0); lp.frequency.exponentialRampToValueAtTime(2200, t0 + 0.35); lp.frequency.exponentialRampToValueAtTime(1300, t0 + dur);
+  lp.connect(out).connect(ctx.destination);
+  [[1, 1], [2.003, 0.5], [3.01, 0.25]].forEach(([m, a]) => {
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(92 * m, t0); o.frequency.exponentialRampToValueAtTime(116.5 * m, t0 + 0.18);
+    const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lfo.frequency.value = 5.5; lg.gain.value = 1.6 * m;
+    lfo.connect(lg).connect(o.frequency); g.gain.value = a;
+    o.connect(g).connect(lp); o.start(t0); o.stop(t0 + dur + 0.05); lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+  });
+}
+function surnayNote(ctx, t, f, dur, vol = 0.07) {
+  const t0 = ctx.currentTime + t;
+  const o = ctx.createOscillator(); o.type = 'sawtooth';
+  o.frequency.setValueAtTime(f * 1.06, t0); o.frequency.exponentialRampToValueAtTime(f, t0 + 0.04);
+  const lfo = ctx.createOscillator(); const lg = ctx.createGain(); lfo.frequency.value = 6.5; lg.gain.value = f * 0.012;
+  lfo.connect(lg).connect(o.frequency);
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 2.2;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 500;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+  g.gain.setValueAtTime(vol, t0 + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(bp).connect(hp).connect(g).connect(ctx.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05); lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+}
+function karnaySurnay(ctx) {
+  /* Doira/nog‘ora: «dum — tak-tak — dum — tak» */
+  const beat = 0.2;
+  [[0, 1], [2, 0], [3, 0], [4, 1], [6, 0], [8, 1], [10, 0], [11, 0], [12, 1], [14, 0], [15, 0], [16, 1], [18, 0], [19, 0], [20, 1]]
+    .forEach(([b, low]) => drumHit(ctx, b * beat, !!low, low ? 0.45 : 0.25));
+  karnayBlast(ctx, 0, 1.3); karnayBlast(ctx, 1.6, 1.6);
+  /* Surnay: bezakli (forshlag) qisqa kuy */
+  const D = 587.3, E = 659.3, F = 698.5, G = 784, A = 880, C = 1046.5;
+  [[A, 0.12], [G, 0.12], [A, 0.36], [C, 0.18], [A, 0.18], [G, 0.18], [F, 0.18], [E, 0.36], [F, 0.12], [E, 0.12], [D, 0.48], [E, 0.18], [G, 0.18], [A, 0.6]]
+    .reduce((t, [f, d]) => { surnayNote(ctx, t, f, d + 0.02); return t + d; }, 0.4);
+}
+
 const SOUNDS = {
   correct: (c) => { tone(c, 660, 0, 0.12, 'triangle'); tone(c, 990, 0.1, 0.25, 'triangle'); },
   wrong: (c) => { tone(c, 240, 0, 0.3, 'sawtooth', 0.1, 130); },
@@ -23826,12 +23885,8 @@ const SOUNDS = {
   boom: (c) => { tone(c, 140, 0, 0.7, 'sawtooth', 0.22, 35); tone(c, 70, 0.05, 0.6, 'square', 0.12, 30); },
   bell: (c) => { [1319, 1047, 1319, 1047].forEach((f, i) => tone(c, f, i * 0.22, 0.4, 'sine', 0.16)); tone(c, 659, 0.9, 0.9, 'triangle', 0.1); },
   gift: (c) => { [784, 988, 1175, 1568].forEach((f, i) => tone(c, f, i * 0.07, 0.16, 'triangle', 0.12)); },
-  /* Karnay (past, cho‘zilgan) + surnay (baland kuy) */
-  karnay: (c) => {
-    [0, 0.9].forEach((t) => { tone(c, 116.5, t, 0.8, 'sawtooth', 0.09, 123); tone(c, 233, t, 0.8, 'sawtooth', 0.05, 246); });
-    [587, 659, 784, 659, 587, 523, 587, 659, 784, 880, 784].forEach((f, i) => tone(c, f, 0.15 + i * 0.16, 0.2, 'square', 0.035));
-    tone(c, 1047, 1.95, 0.6, 'triangle', 0.12);
-  },
+  /* Karnay-surnay (2026-12-15): nog‘ora/doira zarbi + karnayning ikki «bo‘kirishi» + surnay kuyi */
+  karnay: (c) => karnaySurnay(c),
   win: (c) => {
     [523, 659, 784, 1047].forEach((f, i) => tone(c, f, i * 0.13, 0.3, 'triangle', 0.16));
     tone(c, 1047, 0.55, 0.7, 'triangle', 0.14);
@@ -24226,7 +24281,7 @@ function DoppiIcon({ size = 32, className = '' }) {
 /** Karnay-surnay: g‘olib e’lon qilinganda chetlardan chiqib chalinadi (ovoz bilan) */
 function KarnaySurnay({ play = true }) {
   const [on, setOn] = useState(true);
-  useEffect(() => { if (play) playSound('karnay'); const t = setTimeout(() => setOn(false), 3600); return () => clearTimeout(t); }, [play]);
+  useEffect(() => { if (play) playSound('karnay'); const t = setTimeout(() => setOn(false), 4200); return () => clearTimeout(t); }, [play]);
   const Karnay = ({ cls, style }) => (
     <svg viewBox="0 0 260 60" className={`absolute bottom-6 w-48 sm:w-64 ${cls}`} style={style} aria-hidden="true">
       <defs><linearGradient id="dp-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F6D987" /><stop offset=".5" stopColor="#D9A93F" /><stop offset="1" stopColor="#A9761E" /></linearGradient></defs>
