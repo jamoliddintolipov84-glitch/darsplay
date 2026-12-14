@@ -23826,6 +23826,12 @@ const SOUNDS = {
   boom: (c) => { tone(c, 140, 0, 0.7, 'sawtooth', 0.22, 35); tone(c, 70, 0.05, 0.6, 'square', 0.12, 30); },
   bell: (c) => { [1319, 1047, 1319, 1047].forEach((f, i) => tone(c, f, i * 0.22, 0.4, 'sine', 0.16)); tone(c, 659, 0.9, 0.9, 'triangle', 0.1); },
   gift: (c) => { [784, 988, 1175, 1568].forEach((f, i) => tone(c, f, i * 0.07, 0.16, 'triangle', 0.12)); },
+  /* Karnay (past, cho‘zilgan) + surnay (baland kuy) */
+  karnay: (c) => {
+    [0, 0.9].forEach((t) => { tone(c, 116.5, t, 0.8, 'sawtooth', 0.09, 123); tone(c, 233, t, 0.8, 'sawtooth', 0.05, 246); });
+    [587, 659, 784, 659, 587, 523, 587, 659, 784, 880, 784].forEach((f, i) => tone(c, f, 0.15 + i * 0.16, 0.2, 'square', 0.035));
+    tone(c, 1047, 1.95, 0.6, 'triangle', 0.12);
+  },
   win: (c) => {
     [523, 659, 784, 1047].forEach((f, i) => tone(c, f, i * 0.13, 0.3, 'triangle', 0.16));
     tone(c, 1047, 0.55, 0.7, 'triangle', 0.14);
@@ -24172,19 +24178,168 @@ function Logo({ size = 44, showText = true, textClass = 'text-2xl' }) {
 // Girih yulduzi shaklidagi yuklanish belgisi (oddiy aylanuvchi doira o‘rniga)
 function GirihLoader({ size = 40, className = '' }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" className={`dp-loader shrink-0 ${className}`} role="status" aria-label="Yuklanmoqda">
-      <g transform="translate(32 32)" fill="none" strokeLinejoin="round">
-        <g className="dp-loader-a">
-          <rect x="-20" y="-20" width="40" height="40" rx="3" stroke="currentColor" strokeOpacity=".25" strokeWidth="4" transform="rotate(45)" />
-          <rect x="-20" y="-20" width="40" height="40" rx="3" stroke="currentColor" strokeOpacity=".25" strokeWidth="4" />
-        </g>
-        <g className="dp-loader-b">
-          <rect x="-20" y="-20" width="40" height="40" rx="3" stroke="#DCAE4A" strokeWidth="4" strokeDasharray="34 126" strokeLinecap="round" transform="rotate(45)" />
-          <rect x="-20" y="-20" width="40" height="40" rx="3" stroke="currentColor" strokeWidth="4" strokeDasharray="34 126" strokeLinecap="round" />
-        </g>
-        <circle r="5" fill="#DCAE4A" className="dp-loader-c" />
+    <span role="status" aria-label="Yuklanmoqda" className={`inline-flex shrink-0 ${className}`}>
+      <NonMuhri size={size} className="dp-non-spin" />
+    </span>
+  );
+}
+
+/* ---------- Milliy elementlar (2026-12-14) ---------- */
+
+/** Non (chekich bilan bosilgan naqsh) — yuklanish belgisi va «Barakalla» muhri */
+function NonMuhri({ size = 80, className = '', label = null }) {
+  const ring = (r, n, rr) => Array.from({ length: n }, (_, k) => {
+    const a = (k / n) * Math.PI * 2;
+    return <circle key={`${r}-${k}`} cx={50 + r * Math.cos(a)} cy={50 + r * Math.sin(a)} r={rr} />;
+  });
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label || undefined}>
+      <circle cx="50" cy="50" r="48" fill="#B8742F" />
+      <circle cx="50" cy="50" r="44" fill="#D99A4E" />
+      <circle cx="50" cy="50" r="31" fill="#EBC27F" />
+      <circle cx="50" cy="50" r="31" fill="none" stroke="#B8742F" strokeWidth="1.5" strokeDasharray="2 3" />
+      <g fill="#A8662A">{ring(25, 20, 1.3)}{ring(17, 14, 1.3)}{ring(39, 28, 1.1)}</g>
+      <g fill="#B8742F" transform="translate(50 50)">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <ellipse key={a} cx="0" cy="-7" rx="2.6" ry="6" transform={`rotate(${a})`} />)}
+        <circle r="3.4" fill="#8E4F1E" />
+      </g>
+      <ellipse cx="38" cy="30" rx="14" ry="5" fill="#fff" opacity=".18" transform="rotate(-30 38 30)" />
+    </svg>
+  );
+}
+
+/** Kichik do‘ppi (Chust) — ustidan ko‘rinish, avatar va belgi sifatida */
+function DoppiIcon({ size = 32, className = '' }) {
+  const Q = 'M0 11 C-8 11 -10 1 -6 -5 C-3 -9 2 -11 4 -17 C8 -11 9 -1 6 5 C4 9 2 11 0 11Z';
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <rect x="3" y="3" width="58" height="58" rx="16" fill="#1B2440" />
+      <rect x="7" y="7" width="50" height="50" rx="13" fill="none" stroke="#E8C673" strokeWidth="1.5" strokeDasharray="3 3" />
+      <g fill="#F4EEE2">
+        {[45, 135, 225, 315].map((a) => <g key={a} transform={`translate(32 32) rotate(${a}) translate(0 -12) scale(.82)`}><path d={Q} /><circle cx="-1.5" cy="2" r="2.2" fill="#1B2440" /></g>)}
+        <path d="M32 27 L37 32 L32 37 L27 32Z" fill="#E8C673" />
       </g>
     </svg>
+  );
+}
+
+/** Karnay-surnay: g‘olib e’lon qilinganda chetlardan chiqib chalinadi (ovoz bilan) */
+function KarnaySurnay({ play = true }) {
+  const [on, setOn] = useState(true);
+  useEffect(() => { if (play) playSound('karnay'); const t = setTimeout(() => setOn(false), 3600); return () => clearTimeout(t); }, [play]);
+  const Karnay = ({ cls, style }) => (
+    <svg viewBox="0 0 260 60" className={`absolute bottom-6 w-48 sm:w-64 ${cls}`} style={style} aria-hidden="true">
+      <defs><linearGradient id="dp-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F6D987" /><stop offset=".5" stopColor="#D9A93F" /><stop offset="1" stopColor="#A9761E" /></linearGradient></defs>
+      <path d="M6 27 L196 24 Q226 6 254 2 L254 58 Q226 54 196 36 L6 33 Z" fill="url(#dp-brass)" stroke="#8E5F16" strokeWidth="1.5" />
+      <rect x="2" y="25" width="10" height="10" rx="2" fill="#8E5F16" />
+      {[60, 110, 160].map((x) => <rect key={x} x={x} y="23" width="5" height="14" rx="1.5" fill="#B3263E" />)}
+      <ellipse cx="254" cy="30" rx="4" ry="28" fill="#A9761E" />
+    </svg>
+  );
+  const notes = ['♪', '♫', '♪', '♬', '♫', '♪'];
+  return (
+    <div className={`pointer-events-none fixed inset-x-0 bottom-0 z-[55] h-64 overflow-hidden transition-opacity duration-700 ${on ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
+      <Karnay cls="dp-karnay-l left-0" />
+      <Karnay cls="dp-karnay-r right-0" />
+      {notes.map((n, k) => (
+        <span key={k} className="dp-note absolute bottom-24 text-3xl font-black text-amber-500"
+          style={{ [k % 2 ? 'right' : 'left']: `${18 + (k >> 1) * 7}%`, '--nx': `${k % 2 ? -1 : 1}${20 + k * 6}px`, animationDelay: `${0.7 + k * 0.35}s` }}>{n}</span>
+      ))}
+    </div>
+  );
+}
+
+/* Bayramlar: sana bo‘yicha avtomatik bezak. Sinash uchun: ?bayram=navruz | mustaqillik | ustozlar */
+const HOLIDAYS = [
+  { id: 'navruz', from: [3, 14], to: [3, 25], title: 'Navro‘z muborak!', text: 'Bahor bayrami — yangilanish va mehr bayrami. Sinfingizga baraka!', colors: ['#2E9E6E', '#E46B8A', '#F2C14E'], bg: 'from-firuza-600 via-firuza-500 to-amber-400', fall: ['#E46B8A', '#F6A6BB', '#FFFFFF', '#F2C14E'] },
+  { id: 'mustaqillik', from: [8, 25], to: [9, 3], title: 'Mustaqillik kuni muborak!', text: 'Vatanimiz bayrami bilan tabriklaymiz! Bugungi dars — Vatan haqida bo‘lsin.', colors: ['#1E8FC8', '#FFFFFF', '#2E9E4A'], bg: 'from-sky-600 via-blue-600 to-firuza-600', fall: ['#1E8FC8', '#FFFFFF', '#2E9E4A', '#E8C673'] },
+  { id: 'ustozlar', from: [9, 26], to: [10, 3], title: 'Ustozlar va murabbiylar kuni muborak!', text: 'Ustoz — otangdek ulug‘. Mehnatingiz uchun rahmat!', colors: ['#C8962F', '#B3263E', '#1D336C'], bg: 'from-amber-600 via-anor-500 to-blue-800', fall: ['#E8C673', '#DC7468', '#F4EEE2'] },
+];
+const HOLIDAY_HIDE_KEY = 'darsplay_holiday_hide_v1';
+function currentHoliday(d = new Date()) {
+  if (typeof window !== 'undefined') {
+    try {
+      const q = new URLSearchParams(window.location.search).get('bayram');
+      if (q) sessionStorage.setItem('dp_bayram', q);
+      const forced = q || sessionStorage.getItem('dp_bayram');
+      if (forced) return HOLIDAYS.find((h) => h.id === forced) || null;
+    } catch { /* */ }
+  }
+  const m = d.getMonth() + 1; const day = d.getDate();
+  const v = m * 100 + day;
+  return HOLIDAYS.find((h) => v >= h.from[0] * 100 + h.from[1] && v <= h.to[0] * 100 + h.to[1]) || null;
+}
+function useHoliday() {
+  const [h, setH] = useState(null);
+  useEffect(() => {
+    const cur = currentHoliday();
+    if (!cur) return;
+    try { if (localStorage.getItem(HOLIDAY_HIDE_KEY) === `${cur.id}-${new Date().getFullYear()}`) return; } catch { /* */ }
+    setH(cur);
+  }, []);
+  const hide = () => { try { localStorage.setItem(HOLIDAY_HIDE_KEY, `${h.id}-${new Date().getFullYear()}`); } catch { /* */ } setH(null); };
+  return [h, hide];
+}
+
+function HolidayDeco({ id, size = 64, className = '' }) {
+  if (id === 'navruz') return (
+    <svg viewBox="0 0 80 80" width={size} height={size} className={className} aria-hidden="true">
+      {[[22, '#E46B8A'], [40, '#D84A6E'], [58, '#E46B8A']].map(([x, c], k) => (
+        <g key={x} className="dp-sway" style={{ animationDelay: `${k * 0.4}s` }}>
+          <path d={`M${x} 76 C${x} 60 ${x - 2} 48 ${x} 36`} stroke="#2E7D4F" strokeWidth="3" fill="none" />
+          <path d={`M${x} 60 C${x - 12} 54 ${x - 14} 46 ${x - 12} 40 C${x - 6} 46 ${x - 2} 52 ${x} 60Z`} fill="#3DA066" />
+          <path d={`M${x - 8} 26 C${x - 8} 38 ${x + 8} 38 ${x + 8} 26 L${x + 5} 18 L${x + 2} 25 L${x} 15 L${x - 2} 25 L${x - 5} 18 Z`} fill={c} />
+        </g>
+      ))}
+    </svg>
+  );
+  if (id === 'mustaqillik') return (
+    <svg viewBox="0 0 80 80" width={size} height={size} className={className} aria-hidden="true">
+      <g className="dp-sway">
+        <rect x="12" y="10" width="3" height="66" rx="1.5" fill="#8E5F16" />
+        <rect x="15" y="12" width="52" height="11" fill="#1E8FC8" />
+        <rect x="15" y="23" width="52" height="2" fill="#C8302E" />
+        <rect x="15" y="25" width="52" height="11" fill="#FFFFFF" />
+        <rect x="15" y="36" width="52" height="2" fill="#C8302E" />
+        <rect x="15" y="38" width="52" height="11" fill="#2E9E4A" />
+      </g>
+      <g fill="#F4EEE2" stroke="#C9B48A" strokeWidth="1"><circle cx="58" cy="64" r="7" /><circle cx="66" cy="60" r="6" /><circle cx="62" cy="54" r="6" /></g>
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 80 80" width={size} height={size} className={className} aria-hidden="true">
+      <path d="M10 58 L40 50 L70 58 L70 66 L40 58 L10 66 Z" fill="#1D336C" />
+      <path d="M14 56 L40 49 L40 56 L14 63Z" fill="#F4EEE2" /><path d="M66 56 L40 49 L40 56 L66 63Z" fill="#F8EDCF" />
+      <g className="dp-sway">
+        <path d="M40 48 C40 36 41 26 44 18" stroke="#2E7D4F" strokeWidth="2.5" fill="none" />
+        {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="44" cy="11" rx="4" ry="7" fill="#DC4A5C" transform={`rotate(${a} 44 17)`} />)}
+        <circle cx="44" cy="17" r="3.5" fill="#E8C673" />
+      </g>
+    </svg>
+  );
+}
+
+/** Bayram tasmasi — bosh sahifa va landing tepasida, yopib qo‘yish mumkin */
+function HolidayRibbon({ className = '' }) {
+  const [h, hide] = useHoliday();
+  if (!h) return null;
+  return (
+    <div className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-r ${h.bg} text-white shadow-[0_18px_36px_-24px_rgba(27,36,64,.7)] ${className}`}>
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {Array.from({ length: 16 }, (_, k) => (
+          <span key={k} className="dp-fall absolute top-0 block h-2.5 w-2 rounded-full"
+            style={{ left: `${(k * 61) % 100}%`, background: h.fall[k % h.fall.length], '--fx': `${(k % 2 ? -1 : 1) * (10 + (k * 7) % 30)}px`, '--fd': `${5 + (k % 5)}s`, '--fdl': `${(k * 0.45) % 5}s` }} />
+        ))}
+      </div>
+      <div className="relative flex items-center gap-4 px-5 py-4 md:px-7">
+        <HolidayDeco id={h.id} size={64} className="shrink-0 drop-shadow" />
+        <div className="min-w-0 flex-1">
+          <div className="text-2xl font-black leading-tight md:text-3xl">{h.title}</div>
+          <p className="mt-0.5 text-base font-semibold text-white/90">{h.text}</p>
+        </div>
+        <button type="button" onClick={hide} aria-label="Bayram tasmasini yopish" className="shrink-0 rounded-xl bg-white/15 p-2 ring-1 ring-white/30 hover:bg-white/25"><X size={20} /></button>
+      </div>
+    </div>
   );
 }
 
@@ -25613,7 +25768,7 @@ function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onB
             <div ref={menuRef} className="relative">
               <button type="button" onClick={() => setMenu((v) => !v)} aria-haspopup="menu" aria-expanded={menu}
                 className={`flex h-11 items-center gap-2 rounded-xl border bg-white pl-1.5 pr-2 text-left transition hover:border-amber-400 ${menu ? 'border-amber-400' : 'border-line'}`}>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400 text-sm font-black text-ink">{initials(teacher.name)}</span>
+                <DoppiIcon size={34} className="shrink-0" />
                 <span className="hidden max-w-[11rem] leading-tight md:block">
                   <span className="block truncate text-sm font-extrabold text-ink">{teacher.name}</span>
                   {ex ? <span className={`block truncate text-xs font-bold ${exCls}`}>Obuna: {ex.text}</span> : <span className="block truncate text-xs text-slate-500">{teacher.school}</span>}
@@ -26563,6 +26718,7 @@ function LoginScreen({ onLogin, onGuest }) {
         <div className="pointer-events-none absolute -right-48 -top-10 hidden h-[720px] w-[720px] opacity-90 lg:block"><Hero3D className="h-full w-full" /></div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-8 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-20 lg:pt-14">
           <div className="min-w-0">
+            <HolidayRibbon className="mb-4" />
             <div className="mb-2"><NewsTicker onOpen={() => go('yangiliklar')} /></div>
             <h1 className="mt-6 text-[2.7rem] font-black leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-[4.6rem]">
               Butun dars —<br />
@@ -28850,7 +29006,8 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-      {/* Bosh panel: jonli shader fon */}
+      <HolidayRibbon className="mb-5" />
+      {/* Bosh panel */}
       <div className="dp-banner rounded-[2rem]">
         <Rosette size={300} color="#E8C673" inner="#7FCFC4" className="dp-spin-slow pointer-events-none absolute -bottom-36 -left-24" opacity={0.3} />
         <div className="relative grid items-center gap-6 p-5 pb-8 md:px-10 md:py-8 md:pb-10 lg:grid-cols-[1.4fr_1fr]">
@@ -28911,7 +29068,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {recent.length === 0 && books.length > 0 && (
-            <section className="dp-sticker dp-stitch relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
+            <section className="dp-sticker relative overflow-hidden rounded-[1.75rem] bg-white p-5 md:p-6">
               <h2 className="flex items-center gap-2 text-2xl font-black text-ink"><Rocket size={24} className="text-anor-500" /> Birinchi darsni boshlang</h2>
               <p className="mt-1 text-base font-semibold text-slate-500">Ochilgan darslaringiz shu yerda «Davom ettirish» ro‘yxati bo‘lib turadi.</p>
               <ol className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -29026,7 +29183,7 @@ function HomeScreen({ teacher, allowed = [], access = {}, onStart, schoolClasses
           </section>
 
 
-          <section className="dp-stitch relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
+          <section className="relative overflow-hidden rounded-[1.75rem] bg-amber-100 p-5 ring-1 ring-amber-200">
             <div className="flex items-start justify-between gap-2">
               <h2 className="flex items-center gap-2 text-lg font-black text-ink"><Lightbulb size={22} className="shrink-0 text-amber-600" /> Kun maslahati: {tip[0]}</h2>
               <div className="flex shrink-0 gap-1">
@@ -33940,13 +34097,14 @@ function ResultModal({ teams, onReplay, onOtherGame, onTopics, saveState }) {
   const sorted = [...teams].map((t, i) => ({ ...t, i })).sort((a, b) => b.score - a.score);
   const top = sorted[0];
   const tie = sorted.length > 1 && sorted[1].score === top.score;
-  useEffect(() => { playSound('win'); }, []);
   return (
     <Modal>
       <Confetti />
-      <div className="text-center">
-        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-amber-100 text-amber-500">
-          <Trophy size={56} />
+      <KarnaySurnay />
+      <div className="relative text-center">
+        <div className="dp-seal-in relative mx-auto h-28 w-28">
+          <NonMuhri size={112} label="Barakalla muhri" />
+          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-anor-500 px-3 py-0.5 text-sm font-black text-white shadow">{top.score > 0 ? 'Barakalla!' : 'Yaxshi urinish!'}</span>
         </div>
         <h2 className="mt-4 text-4xl font-extrabold text-blue-950">O‘yin tugadi!</h2>
         <p className="mt-2 text-2xl font-bold text-blue-600">
