@@ -7,6 +7,7 @@
    Props: { topic, grade, award(ball), nextTurn(), onFinish(), teamName, kit: { PrimaryButton, FeedbackBadge, playSound } }
    ============================================================ */
 import { useMemo, useState } from 'react';
+import { GAPLAB_BANK_EXTRA } from './gaplab-bank';
 import { Blocks, Paintbrush, Shuffle, RotateCcw, Check, ArrowRight, Lightbulb, Sparkles, Undo2 } from 'lucide-react';
 
 /* ---------- Gap bo‘laklari ---------- */
@@ -50,7 +51,7 @@ const BANK = [
   [2, 'Biz/E dam_olish_uchun/Hm tog‘ga/Ho bordik/K'],
   [2, 'Charchaganidan/Hs bola/E tez/Hh uxlab_qoldi/K'],
   [2, 'Ustoz/E darsni/T qiziqarli/Hh o‘tdi/K'],
-  [2, 'Do‘stimning/A akasi/E tajribali/A shifokor/K?kim?'],
+  [2, 'Do‘stimning/A akasi/E shifoxonada/Ho ishlaydi/K'],
   [2, 'Bu/A?qaysi? yil/Hp maktabimizda/Ho yangi/A sport_zali/E ochildi/K?nima_qilindi?'],
   [2, 'Har_bir/A?qaysi? o‘quvchi/E uch_ta/A kitob/T o‘qidi/K'],
   [2, 'Oqshom/Hp osmonda/Ho yorqin/A yulduzlar/E paydo_bo‘ldi/K?nima_bo‘ldi?'],
@@ -80,29 +81,53 @@ const ROLE_RE = /^(.+)\/(E|K|T|A|H[pohsmq]?)(\*)?(?:>(\d+))?(?:\?(.+))?$/;
 
 function kesimQ(w) {
   const s = w.replace(/_/g, ' ').toLowerCase();
+  if (/(moqda|ishmoqda)$/.test(s)) return /ishmoqda$/.test(s) ? 'nima qilishmoqda?' : 'nima qilmoqda?';
+  if (/yapmiz$/.test(s)) return 'nima qilyapmiz?';
+  if (/(a|y)miz$/.test(s)) return 'nima qilamiz?';
+  if (/(a|y)man$/.test(s)) return 'nima qilaman?';
+  if (/madi$/.test(s)) return 'nima qilmadi?';
+  if (/(gan|kan|qan)$/.test(s)) return 'nima qilgan?';
+  if (/ardi$/.test(s)) return 'nima qilardi?';
   if (/dik$/.test(s)) return 'nima qildik?';
   if (/dim$/.test(s)) return 'nima qildim?';
-  if (/(ishdi|dilar)$/.test(s)) return 'nima qilishdi?';
+  if (/dilar$/.test(s)) return 'nima qilishdi?';
   if (/ishadi$/.test(s)) return 'nima qilishadi?';
   if (/yapti$/.test(s)) return 'nima qilyapti?';
   if (/(adi|ydi)$/.test(s)) return 'nima qiladi?';
   return 'nima qildi?';
 }
-function ownQ(role, sub, w) {
+/* Shaxs bildiruvchi so‘zlar — so‘roq «kim?», qolganlari «nima?» */
+const PERSON_WORDS = new Set(['u', 'men', 'sen', 'biz', 'siz', 'ular', 'hamma', 'menga', 'senga', 'unga', 'bizga', 'sizga', 'ularga', 'meni', 'seni', 'uni', 'bizni', 'sizni', 'ularni', 'mendan', 'sendan', 'undan', 'bizdan', 'ulardan', 'o‘ziga', 'o‘zini', 'hammani', 'barcha']);
+const PERSON_STEMS = ['o‘quvchi', 'bola', 'ona', 'oyi', 'ota', 'dad', 'do‘st', 'ustoz', 'o‘qituvchi', 'mehmon', 'odam', 'aka', 'uka', 'opa', 'singl', 'buvi', 'bobo', 'raqib', 'sayyoh', 'talaba', 'yozuvchi', 'shifokor', 'bemor', 'qiz', 'o‘g‘il', 'inson', 'sinfdosh', 'kitobxon', 'tomoshabin', 'aktyor', 'haydovchi', 'dehqon', 'usta', 'bog‘bon', 'sportchi', 'futbolchi', 'olim', 'jurnalist', 'ishchi', 'hakam', 'muhandis', 'rassom', 'shoir', 'oshpaz', 'nonvoy', 'cho‘pon', 'qo‘shni', 'yigit', 'keksa', 'bitiruvchi', 'direktor', 'kutubxonachi', 'navbatchi', 'pochtachi', 'duradgor', 'hamshira', 'quruvchi', 'mutaxassis', 'homiy', 'tadqiqotchi', 'ixtirochi', 'dasturchi', 'professor', 'chavandoz', 'kurashchi', 'bokschi', 'shaxmatchi', 'ekolog', 'yong‘inchi', 'o‘rmonchi', 'fuqaro', 'murabbiy', 'mehnatkash', 'rahbar', 'ota-ona', 'yosh', 'ayol', 'ahl', 'erkak', 'chaqaloq'];
+const NOT_PERSON = /^(ona (til|yurt|tabiat|qishlog)|ota-bobolarimizdan qolgan|yoshlik|bolalik|qizil|oilaviy|xalqaro|usta(xona)|olim(piada))/;
+function isPerson(w, proper, role) {
+  const s = w.toLowerCase();
+  const first = s.split(' ')[0];
+  if (proper) return role === 'E';
+  if (NOT_PERSON.test(s)) return false;
+  if (PERSON_WORDS.has(first)) return true;
+  return PERSON_STEMS.some((st) => first.startsWith(st));
+}
+
+function ownQ(role, sub, w, proper) {
   const s = w.replace(/_/g, ' ').toLowerCase();
-  if (role === 'E') return 'kim? nima?';
+  const who = isPerson(s, proper, role);
+  if (role === 'E') return who ? 'kim?' : 'nima?';
   if (role === 'K') return kesimQ(w);
   if (role === 'T') {
-    if (/ bilan$/.test(s)) return 'nima bilan?';
-    if (/ haqida$/.test(s)) return 'nima haqida?';
-    if (/n[i]$/.test(s)) return 'kimni? nimani?';
-    if (/(ga|ka|qa)$/.test(s)) return 'kimga? nimaga?';
-    if (/dan$/.test(s)) return 'kimdan? nimadan?';
-    return 'nima?';
+    const k = who ? 'kim' : 'nima';
+    if (/ bilan$/.test(s)) return `${k} bilan?`;
+    if (/ haqida$/.test(s)) return `${k} haqida?`;
+    if (/ uchun$/.test(s)) return `${k} uchun?`;
+    if (/ orqali$/.test(s)) return `${k} orqali?`;
+    if (/ni$/.test(s)) return `${k}ni?`;
+    if (/(ga|ka|qa)$/.test(s)) return `${k}ga?`;
+    if (/dan$/.test(s)) return `${k}dan?`;
+    return `${k}?`;
   }
   if (role === 'A') {
-    if (/ning$/.test(s)) return 'kimning? nimaning?';
-    if (/^(bir|ikki|uch|to‘rt|besh|olti|yetti|sakkiz|to‘qqiz|o‘n)( ta)?$/.test(s)) return /ta$/.test(s) ? 'nechta?' : 'necha?';
+    if (/ning$/.test(s)) return who || /^(mening|sening|uning|bizning|sizning|ularning|o‘zining)$/.test(s) ? 'kimning?' : 'nimaning?';
+    if (/^(bir|ikki|uch|to‘rt|besh|olti|yetti|sakkiz|to‘qqiz|o‘n|yigirma|o‘ttiz|qirq|ellik|yuz)( ?ta)?$/.test(s)) return /ta$/.test(s) ? 'nechta?' : 'necha?';
     return 'qanday?';
   }
   if (role === 'H') {
@@ -134,11 +159,21 @@ export function parseSentence(src) {
       else if (t.role === 'A') { head = raw.findIndex((x, j) => j > t.i && x.role !== 'A'); if (head < 0) head = k; }
       else head = k;
     }
-    return { ...t, head, q: t.q || ownQ(t.role, t.sub, t.w) };
+    return { ...t, head, q: t.q || ownQ(t.role, t.sub, t.w, t.proper) };
+  }).map((t, _, all) => {
+    // Ko‘plikdagi ega + «-shdi» kesim → «nima qilishdi?» (yakka egada «ergashdi», «yaqinlashdi» — «nima qildi?»)
+    if (t.role !== 'K' || t.q !== 'nima qildi?' || !/shdi$/.test(t.w)) return t;
+    const ega = all.find((x) => x.role === 'E');
+    const many = !ega || /lar(i|im|imiz|ingiz)?$/.test(ega.w) || /^(biz|ular)$/.test(ega.w);
+    return many ? { ...t, q: 'nima qilishdi?' } : t;
   });
 }
 
-export const GAPLAB_SENTENCES = BANK.map(([lv, src], id) => ({ id, lv, src, tokens: parseSentence(src) }));
+const ALL_BANK = (() => {
+  const seen = new Set();
+  return [...BANK, ...GAPLAB_BANK_EXTRA].filter(([, src]) => { const k = src.replace(/\/[^ ]+/g, '').toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+})();
+export const GAPLAB_SENTENCES = ALL_BANK.map(([lv, src], id) => ({ id, lv, src, tokens: parseSentence(src) }));
 
 /** Bloklar tartibi to‘g‘rimi? Qoida: har bir bo‘lak o‘zi bog‘langan so‘zdan oldin turadi
     va uning «oilasi» (bog‘langan so‘zlari) uzilmaydi. Ega, to‘ldiruvchi, hol o‘rni erkin — kesim oxirida. */
