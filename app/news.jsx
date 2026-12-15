@@ -21,6 +21,12 @@ export const NEWS_CHANNEL = 'dars_play';
 export const NEWS_CHANNEL_URL = `https://t.me/${NEWS_CHANNEL}`;
 
 export const SITE_NEWS = [
+  { id: 'tanlash-12', date: '2026-12-15', cat: 'imkoniyat', top: true,
+    title: 'O‘quvchi tanlashda 3 ta yangi usul',
+    text: '«Omad avtomati» — dastakni torting, baraban ismlar bo‘ylab aylanib to‘xtaydi, ikki yulduz chiqsa — jekpot! «Sharlar» — ismli sharlar osmonda suzadi, nishon bittasini yoradi. «Yong‘oq tushadi» — yong‘oq mixlar orasidan sakrab, ismli uyachaga tushadi. Endi jami 12 ta usul.' },
+  { id: 'davomat', date: '2026-12-15', cat: 'imkoniyat',
+    title: 'Davomat: bugun kim yo‘q?',
+    text: 'Mavzular sahifasidagi «Davomat» tugmasi bilan kelmaganlarni belgilang — ular shu kuni baraban, kartalar, partalar va jamoalarga tushmaydi. Sarlavhadagi kichik tugmalar ham bitta «Asboblar» menyusiga yig‘ildi.' },
   { id: 'ot5-120', date: '2026-12-14', cat: 'dars', subj: 'ona-tili', grades: [5],
     title: 'Ona tili 5-sinf — 136 dars, yil to‘liq',
     text: '5-sinf Ona tili kursi yakunlandi: 61–136-darslar qo‘shildi — «Milliy qadriyatlar», «San’at», «Bolalar o‘yinlari», «Orzu va imkon», «Kitob – bilim bulog‘i» bo‘limlari, BSB va CHSB darslari tahlili bilan.' },
