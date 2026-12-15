@@ -22,7 +22,7 @@ import {
   ListOrdered, Shapes, Scale, Palette, Type, SpellCheck2, Projector, PhoneOff, Presentation, MousePointerClick, MousePointer2, Orbit, GalleryHorizontalEnd, Triangle, StickyNote, Stamp, ImagePlus, Clock, Hourglass, PaintBucket, Move, Ear, MicOff, ChevronsRight, Cloud, CloudOff,
   Highlighter, Wand2, MoveUpRight, Square, Circle, Eraser, Undo2, Redo2, FilePlus2, Download,
   Quote, Mail, Pause, Headphones, ExternalLink, Video, Signpost, Grid3x3, GitFork, Hexagon, Rows3, Waypoints,
-  Bell,
+  Bell, HandHeart,
 } from 'lucide-react';
 import { ShaderBackdrop, ClickSparks, ShinyText, Tilt3D, Hero3D } from './fx';
 import { SITE_NEWS, NewsBoard, NewsTicker, NewsCard, NewsModal, useNewsSeen, newsAgo, NEWS_CHANNEL_URL, NEWS_CHANNEL } from './news';
@@ -741,7 +741,7 @@ function karnaySurnay(ctx) {
 const SAMPLES = {
   correct: { vol: 0.8 }, wrong: { vol: 0.7 }, tick: { vol: 0.55, jitter: 0.08 }, flip: { vol: 0.8, jitter: 0.06 },
   boom: { vol: 0.75 }, bell: { vol: 0.7 }, gift: { vol: 0.75 }, win: { vol: 0.8 },
-  pop: { vol: 0.8, jitter: 0.1 }, karnay: { vol: 0.9 }, peg: { vol: 0.7, jitter: 0.15 }, coin: { vol: 0.7 }, dice: { vol: 0.8 },
+  pop: { vol: 0.8, jitter: 0.1 }, karnay: { vol: 0.9 }, chapak: { vol: 0.85 }, peg: { vol: 0.7, jitter: 0.15 }, coin: { vol: 0.7 }, dice: { vol: 0.8 },
 };
 const sampleBuf = {};
 let samplesLoading = false;
@@ -777,6 +777,7 @@ const SOUNDS = {
   /* Karnay-surnay (2026-12-15): nog‘ora/doira zarbi + karnayning ikki «bo‘kirishi» + surnay kuyi */
   karnay: (c) => karnaySurnay(c),
   pop: (c) => { tone(c, 520, 0, 0.08, 'sine', 0.2, 1400); },
+  chapak: (c) => { for (let k = 0; k < 40; k++) drumHit(c, Math.random() * 2.2, false, 0.08 + Math.random() * 0.08); },
   peg: (c) => tone(c, 900 + Math.random() * 300, 0, 0.04, 'triangle', 0.06),
   coin: (c) => { tone(c, 988, 0, 0.08, 'square', 0.06); tone(c, 1319, 0.08, 0.25, 'square', 0.06); },
   dice: (c) => { [0, 0.07, 0.15, 0.26].forEach((t) => tone(c, 300 + Math.random() * 200, t, 0.05, 'triangle', 0.08)); },
@@ -2757,6 +2758,7 @@ function ToolsMenu({ sound, bigCur, noise, isFs, toggleFs, onHelp }) {
           <Row icon={Ear} label="Sinf tinchligi" hint="Mikrofon shovqinni o‘lchaydi" on={noise} onClick={() => setNoiseOpen(!noise)} tone="text-firuza-700" />
           <Row icon={isFs ? Minimize : Maximize} label={isFs ? 'To‘liq ekrandan chiqish' : 'To‘liq ekran'} hint="Proyektor uchun" onClick={() => { setOpen(false); toggleFs?.(); }} />
           <Row icon={MousePointer2} label="Katta kursor" hint="Proyektorda sichqoncha yaxshi ko‘rinadi" on={bigCur} onClick={() => setBigCursor(!bigCur)} />
+          <Row icon={HandHeart} label="Chapak" hint="Butun sinf olqishi — o‘quvchini rag‘batlang" onClick={() => { if (!soundOn) setSoundOn(true); playSound('chapak'); }} tone="text-anor-600" />
           <Row icon={sound ? Volume2 : VolumeX} label="Ovoz" hint={sound ? 'O‘yin ovozlari yoqilgan' : 'Ovozlar o‘chirilgan'} on={sound} onClick={() => setSoundOn(!sound)} aria={sound ? 'Ovozni o‘chirish' : 'Ovozni yoqish'} />
           <div className="my-1 border-t border-line" />
           <div className="px-3 pb-1 pt-1.5 text-xs font-black uppercase tracking-widest text-slate-400">Alifbo</div>
@@ -5934,7 +5936,7 @@ function StarsCeremony({ loadSchoolResults, schoolClasses, school, initialMode =
   useEffect(() => {
     setShown(0);
     if (!stars) return undefined;
-    const ts = [setTimeout(() => setShown(1), 500), setTimeout(() => setShown(2), 1300), setTimeout(() => { setShown(3); playSound('win'); }, 2200)];
+    const ts = [setTimeout(() => setShown(1), 500), setTimeout(() => setShown(2), 1300), setTimeout(() => { setShown(3); playSound('win'); }, 2200), setTimeout(() => playSound('chapak'), 2900)];
     return () => ts.forEach(clearTimeout);
   }, [stars]);
   useEffect(() => {

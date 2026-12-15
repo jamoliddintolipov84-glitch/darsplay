@@ -20,3 +20,6 @@ karnay.mp3 — Dars play uchun yig‘ilgan:
   (VCSL, https://github.com/sgossner/VCSL), CC0 1.0;
   karnay va surnay ovozi — kompyuterda modellashtirilgan (Dars play, CC0).
 Fayl yuklanmasa, karnay-surnay brauzerda sintez qilinadi.
+
+chapak.mp3 — VCSL (CC0) haqiqiy qarsak yozuvlaridan ~26 kishilik olqish qilib yig‘ilgan
+  (scripts/render_chapak.py).
