@@ -15,4 +15,8 @@ gift.mp3 — jingles_STEEL05          win.mp3 — jingles_STEEL07
 dice.mp3 — dice-throw-1             peg.mp3 — impactWood_light_002
 coin.mp3 — coin collect
 
-Karnay-surnay ovozi brauzerda sintez qilinadi (fayl yo‘q).
+karnay.mp3 — Dars play uchun yig‘ilgan:
+  doira, nog‘ora, doira zangi va qarsaklar — haqiqiy yozuvlar, Versilian Community Sample Library
+  (VCSL, https://github.com/sgossner/VCSL), CC0 1.0;
+  karnay va surnay ovozi — kompyuterda modellashtirilgan (Dars play, CC0).
+Fayl yuklanmasa, karnay-surnay brauzerda sintez qilinadi.

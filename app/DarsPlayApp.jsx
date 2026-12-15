@@ -741,7 +741,7 @@ function karnaySurnay(ctx) {
 const SAMPLES = {
   correct: { vol: 0.8 }, wrong: { vol: 0.7 }, tick: { vol: 0.55, jitter: 0.08 }, flip: { vol: 0.8, jitter: 0.06 },
   boom: { vol: 0.75 }, bell: { vol: 0.7 }, gift: { vol: 0.75 }, win: { vol: 0.8 },
-  pop: { vol: 0.8, jitter: 0.1 }, peg: { vol: 0.7, jitter: 0.15 }, coin: { vol: 0.7 }, dice: { vol: 0.8 },
+  pop: { vol: 0.8, jitter: 0.1 }, karnay: { vol: 0.9 }, peg: { vol: 0.7, jitter: 0.15 }, coin: { vol: 0.7 }, dice: { vol: 0.8 },
 };
 const sampleBuf = {};
 let samplesLoading = false;
