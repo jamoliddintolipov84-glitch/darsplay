@@ -14,7 +14,7 @@ import {
   Newspaper, Play, LogOut, Send, ArrowLeft, ArrowRight, ChevronRight, ChevronLeft, BookOpen,
   Calculator, Globe, Languages, Landmark, Leaf, Atom, FlaskConical, Monitor, PenLine,
   MessageSquare, Shuffle, Brain, ListChecks, Target, MessageCircleQuestion, Sparkles,
-  SlidersHorizontal, Camera, List, Disc3, PlusCircle, Users, User, Trophy, Timer, RotateCcw, Check, X,
+  SlidersHorizontal, Gem, Crosshair, Nut, Camera, List, Disc3, PlusCircle, Users, User, Trophy, Timer, RotateCcw, Check, X,
   Maximize, Minimize, GraduationCap, School, Lightbulb, Eye, Lock, CheckCircle2, Plus,
   Minus, Loader2, UserCheck, KeyRound, ShieldCheck, Copy, EyeOff, Search, UserPlus, Pencil, Building2, LogIn, RefreshCw, Settings, ChevronDown, LayoutGrid, CameraOff, Trash2, Save, Ruler, Bomb, Gift, Repeat, Zap,
   ThumbsUp, ThumbsDown, Puzzle, Heart, Crown, Rocket, Flag, Dices, SpellCheck,
@@ -602,6 +602,9 @@ const PICKERS = [
   { id: 'lottery', name: 'Lotereya', desc: 'Sharlar barabanda aralashadi, bittasi chiqib keladi', icon: Dices, grad: 'from-anor-500 to-amber-600', fresh: true },
   { id: 'bek', name: 'Bek sakraydi', desc: 'Sinf maskoti ismlar ustida sakrab, bittasida to‘xtaydi', icon: Star, grad: 'from-amber-400 to-anor-500', fresh: true },
   { id: 'seats', name: 'Partalar', desc: 'Sinf xaritasi: tanlangan o‘quvchining partasi yonadi • qatorlar bo‘yicha jamoa', icon: Grid3x3, grad: 'from-amber-600 to-amber-800', fresh: true },
+  { id: 'slot', name: 'Omad avtomati', desc: 'Dastakni torting — baraban ismlar bo‘ylab aylanib, bittasida to‘xtaydi', icon: Gem, grad: 'from-anor-500 to-anor-600', fresh: true },
+  { id: 'balloons', name: 'Sharlar', desc: 'Ismli sharlar osmonda suzadi — nishon bittasini yoradi', icon: Crosshair, grad: 'from-firuza-500 to-blue-700', fresh: true },
+  { id: 'plinko', name: 'Yong‘oq tushadi', desc: 'Yong‘oq mixlar orasidan sakrab, ismli uyachaga tushadi', icon: Nut, grad: 'from-amber-500 to-amber-700', fresh: true },
 ];
 
 const TEAM_STYLES = [
@@ -8894,6 +8897,259 @@ function LotteryPicker({ students, onPicked }) {
   );
 }
 
+/* ============================================================
+   Yangi tanlash usullari (2026-12-15): Omad avtomati, Sharlar, Yong‘oq tushadi
+   ============================================================ */
+
+/* Omad avtomati: o‘rtadagi baraban ismlar bo‘ylab aylanadi, yon barabanlar «omad» belgilarini aylantiradi */
+const SLOT_ICONS = ['⭐', '🍇', '🍉', '🌙', '🍎', '🔔', '💎', '🍒'];
+const SLOT_H = 96;
+function SlotPicker({ students, onPicked }) {
+  const P = usePickPool(students);
+  const [phase, setPhase] = useState('idle');
+  const [chosen, setChosen] = useState(null);
+  const [strip, setStrip] = useState([]);
+  const [pos, setPos] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [side, setSide] = useState([0, 3]);
+  const [lever, setLever] = useState(false);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => { if (phase === 'idle') { setStrip(P.pool.length ? [...P.pool] : []); setPos(0); setDur(0); } }, [P.pool.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reset = () => { setChosen(null); setPhase('idle'); setDur(0); setPos(0); setStrip([...P.pool]); };
+  const start = () => {
+    if (phase === 'spin' || !P.pool.length) return;
+    setChosen(null); setPhase('spin'); setLever(true);
+    timers.current.push(setTimeout(() => setLever(false), 450));
+    const N = P.pool.length;
+    const win = Math.floor(Math.random() * N);
+    const loops = Math.max(4, Math.ceil(36 / N));
+    const base = shuffle(P.pool.filter((_, i) => i !== win));
+    const seq = [];
+    for (let l = 0; l < loops; l++) seq.push(...shuffle(P.pool));
+    seq.push(...base.slice(0, 2), P.pool[win], ...base.slice(2, 4));
+    const target = seq.length - 3;
+    setStrip(seq); setDur(0); setPos(0);
+    requestAnimationFrame(() => requestAnimationFrame(() => { setDur(3600); setPos(target); }));
+    let t = 0;
+    for (let k = 0; k < 26; k++) { t += 40 + k * k * 0.32; timers.current.push(setTimeout(() => playSound('tick'), t)); }
+    const jackpot = Math.random() < 0.5;
+    timers.current.push(setTimeout(() => setSide([Math.floor(Math.random() * 8), Math.floor(Math.random() * 8)]), 1500));
+    timers.current.push(setTimeout(() => setSide(jackpot ? [0, 0] : [Math.floor(Math.random() * 8), Math.floor(Math.random() * 8)]), 3000));
+    timers.current.push(setTimeout(() => { const name = P.pool[win]; setChosen(name); setPhase('done'); onPicked && onPicked(name); }, 3750));
+  };
+  const again = () => { if (P.noRepeat && chosen) P.markUsed(chosen); setChosen(null); setPhase('idle'); timers.current.push(setTimeout(start, 140)); };
+  const Side = ({ k }) => (
+    <div className="flex h-[96px] w-20 items-center justify-center rounded-xl bg-white text-5xl shadow-inner ring-2 ring-amber-700/40">
+      <span key={`${k}-${side[k]}-${phase}`} className={phase === 'spin' ? 'dp-slot-blur' : 'dp-pop'}>{SLOT_ICONS[side[k] % SLOT_ICONS.length]}</span>
+    </div>
+  );
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="relative mx-auto w-full max-w-[640px]">
+        <div className="relative rounded-[2.5rem] bg-gradient-to-b from-anor-500 to-anor-600 p-5 pt-3 shadow-[0_30px_60px_-25px_rgba(0,0,0,.7),inset_0_2px_0_rgba(255,255,255,.3)] ring-4 ring-amber-300">
+          <div className="mb-3 flex items-center justify-center gap-2">
+            {Array.from({ length: 9 }, (_, i) => <span key={i} className={`h-3 w-3 rounded-full ${phase === 'spin' ? (i % 2 ? 'dp-bulb-a' : 'dp-bulb-b') : ''} bg-amber-200 shadow-[0_0_10px_rgba(253,224,71,.9)]`} />)}
+          </div>
+          <div className="mb-3 text-center text-2xl font-black tracking-widest text-amber-200 drop-shadow">OMAD AVTOMATI</div>
+          <div className="flex items-center gap-3 rounded-[1.75rem] bg-ink/90 p-3 ring-4 ring-amber-400/80">
+            <Side k={0} />
+            <div className="relative h-[96px] flex-1 overflow-hidden rounded-xl bg-white shadow-inner ring-2 ring-amber-700/40">
+              <div style={{ transform: `translateY(${-pos * SLOT_H}px)`, transition: dur ? `transform ${dur}ms cubic-bezier(.12,.72,.18,1)` : 'none' }}>
+                {strip.map((n, i) => (
+                  <div key={i} className={`flex h-[96px] items-center justify-center px-3 text-center text-3xl font-black md:text-4xl ${phase === 'done' && i === pos ? 'text-anor-600' : 'text-ink'}`}>
+                    <span className="truncate">{seatShort(n)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-black/25 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-black/25 to-transparent" />
+            </div>
+            <Side k={1} />
+          </div>
+          {phase === 'done' && side[0] === 0 && side[1] === 0 && <div className="dp-pop mt-3 text-center text-xl font-black text-amber-200">⭐ JEKPOT! ⭐ Ikki yulduz — bonus savol!</div>}
+          <div className="mt-4 flex justify-center"><div className="h-4 w-40 rounded-full bg-ink/60 ring-2 ring-amber-300/60" /></div>
+        </div>
+        <button type="button" onClick={start} disabled={phase === 'spin' || !P.pool.length} aria-label="Dastakni tortish"
+          className="absolute -right-3 top-16 hidden h-48 w-10 origin-bottom md:block">
+          <span className={`absolute bottom-0 left-1/2 h-40 w-3 -translate-x-1/2 rounded-full bg-gradient-to-b from-slate-200 to-slate-500 transition-transform duration-300 ${lever ? 'scale-y-50' : ''}`} style={{ transformOrigin: 'bottom' }} />
+          <span className={`absolute left-1/2 h-10 w-10 -translate-x-1/2 rounded-full bg-anor-500 ring-4 ring-amber-300 transition-all duration-300 ${lever ? 'top-[5.5rem]' : 'top-0'}`} />
+        </button>
+      </div>
+      <PickSide P={P} label="Avtomatda" btnIcon={Gem} btnText={phase === 'spin' ? 'Aylanmoqda…' : 'Dastakni tortish'} busy={phase === 'spin'}
+        onStart={start} chosen={chosen} onAgain={again} onReset={reset} />
+    </div>
+  );
+}
+
+/* Sharlar: ismli sharlar osmonda suzadi, nishon ular ustida yuradi va bittasini yoradi */
+const BALLOON_COLORS = ['#C4503F', '#2A9D8F', '#DCAE4A', '#3D60B0', '#B3507E', '#E08A3C', '#1E7A6E', '#775C9E'];
+function BalloonPicker({ students, onPicked }) {
+  const P = usePickPool(students);
+  const [phase, setPhase] = useState('idle');
+  const [chosen, setChosen] = useState(null);
+  const [aim, setAim] = useState(-1);
+  const [popped, setPopped] = useState(-1);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const list = P.pool.slice(0, 30);
+  const layout = useMemo(() => {
+    const n = list.length; const cols = n <= 8 ? 4 : n <= 15 ? 5 : 6; const rows = Math.ceil(n / cols);
+    return list.map((name, i) => {
+      const c = i % cols; const r = Math.floor(i / cols);
+      return { name, x: ((c + 0.5) / cols) * 100 + (r % 2 ? 4 : -4) + (Math.random() - 0.5) * 3, y: ((r + 0.5) / rows) * 82 + 4 + (Math.random() - 0.5) * 4, d: (i * 0.37) % 3, col: BALLOON_COLORS[i % BALLOON_COLORS.length] };
+    });
+  }, [list.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reset = () => { setChosen(null); setPhase('idle'); setAim(-1); setPopped(-1); };
+  const start = () => {
+    if (phase === 'aim' || !list.length) return;
+    reset(); setPhase('aim');
+    const win = Math.floor(Math.random() * list.length);
+    let t = 0; const steps = 18;
+    for (let k = 0; k < steps; k++) {
+      t += 110 + k * k * 2.2;
+      const last = k === steps - 1;
+      const idx = last ? win : Math.floor(Math.random() * list.length);
+      timers.current.push(setTimeout(() => { setAim(idx); playSound('tick'); }, t));
+    }
+    timers.current.push(setTimeout(() => { setPopped(win); playSound('boom'); }, t + 550));
+    timers.current.push(setTimeout(() => { const name = list[win]; setChosen(name); setPhase('done'); onPicked && onPicked(name); }, t + 1100));
+  };
+  const again = () => { if (P.noRepeat && chosen) P.markUsed(chosen); reset(); timers.current.push(setTimeout(start, 140)); };
+  const a = aim >= 0 ? layout[aim] : null;
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-gradient-to-b from-sky-300 via-sky-200 to-amber-100 ring-4 ring-white/20">
+        <div className="pointer-events-none absolute left-[8%] top-[10%] h-10 w-28 rounded-full bg-white/80 blur-[2px]" />
+        <div className="pointer-events-none absolute right-[12%] top-[22%] h-8 w-20 rounded-full bg-white/70 blur-[2px]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[10%] bg-gradient-to-t from-firuza-600/60 to-transparent" />
+        {layout.map((b, i) => (
+          <div key={b.name} className="absolute" style={{ left: `${b.x}%`, top: `${b.y}%`, transform: 'translate(-50%,-50%)' }}>
+            {popped === i ? (
+              <div className="relative">
+                {Array.from({ length: 12 }, (_, k) => <span key={k} className="dp-burst absolute left-1/2 top-1/2 h-3 w-3 rounded-sm" style={{ background: b.col, '--bx': `${Math.cos(k / 12 * 6.28) * 90}px`, '--by': `${Math.sin(k / 12 * 6.28) * 90}px` }} />)}
+                <span className="dp-pop block whitespace-nowrap rounded-2xl bg-white px-4 py-2 text-2xl font-black text-ink shadow-xl ring-4 ring-amber-300">{seatShort(b.name)}</span>
+              </div>
+            ) : (
+              <div className={`dp-bob flex flex-col items-center transition ${popped >= 0 ? 'opacity-40' : ''}`} style={{ animationDelay: `${-b.d}s` }}>
+                <div className="relative flex h-[4.5rem] w-16 items-center justify-center rounded-[50%_50%_48%_48%] text-center shadow-[inset_-8px_-10px_14px_rgba(0,0,0,.2)]" style={{ background: `radial-gradient(circle at 32% 28%, rgba(255,255,255,.7), transparent 32%), ${b.col}` }}>
+                  <span className="max-w-[3.6rem] truncate px-1 text-xs font-black leading-tight text-white drop-shadow">{personParts(b.name).first}</span>
+                  <span className="absolute -bottom-1.5 left-1/2 h-2 w-2.5 -translate-x-1/2 rotate-45" style={{ background: b.col }} />
+                </div>
+                <svg width="10" height="30" viewBox="0 0 10 30" className="opacity-60"><path d="M5 0 Q0 8 5 15 Q10 22 5 30" stroke="#1B2440" strokeWidth="1.2" fill="none" /></svg>
+              </div>
+            )}
+          </div>
+        ))}
+        {a && popped < 0 && (
+          <div className="pointer-events-none absolute z-10 transition-all duration-150" style={{ left: `${a.x}%`, top: `${a.y}%`, transform: 'translate(-50%,-62%)' }}>
+            <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="34" fill="none" stroke="#C4503F" strokeWidth="4" /><circle cx="46" cy="46" r="6" fill="#C4503F" /><path d="M46 2 V22 M46 70 V90 M2 46 H22 M70 46 H90" stroke="#C4503F" strokeWidth="4" strokeLinecap="round" /></svg>
+          </div>
+        )}
+      </div>
+      <PickSide P={P} label="Osmonda" btnIcon={Crosshair} btnText={phase === 'aim' ? 'Nishonga olinmoqda…' : 'Sharni yorish'} busy={phase === 'aim'}
+        onStart={start} chosen={chosen} onAgain={again} onReset={reset} />
+    </div>
+  );
+}
+
+/* Yong‘oq tushadi (Plinko): yong‘oq mixlar orasidan sakrab tushadi va bitta uyachaga tushadi.
+   Adolatli: ismlar har gal uyachalarga tasodifiy joylanadi. */
+const PLINKO_SLOTS = 8;
+function PlinkoPicker({ students, onPicked }) {
+  const P = usePickPool(students);
+  const [phase, setPhase] = useState('idle');
+  const [chosen, setChosen] = useState(null);
+  const [slots, setSlots] = useState(() => shuffle(P.pool).slice(0, PLINKO_SLOTS));
+  const [hit, setHit] = useState(-1);
+  const cvs = useRef(null);
+  const st = useRef({ raf: 0, ball: null });
+  const W = 640; const H = 520;
+  const pegs = useMemo(() => {
+    const out = []; const rows = 9; const gap = W / (PLINKO_SLOTS + 1);
+    for (let r = 0; r < rows; r++) {
+      const n = r % 2 ? PLINKO_SLOTS : PLINKO_SLOTS + 1; const off = r % 2 ? gap : gap / 2;
+      for (let k = 0; k < n; k++) out.push({ x: off + k * gap, y: 70 + r * 40 });
+    }
+    return out;
+  }, []);
+  useEffect(() => { if (phase === 'idle') setSlots(shuffle(P.pool).slice(0, PLINKO_SLOTS)); }, [P.pool.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const draw = (ball) => {
+    const c = cvs.current; if (!c) return; const g = c.getContext('2d');
+    g.clearRect(0, 0, W, H);
+    pegs.forEach((p) => { g.beginPath(); g.arc(p.x, p.y, 6, 0, 7); g.fillStyle = '#E8C673'; g.fill(); g.beginPath(); g.arc(p.x - 1.5, p.y - 1.5, 2.2, 0, 7); g.fillStyle = '#FFF6D8'; g.fill(); });
+    const sw = W / PLINKO_SLOTS;
+    for (let k = 0; k <= PLINKO_SLOTS; k++) { g.fillStyle = '#E8C673'; g.fillRect(k * sw - 2, H - 92, 4, 92); }
+    if (ball) {
+      g.save(); g.translate(ball.x, ball.y); g.rotate(ball.a);
+      g.beginPath(); g.ellipse(0, 0, 13, 11, 0, 0, 7); g.fillStyle = '#9A6A35'; g.fill();
+      g.strokeStyle = '#6B4522'; g.lineWidth = 2; g.beginPath(); g.moveTo(-10, 0); g.quadraticCurveTo(0, -6, 10, 0); g.stroke();
+      g.beginPath(); g.moveTo(-8, 5); g.quadraticCurveTo(0, 0, 8, 5); g.stroke(); g.restore();
+    }
+  };
+  useEffect(() => { draw(null); return () => cancelAnimationFrame(st.current.raf); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const reset = () => { cancelAnimationFrame(st.current.raf); setChosen(null); setPhase('idle'); setHit(-1); setSlots(shuffle(P.pool).slice(0, PLINKO_SLOTS)); draw(null); };
+  const start = () => {
+    if (phase === 'drop' || !P.pool.length) return;
+    cancelAnimationFrame(st.current.raf);
+    const order = shuffle(P.pool).slice(0, PLINKO_SLOTS);
+    setSlots(order); setChosen(null); setHit(-1); setPhase('drop');
+    const ball = { x: W / 2 + (Math.random() - 0.5) * 60, y: 20, vx: (Math.random() - 0.5) * 1.5, vy: 0, a: 0 };
+    let lastTick = 0;
+    const step = (now) => {
+      for (let s = 0; s < 2; s++) {
+        ball.vy += 0.16; ball.x += ball.vx; ball.y += ball.vy; ball.a += ball.vx * 0.05;
+        if (ball.x < 14) { ball.x = 14; ball.vx = Math.abs(ball.vx) * 0.6; }
+        if (ball.x > W - 14) { ball.x = W - 14; ball.vx = -Math.abs(ball.vx) * 0.6; }
+        pegs.forEach((p) => {
+          const dx = ball.x - p.x; const dy = ball.y - p.y; const d = Math.hypot(dx, dy);
+          if (d < 19 && d > 0) {
+            const nx = dx / d; const ny = dy / d; ball.x = p.x + nx * 19; ball.y = p.y + ny * 19;
+            const dot = ball.vx * nx + ball.vy * ny; ball.vx = (ball.vx - 1.6 * dot * nx) * 0.82 + (Math.random() - 0.5) * 0.8; ball.vy = (ball.vy - 1.6 * dot * ny) * 0.6;
+            if (now - lastTick > 70) { playSound('tick'); lastTick = now; }
+          }
+        });
+        if (ball.y > H - 92) {
+          const sw = W / PLINKO_SLOTS; const k = Math.floor(ball.x / sw); const left = k * sw + 2; const right = (k + 1) * sw - 2;
+          if (ball.x < left + 13) { ball.x = left + 13; ball.vx = Math.abs(ball.vx) * 0.4; }
+          if (ball.x > right - 13) { ball.x = right - 13; ball.vx = -Math.abs(ball.vx) * 0.4; }
+        }
+        if (ball.y > H - 14) { ball.y = H - 14; ball.vy = 0; ball.vx *= 0.8; }
+      }
+      draw(ball);
+      if (ball.y >= H - 14 && Math.abs(ball.vx) < 0.15) {
+        const k = Math.min(PLINKO_SLOTS - 1, Math.max(0, Math.floor(ball.x / (W / PLINKO_SLOTS))));
+        const name = order[k % order.length];
+        setHit(k); playSound('win');
+        setTimeout(() => { setChosen(name); setPhase('done'); onPicked && onPicked(name); }, 500);
+        return;
+      }
+      st.current.raf = requestAnimationFrame(step);
+    };
+    st.current.raf = requestAnimationFrame(step);
+  };
+  const again = () => { if (P.noRepeat && chosen) P.markUsed(chosen); setChosen(null); setPhase('idle'); setTimeout(start, 140); };
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="relative mx-auto w-full max-w-[640px] overflow-hidden rounded-[2rem] bg-gradient-to-b from-blue-900 to-ink p-3 ring-4 ring-amber-300/70">
+        <canvas ref={cvs} width={W} height={H} className="block h-auto w-full" />
+        <div className="absolute inset-x-3 bottom-3 grid" style={{ gridTemplateColumns: `repeat(${PLINKO_SLOTS}, 1fr)` }}>
+          {Array.from({ length: PLINKO_SLOTS }, (_, k) => {
+            const n = slots[k % Math.max(1, slots.length)];
+            return (
+              <div key={k} className={`mx-0.5 flex h-[4.5rem] items-end justify-center rounded-b-xl pb-1.5 transition ${hit === k ? 'bg-amber-300/90' : 'bg-white/5'}`}>
+                <span className={`max-w-full truncate px-0.5 text-center text-[11px] font-black leading-tight md:text-sm ${hit === k ? 'text-ink' : 'text-blue-100'}`} style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', maxHeight: '4rem' }}>{n ? personParts(n).first : ''}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <PickSide P={P} label="O‘yinda" btnIcon={Nut} btnText={phase === 'drop' ? 'Tushmoqda…' : 'Yong‘oqni tashlash'} busy={phase === 'drop'}
+        onStart={start} chosen={chosen} onAgain={again} onReset={reset} />
+    </div>
+  );
+}
+
 /* Bek sakraydi: sinf maskoti ismlar ustida sakrab yuradi va bittasida to‘xtaydi */
 function BekPicker({ students, onPicked }) {
   const P = usePickPool(students);
@@ -9471,6 +9727,9 @@ function PickerModal({ initialTab, students, teamCount, onGroups, onClose, onCon
           {tab === 'race' && <RacePicker students={students} onPicked={setPicked} />}
           {tab === 'lottery' && <LotteryPicker students={students} onPicked={setPicked} />}
           {tab === 'bek' && <BekPicker students={students} onPicked={setPicked} />}
+          {tab === 'slot' && <SlotPicker students={students} onPicked={setPicked} />}
+          {tab === 'balloons' && <BalloonPicker students={students} onPicked={setPicked} />}
+          {tab === 'plinko' && <PlinkoPicker students={students} onPicked={setPicked} />}
           {tab === 'seats' && <SeatsPicker students={allStudents || students} absent={absent} seating={seating} onSave={onSaveSeating} teamCount={teamCount} onGroups={onGroups} onPicked={setPicked} />}
         </div>
       </div>
