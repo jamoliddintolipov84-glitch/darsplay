@@ -9477,14 +9477,14 @@ function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, t
     <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
       <PageTitle title="O‘quvchilar va jamoalar" subtitle={`${game?.name} • ${topic?.title}`} onBack={onBack} right={attendance && <AttendanceButton {...attendance} />} />
 
-      <section className="rounded-3xl border-2 border-blue-100 bg-white p-6">
-        <h2 className="text-2xl font-extrabold text-blue-950">O‘yin rejimi</h2>
+      <section className="dp-sticker dp-tint dp-tint-lojuvard rounded-[1.75rem] bg-white p-6">
+        <h2 className="flex items-center gap-3 text-2xl font-black text-ink"><span className="dp-ico"><Users size={22} /></span> O‘yin rejimi</h2>
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           {modes.map(({ n, label, icon: I }) => (
             <button
               key={n}
               onClick={() => setTeamCount(n)}
-              className={`flex items-center justify-center gap-3 rounded-2xl border-2 px-4 py-5 text-2xl font-extrabold transition active:scale-95 ${teamCount === n ? 'border-blue-600 bg-blue-600 text-white shadow-lg shadow-blue-600/30' : 'border-blue-100 text-blue-950 hover:border-blue-400'}`}
+              className={`dp-btn flex items-center justify-center gap-3 rounded-2xl px-4 py-5 text-2xl font-black transition active:scale-95 ${teamCount === n ? 'bg-amber-400 text-ink ring-2 ring-amber-500' : 'bg-paper text-ink ring-1 ring-line hover:bg-amber-50 hover:ring-amber-300'}`}
             >
               <I size={28} /> {label}
             </button>
@@ -9493,7 +9493,7 @@ function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, t
       </section>
 
       <section className="mt-6">
-        <h2 className="mb-4 text-2xl font-extrabold text-blue-950">O‘quvchi tanlash usuli</h2>
+        <h2 className="mb-4 flex items-center gap-3 text-2xl font-black text-ink"><span className="dp-ico" style={{ '--tc': '#2A9D8F' }}><UserCheck size={22} /></span> O‘quvchi tanlash usuli</h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {PICKERS.map((p, i) => {
             const I = p.icon;
@@ -9501,7 +9501,7 @@ function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, t
               <button key={p.id} onClick={() => onOpenPicker(p.id)}
                 className="group dp-sticker dp-sticker-hover relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl bg-white p-5 text-left">
                 <span className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${p.grad} opacity-15 blur-xl transition group-hover:scale-150 group-hover:opacity-30`} />
-                <span className="dp-hand absolute right-4 top-1 text-4xl text-amber-400">{i + 1}</span>
+                <span className="absolute right-4 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-ganch text-sm font-black text-slate-500">{i + 1}</span>
                 <span className={`relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${p.grad} text-white shadow-[0_14px_28px_-12px_rgba(27,36,64,.6)] transition group-hover:-rotate-6 group-hover:scale-110`}>
                   <I size={32} />
                 </span>
@@ -9514,12 +9514,12 @@ function PickerSetupScreen({ game, topic, classInfo, students, onSaveStudents, t
         </div>
       </section>
 
-      <section className="mt-6 rounded-3xl border-2 border-blue-100 bg-white p-6">
+      <section className="dp-sticker dp-tint dp-tint-zafaron mt-6 rounded-[1.75rem] bg-white p-6">
         <button onClick={() => setShowRoster((v) => !v)} className="flex w-full items-center justify-between gap-3 text-left">
-          <span className="text-2xl font-extrabold text-blue-950">
-            <span className="mr-2 rounded-xl bg-blue-600 px-3 py-1 text-white">{classInfo}</span> sinf ro‘yxati ({students.length} nafar)
+          <span className="flex items-center gap-3 text-2xl font-black text-ink">
+            <span className="dp-ico"><ListChecks size={22} /></span><span className="rounded-xl bg-ink px-3 py-1 text-amber-300">{classInfo}</span> sinf ro‘yxati ({students.length} nafar)
           </span>
-          <span className="rounded-xl bg-blue-50 px-4 py-2 text-lg font-bold text-blue-700">{showRoster ? 'Yopish' : 'Ko‘rish / tahrirlash'}</span>
+          <span className="rounded-xl bg-ganch px-4 py-2 text-lg font-black text-ink ring-1 ring-line">{showRoster ? 'Yopish' : 'Ko‘rish / tahrirlash'}</span>
         </button>
         {showRoster && (
           <div className="mt-4">
@@ -10624,8 +10624,8 @@ function TrueFalseGame({ topic, award, nextTurn, onFinish, teamName }) {
           <TimerPill time={time} limit={LIMIT} />
         </div>
       </div>
-      <div key={idx} className="dp-pop rounded-[2rem] bg-gradient-to-br from-violet-600 to-blue-700 p-8 md:p-12 text-center text-white shadow-xl">
-        <div className="text-xl font-bold text-violet-200">Bu rostmi?</div>
+      <div key={idx} className="dp-pop rounded-[2rem] dp-banner pb-10 p-8 md:p-12 text-center text-white shadow-xl">
+        <div className="text-xl font-black uppercase tracking-widest text-amber-300">Bu rostmi?</div>
         {card.q ? (
           <>
             <h2 className="mt-3 text-2xl md:text-4xl font-extrabold leading-tight">{card.q}</h2>
@@ -11110,8 +11110,8 @@ function ResultModal({ teams, onReplay, onOtherGame, onTopics, saveState }) {
           <NonMuhri size={112} label="Barakalla muhri" />
           <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-anor-500 px-3 py-0.5 text-sm font-black text-white shadow">{top.score > 0 ? 'Barakalla!' : 'Yaxshi urinish!'}</span>
         </div>
-        <h2 className="mt-4 text-4xl font-extrabold text-blue-950">O‘yin tugadi!</h2>
-        <p className="mt-2 text-2xl font-bold text-blue-600">
+        <h2 className="mt-5 text-4xl font-black text-ink">O‘yin tugadi!</h2>
+        <p className="mt-2 text-2xl font-black text-firuza-600">
           {teams.length === 1 ? `Natija: ${top.score} ball` : tie ? 'Durang!' : `G‘olib: ${top.name}`}
         </p>
         {teams.length > 1 && top.score > 0 && (() => {
@@ -11130,19 +11130,19 @@ function ResultModal({ teams, onReplay, onOtherGame, onTopics, saveState }) {
             <div key={t.i} className={`flex items-center gap-4 rounded-2xl ${TEAM_STYLES[t.i].light} p-4`}>
               <span className="w-8 text-2xl font-extrabold text-slate-400">{k + 1}</span>
               <span className={`flex-1 text-2xl font-extrabold ${TEAM_STYLES[t.i].text}`}>{t.name}</span>
-              <span className="text-3xl font-extrabold text-blue-950">{t.score}</span>
+              <span className="text-3xl font-black text-ink">{t.score}</span>
             </div>
           ))}
         </div>
       )}
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
-        <button onClick={onReplay} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-4 text-lg font-extrabold text-white hover:bg-blue-700">
+        <button onClick={onReplay} className="dp-btn inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-4 py-4 text-lg font-black text-ink hover:bg-amber-300">
           <RotateCcw size={22} /> Qayta o‘ynash
         </button>
-        <button onClick={onOtherGame} className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-blue-200 px-4 py-4 text-lg font-bold text-blue-900 hover:bg-blue-50">
+        <button onClick={onOtherGame} className="dp-btn inline-flex items-center justify-center gap-2 rounded-2xl bg-paper px-4 py-4 text-lg font-black text-ink ring-1 ring-line hover:bg-amber-50">
           <LayoutGrid size={22} /> Boshqa o‘yin
         </button>
-        <button onClick={onTopics} className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-blue-200 px-4 py-4 text-lg font-bold text-blue-900 hover:bg-blue-50">
+        <button onClick={onTopics} className="dp-btn inline-flex items-center justify-center gap-2 rounded-2xl bg-paper px-4 py-4 text-lg font-black text-ink ring-1 ring-line hover:bg-amber-50">
           <BookOpen size={22} /> Mavzular
         </button>
       </div>
@@ -11346,7 +11346,7 @@ function LetterGame({ topic, award, nextTurn, onFinish, teamName }) {
         <span className="text-xl font-bold text-blue-600">{idx + 1} / {cards.length} • Javob beradi: {teamName}</span>
         <TimerPill time={time} limit={LETTER_LIMIT} />
       </div>
-      <div className="rounded-[2rem] bg-gradient-to-br from-violet-600 to-indigo-700 p-6 text-center text-white shadow-xl">
+      <div className="rounded-[2rem] dp-banner pb-10 p-6 text-center text-white shadow-xl">
         <div className="text-xl font-bold text-violet-100">Nuqtalar o‘rniga qaysi harf yoziladi?</div>
         <div className="mt-4 select-none break-all text-5xl md:text-7xl font-black tracking-wide">
           {left}
@@ -11623,7 +11623,7 @@ function CreativeGame({ topic, award, nextTurn, onFinish, teamName }) {
         <span className="text-xl font-bold text-blue-600">{used.length + 1} / {deck.length} • Bajaradi: {teamName}</span>
         {phase === 'run' && <TimerPill time={time} limit={limit} />}
       </div>
-      <div key={open} className="dp-pop rounded-[2rem] bg-gradient-to-br from-fuchsia-600 to-violet-700 p-8 md:p-12 text-center text-white shadow-xl">
+      <div key={open} className="dp-pop rounded-[2rem] dp-banner pb-10 p-8 md:p-12 text-center text-white shadow-xl">
         <div className="flex items-center justify-center gap-2 text-lg font-bold uppercase tracking-wide text-fuchsia-100"><Sparkles size={22} /> Ijodiy topshiriq</div>
         <h2 className="mt-4 text-2xl md:text-4xl font-extrabold leading-snug">{task.task}</h2>
         <div className="mt-4 text-lg text-fuchsia-100">Vaqt: {limit} soniya</div>

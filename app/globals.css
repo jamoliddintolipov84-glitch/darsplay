@@ -9,6 +9,13 @@
    Tailwind’ning blue/amber shkalalari lojuvard/oltinga almashtirilgan.
    ============================================================ */
 @theme {
+  /* 2026-12-15: o‘yinlardagi yashil/qizil ham koshin palitrasida — emerald = firuza, rose = anor */
+  --color-emerald-50: #E8F6F3; --color-emerald-100: #CDEDE7; --color-emerald-200: #9FDAD0; --color-emerald-300: #6CC3B6;
+  --color-emerald-400: #3FAA9B; --color-emerald-500: #2A9D8F; --color-emerald-600: #1F7F74; --color-emerald-700: #1B665E;
+  --color-emerald-800: #174F49; --color-emerald-900: #123D39; --color-emerald-950: #0B2623;
+  --color-rose-50: #FBEEEC; --color-rose-100: #F6D9D4; --color-rose-200: #EDB3A9; --color-rose-300: #E08A7C;
+  --color-rose-400: #D46B5B; --color-rose-500: #C4503F; --color-rose-600: #A8402F; --color-rose-700: #8A3427;
+  --color-rose-800: #6E2A20; --color-rose-900: #561F18; --color-rose-950: #33120E;
   --font-sans: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
   --font-hand: 'Lora', Georgia, 'Times New Roman', serif;
   --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
