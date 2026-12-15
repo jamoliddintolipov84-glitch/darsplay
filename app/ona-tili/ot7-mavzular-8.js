@@ -456,7 +456,7 @@ export const OT7_T8 = [
       ['«Kelaman dedi Anvar» — to‘g‘ri yozilishi?', '«Kelaman», – dedi Anvar.', 'Kelaman, dedi Anvar.', '«Kelaman» dedi Anvar.', '«Kelaman». – dedi Anvar.'],
       ['Xatoning sababini topishda birinchi savol?', 'qoidani bilmadimmi yoki shoshildimmi?', 'kim aybdor?', 'baho nima uchun past?', 'test qiyinmidi?'],
       ['Xato ustida ishlashning eng foydali usuli?', 'qoidani qayta yozib, yangi misol tuzish', 'xatoni o‘chirish', 'unutish', 'faqat bahoni ko‘rish'],
-      ['«Bog‘» + jo‘nalish qanday yoziladi?', 'boqqa', 'bog‘ga', 'bog‘qa', 'bokka'],
+      ['«Bog‘» + jo‘nalish qanday yoziladi?', 'bog‘ga', 'boqqa', 'bog‘qa', 'bokka'],
       ['«Og‘iz» + -i qanday yoziladi?', 'og‘zi', 'og‘izi', 'og‘uzi', 'og‘zz'],
       ['Xato nima uchun foydali?', 'o‘rganishga yordam beradi', 'hech nima uchun', 'bahoni oshiradi', 'vaqtni tejaydi'],
     ],
@@ -475,11 +475,11 @@ export const OT7_T8 = [
     },
     qa: [
       { q: 'Xatolar ustida qanday ishlaymiz?', a: 'Natijani ko‘rib, sababini topamiz, qoidani takrorlaymiz va o‘z misolimizni tuzamiz.' },
-      { q: 'Jo‘nalish kelishigida -ka, -qa qachon yoziladi?', a: 'k, g bilan tugasa -ka (tilakka), q, g‘ bilan tugasa -qa (qishloqqa, boqqa).' },
+      { q: 'Jo‘nalish kelishigida -ka, -qa qachon yoziladi?', a: 'k bilan tugasa -ka (tilakka), q bilan tugasa -qa (qishloqqa). G, g‘ bilan tugasa -ga (bargga, bog‘ga).' },
       { q: 'Ko‘chirma gapdan keyin muallif gapi kelsa, qaysi belgilar qo‘yiladi?', a: 'Qo‘shtirnoqdan keyin vergul va tire: «Kelaman», – dedi Anvar.' },
     ],
     odd: [
-      { items: ['qishloqqa', 'boqqa', 'tilakka', 'shaharka'], answer: 3, why: 'To‘g‘risi — shaharga.' },
+      { items: ['qishloqqa', 'buloqqa', 'tilakka', 'shaharka'], answer: 3, why: 'To‘g‘risi — shaharga.' },
       { items: ['o‘rtog‘im', 'yutug‘i', 'tilagi', 'huqug‘i'], answer: 3, why: 'To‘g‘risi — huquqi.' },
       { items: ['buvimlar', 'akamlar', 'dadamlar', 'olmalar'], answer: 3, why: 'Olmalar — ko‘plik.' },
       { items: ['?!', '?..', '», –', '.,'], answer: 3, why: 'Bunday qo‘shaloq belgi yo‘q.' },

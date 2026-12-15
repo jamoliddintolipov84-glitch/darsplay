@@ -354,7 +354,7 @@ export const OT9_D1 = {
       tree: {
         root: 'Qanday yoziladi?',
         branches: [
-          { e: '🔗', t: '-gina / -kina / -qina', d: 'Qo‘shib. k, g dan keyin -kina; q, g‘ dan keyin -qina.', ex: ['ozgina', 'kichikkina', 'do‘mboqqina', 'bog‘qina'] },
+          { e: '🔗', t: '-gina / -kina / -qina', d: 'Qo‘shib. k dan keyin -kina; q dan keyin -qina; qolganlarida -gina.', ex: ['ozgina', 'kichikkina', 'do‘mboqqina', 'bog‘gina'] },
           { e: '➖', t: '-da, -ku', d: 'Chiziqcha bilan.', ex: ['aqlli-da', 'yaxshi-ku'] },
           { e: '🔗', t: '-oq / -yoq', d: 'Qo‘shib.', ex: ['keliboq', 'ertayoq', 'tundayoq'] },
         ],

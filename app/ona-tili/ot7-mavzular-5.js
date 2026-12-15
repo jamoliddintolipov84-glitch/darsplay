@@ -482,7 +482,7 @@ export const OT7_T5 = [
       { items: ['xola', 'evara', 'amakivachcha', 'hola'], answer: 3, why: 'Hola — xato.' },
       { items: ['boryapman', 'kelyapti', 'yozyapmiz', 'kelvotti'], answer: 3, why: 'Kelvotti — og‘zaki.' },
       { items: ['sekin-sekin', 'tez-tez', 'oz-oz', 'sekin sekin'], answer: 3, why: 'Chiziqcha yo‘q — xato.' },
-      { items: ['ekkan', 'tekkan', 'oqqan', 'ekgan'], answer: 3, why: 'Ekgan — xato.' },
+      { items: ['ekkan', 'bukkan', 'oqqan', 'ekgan'], answer: 3, why: 'Ekgan — xato.' },
     ],
     letters: ['…ola|x|h', '…vara|e|a', 'ota…u ona|y|i', 'boryap…an|m|p', 'kel…apti|y|v', 'seki…-sekin|n|m', 'e…kan|k|g', 'tahl…l|i|e', 'baholas…|h|x', 'xat…|o|a'],
     spell: [['xola', 'hola'], ['evara', 'avara'], ['otayu ona', 'ota-yu ona'], ['boryapman', 'boryappan'], ['kelyapti', 'kelvotti'], ['baxshida etmoq', 'baxshidaetmoq'], ['sekin-sekin', 'sekin sekin'], ['ekkan', 'ekgan'], ['7-sinf', '7-inchi sinf'], ['tahlil', 'taxlil']],

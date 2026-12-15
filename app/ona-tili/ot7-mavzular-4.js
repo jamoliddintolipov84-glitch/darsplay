@@ -149,7 +149,7 @@ export const OT7_T4 = [
       ['«Ishtirok etibdi» qanday ma’no beradi?', 'eshitib bilingan o‘tgan harakat', 'hozirgi harakat', 'buyruq', 'kelasi harakat'],
       ['«Ek + kan» qanday yoziladi?', 'ekkan', 'ekgan', 'ekan', 'ekqan'],
       ['«Oq + qan» qanday yoziladi?', 'oqqan', 'oqgan', 'oqan', 'oqkan'],
-      ['«Teg» fe’liga -gan qo‘shilsa?', 'tekkan', 'teggan', 'tegan', 'tegkan'],
+      ['«To‘k» fe’liga -gan qo‘shilsa?', 'to‘kkan', 'to‘kgan', 'to‘qqan', 'to‘kan'],
       ['«Kelyapti» qaysi zamon?', 'hozirgi', 'o‘tgan', 'kelasi', 'buyruq'],
       ['«Bormoqchi edi» qaysi zamon?', 'o‘tgan zamon', 'hozirgi zamon', 'kelasi zamon', 'buyruq'],
       ['«Ertaga boradi» qaysi zamon?', 'kelasi zamon', 'o‘tgan zamon', 'hozirgi zamon', 'shart'],
@@ -174,16 +174,16 @@ export const OT7_T4 = [
     qa: [
       { q: 'O‘tgan zamon qanday hosil qilinadi?', a: '-di, -(i)b, -gan (-kan, -qan) qo‘shimchalari va «edi» so‘zi bilan.' },
       { q: '-di va -(i)b farqi?', a: '-di — so‘zlovchi biladigan harakat; -(i)b — keyin eshitib yoki bilib qolgan harakat.' },
-      { q: 'Qachon -kan qo‘shiladi?', a: 'k yoki g bilan tugagan fe’llarga: ekkan, tekkan.' },
+      { q: 'Qachon -kan qo‘shiladi?', a: 'k bilan tugagan fe’llarga: ekkan, to‘kkan, bukkan. G, g‘ bilan tugaganlarga -gan: sog‘gan.' },
     ],
     odd: [
       { items: ['bordi', 'keldi', 'yozdi', 'boradi'], answer: 3, why: 'Boradi — hozirgi-kelasi zamon.' },
       { items: ['-di', '-(i)b', '-gan', '-yap'], answer: 3, why: '-yap — hozirgi zamon.' },
-      { items: ['ekkan', 'tekkan', 'oqqan', 'yozgan'], answer: 3, why: 'Yozgan — oddiy -gan.' },
+      { items: ['ekkan', 'bukkan', 'oqqan', 'yozgan'], answer: 3, why: 'Yozgan — oddiy -gan.' },
       { items: ['kelyapti', 'kelmoqda', 'kelyapman', 'kelibdi'], answer: 3, why: 'Kelibdi — o‘tgan zamon.' },
     ],
     letters: ['e…kan|k|g', 'te…kan|k|g', 'o…qan|q|g', 'yoz…an|g|k', 'kel…bdi|i|e', 'boryap…an|m|p', 'kelya…ti|p|b', 'bor…i|d|t', 'yot…ansiz|g|k', 'kechir…i|d|t'],
-    spell: [['ekkan', 'ekgan'], ['tekkan', 'teggan'], ['oqqan', 'oqgan'], ['boryapman', 'boryappan'], ['kelyapti', 'kelvotti'], ['kelibdi', 'kelibti'], ['yozgan', 'yozkan'], ['qilyapti', 'qilvotti'], ['ishtirok etibdi', 'ishtirok etipti'], ['o‘rganmoqchi', 'o‘rganmoqchiy']],
+    spell: [['ekkan', 'ekgan'], ['bukkan', 'bukgan'], ['oqqan', 'oqgan'], ['boryapman', 'boryappan'], ['kelyapti', 'kelvotti'], ['kelibdi', 'kelibti'], ['yozgan', 'yozkan'], ['qilyapti', 'qilvotti'], ['ishtirok etibdi', 'ishtirok etipti'], ['o‘rganmoqchi', 'o‘rganmoqchiy']],
     lesson: OT7_D7['ot7-33'],
   },
   {

@@ -288,13 +288,13 @@ export const OT6_CH2 = {
     {
       title: 'Batafsil: jo‘nalish kelishigi imlosi',
       emoji: '✍️',
-      rule: 'K yoki g bilan tugagan so‘zlarga -ka, q yoki g‘ bilan tugagan so‘zlarga -qa qo‘shiladi; o‘zakdagi undosh yozuvda saqlanadi.',
+      rule: 'Imlo qoidalariga ko‘ra k bilan tugagan so‘zlarga -ka, q bilan tugagan so‘zlarga -qa qo‘shiladi. G va g‘ bilan tugagan so‘zlarga esa -ga qo‘shiladi, hech narsa o‘zgarmaydi: bargga, tog‘ga.',
       compare: {
         rows: [
           { bad: 'bankga', good: 'bankka' },
           { bad: 'qishloqga', good: 'qishloqqa' },
-          { bad: 'tog‘ga', good: 'tog‘qa' },
-          { bad: 'bargga', good: 'bargka' },
+          { bad: 'tog‘qa, toqqa', good: 'tog‘ga' },
+          { bad: 'bargka', good: 'bargga' },
         ],
       },
     },

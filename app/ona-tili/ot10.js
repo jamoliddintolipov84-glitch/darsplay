@@ -4344,8 +4344,8 @@ export const ONA_TILI_10_ALL = [
       {
         "q": "«Erta tongda toqqa chiqamiz» gapida xato bormi?",
         "options": [
+          "toqqa — xato, tog‘ga bo‘ladi",
           "yo‘q, to‘g‘ri",
-          "toqqa — xato",
           "tongda — xato",
           "chiqamiz — xato"
         ],

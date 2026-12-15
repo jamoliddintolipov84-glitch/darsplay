@@ -421,7 +421,7 @@ export const OT8_D4 = {
           { bad: 'shovilla', good: 'shovulla' },
         ],
       },
-      memo: { d: 'To‘g‘ri yozilganlar: tokka, yaproqqa, bog‘ga, uzoqqa, toqqa, tilagim, obro‘yim, orzuyim, gurulla, lovulla.' },
+      memo: { d: 'To‘g‘ri yozilganlar: tokka, yaproqqa, bog‘ga, uzoqqa, tog‘ga, tilagim, obro‘yim, orzuyim, gurulla, lovulla.' },
     },
     {
       title: 'Kartogramma (4.23)',

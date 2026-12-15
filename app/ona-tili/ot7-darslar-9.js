@@ -181,7 +181,7 @@ export const OT7_D9 = {
           { parts: [{ t: 'uka', l: 'ot', c: 'blue' }, { t: 'gina', l: 'erkalash', c: 'rose' }, { t: 'm', l: 'egalik', c: 'violet' }, { t: '= ukaginam', c: 'firuza' }] },
         ],
       },
-      memo: { e: '✏️', t: 'Imlo', d: 'k, g bilan tugagan so‘zga -kina, q, g‘ bilan tugaganga -qina qo‘shiladi: yurakkina, oyoqqina.' },
+      memo: { e: '✏️', t: 'Imlo', d: 'k bilan tugagan so‘zga -kina, q bilan tugaganga -qina qo‘shiladi: yurakkina, oyoqqina. Qolganlarida -gina: ozgina, bog‘gina.' },
     },
     {
       title: 'Ismlardagi qo‘shimchalar',

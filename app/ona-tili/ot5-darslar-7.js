@@ -703,7 +703,7 @@ export const OT5_D7 = {
           ['buloq', 'buloqqa', 'bulog‘im'],
         ],
       },
-      memo: { e: '⚠️', t: 'Diqqat', d: 'Bu dars 5-sinf darsligi qoidasiga tayanadi: «tog‘ga». Ayrim boshqa manbalarda boshqacha yozuv uchrashi mumkin — darsda darslikka amal qilamiz.' },
+      memo: { e: '✅', t: 'Imlo qoidasi', d: 'O‘zbek tilining asosiy imlo qoidalari (37-band): faqat k va q bilan tugagan so‘zlarda -ka, -qa yoziladi. G va g‘ bilan tugaganlarga -ga: bargga, tog‘ga, Yakkabog‘ga.' },
     },
   ],
 };

@@ -372,7 +372,7 @@ export const OT6_CH5 = {
         rows: [
           ['Qo‘shma so‘z — qo‘shib', 'belbog‘, qimmatbaho, Oqtepa'],
           ['Juft va takroriy — chiziqcha', 'katta-kichik, tez-tez, shildir-shildir'],
-          ['-ga / -ka / -qa', 'bankka, qishloqqa, tog‘qa'],
+          ['-ga / -ka / -qa', 'bankka, qishloqqa, lekin tog‘ga, bargga'],
           ['Qisqartma + qo‘shimcha', 'BMTga, SMSni'],
           ['Sonlar', '1869-yil, XIX asr, 10 kg'],
           ['Ko‘makchi fe’l — ajratib', 'o‘qib chiqdi, ayta oldi'],

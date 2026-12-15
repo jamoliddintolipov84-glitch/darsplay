@@ -152,13 +152,13 @@ export const OT7_CH3 = {
     {
       title: 'Jo‘nalish kelishigi: -ga, -ka, -qa',
       emoji: '✍️',
-      rule: 'K bilan tugagan so‘zga -ka, q bilan tugagan so‘zga -qa qo‘shiladi. G bilan tugagan so‘zga -ka, g‘ bilan tugagan so‘zga -qa qo‘shiladi, o‘zakdagi undosh yozuvda saqlanadi: tog‘ — tog‘qa, barg — bargka.',
+      rule: 'Imlo qoidalariga ko‘ra k bilan tugagan so‘zga -ka, q bilan tugagan so‘zga -qa qo‘shiladi. G va g‘ bilan tugagan so‘zlarga -ga qo‘shiladi, hech narsa o‘zgarmaydi: barg — bargga, tog‘ — tog‘ga.',
       compare: {
         rows: [
           { bad: 'yurakga', good: 'yurakka' },
           { bad: 'qishloqga', good: 'qishloqqa' },
-          { bad: 'tog‘ga', good: 'tog‘qa' },
-          { bad: 'bargga', good: 'bargka' },
+          { bad: 'tog‘qa, toqqa', good: 'tog‘ga' },
+          { bad: 'bargka', good: 'bargga' },
           { bad: 'chekga', good: 'chekka' },
         ],
       },

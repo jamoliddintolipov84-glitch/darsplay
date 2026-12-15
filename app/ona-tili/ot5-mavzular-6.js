@@ -270,7 +270,7 @@ export const OT5_T6 = [
       ['«Idrok + ing» qanday yoziladi?', 'idroking', 'idroging', 'idroqing', 'idrokking'],
       ['«Ishtirok + imiz» qanday yoziladi?', 'ishtirokimiz', 'ishtirogimiz', 'ishtiroqimiz', 'ishtirokkimiz'],
       ['G bilan tugagan so‘zga -ga qo‘shilsa nima bo‘ladi?', 'o‘zgarmaydi', '-ka bo‘ladi', '-qa bo‘ladi', 'g tushib qoladi'],
-      ['5-sinf darsligiga ko‘ra «barg + ga» qanday yoziladi?', 'bargga', 'bargka', 'barkka', 'barga'],
+      ['«Barg + ga» qanday yoziladi?', 'bargga', 'bargka', 'barkka', 'barga'],
       ['«Ohang + ga» qanday yoziladi?', 'ohangga', 'ohangka', 'ohanga', 'ohankka'],
       ['«Hotdog + ga» qanday yoziladi?', 'hotdogga', 'hotdokka', 'hotdogka', 'hotdoga'],
       ['«Piching + ga» qanday yoziladi?', 'pichingga', 'pichingka', 'pichinga', 'pichinkka'],
@@ -308,7 +308,7 @@ export const OT5_T6 = [
       { q: 'G (ng) bilan tugagan so‘zga -ga qo‘shilsa-chi?', a: 'Asos ham, qo‘shimcha ham o‘zgarmaydi: bargga, ohangga.' },
     ],
     odd: [
-      { items: ['etikka', 'ertakka', 'kichikka', 'bargka'], answer: 3, why: '5-sinf darsligiga ko‘ra: bargga.' },
+      { items: ['etikka', 'ertakka', 'kichikka', 'bargka'], answer: 3, why: 'To‘g‘risi: bargga (g bilan tugagan so‘zga -ga).' },
       { items: ['varragim', 'ermagi', 'tilagim', 'idroging'], answer: 3, why: 'To‘g‘risi idroking — k saqlanadi.' },
       { items: ['bargga', 'ohangga', 'hotdogga', 'etikga'], answer: 3, why: 'To‘g‘risi etikka.' },
       { items: ['idrok', 'ishtirok', 'varrak', 'kitob'], answer: 3, why: 'Kitob k bilan tugamaydi.' },

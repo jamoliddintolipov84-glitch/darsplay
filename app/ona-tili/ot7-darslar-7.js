@@ -194,8 +194,9 @@ export const OT7_D7 = {
         labels: ['Qachon?', 'Misol'],
         rows: [
           { bad: '-gan — ko‘pchilik fe’llarda', good: 'bordi → borgan, yozgan' },
-          { bad: '-kan — k, g bilan tugagan fe’llarda', good: 'ek → ekkan, teg → tekkan' },
-          { bad: '-qan — q, g‘ bilan tugagan fe’llarda', good: 'oq → oqqan, sog‘ → soqqan' },
+          { bad: '-kan — k bilan tugagan fe’llarda', good: 'ek → ekkan, to‘k → to‘kkan' },
+          { bad: '-qan — q bilan tugagan fe’llarda', good: 'oq → oqqan, chiq → chiqqan' },
+          { bad: 'g, g‘ bilan tugaganda — o‘zgarmaydi', good: 'sog‘ → sog‘gan, sig‘ → sig‘gan' },
         ],
       },
     },

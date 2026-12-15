@@ -1659,7 +1659,7 @@ export const ONA_TILI_9_ALL = [
       },
       {
         "q": "-gina qachon -kina, qachon -qina bo‘ladi?",
-        "a": "k, g dan keyin -kina; q, g‘ dan keyin -qina."
+        "a": "k dan keyin -kina; q dan keyin -qina; g, g‘ va boshqalardan keyin -gina."
       },
       {
         "q": "-da yuklamasi va -da kelishik qo‘shimchasining farqi?",
@@ -1825,8 +1825,8 @@ export const ONA_TILI_9_ALL = [
       },
       {
         "opts": [
-          "bog‘qina",
-          "bog‘gina"
+          "bog‘gina",
+          "bog‘qina"
         ],
         "a": 0
       }

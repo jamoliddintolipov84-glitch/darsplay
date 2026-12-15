@@ -245,9 +245,9 @@ export const OT7_D11 = {
         plain: true,
         labels: ['So‘z oxiri', 'Qo‘shimcha'],
         rows: [
-          { bad: 'k, g bilan tugasa', good: '-ka: tilak → tilakka, teg → tekka' },
-          { bad: 'q, g‘ bilan tugasa', good: '-qa: qishloq → qishloqqa, bog‘ → boqqa' },
-          { bad: 'boshqa hollarda', good: '-ga: shahar → shaharga, stansiya → stansiyaga' },
+          { bad: 'k bilan tugasa', good: '-ka: tilak → tilakka, yurak → yurakka' },
+          { bad: 'q bilan tugasa', good: '-qa: qishloq → qishloqqa, buloq → buloqqa' },
+          { bad: 'boshqa hollarda (g, g‘ ham)', good: '-ga: shahar → shaharga, barg → bargga, bog‘ → bog‘ga' },
         ],
       },
     },
