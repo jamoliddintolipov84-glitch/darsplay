@@ -14,7 +14,7 @@ import {
   Newspaper, Play, LogOut, Send, ArrowLeft, ArrowRight, ChevronRight, ChevronLeft, BookOpen,
   Calculator, Globe, Languages, Landmark, Leaf, Atom, FlaskConical, Monitor, PenLine,
   MessageSquare, Shuffle, Brain, ListChecks, Target, MessageCircleQuestion, Sparkles,
-  Camera, List, Disc3, PlusCircle, Users, User, Trophy, Timer, RotateCcw, Check, X,
+  SlidersHorizontal, Camera, List, Disc3, PlusCircle, Users, User, Trophy, Timer, RotateCcw, Check, X,
   Maximize, Minimize, GraduationCap, School, Lightbulb, Eye, Lock, CheckCircle2, Plus,
   Minus, Loader2, UserCheck, KeyRound, ShieldCheck, Copy, EyeOff, Search, UserPlus, Pencil, Building2, LogIn, RefreshCw, Settings, ChevronDown, LayoutGrid, CameraOff, Trash2, Save, Ruler, Bomb, Gift, Repeat, Zap,
   ThumbsUp, ThumbsDown, Puzzle, Heart, Crown, Rocket, Flag, Dices, SpellCheck,
@@ -2674,6 +2674,56 @@ function BigClock({ onClose }) {
   );
 }
 
+/** «Asboblar» — sarlavhadagi kichik tugmalar bitta menyuga yig‘ilgan (2026-12-15) */
+function ToolsMenu({ sound, bigCur, noise, isFs, toggleFs, onHelp }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const Row = ({ icon: I, label, hint, on, onClick, tone = 'text-blue-700', aria }) => (
+    <button type="button" role="menuitemcheckbox" aria-checked={on === undefined ? undefined : !!on} aria-label={aria || label} onClick={onClick}
+      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-amber-50">
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${on ? 'bg-firuza-500 text-white' : `bg-ganch ${tone}`}`}><I size={19} /></span>
+      <span className="min-w-0 flex-1"><span className="block text-base font-black text-ink">{label}</span>{hint && <span className="block truncate text-xs font-semibold text-slate-500">{hint}</span>}</span>
+      {on !== undefined && <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? 'bg-firuza-500' : 'bg-slate-300'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? 'left-[1.375rem]' : 'left-0.5'}`} /></span>}
+    </button>
+  );
+  const dot = !sound ? 'bg-anor-500' : noise ? 'bg-firuza-500' : null;
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="menu" aria-expanded={open} aria-label="Asboblar" data-tip="Asboblar"
+        className={`relative inline-flex h-11 items-center gap-2 rounded-xl border bg-white px-3 text-base font-black text-ink transition hover:border-amber-400 ${open ? 'border-amber-400' : 'border-line'}`}>
+        <SlidersHorizontal size={20} className="text-blue-700" /> <span className="hidden md:inline">Asboblar</span>
+        {dot && <span className={`absolute -right-1 -top-1 h-3 w-3 rounded-full ring-2 ring-white ${dot}`} />}
+      </button>
+      {open && (
+        <div role="menu" className="dp-pop absolute right-0 top-[calc(100%+8px)] z-50 w-80 rounded-2xl border border-line bg-white p-2 shadow-[0_24px_50px_-20px_rgba(27,36,64,.45)]">
+          <div className="px-3 pb-1 pt-1.5 text-xs font-black uppercase tracking-widest text-slate-400">Sinf uchun</div>
+          <Row icon={Ear} label="Sinf tinchligi" hint="Mikrofon shovqinni o‘lchaydi" on={noise} onClick={() => setNoiseOpen(!noise)} tone="text-firuza-700" />
+          <Row icon={isFs ? Minimize : Maximize} label={isFs ? 'To‘liq ekrandan chiqish' : 'To‘liq ekran'} hint="Proyektor uchun" onClick={() => { setOpen(false); toggleFs?.(); }} />
+          <Row icon={MousePointer2} label="Katta kursor" hint="Proyektorda sichqoncha yaxshi ko‘rinadi" on={bigCur} onClick={() => setBigCursor(!bigCur)} />
+          <Row icon={sound ? Volume2 : VolumeX} label="Ovoz" hint={sound ? 'O‘yin ovozlari yoqilgan' : 'Ovozlar o‘chirilgan'} on={sound} onClick={() => setSoundOn(!sound)} aria={sound ? 'Ovozni o‘chirish' : 'Ovozni yoqish'} />
+          <div className="my-1 border-t border-line" />
+          <div className="px-3 pb-1 pt-1.5 text-xs font-black uppercase tracking-widest text-slate-400">Alifbo</div>
+          <div className="px-2 pb-2"><AlphabetSwitch size="sm" className="w-full [&>button]:flex-1" /></div>
+          {onHelp && (
+            <>
+              <div className="my-1 border-t border-line" />
+              <Row icon={CircleHelp} label="Qo‘llanma" hint="Dars play qanday ishlaydi" onClick={() => { setOpen(false); onHelp(); }} />
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onBoard, onSubs, guest }) {
   const sound = useSoundOn();
   const bigCur = useBigCursor();
@@ -2725,31 +2775,10 @@ function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onB
             </button>
           )}
 
-          <AlphabetSwitch className="hidden lg:inline-flex" />
-          <div className={`hidden h-11 items-center gap-0.5 rounded-xl border border-line bg-white px-0.5 ${guest ? 'lg:flex' : 'sm:flex'}`}>
-            {onHelp && (
-              <button onClick={onHelp} aria-label="Qo‘llanma" data-tip="Qo‘llanma" className={iconBtn}><CircleHelp size={21} /></button>
-            )}
-            <button onClick={() => setSoundOn(!sound)} aria-label={sound ? 'Ovozni o‘chirish' : 'Ovozni yoqish'} data-tip={sound ? 'Ovozni o‘chirish' : 'Ovozni yoqish'}
-              className={`${iconBtn} ${sound ? '' : 'text-rose-600'}`}>
-              {sound ? <Volume2 size={21} /> : <VolumeX size={21} />}
-            </button>
-            <button onClick={toggleFs} aria-label={isFs ? 'To‘liq ekrandan chiqish' : 'To‘liq ekran'} data-tip={isFs ? 'To‘liq ekrandan chiqish' : 'To‘liq ekran'} className={iconBtn}>
-              {isFs ? <Minimize size={21} /> : <Maximize size={21} />}
-            </button>
-            <button onClick={() => setBigCursor(!bigCur)} aria-pressed={bigCur} aria-label="Katta kursor" data-tip={bigCur ? 'Oddiy kursor' : 'Katta kursor (proyektor)'}
-              className={`${iconBtn} ${bigCur ? 'bg-amber-100 text-amber-800' : ''}`}>
-              <MousePointer2 size={21} />
-            </button>
-            <button onClick={() => setNoiseOpen(!noise)} aria-pressed={noise} aria-label="Sinf tinchligi" data-tip={noise ? 'Tinchlik o‘lchagichini yopish' : 'Sinf tinchligi o‘lchagichi'}
-              className={`${iconBtn} ${noise ? 'bg-firuza-100 text-firuza-700' : ''}`}>
-              <Ear size={21} />
-            </button>
-          </div>
+          <ToolsMenu sound={sound} bigCur={bigCur} noise={noise} isFs={isFs} toggleFs={toggleFs} onHelp={onHelp} />
 
           {guest ? (
             <>
-              <AlphabetSwitch size="sm" className="lg:hidden" />
               <span className="hidden h-11 items-center rounded-xl border border-amber-300 bg-amber-50 px-3 text-sm font-extrabold text-amber-800 xl:inline-flex">Mehmon rejimi</span>
               <button onClick={onLogout} aria-label="Kirish" className="dp-btn inline-flex h-11 items-center gap-2 rounded-xl bg-blue-600 px-3 text-base font-black text-white hover:bg-blue-700 sm:px-4">
                 <LogIn size={20} /> <span className="hidden sm:inline">Kirish</span>
@@ -2773,14 +2802,8 @@ function Header({ teacher, crumbs, onHome, onLogout, isFs, toggleFs, onHelp, onB
                     <div className="truncate text-sm text-slate-500">{teacher.school}</div>
                     {ex && <div className={`mt-1 text-sm font-bold ${exCls}`}>Obuna: {ex.text}</div>}
                   </div>
-                  <div className="mt-2 px-1 lg:hidden"><div className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">Alifbo</div><AlphabetSwitch size="sm" className="w-full [&>button]:flex-1" /></div>
                   <div className="mt-1 space-y-0.5">
                     {onSubs && <button role="menuitem" onClick={run(onSubs)} className={item}><CalendarDays size={20} className="text-amber-600" /> Obunalarim</button>}
-                    {onHelp && <button role="menuitem" onClick={run(onHelp)} className={`${item} sm:hidden`}><CircleHelp size={20} className="text-blue-700" /> Qo‘llanma</button>}
-                    <button role="menuitem" onClick={run(() => setSoundOn(!sound))} className={`${item} sm:hidden`}>{sound ? <Volume2 size={20} className="text-blue-700" /> : <VolumeX size={20} className="text-rose-600" />} {sound ? 'Ovozni o‘chirish' : 'Ovozni yoqish'}</button>
-                    <button role="menuitem" onClick={run(() => setBigCursor(!bigCur))} className={`${item} sm:hidden`}><MousePointer2 size={20} className="text-blue-700" /> {bigCur ? 'Oddiy kursor' : 'Katta kursor'}</button>
-                    <button role="menuitem" onClick={run(() => setNoiseOpen(!noise))} className={`${item} sm:hidden`}><Ear size={20} className="text-firuza-700" /> {noise ? 'Tinchlik o‘lchagichini yopish' : 'Sinf tinchligi'}</button>
-                    <button role="menuitem" onClick={run(toggleFs)} className={`${item} sm:hidden`}>{isFs ? <Minimize size={20} className="text-blue-700" /> : <Maximize size={20} className="text-blue-700" />} {isFs ? 'To‘liq ekrandan chiqish' : 'To‘liq ekran'}</button>
                   </div>
                   <div className="my-1 border-t border-line" />
                   <button role="menuitem" onClick={run(onLogout)} className={`${item} text-rose-600 hover:bg-rose-50`}><LogOut size={20} /> Chiqish</button>
