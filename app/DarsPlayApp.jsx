@@ -642,7 +642,8 @@ function teamLabel(count, i) {
    ============================================================ */
 
 /* ============================================================
-   OVOZ EFFEKTLARI (WebAudio — tashqi fayl kerak emas)
+   OVOZ EFFEKTLARI — haqiqiy yozilgan ovozlar (Kenney, CC0; public/sounds),
+   fayl yuklanmaguncha WebAudio sintezi zaxira sifatida ishlaydi
    ============================================================ */
 const SOUND_KEY = 'darsplay_sound_v1';
 let soundOn = true;
@@ -736,6 +737,35 @@ function karnaySurnay(ctx) {
     .reduce((t, [f, d]) => { surnayNote(ctx, t, f, d + 0.02); return t + d; }, 0.4);
 }
 
+/* Haqiqiy ovoz fayllari (public/sounds/LICENSE.txt — CC0). vol: balandlik, jitter: tabiiylik uchun ozgina ohang farqi */
+const SAMPLES = {
+  correct: { vol: 0.8 }, wrong: { vol: 0.7 }, tick: { vol: 0.55, jitter: 0.08 }, flip: { vol: 0.8, jitter: 0.06 },
+  boom: { vol: 0.75 }, bell: { vol: 0.7 }, gift: { vol: 0.75 }, win: { vol: 0.8 },
+  pop: { vol: 0.8, jitter: 0.1 }, peg: { vol: 0.7, jitter: 0.15 }, coin: { vol: 0.7 }, dice: { vol: 0.8 },
+};
+const sampleBuf = {};
+let samplesLoading = false;
+function loadSamples(ctx) {
+  if (samplesLoading || typeof fetch === 'undefined') return;
+  samplesLoading = true;
+  Object.keys(SAMPLES).forEach((n) => {
+    fetch(`/sounds/${n}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+      .then((b) => { sampleBuf[n] = b; })
+      .catch(() => { /* zaxira: sintez */ });
+  });
+}
+function playSample(ctx, name) {
+  const b = sampleBuf[name]; const cfg = SAMPLES[name];
+  if (!b || !cfg) return false;
+  const src = ctx.createBufferSource(); src.buffer = b;
+  if (cfg.jitter) src.playbackRate.value = 1 + (Math.random() * 2 - 1) * cfg.jitter;
+  const g = ctx.createGain(); g.gain.value = cfg.vol;
+  src.connect(g).connect(ctx.destination); src.start();
+  return true;
+}
+
 const SOUNDS = {
   correct: (c) => { tone(c, 660, 0, 0.12, 'triangle'); tone(c, 990, 0.1, 0.25, 'triangle'); },
   wrong: (c) => { tone(c, 240, 0, 0.3, 'sawtooth', 0.1, 130); },
@@ -746,6 +776,10 @@ const SOUNDS = {
   gift: (c) => { [784, 988, 1175, 1568].forEach((f, i) => tone(c, f, i * 0.07, 0.16, 'triangle', 0.12)); },
   /* Karnay-surnay (2026-12-15): nog‘ora/doira zarbi + karnayning ikki «bo‘kirishi» + surnay kuyi */
   karnay: (c) => karnaySurnay(c),
+  pop: (c) => { tone(c, 520, 0, 0.08, 'sine', 0.2, 1400); },
+  peg: (c) => tone(c, 900 + Math.random() * 300, 0, 0.04, 'triangle', 0.06),
+  coin: (c) => { tone(c, 988, 0, 0.08, 'square', 0.06); tone(c, 1319, 0.08, 0.25, 'square', 0.06); },
+  dice: (c) => { [0, 0.07, 0.15, 0.26].forEach((t) => tone(c, 300 + Math.random() * 200, t, 0.05, 'triangle', 0.08)); },
   win: (c) => {
     [523, 659, 784, 1047].forEach((f, i) => tone(c, f, i * 0.13, 0.3, 'triangle', 0.16));
     tone(c, 1047, 0.55, 0.7, 'triangle', 0.14);
@@ -757,12 +791,24 @@ function playSound(name) {
   if (name === 'correct' || name === 'wrong') mascotReactListeners.forEach((f) => f(name === 'correct' ? 'happy' : 'sad'));
   if (!soundOn || !SOUNDS[name]) return;
   const now = Date.now();
-  if (lastPlayed[name] && now - lastPlayed[name] < 250) return;
+  const gap = name === 'tick' || name === 'peg' ? 60 : 250;
+  if (lastPlayed[name] && now - lastPlayed[name] < gap) return;
   const fb = name === 'correct' || name === 'wrong';
   if (fb && lastPlayed.__fb && now - lastPlayed.__fb < 400) return;
   lastPlayed[name] = now;
   if (fb) lastPlayed.__fb = now;
-  try { const c = getAudioCtx(); if (c) SOUNDS[name](c); } catch { /* ovozsiz davom etamiz */ }
+  try {
+    const c = getAudioCtx(); if (!c) return;
+    loadSamples(c);
+    if (!playSample(c, name)) SOUNDS[name](c);
+  } catch { /* ovozsiz davom etamiz */ }
+}
+
+/* Birinchi bosishda ovozlarni oldindan yuklab qo‘yamiz — birinchi ovoz ham haqiqiy chiqsin */
+if (typeof window !== 'undefined') {
+  const warm = () => { try { if (soundOn) { const c = getAudioCtx(); if (c) loadSamples(c); } } catch { /* */ } };
+  window.addEventListener('pointerdown', warm, { once: true, capture: true });
+  window.addEventListener('keydown', warm, { once: true, capture: true });
 }
 
 function setSoundOn(v) {
@@ -9012,7 +9058,7 @@ function BalloonPicker({ students, onPicked }) {
       const idx = last ? win : Math.floor(Math.random() * list.length);
       timers.current.push(setTimeout(() => { setAim(idx); playSound('tick'); }, t));
     }
-    timers.current.push(setTimeout(() => { setPopped(win); playSound('boom'); }, t + 550));
+    timers.current.push(setTimeout(() => { setPopped(win); playSound('pop'); }, t + 550));
     timers.current.push(setTimeout(() => { const name = list[win]; setChosen(name); setPhase('done'); onPicked && onPicked(name); }, t + 1100));
   };
   const again = () => { if (P.noRepeat && chosen) P.markUsed(chosen); reset(); timers.current.push(setTimeout(start, 140)); };
@@ -9106,7 +9152,7 @@ function PlinkoPicker({ students, onPicked }) {
           if (d < 19 && d > 0) {
             const nx = dx / d; const ny = dy / d; ball.x = p.x + nx * 19; ball.y = p.y + ny * 19;
             const dot = ball.vx * nx + ball.vy * ny; ball.vx = (ball.vx - 1.6 * dot * nx) * 0.82 + (Math.random() - 0.5) * 0.8; ball.vy = (ball.vy - 1.6 * dot * ny) * 0.6;
-            if (now - lastTick > 70) { playSound('tick'); lastTick = now; }
+            if (now - lastTick > 70) { playSound('peg'); lastTick = now; }
           }
         });
         if (ball.y > H - 92) {

@@ -1,0 +1,18 @@
+Dars play ovoz effektlari
+
+Barcha fayllar Kenney (www.kenney.nl) tomonidan yaratilgan va
+Creative Commons CC0 1.0 Universal (jamoat mulki) litsenziyasi ostida tarqatilgan:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Manba: Kenney «Interface Sounds», «Casino Audio», «Impact Sounds», «Jingles» to‘plamlari
+(soundcn reyestri orqali olingan, har birida license: CC0, author: Kenney).
+
+correct.mp3 — confirmation_002      wrong.mp3 — error_006
+tick.mp3 — tick_001                 flip.mp3 — card-place-1
+shuffle.mp3 — card-shuffle          boom.mp3 — explosionCrunch_000
+pop.mp3 — notification pop          bell.mp3 — impactBell_heavy_002
+gift.mp3 — jingles_STEEL05          win.mp3 — jingles_STEEL07
+dice.mp3 — dice-throw-1             peg.mp3 — impactWood_light_002
+coin.mp3 — coin collect
+
+Karnay-surnay ovozi brauzerda sintez qilinadi (fayl yo‘q).
